@@ -60,6 +60,11 @@ def get_wav_duration(filepath: str) -> float:
     return len(data) / sr
 
 
+def audio_file_version(path):
+    stat=Path(path).stat()
+    return {'bytes':stat.st_size,'modifiedNs':stat.st_mtime_ns}
+
+
 def append_silence_to_wav(wav_path: str, silence_sec: float, frame_rate: float = 25) -> float:
     from scipy.io import wavfile
     sr, data = wavfile.read(wav_path)
@@ -131,7 +136,7 @@ class WhisperAligner:
         result = self._model.transcribe(
             wav_path,
             word_timestamps=True,
-            language=lang_code,
+            language=None if getattr(self,'auto_detect_language',False) else lang_code,
             condition_on_previous_text=True,
         )
 
@@ -144,6 +149,10 @@ class WhisperAligner:
                     "start": w["start"],
                     "end": w["end"],
                 })
+        if words:
+            Path(wav_path).with_suffix('.words.json').write_text(json.dumps({'method':'whisper_actual_word_timestamps',
+                'audio':str(Path(wav_path).resolve()),'audioVersion':audio_file_version(wav_path),'language':result.get('language',lang_code),
+                'languageMode':'auto_detected_from_actual_audio' if getattr(self,'auto_detect_language',False) else 'target_language_hint','words':words},ensure_ascii=False,indent=2))
 
         if not words:
             # Fallback: segment-level
@@ -282,12 +291,20 @@ class FasterWhisperAligner(WhisperAligner):
 
     def _transcribe_timestamps(self, wav_path: str, language: str) -> List[Dict]:
         self._load()
-        segments, _info = self._model.transcribe(wav_path, language=self._detect_lang_code(language),
-                                                  beam_size=5, word_timestamps=True)
+        options = dict(getattr(self, 'transcription_options', {}))
+        if set(options) - {'initial_prompt', 'condition_on_previous_text', 'vad_filter', 'vad_parameters', 'hotwords'}:
+            raise ValueError('显式语音识别参数包含未支持的设置。')
+        segments, _info = self._model.transcribe(wav_path, language=None if getattr(self,'auto_detect_language',False) else self._detect_lang_code(language),
+                                                  beam_size=5, word_timestamps=True, **options)
         segments = list(segments)
-        words = [{"text": word.word, "start": word.start, "end": word.end}
+        words = [{"text": word.word, "start": word.start, "end": word.end, "probability": word.probability}
                  for segment in segments for word in (segment.words or []) if word.word.strip()]
         if words:
+            Path(wav_path).with_suffix('.words.json').write_text(json.dumps({'method':'faster_whisper_actual_word_timestamps',
+                'audio':str(Path(wav_path).resolve()),'audioVersion':audio_file_version(wav_path),'language':getattr(_info,'language',None),
+                'languageProbability':getattr(_info,'language_probability',None),
+                'transcriptionOptions':options,'text':''.join(segment.text for segment in segments),
+                'languageMode':'auto_detected_from_actual_audio' if getattr(self,'auto_detect_language',False) else 'target_language_hint','words':words},ensure_ascii=False,indent=2))
             return self._group_words_to_sentences(words, separator="")
         sentences = [{"text": segment.text.strip(), "start": segment.start, "end": segment.end}
                      for segment in segments if segment.text.strip()]
@@ -344,6 +361,263 @@ class TTSAgent:
         aligner = FasterWhisperAligner if os.environ.get("SMARTCOURSE_WHISPER_BACKEND") == "faster-whisper" else WhisperAligner
         self.aligner = aligner(model_size=whisper_model)
 
+    def revise_sentences(self, base_paths, before_joint, after_joint, edits, output_dir,
+                         *, native_speed, transcription_options,reuse_produced_revision=None):
+        """Regenerate only explicit sentence changes; retain actual unchanged PCM."""
+        import copy
+        import shutil
+        import wave
+        import unicodedata
+        from app.mooc_alignment import measured_word_alignment
+        from app.mooc_spoken import canonical_spoken
+        from difflib import SequenceMatcher
+        output_dir = Path(output_dir)
+        output_dir.mkdir(parents=True, exist_ok=False)
+        base_dir = Path(base_paths['directory'])
+        report = {'status':'running', 'baseDirectory':str(base_dir), 'outputDirectory':str(output_dir),
+                  'newTtsSentenceCalls':0, 'newPageAsrCalls':0, 'Q21':'not_executed',
+                  'courseAcceptance':'pending', 'avatarReuseAcceptance':'pending',
+                  'fourEditTypesAcceptance':'pending', 'reusedSentences':[], 'reusedPages':[]}
+        requested_ids={e['id']for e in edits}
+        pending_actions=[a['id']for p in after_joint['pages']
+            if any(s['id']in requested_ids for s in p['sentences'])for a in p.get('actions',[])]
+        report.update(actionAlignmentPending=bool(pending_actions),deferredOriginalActionIds=pending_actions,
+            actionAlignmentScope='Changed-page mathematical actions require binding from this actual revision word record.')
+        def save(name, value):
+            (output_dir/name).write_text(json.dumps(value, ensure_ascii=False, indent=2))
+        def identical(a,b):
+            with Path(a).open('rb') as left, Path(b).open('rb') as right:
+                while True:
+                    x,y=left.read(1024*1024),right.read(1024*1024)
+                    if x!=y:return False
+                    if not x:return True
+        def copy_actual(a,b):
+            a,b=Path(a),Path(b)
+            if not a.is_file():raise ValueError('复用的原始文件不存在：'+str(a))
+            b.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(a,b)
+            equal=identical(a,b);mtime=a.stat().st_mtime_ns==b.stat().st_mtime_ns
+            if not equal or not mtime:raise ValueError('copy2后的文件字节或修改时间与原文件不同。')
+            return {'source':str(a),'destination':str(b),'directBytesEqual':equal,'modifiedNsEqual':mtime,
+                    'bytes':a.stat().st_size,'sourceModifiedNs':a.stat().st_mtime_ns,'destinationModifiedNs':b.stat().st_mtime_ns}
+        def read_pcm(path):
+            with wave.open(str(path),'rb') as audio:
+                if audio.getnchannels()!=1 or audio.getsampwidth()!=2 or audio.getframerate()!=24000:
+                    raise ValueError('句级修订仅支持当前已验的24kHz单声道PCM16。')
+                return audio.readframes(audio.getnframes())
+        def write_pcm(path, data):
+            with wave.open(str(path),'wb') as audio:
+                audio.setnchannels(1);audio.setsampwidth(2);audio.setframerate(24000);audio.writeframes(data)
+        try:
+            if not edits:raise ValueError('句级修订缺少明确修改请求。')
+            old={s['id']:s['text'] for p in before_joint['pages'] for s in p['sentences']}
+            new={s['id']:s['text'] for p in after_joint['pages'] for s in p['sentences']}
+            if list(old)!=list(new):raise ValueError('句级修订不能改变句子编号或顺序。')
+            requested={e['id']:e for e in edits}
+            if len(requested)!=len(edits):raise ValueError('句级修改编号重复。')
+            changed={sid for sid in old if old[sid]!=new[sid]}
+            if changed!=set(requested):raise ValueError('实际全文差异与明确句级修改范围不一致。')
+            for sid,e in requested.items():
+                if old[sid]!=e['oldText'] or new[sid]!=e['text']:raise ValueError('原句或修改后句子与请求不同。')
+            old_pages={p['page_id']:p for p in before_joint['pages']}
+            base_timeline=json.loads(Path(base_paths['timeline']).read_text())
+            if {p['page_id']:p['script_text'] for p in base_timeline['pages']}!={p['page_id']:p['script_text'] for p in before_joint['pages']}:
+                raise ValueError('原始选用时间表与修订前原文不同。')
+            if any(''.join(s['text'] for s in p['sentences'])!=p['script_text'] for p in after_joint['pages']):
+                raise ValueError('当前页面讲稿与句子连接结果不同。')
+            report.update(requestedEdits=edits,actualChangedSentenceIds=sorted(changed),sentenceCount=len(old),
+                          nativeSynthesisSpeed=native_speed,postSynthesisTimeStretch=False,insertedSilenceSamples=0)
+            retained=None;retained_page_asr=set()
+            if reuse_produced_revision is not None:
+                retained=Path(reuse_produced_revision['directory']).resolve()
+                prior=json.loads((retained/'sentence-revision-report.json').read_text())
+                if (prior.get('status')!='failed'or prior.get('requestedEdits')!=edits
+                        or Path(prior['baseDirectory']).resolve()!=base_dir.resolve()
+                        or float(prior['nativeSynthesisSpeed'])!=float(native_speed)
+                        or set(reuse_produced_revision['sentenceIds'])!=changed):
+                    raise ValueError('明确保留的前次真实生成记录与当前修改、原声音版本不同。')
+                retained_page_asr=set(reuse_produced_revision['pageAsrIds'])
+                report.update(actualPriorFailedRevision=str(retained/'sentence-revision-report.json'),
+                    retainedProducedSentences=[],retainedActualPageAsr=[],
+                    actualPreviousTtsCalls=prior['newTtsSentenceCalls'])
+            sentence_dir=output_dir/'sentence-audio';sentence_dir.mkdir()
+            for sid,text in old.items():
+                original=base_dir/'sentence-audio'/(sid+'.wav')
+                if not original.is_file():raise ValueError('原句实际WAV不存在：'+sid)
+                if sid not in changed:
+                    copied=copy_actual(original,sentence_dir/original.name)
+                    copied['id']=sid;copied['timing']=copy_actual(original.with_suffix('.timing.json'),(sentence_dir/original.name).with_suffix('.timing.json'))
+                    report['reusedSentences'].append(copied)
+            save('sentence-revision-report.json',report)
+            if os.environ.get('SMARTCOURSE_COSYVOICE_EXECUTION')!='in_process' or os.environ.get('CUDA_VISIBLE_DEVICES')!='':
+                raise ValueError('句级修订须显式使用现有CPU原模型路径。')
+            if not 0 < float(native_speed):raise ValueError('原生合成速度无效。')
+            if retained is not None:
+                for sid in old:
+                    if sid not in changed:continue
+                    source=retained/'sentence-audio'/(sid+'.wav');destination=sentence_dir/source.name
+                    actual_engine_module=sys.modules[TTSEngine.__module__]
+                    pronunciation_text=actual_engine_module.pronunciation_text
+                    speech_chunks=actual_engine_module.speech_chunks
+                    current_pronunciation_policy=actual_engine_module.CJK_MATH_LETTER_POLICY
+                    retained_timing=json.loads(source.with_suffix('.timing.json').read_text())
+                    actual_submission=[utterance for unit in speech_chunks(new[sid],100000)
+                        for utterance in speech_chunks(pronunciation_text(unit,'zh'),120)]
+                    if (retained_timing.get('actualTtsInputUtterances')!=actual_submission
+                            or retained_timing.get('actualChineseMathLetterPolicyVersion')!=current_pronunciation_policy):
+                        raise ValueError('前次实际提交发音文本或规则未确认与当前一致，禁止按相同原稿复用旧修改声音。')
+                    row=copy_actual(source,destination)
+                    row.update(id=sid,timing=copy_actual(source.with_suffix('.timing.json'),destination.with_suffix('.timing.json')))
+                    if identical(base_dir/'sentence-audio'/source.name,destination):
+                        raise ValueError('前次修改声音与原句相同，不能作为真实修改结果复用。')
+                    report['retainedProducedSentences'].append(row)
+            else:
+                self.tts_engine._load()
+                native=self.tts_engine._model.inference_instruct2
+                def actual_native_speed(*args,**kwargs):
+                    if 'speed' in kwargs:raise ValueError('原生速度参数重复。')
+                    return native(*args,speed=float(native_speed),**kwargs)
+                self.tts_engine._model.inference_instruct2=actual_native_speed
+                try:
+                    for sid in old:
+                        if sid not in changed:continue
+                        destination=sentence_dir/(sid+'.wav')
+                        report['newTtsSentenceCalls']+=1
+                        save('sentence-revision-report.json',report)
+                        self.tts_engine.synthesize(new[sid],self.speaker_prompt,str(destination),'zh-CN')
+                        if identical(base_dir/'sentence-audio'/destination.name,destination):
+                            raise ValueError('修改后的句子WAV与原句实际文件完全相同。')
+                finally:
+                    self.tts_engine._model.inference_instruct2=native
+                    self.tts_engine.close()
+            segments=output_dir/'segments';segments.mkdir()
+            page_rows=[];global_words=[];subtitles=[];full_parts=[];global_samples=0;page_checks=[]
+            old_timeline_pages={p['page_id']:p for p in base_timeline['pages']}
+            for page in after_joint['pages']:
+                pid=page['page_id'];name=f'page_{pid:03d}';wav=segments/(name+'.wav')
+                changed_page=any(s['id'] in changed for s in page['sentences'])
+                base_timing=json.loads((base_dir/'segments'/(name+'.timing.json')).read_text())
+                base_spoken={s['id']:s['spokenText'] for s in base_timing['sentences']}
+                parts=[];timings=[];local_samples=0;spoken=[]
+                for sentence in page['sentences']:
+                    clip=sentence_dir/(sentence['id']+'.wav');pcm=read_pcm(clip);count=len(pcm)//2
+                    if count<=0:raise ValueError('句子实际PCM为空。')
+                    timing=json.loads(clip.with_suffix('.timing.json').read_text())
+                    spoken_text=timing['inputText'] if sentence['id'] in changed else base_spoken[sentence['id']]
+                    spoken.append(spoken_text)
+                    timings.append({'id':sentence['id'],'text':sentence['text'],'spokenText':spoken_text,
+                                    'startSample':local_samples,'endSample':local_samples+count,
+                                    'start':local_samples/24000,'end':(local_samples+count)/24000})
+                    rate=sum(c.isalnum() for c in unicodedata.normalize('NFKC',sentence['text']))/(count/24000)
+                    if not 2.5<=rate<=6.5:raise ValueError('当前句实际语速不符合要求：'+sentence['id'])
+                    parts.append(pcm);local_samples+=count
+                pcm=b''.join(parts);duration=local_samples/24000
+                original=base_dir/'segments'/(name+'.wav')
+                if changed_page:
+                    reuse_asr=pid in retained_page_asr
+                    if reuse_asr:
+                        retained_wav=retained/'segments'/(name+'.wav')
+                        if read_pcm(retained_wav)!=pcm:raise ValueError('明确复用词时所对应的实际PCM与当前整页不同。')
+                        copy_actual(retained_wav,wav)
+                    else:write_pcm(wav,pcm)
+                    wav.with_suffix('.timing.json').write_text(json.dumps({'source':'explicit_sentence_revision_real_pcm',
+                        'inputText':page['script_text'],'spokenText':''.join(spoken),'sampleRate':24000,
+                        'totalSamples':local_samples,'sentences':timings},ensure_ascii=False,indent=2))
+                    self.aligner.auto_detect_language=True
+                    self.aligner.transcription_options=dict(transcription_options)
+                    if reuse_asr:
+                        original_words=retained_wav.with_suffix('.words.json')
+                        record=json.loads(original_words.read_text())
+                        if (Path(record['audio']).resolve()!=retained_wav.resolve()
+                                or record.get('audioVersion')!=audio_file_version(wav)
+                                or record.get('transcriptionOptions')!=transcription_options):
+                            raise ValueError('明确复用的原始词时版本、声音或识别设置不同。')
+                        original_copy=output_dir/'retained-asr-original'/original_words.name
+                        copy_actual(original_words,original_copy)
+                        relocated=dict(record);relocated.update(audio=str(wav.resolve()),
+                            actualOriginalRecognitionRecord=str(original_copy),actualRawWordRowsUnchanged=True)
+                        wav.with_suffix('.words.json').write_text(json.dumps(relocated,ensure_ascii=False,indent=2))
+                        report['retainedActualPageAsr'].append({'page':pid,'actualOriginalRecord':str(original_copy),
+                            'actualRelocatedRecord':str(wav.with_suffix('.words.json')),'rawWordsTimesAndOptionsUnchanged':True,
+                            'actualAudioBytesAndModifiedTimeUnchanged':True})
+                    else:
+                        report['newPageAsrCalls']+=1
+                        save('sentence-revision-report.json',report)
+                        self.aligner.get_sentence_timestamps(str(wav),'zh-CN')
+                    record=json.loads(wav.with_suffix('.words.json').read_text())
+                    speech_page=copy.deepcopy(page);speech_page['actions']=[]
+                    alignment=measured_word_alignment(speech_page,wav,duration)
+                    alignment.update(alignmentScope='actual_voice_and_sentence_times_only',
+                        actionAlignmentPending=bool(page.get('actions')),
+                        actionBindingAcceptance='pending_actual_mathematical_program_binding',
+                        deferredOriginalActions=copy.deepcopy(page.get('actions',[])))
+                    save(name+'-actual-alignment.json',alignment)
+                    if alignment['language']!='zh' or alignment.get('languageProbability',0)<.8:
+                        raise ValueError('修改页真实识别语种未满足中文条件。')
+                    local_subs=[{'id':s['id'],'sourceSentenceIds':[s['id']],'text':s['text'],
+                        'start':s['start'],'end':s['end'],'actualAsrPath':str(wav.with_suffix('.words.json')),
+                        'actualWordIndices':list(range(s['firstWord'],s['lastWord']+1))} for s in alignment['sentences']]
+                    page_checks.append({'page':pid,'kind':'new_actual_full_page_asr','coverage':alignment['coverage'],
+                        'precision':alignment['recognizedPrecision'],'sentences':len(alignment['sentences'])})
+                else:
+                    copied=copy_actual(original,wav)
+                    if read_pcm(wav)!=pcm:raise ValueError('未变页面与原句PCM连接不同。')
+                    copied['page']=pid
+                    copied['words']=copy_actual(original.with_suffix('.words.json'),wav.with_suffix('.words.json'))
+                    copied['timing']=copy_actual(original.with_suffix('.timing.json'),wav.with_suffix('.timing.json'))
+                    report['reusedPages'].append(copied)
+                    record=json.loads(wav.with_suffix('.words.json').read_text())
+                    prior=old_timeline_pages[pid]
+                    local_subs=[]
+                    ids={s['id'] for s in page['sentences']}
+                    for sub in base_timeline['subtitles']:
+                        if sub['id'] in ids:
+                            item=copy.deepcopy(sub);item['start']-=prior['start_time'];item['end']-=prior['start_time']
+                            item['actualAsrPath']=str(wav.with_suffix('.words.json'));local_subs.append(item)
+                    page_checks.append({'page':pid,'kind':'inherited_actual_audio_and_raw_asr_identical',
+                                        'independentAcceptance':'pending_scope_review_not_inherited_pass'})
+                if len(local_subs)!=len(page['sentences']):raise ValueError('实际字幕句数与本页原文不同。')
+                offset=global_samples/24000
+                for word in record['words']:
+                    item=copy.deepcopy(word);item.update(start=word['start']+offset,end=word['end']+offset,pageId=pid)
+                    global_words.append(item)
+                for sub in local_subs:
+                    sub['start']+=offset;sub['end']+=offset;subtitles.append(sub)
+                row={'page_id':pid,'wav_path':str(wav),'duration':duration,'script_text':page['script_text'],
+                     'spoken_text':''.join(spoken),'changed':changed_page,'start_time':offset,
+                     'end_time':offset+duration,'words_path':str(wav.with_suffix('.words.json'))}
+                page_rows.append(row);full_parts.append(pcm);global_samples+=local_samples
+            if hasattr(self.aligner,'close'):self.aligner.close()
+            full=output_dir/'full_audio.wav';write_pcm(full,b''.join(full_parts))
+            if not 840<=global_samples/24000<=960:raise ValueError('实际全文时长未满足840到960秒。')
+            if [s['text'] for s in subtitles]!=list(new.values()):raise ValueError('全文字幕未逐句对应当前句子。')
+            if any(not 0<=w['start']<w['end']<=global_samples/24000+.05 for w in global_words):
+                raise ValueError('全文实际词时包含无效时间。')
+            timeline={'status':'candidate_pending_independent_review','source':'explicit_actual_sentence_revision',
+                      'pages':page_rows,'total_duration':global_samples/24000,'subtitles':subtitles}
+            save('timeline.json',timeline)
+            save('words.json',{'method':'actual_changed_page_asr_plus_explicit_identical_audio_page_asr_reuse',
+                              'baseDirectory':str(base_dir),'words':global_words})
+            generate_srt(subtitles,str(output_dir/'subtitles.srt'))
+            sentence_delta=sum((len(read_pcm(sentence_dir/(sid+'.wav')))-len(read_pcm(base_dir/'sentence-audio'/(sid+'.wav'))))//2 for sid in changed)
+            base_full=read_pcm(base_paths['audio'])
+            if global_samples-len(base_full)//2!=sentence_delta:
+                raise ValueError('全文实际PCM变化量与明确修改句子不同。')
+            report.update(status='candidate_ready_for_independent_scope_review',pageChecks=page_checks,
+                reusedSentenceCount=len(report['reusedSentences']),reusedPageCount=len(report['reusedPages']),
+                newSentenceCount=len(changed),actualFrames=global_samples,actualSeconds=global_samples/24000,
+                subtitleCount=len(subtitles),wordCount=len(global_words),baseIndependentAcceptanceNotRelabeled=True,
+                fullPcmEqualsActualPageConcatenation=read_pcm(full)==b''.join(full_parts),
+                actualSampleDelta=global_samples-len(base_full)//2,
+                requestedSentenceSampleDelta=sentence_delta,
+                mainSelectedManifestComparison='pending_orchestrator_direct_check',avatarGenerationExecuted=False,finalCompositionExecuted=False)
+            save('sentence-revision-report.json',report)
+            return report
+        except BaseException as exc:
+            report.update(status='failed',errorType=type(exc).__name__,error=str(exc))
+            save('sentence-revision-report.json',report)
+            raise
+
     def _apply_speed(self, wav_path: str, speed: float) -> None:
         """Change speaking rate with FFmpeg while preserving pitch and timing metadata."""
         source = Path(wav_path)
@@ -384,9 +658,10 @@ class TTSAgent:
         from app.media_checkpoint import read_record,write_record
         wav_path,page_id=pr['wav_path'],pr['page_id']
         asr_path=Path(wav_path).with_suffix('.asr.json')
-        asr_input={'generationId':pr['generation_id'],'model':os.environ.get('SMARTCOURSE_WHISPER_MODEL_PATH',self.whisper_model if hasattr(self,'whisper_model') else '')}
+        asr_input={'generationId':pr['generation_id'],'model':os.environ.get('SMARTCOURSE_WHISPER_MODEL_PATH',self.whisper_model if hasattr(self,'whisper_model') else ''),
+            'autoDetectedLanguage':bool(getattr(self.aligner,'auto_detect_language',False)),'wordRecordVersion':2}
         cached=read_record(asr_path)
-        if cached.get('input')==asr_input:
+        if cached.get('input')==asr_input and Path(wav_path).with_suffix('.words.json').is_file():
             sentences=cached['sentences']
         else:
             sentences = self.aligner.get_sentence_timestamps(wav_path=wav_path,language=target_lang)

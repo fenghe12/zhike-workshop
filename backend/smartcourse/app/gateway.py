@@ -22,6 +22,16 @@ from urllib import error, request
 from .config import Settings
 
 
+COMPACT_JSON_GBNF = r'''
+root ::= value
+value ::= object | array | string | number | "true" | "false" | "null"
+object ::= "{" (string ":" value ("," string ":" value)*)? "}"
+array ::= "[" (value ("," value)*)? "]"
+string ::= "\"" ([^"\\\x00-\x1F] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F]{4}))* "\""
+number ::= "-"? ("0" | [1-9] [0-9]*) ("." [0-9]+)? ([eE] [+-]? [0-9]+)?
+'''
+
+
 class GatewayError(RuntimeError):
     pass
 
@@ -68,6 +78,7 @@ def _embedded_kimi_key() -> str:
 
 
 def _file_as_data_url(path: Path) -> str:
+    path = Path(path)
     mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     encoded = base64.b64encode(path.read_bytes()).decode("ascii")
     return f"data:{mime};base64,{encoded}"
@@ -155,25 +166,45 @@ class ResponsesGateway:
         reasoning_effort: str = "medium",
         max_output_tokens: int | None = None,
         response_schema: dict[str, Any] | None = None,
+        context_prefix_characters: int | None = None,
+        context_images_in_prefix: bool = True,
         retries: int = 4,
         response_record_path: Path | None = None,
+        sampling_profile: str | None = None,
     ) -> str:
         from .teaching_memory import apply_current_memory
         text = apply_current_memory(text)
-        token = self.settings.gateway_token or _embedded_kimi_key()
+        if self.settings.gateway_model in {'codex-host-agent','codex-independent-supervisor'}:
+            token=self.settings.gateway_token
+            if not token:raise GatewayError('当前Codex本地传输验证字段未显式配置；不读取其他模型凭据。')
+        else:
+            token = self.settings.gateway_token or _embedded_kimi_key()
         if not token:
             raise GatewayError("缺少 KIMI_API_KEY 环境变量")
 
+        split_context=False
         if "api.kimi.com" in self.settings.gateway_url or self.settings.gateway_url.rstrip("/").endswith("chat/completions"):
-            image_paths = tuple(image_paths)
-            image_urls = tuple(image_urls)
+            image_paths = tuple(image_paths or ())
+            image_urls = tuple(image_urls or ())
             if (image_paths or image_urls) and "api.kimi.com" in self.settings.gateway_url:
                 raise GatewayError("当前 Kimi 文本接口不接收图片输入")
-            message_content: Any = text
+            from urllib.parse import urlparse
+            split_context=(context_prefix_characters is not None
+                and os.environ.get('SMARTCOURSE_LLAMA_CONTEXT_MESSAGES_URL')==self.settings.gateway_url
+                and urlparse(self.settings.gateway_url).hostname in {'localhost','127.0.0.1','::1'}
+                and self.settings.gateway_model.startswith('Qwen3.6'))
+            if split_context and (isinstance(context_prefix_characters,bool)
+                    or not isinstance(context_prefix_characters,int)
+                    or not 0<context_prefix_characters<len(text)):
+                raise GatewayError('模型上下文与修订反馈的关联位置无效。')
+            context_text=text[:context_prefix_characters]if split_context else text
+            message_content: Any = context_text
+            images=[]
             if image_paths or image_urls:
-                message_content = [{"type": "text", "text": text}]
-                message_content.extend({"type": "image_url", "image_url": {"url": _file_as_data_url(path)}} for path in image_paths)
-                message_content.extend({"type": "image_url", "image_url": {"url": url}} for url in image_urls)
+                images.extend({"type": "image_url", "image_url": {"url": _file_as_data_url(path)}} for path in image_paths)
+                images.extend({"type": "image_url", "image_url": {"url": url}} for url in image_urls)
+                if not split_context or context_images_in_prefix:
+                    message_content=[{"type":"text","text":context_text},*images]
             body: dict[str, Any] = {
                 "model": self.settings.gateway_model,
                 "messages": [{"role": "user", "content": message_content}],
@@ -183,8 +214,30 @@ class ResponsesGateway:
                 # Keep enough room for the final content even for short checks.
                 "max_tokens": max(512, max_output_tokens or 8192),
             }
+            if split_context:
+                remainder=text[context_prefix_characters:]
+                specific=([{'type':'text','text':remainder},*images]
+                    if images and not context_images_in_prefix else remainder)
+                body['messages'].append({'role':'user','content':specific})
+                body['cache_prompt']=True
+            from urllib.parse import urlparse
+            if (os.environ.get('SMARTCOURSE_QWEN_SAMPLING_PROFILE')=='official-nonthinking'
+                    and urlparse(self.settings.gateway_url).hostname in {'localhost','127.0.0.1','::1'}
+                    and self.settings.gateway_model.startswith('Qwen3.6')):
+                body.update(temperature=.7,top_p=.8,top_k=20,min_p=0.,presence_penalty=1.5,repeat_penalty=1.,
+                    chat_template_kwargs={'enable_thinking':False})
+            if (sampling_profile=='grounded-vision-review'
+                    and urlparse(self.settings.gateway_url).hostname in {'localhost','127.0.0.1','::1'}
+                    and self.settings.gateway_model.startswith('Qwen3.6')):
+                body.update(temperature=.1,top_p=.9,top_k=20,min_p=0.,presence_penalty=0.,repeat_penalty=1.,
+                    chat_template_kwargs={'enable_thinking':False})
             if response_schema is not None:
-                body["response_format"] = {"type": "json_object", "schema": response_schema}
+                compact=(response_schema=={}
+                    and os.environ.get('SMARTCOURSE_LLAMA_COMPACT_JSON_URL')==self.settings.gateway_url
+                    and urlparse(self.settings.gateway_url).hostname in {'localhost','127.0.0.1','::1'}
+                    and self.settings.gateway_model.startswith('Qwen3.6'))
+                if compact:body['grammar']=COMPACT_JSON_GBNF
+                else:body["response_format"] = {"type": "json_object", "schema": response_schema}
             encoded = json.dumps(body, ensure_ascii=False).encode("utf-8")
             headers = {
                 "Content-Type": "application/json",
@@ -227,11 +280,16 @@ class ResponsesGateway:
                     _save_response_record(Path(response_record_path), {
                         "rawText": raw_text,
                         "model": payload.get("model", self.settings.gateway_model),
+                        "generationProvenance":payload.get("generation_provenance"),
                         "finishReasons": [choice.get("finish_reason") for choice in payload.get("choices", [])
                                           if isinstance(choice, dict)],
                         "status": payload.get("status"),
                         "incompleteDetails": payload.get("incomplete_details"),
                         "usage": payload.get("usage"),
+                        "modelParameters":{key:body[key] for key in ('temperature','top_p','top_k','min_p','presence_penalty','repeat_penalty','chat_template_kwargs') if key in body},
+                        "jsonOutputLayout":"compact_generic_json"if body.get('grammar')==COMPACT_JSON_GBNF else "provider_default",
+                        "inputMessageLayout":("shared_context_then_visual_request"if split_context and images and not context_images_in_prefix
+                            else "shared_context_then_repair"if split_context else "single_user_message"),
                     })
                 return raw_text
             except error.HTTPError as exc:

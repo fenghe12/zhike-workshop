@@ -8,6 +8,47 @@ from .narration import export_lecture_text, validate_spoken_text
 from .pptx_notes import write_speaker_notes
 from .task_model import utc_now
 from .course_access import require_course, course_family
+from .pronunciation_service import pronunciation_preview, pronunciation_apply
+
+
+def create_pronunciation_revision(app,info,owner):
+    """Create a new task without sending any unaffected sentence back to TTS."""
+    base=info['task'];require_course(base,owner,'edit')
+    payload={'name':base['name']+' · 单句改音','mode':base['mode'],'inputs':copy.deepcopy(base['inputs']),
+             'sourceLanguage':base['sourceLanguage'],'targetLanguages':base['targetLanguages'],
+             'voiceId':base.get('voiceId','default'),'autoExecute':False}
+    task=app.add_task(payload,owner);root=app.pipeline_runner._task_root(task['id'])
+    shutil.copytree(info['root'],root,dirs_exist_ok=True)
+    def bind(row,data):
+        outputs={key:copy.deepcopy(base['outputs'][key]) for key in ('s1','s2','s3') if key in base.get('outputs',{})}
+        def changed(value):
+            if isinstance(value,str):return value.replace('/tasks/'+base['id']+'/', '/tasks/'+task['id']+'/').replace(str(info['root']),str(root))
+            if isinstance(value,list):return [changed(v) for v in value]
+            if isinstance(value,dict):return {k:changed(v) for k,v in value.items()}
+            return value
+        row.update(baseTaskId=base['id'],rootTaskId=base.get('rootTaskId',base['id']),assets=copy.deepcopy(base['assets']),
+                   outputs=changed(outputs),currentStage=4,status='queued')
+        row['inputs']['pronunciationRevision']={'sentenceId':info['sentence']['id'],'pageId':info['page']['page_id'],
+            'language':info['language'],'speechRegenerationCompleted':True}
+        for stage in row['stages'][:3]:stage.update(status='completed',progress=100)
+        return row
+    task=app.mutate_task(task['id'],bind)
+    return {'task':task,'root':root}
+
+
+def enqueue_pronunciation_video(app,task_id,root,page,language):
+    """Start an owned persistent worker that waits for the declared GPU lease."""
+    import os,subprocess
+    path=Path(root)/'pronunciation-video-job.json'
+    value={'taskId':task_id,'pageId':page,'language':language,'startStage':4,'state':'QUEUED',
+           'dataRoot':str(app.settings.data_root),'artifactRoot':str(app.settings.artifact_root),
+           'workspaceRoot':str(app.settings.workspace_root or app.settings.artifact_root/'tasks')}
+    path.write_text(json.dumps(value,ensure_ascii=False,indent=2))
+    env=dict(os.environ);env['CUDA_VISIBLE_DEVICES']=env['SMARTCOURSE_PRONUNCIATION_GPU_UUID']
+    with path.with_suffix('.log').open('w') as log:
+        worker=subprocess.Popen([env['SMARTCOURSE_PRONUNCIATION_PYTHON'],'-B','-m','app.pronunciation_video_job',str(path)],
+            env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+    return {**value,'workerPid':worker.pid,'jobFile':str(path),'statusUrl':'/v1/tasks/'+task_id}
 
 
 def replace_slide_text(path, page, old, new):

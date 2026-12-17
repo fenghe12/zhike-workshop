@@ -1,0 +1,731 @@
+[
+  {
+    "id": "01",
+    "text": "李行的行是行走的行，他在银行工作。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "李行",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "李[x][íng]",
+          "asrExpectedForms": [
+            "李行"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        },
+        {
+          "id": "1",
+          "displayTerm": "银行",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "银[h][áng]",
+          "asrExpectedForms": [
+            "银行",
+            "銀行"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "01"
+    }
+  },
+  {
+    "id": "02",
+    "text": "重庆是西部重要的交通枢纽。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "重庆",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[ch][óng]庆",
+          "asrExpectedForms": [
+            "重庆",
+            "重慶"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        },
+        {
+          "id": "1",
+          "displayTerm": "重要",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[zh][òng]要",
+          "asrExpectedForms": [
+            "重要"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "02"
+    }
+  },
+  {
+    "id": "03",
+    "text": "更新权重以后，请重复这个步骤。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "权重",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "权[zh][òng]",
+          "asrExpectedForms": [
+            "权重",
+            "權重"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        },
+        {
+          "id": "1",
+          "displayTerm": "重复",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[ch][óng]复",
+          "asrExpectedForms": [
+            "重复",
+            "重複"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "03"
+    }
+  },
+  {
+    "id": "04",
+    "text": "先做参数调查，再对模型进行调参。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "调参",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[t][iáo]参",
+          "asrExpectedForms": [
+            "调参",
+            "調參"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        },
+        {
+          "id": "1",
+          "displayTerm": "调查",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[d][iào]查",
+          "asrExpectedForms": [
+            "调查",
+            "調查"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "04"
+    }
+  },
+  {
+    "id": "05",
+    "text": "这个模型保留了建筑原来的模样。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "模型",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[m][ó]型",
+          "asrExpectedForms": [
+            "模型"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        },
+        {
+          "id": "1",
+          "displayTerm": "模样",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[m][ú]样",
+          "asrExpectedForms": [
+            "模样",
+            "模樣"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "05"
+    }
+  },
+  {
+    "id": "06",
+    "text": "树苗长大以后，枝条的长度也会增加。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "长大",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[zh][ǎng]大",
+          "asrExpectedForms": [
+            "长大",
+            "長大"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        },
+        {
+          "id": "1",
+          "displayTerm": "长度",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[ch][áng]度",
+          "asrExpectedForms": [
+            "长度",
+            "長度"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "06"
+    }
+  },
+  {
+    "id": "07",
+    "text": "我们可以并行计算多个行列式。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "并行",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "并[x][íng]",
+          "asrExpectedForms": [
+            "并行",
+            "並行"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        },
+        {
+          "id": "1",
+          "displayTerm": "行列式",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[h][áng]列式",
+          "asrExpectedForms": [
+            "行列式"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "07"
+    }
+  },
+  {
+    "id": "08",
+    "text": "清晨的朝阳升起，镜头朝向东方。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "朝阳",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[zh][āo]阳",
+          "asrExpectedForms": [
+            "朝阳",
+            "朝陽"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        },
+        {
+          "id": "1",
+          "displayTerm": "朝向",
+          "language": "zh",
+          "mode": "pinyin_inpaint",
+          "spokenSpec": "[ch][áo]向",
+          "asrExpectedForms": [
+            "朝向"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "08"
+    }
+  },
+  {
+    "id": "09",
+    "text": "The name of the Python package is PyAsk.",
+    "language": "en",
+    "lexicon": {
+      "entries": []
+    },
+    "context": {
+      "sentenceId": "09"
+    }
+  },
+  {
+    "id": "10",
+    "text": "We use SQL to read the data.",
+    "language": "en",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "SQL",
+          "language": "en",
+          "mode": "ipa_phoneme",
+          "spokenSpec": "/ˈsiːkwəl/",
+          "asrExpectedForms": [
+            "SQL",
+            "sequel"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "10"
+    }
+  },
+  {
+    "id": "11",
+    "text": "Use LaTeX to typeset the equation.",
+    "language": "en",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "LaTeX",
+          "language": "en",
+          "mode": "cmu_phoneme",
+          "spokenSpec": "L AA1 T EH2 K",
+          "asrExpectedForms": [
+            "LaTeX",
+            "la tech",
+            "lah tech"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "11"
+    }
+  },
+  {
+    "id": "12",
+    "text": "我们用 PyTorch 训练神经网络。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "PyTorch",
+          "language": "zh",
+          "mode": "ipa_phoneme",
+          "spokenSpec": "/ˈpaɪtɔːrtʃ/",
+          "asrExpectedForms": [
+            "PyTorch",
+            "pie torch"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "12"
+    }
+  },
+  {
+    "id": "13",
+    "text": "The residual network is called ResNet.",
+    "language": "en",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "ResNet",
+          "language": "en",
+          "mode": "cmu_phoneme",
+          "spokenSpec": "R EH1 Z N EH2 T",
+          "asrExpectedForms": [
+            "ResNet",
+            "res net"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "13"
+    }
+  },
+  {
+    "id": "14",
+    "text": "The GPU runs CUDA kernels in parallel.",
+    "language": "en",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "CUDA",
+          "language": "en",
+          "mode": "ipa_phoneme",
+          "spokenSpec": "/ˈkuːdə/",
+          "asrExpectedForms": [
+            "CUDA",
+            "kuda"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "14"
+    }
+  },
+  {
+    "id": "15",
+    "text": "这里的 ŷ 表示模型的预测结果。",
+    "language": "zh",
+    "lexicon": {
+      "entries": []
+    },
+    "context": {
+      "sentenceId": "15"
+    }
+  },
+  {
+    "id": "16",
+    "text": "圆的方程左边是 x² + y²。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "x² + y²",
+          "language": "zh",
+          "mode": "alias_text",
+          "spokenSpec": "x 的平方加 y 的平方",
+          "asrExpectedForms": [
+            "x的平方加y的平方"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "16"
+    }
+  },
+  {
+    "id": "17",
+    "text": "我们用 C++ 实现 A/B 测试。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "C++",
+          "language": "zh",
+          "mode": "alias_text",
+          "spokenSpec": "C plus plus",
+          "asrExpectedForms": [
+            "C++",
+            "C plus plus"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        },
+        {
+          "id": "1",
+          "displayTerm": "A/B",
+          "language": "zh",
+          "mode": "alias_text",
+          "spokenSpec": "A B",
+          "asrExpectedForms": [
+            "AB",
+            "A/B"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "17"
+    }
+  },
+  {
+    "id": "18",
+    "text": "参数 α、β 的初始值都是 10^-3。",
+    "language": "zh",
+    "lexicon": {
+      "entries": [
+        {
+          "id": "0",
+          "displayTerm": "α",
+          "language": "zh",
+          "mode": "alias_text",
+          "spokenSpec": "阿尔法",
+          "asrExpectedForms": [
+            "阿尔法",
+            "阿爾法",
+            "alpha",
+            "α"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        },
+        {
+          "id": "1",
+          "displayTerm": "β",
+          "language": "zh",
+          "mode": "alias_text",
+          "spokenSpec": "贝塔",
+          "asrExpectedForms": [
+            "贝塔",
+            "貝塔",
+            "beta",
+            "β"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        },
+        {
+          "id": "2",
+          "displayTerm": "10^-3",
+          "language": "zh",
+          "mode": "alias_text",
+          "spokenSpec": "十的负三次方",
+          "asrExpectedForms": [
+            "十的负三次方",
+            "十的負三次方",
+            "10的负3次方",
+            "10的負3次方",
+            "10的-3次方"
+          ],
+          "forbiddenAsrForms": [
+            "APS",
+            "拍阿斯克",
+            "帕阿斯克"
+          ],
+          "scope": "course",
+          "enabled": true,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "context": {
+      "sentenceId": "18"
+    }
+  }
+]

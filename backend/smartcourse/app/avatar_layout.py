@@ -25,3 +25,16 @@ def map_avatar_box(box, canvas_width, canvas_height, face_width, face_height):
     return (left + (right - left - rendered_width) // 2,
             top + (bottom - top - rendered_height) // 2,
             rendered_width, rendered_height)
+
+
+def lecture_layout(page_id):
+    return dict(slide_number=page_id,img_w=1920,img_h=1080,x_px=1448,y_px=206,
+                width_px=430,height_px=430,size_px=430,layout_mode='side_panel',
+                slide_content_width_px=1440,slide_content_height_px=844,
+                independent_caption_band=[0,844,1920,236])
+
+
+def stage_split(page_id):
+    return dict(slide_number=page_id,img_w=1920,img_h=1080,x_px=1304,y_px=48,
+                width_px=584,height_px=984,layout_mode='stage_split',
+                slide_rect=[32,120,1248,702],independent_caption_band=[32,856,1248,176])

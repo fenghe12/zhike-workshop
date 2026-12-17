@@ -12,9 +12,42 @@ from .narration_style import STYLE_VERSION, DIRECT_TEACHING_RULE, review_teachin
 def validate_spoken_text(text):
     if not isinstance(text, str) or not text.strip():
         raise ValueError('口语讲稿为空')
-    if re.search(r'\$[^$]+\$|\\(?:sum|frac|begin|theta)\b|\*\*|```|<tool_call>|\b[A-Za-z]_\w+|[=≥≤∑Σ]', text):
-        raise ValueError('口语讲稿仍含格式标记或公式源码，请重新转换为可朗读文本')
+    invalid=list(re.finditer(r'\$[^$]+\$|\\(?:sum|frac|begin|theta)\b|\*\*|```|<tool_call>|\b[A-Za-z]_\w+|[=≥≤∑Σ]',text))
+    if invalid:
+        fragments=[{'text':match.group(),'start':match.start(),'end':match.end()}for match in invalid[:12]]
+        raise ValueError('口语讲稿仍含格式标记或公式源码，请重新转换为可朗读文本：'+json.dumps({
+            'path':['script_text'],'actualInvalidFragments':fragments,
+            'correction':'将这些代码标识符、公式及运算符改写为能直接朗读的变量名称、含义和自然语言。保留原数值与讲解，不要原样返回这些片段。'},ensure_ascii=False))
     return text
+
+
+def normalize_generated_spoken_aliases(text,glossary):
+    """Use only explicit unambiguous course names, without changing numbers."""
+    if not isinstance(text,str):return text,[]
+    from .mooc_spoken import canonical_spoken
+    aliases={}
+    for entry in glossary:
+        term=entry.get('term')
+        try:validate_spoken_text(term)
+        except ValueError:continue
+        for name in [entry.get('symbol',''),*entry.get('aliases',[])]:
+            for alias in re.findall(r'(?<![A-Za-z0-9_])[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]+',name):
+                aliases.setdefault(alias,set()).add(term)
+    changes=[]
+    for alias,names in sorted(aliases.items(),key=lambda pair:len(pair[0]),reverse=True):
+        if len(names)!=1:continue
+        term=next(iter(names));pattern=r'(?<![A-Za-z0-9_])'+re.escape(alias)+r'(?![A-Za-z0-9_])'
+        occurrences=len(re.findall(pattern,text))
+        if not occurrences:continue
+        proposed=re.sub(r'(?<![A-Za-z0-9_])'+re.escape(term)+r'\s*'+pattern,lambda match:term,text)
+        proposed=re.sub(pattern,lambda match:term,proposed)
+        before=[n['value']for n in canonical_spoken(text)['numbers']]
+        after=[n['value']for n in canonical_spoken(proposed)['numbers']]
+        if before!=after:continue
+        changes.append({'alias':alias,'spokenTerm':term,'occurrences':occurrences,
+            'source':'explicit_unambiguous_course_glossary','allSpokenNumbersPreserved':True})
+        text=proposed
+    return text,changes
 
 
 def export_lecture_text(structure,output):

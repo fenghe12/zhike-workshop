@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>周期运动与机器人起跳 · SmartCourse</title>
+<style>
+@font-face{font-family:'SmartCourse CJK';src:url('fonts/cjk.otf')} 
+*{box-sizing:border-box}body{margin:0;background:#091429;color:#f3f6ff;font-family:'SmartCourse CJK',serif;width:1920px;height:1080px;overflow:hidden}
+.label{font-family:'Times New Roman',serif;color:#80dacb;letter-spacing:4px;font-size:23px}
+header{position:absolute;top:62px;left:88px}h1{font-size:56px;font-weight:600;margin:18px 0 13px;letter-spacing:2px}h2{margin:0;font:32px 'Times New Roman',serif;color:#b7c8df}
+canvas{position:absolute;inset:0;width:1920px;height:1080px}.formula{position:absolute;left:1120px;top:349px;font:38px 'Times New Roman',serif;line-height:1.6;color:#eff7ff}
+.formula sub,.formula sup{font-size:65%;line-height:0}.note{font-family:'SmartCourse CJK',serif;font-size:22px;color:#aebfd5;margin-top:14px;line-height:1.8}.footer{position:absolute;left:88px;bottom:50px;font-size:22px;color:#b6c7df}
+.pill{position:absolute;right:88px;top:85px;padding:13px 22px;border:1px solid #32506b;border-radius:24px;font:23px 'Times New Roman',serif;color:#b9dcf5}
+</style></head><body>
+<canvas id="scene" width="1920" height="1080"></canvas>
+<header><div class="label">SMARTCOURSE / MOTION LAB 03</div><h1>周期运动与机器人起跳</h1><h2>Periodic motion &amp; a cue driven robot</h2></header>
+<div class="pill">1080p · 30 fps · virtual time</div>
+<div class="formula">y(τ) = v<sub>0</sub>τ − ½gτ<sup>2</sup><br>v(τ) = v<sub>0</sub> − gτ<div class="note">τ：收到词级动作指令后的时间<br>初速度越大，起跳高度越高。<br>轨迹上的亮点表示机器人当前高度。</div></div>
+<div class="footer">观察：连续周期运动 → 接收讲稿动作 → 起跳与轨迹同步</div>
+<script>
+const canvas=document.getElementById('scene'), ctx=canvas.getContext('2d');
+let jumpStart=-1e6, cueIndex=0, now=0;
+window.addEventListener('smartcourse:cue',({detail})=>{
+ if(['robot_jump_1','robot_jump_2'].includes(detail.cueId)){jumpStart=detail.timeMs;cueIndex=detail.cueId.endsWith('1')?1:2;}
+});
+function round(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
+function text(value,x,y,size,color='#d5e5fc',font='"SmartCourse CJK"'){ctx.font=`${size}px ${font},serif`;ctx.fillStyle=color;ctx.fillText(value,x,y);}
+function line(x1,y1,x2,y2,color,width){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke();}
+function draw(t){
+ now=t; const seconds=t/1000, phase=seconds*4.2;
+ ctx.fillStyle='#091429';ctx.fillRect(0,0,1920,1080);
+ round(70,270,980,698,26,'#10233e','#294363');round(1080,270,770,698,26,'#10233e','#294363');
+ text('01  连续运动 / CONTINUOUS MOTION',108,318,23,'#8da8ca');
+ text('02  起跳轨迹 / TRAJECTORY',1118,318,23,'#8da8ca');
+ for(let x=120;x<1010;x+=50)line(x,370,x,898,'#1b3552',1);
+ for(let y=380;y<918;y+=50)line(112,y,1010,y,'#1b3552',1);
+ // A continuously moving robot exposes real geometric motion across every interval.
+ const age=(t-jumpStart)/1000, active=age>=0&&age<1.4;
+ const jump=active?428.571429*age-306.122449*age*age:0;
+ const x=550+180*Math.sin(phase),y=640+58*Math.cos(phase)-jump;
+ ctx.save();ctx.translate(x,904);ctx.scale(1,0.23);ctx.beginPath();ctx.ellipse(0,0,165-(active?35:0),50,0,0,Math.PI*2);ctx.fillStyle='#081323';ctx.fill();ctx.restore();
+ ctx.save();ctx.translate(x,y);ctx.rotate(.035*Math.sin(phase));ctx.scale(.8,.8);
+ const swing=.48*Math.sin(phase*1.6),breath=1+.025*Math.sin(phase*2);
+ // Articulated arms and exposed moving ribs make the periodic motion visible.
+ for(const side of [-1,1]){ctx.save();ctx.translate(side*134,18);ctx.rotate(side*(.25+swing));
+   round(-28,-8,56,157,26,'#44abbd','#8ce5ec');round(-38,135,76,72,26,'#a8e7ed');
+   for(let n=0;n<5;n++)line(-24,18+n*23,24,18+n*23,'#1c617c',5);ctx.restore();}
+ ctx.save();ctx.scale(1,breath);
+ round(-142,-183,284,175,44,'#c5f1f0','#ecffff');
+ round(-116,-155,232,112,29,'#102f49','#5aabbc');
+ for(const side of [-1,1]){ctx.beginPath();ctx.ellipse(side*58,-103,22,26,0,0,Math.PI*2);ctx.fillStyle=active?'#ffd36c':'#61eed2';ctx.fill();}
+ line(-34,-65,34,-65,'#55b9cb',5);line(0,-184,0,-213,'#90cfd8',9);
+ ctx.beginPath();ctx.arc(0,-221,13,0,Math.PI*2);ctx.fillStyle=active?'#ffcb75':'#61eed2';ctx.fill();
+ round(-119,11,238,198,35,'#4196b7','#a2e9ef');
+ round(-95,34,190,74,16,'#153c5e');
+ for(let n=0;n<6;n++){const sx=-74+n*29;round(sx,52,14,37,5,n%2?'#6be3d2':'#b9e8f2');}
+ for(let n=0;n<4;n++)line(-80,130+n*17,80,130+n*17,'#216282',6);
+ for(const side of [-1,1]){round(side*66-32,206,64,83,17,'#b7e8eb');round(side*69-48,274,96,36,13,'#62c4d0');}
+ ctx.restore();ctx.restore();
+ const markerColor=cueIndex===2?'#ffd37a':cueIndex?'#62ebc7':'#6a809e';
+ round(1470,284,326,55,16,cueIndex===2?'#59431a':cueIndex?'#16554e':'#1b3552');
+ text(cueIndex?`CUE ${cueIndex} · ACTIVE`:'WAITING FOR CUE',1492,321,22,markerColor,'"Times New Roman"');
+ const gx=1160,gy=890,gw=600,gh=230;
+ for(let i=0;i<=4;i++)line(gx,gy-i*gh/4,gx+gw,gy-i*gh/4,'#294662',1);
+ line(gx,gy,gx+gw+10,gy,'#809dbd',2);line(gx,gy,gx,gy-gh-20,'#809dbd',2);
+ text('height',1115,650,20,'#a9bfd8','"Times New Roman"');text('τ / seconds',1610,931,23,'#a9bfd8','"Times New Roman"');
+ ctx.beginPath();for(let i=0;i<=180;i++){let u=i/180,xx=gx+gw*u,yy=gy-4*gh*u*(1-u);if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}
+ ctx.strokeStyle=cueIndex?'#62ebc7':'#3d5978';ctx.lineWidth=6;ctx.stroke();
+ if(active){const u=age/1.4;ctx.beginPath();ctx.arc(gx+gw*u,gy-4*gh*u*(1-u),12,0,Math.PI*2);ctx.fillStyle='#ffce76';ctx.fill();}
+ text('t = '+seconds.toFixed(3)+' s',1520,632,25,'#b7cedf','"Times New Roman"');
+ requestAnimationFrame(draw);
+}
+document.fonts.ready.then(()=>{requestAnimationFrame(draw);window.__SC_READY=true;});
+</script></body></html>

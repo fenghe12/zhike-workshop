@@ -1,5 +1,6 @@
 """Persistent course messages with a bounded pool of pipeline workers."""
 import os
+import copy
 import socket
 import threading
 import time
@@ -29,13 +30,25 @@ class PersistentTaskQueue:
                 raise TaskAlreadyQueued("任务已在队列中")
             task = data["tasks"][task_id]
             if task.get("status") == "processing" and task.get("queue", {}).get("state") in {"running", "waiting_resource"}:
-                raise TaskAlreadyQueued("任务正在执行")
+                from .task_recovery import process_alive, recover_exited_workers
+                if task.get('workerHost') != socket.gethostname() or process_alive(task.get('workerPid')):
+                    raise TaskAlreadyQueued("任务正在执行")
+                task.setdefault('explicitSubmitExitedWorkerRecovery', []).append({
+                    'actualAt': utc_now(), 'actualTaskId': task_id,
+                    'actualOriginalWorkerPid': task.get('workerPid'), 'actualOriginalWorkerHost': task.get('workerHost'),
+                    'actualOriginalStatus': task.get('status'), 'actualOriginalQueue': copy.deepcopy(task.get('queue')),
+                    'actualOriginalStages': copy.deepcopy(task.get('stages', [])),
+                    'actualOriginalError': copy.deepcopy(task.get('error')), 'actualResumeStage': start_stage,
+                    'actualMethod': 'existing_recover_exited_workers_only_for_this_explicitly_submitted_task',
+                    'actualOtherTaskRecoveryPerformed': False, 'actualMediaOrQAAcceptanceGranted': False})
+                recover_exited_workers({'tasks': {task_id: task}})
+                if task.get('status') != 'failed':
+                    raise TaskAlreadyQueued("任务的原执行身份尚未确认退出")
             if task.get('outputs') or any(s.get('startedAt') for s in task.get('stages', [])):
                 history = task.setdefault('executionHistory', [])
                 history.append({'savedAt': utc_now(), 'startStage': start_stage,
                                 'status': task.get('status'), 'outputs': task['outputs'].copy(),
                                 'stages': [dict(stage) for stage in task.get('stages', [])]})
-                del history[:-10]
             task['executionCount'] = int(task.get('executionCount', len(task.get('executionHistory', [])))) + 1
             retry_stage(task, start_stage)
             now = utc_now()

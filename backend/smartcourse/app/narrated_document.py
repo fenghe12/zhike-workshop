@@ -3,7 +3,7 @@ import shutil
 from pathlib import Path
 
 
-def prepare_narrated_document(source_directory, destination_directory, structure, code):
+def prepare_narrated_document(source_directory, destination_directory, structure, code,*,preserve_native_layout=False):
     source_directory,destination_directory=Path(source_directory),Path(destination_directory)
     destination_directory.mkdir(parents=True,exist_ok=True)
     if structure.get('input_mode')=='existing_pdf':
@@ -15,5 +15,5 @@ def prepare_narrated_document(source_directory, destination_directory, structure
     from .pptx_notes import write_speaker_notes
     from .pptx_fonts import apply_language_font
     write_speaker_notes(destination,structure['pages'])
-    apply_language_font(destination,destination,code)
+    if not preserve_native_layout:apply_language_font(destination,destination,code)
     return destination

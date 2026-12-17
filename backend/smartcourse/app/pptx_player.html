@@ -1,0 +1,156 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas width="1920" height="1080"></canvas>
+<script>
+const ir=__IR__,ctx=document.querySelector('canvas').getContext('2d'),images=new Map()
+function motion(path,t){
+ let last=[0,0],origin=last,points=[]
+ for(const [op,...c] of path){
+  if(op==='M'){origin=last=c;points.push(c);continue}
+  if(op==='C'){
+   for(let i=1;i<=150;i++){let u=i/150,v=1-u;points.push([0,1].map(j=>v**3*last[j]+3*v*v*u*c[j]+3*v*u*u*c[j+2]+u**3*c[j+4]))}
+   last=c.slice(4)
+  }else{last=op==='Z'?origin:c;points.push(last)}
+ }
+ const len=points.map((p,i)=>i?Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1]):0)
+ let dist=t*len.reduce((a,b)=>a+b,0)
+ for(let i=1;i<points.length;i++){if(dist<=len[i]&&len[i])return points[i].map((v,j)=>points[i-1][j]+(v-points[i-1][j])*dist/len[i]);dist-=len[i]}
+ return points.at(-1)
+}
+function phase(e,t){
+ let z=Math.min((t-e.start)/e.duration,e.repeat*(e.reverse?2:1))
+ let k=Math.max(0,Math.ceil(z)-1),u=z-k;if(e.reverse&&k%2)u=1-u
+ let a=e.accel,d=e.decel,n=1-(a+d)/2
+ if(a&&u<a)return u*u/(2*a*n)
+ if(d&&u>1-d)return 1-(1-u)**2/(2*d*n)
+ return (u-a/2)/n
+}
+const ENTRANCE_TYPES=new Set(['fade','fly','wipe','split','wheel','blinds','flip3d','smartart_step','float','circle','diamond','plus','barn'])
+function paint(l,frame){
+ let [x,y,w,h]=l.rect||[l.box[0],l.box[1],l.box[2]-l.box[0],l.box[3]-l.box[1]]
+ let image=images.get(l.frames?l.frames[l.loop?frame%l.frames.length:Math.min(frame,l.frames.length-1)]:l.file)
+ let fx=ir.effects.filter(e=>e.spid===l.spid&&JSON.stringify(e.paragraph)===JSON.stringify(l.paragraph||null))
+ let shimmerP=null,glowP=null
+ // Draw luminous comet trail behind active Bezier motion paths
+ for(let e of fx){
+  if(e.type==='motion'&&frame>=e.frame){
+   let u=phase(e,Math.max(e.start,(frame+1)/30))
+   if(u>0.01&&u<0.995){
+    ctx.save();ctx.lineCap='round'
+    for(let k=14;k>=1;k--){
+     let u0=Math.max(0,u-k*0.022),u1=Math.max(0,u-(k-1)*0.022)
+     let p0=motion(e.path,u0),p1=motion(e.path,u1)
+     ctx.strokeStyle=`rgba(45,212,191,${(1-k/15)*0.55})`;ctx.lineWidth=Math.max(2,(1-k/15)*10)
+     ctx.beginPath();ctx.moveTo(x+w/2+p0[0],y+h/2+p0[1]);ctx.lineTo(x+w/2+p1[0],y+h/2+p1[1]);ctx.stroke()
+    }
+    ctx.restore()
+   }
+  }
+ }
+ ctx.save();ctx.translate(x+w/2,y+h/2)
+ for(let e of fx){
+  let dir=e.direction?.toLowerCase()||'',u=phase(e,Math.max(e.start,(frame+1)/30)),p=e.exit?1-u:u
+  let scaleEntrance=e.type==='scale'&&Math.min(...(e.initial||[1,1]))<0.05
+  if(frame<e.frame){if(!e.exit&&(ENTRANCE_TYPES.has(e.type)||scaleEntrance))ctx.globalAlpha=0;continue}
+  if(e.type==='fade')ctx.globalAlpha*=p
+  if(e.type==='motion')ctx.translate(...motion(e.path,u))
+  if(e.type==='fly'){
+   let ep=1-(1-p)**3
+   let dx=dir.includes('left')?-x-w:dir.includes('right')?1920-x:0,dy=dir.includes('up')||dir.includes('top')?-y-h:dir.includes('down')||dir.includes('bottom')?1080-y:0
+   ctx.translate(dx*(1-ep),dy*(1-ep))
+  }
+  if(e.type==='float'){
+   let ep=1-(1-p)**3
+   ctx.globalAlpha*=Math.min(1,p*1.35)
+   let dy=dir.includes('down')?-54*(1-ep):54*(1-ep)
+   ctx.translate(0,dy);ctx.rotate((1-ep)*0.045)
+  }
+  if(e.type==='flip3d'){
+   let ep=1-(1-p)**3
+   let sc=Math.max(0.04,Math.sin(ep*Math.PI*0.5))
+   let skew=(1-ep)*0.16
+   ctx.globalAlpha*=Math.min(1,ep*1.35)
+   if(dir.includes('vert'))ctx.transform(1,0,skew,sc,0,0);else ctx.transform(sc,skew,0,1,0,0)
+   if(ep>0.05&&ep<0.95)shimmerP=ep
+  }
+  if(e.type==='smartart_step'){
+   // Snap clip strictly to completed whole-card boundaries so no character glyph is ever sliced mid-card
+   let steps=Math.max(2,e.steps||4),shown=Math.min(steps,Math.max(1,Math.ceil(p*steps)))
+   let reveal=shown/steps
+   ctx.beginPath()
+   if(dir==='y')ctx.rect(-w/2,-h/2,w,h*reveal)
+   else ctx.rect(-w/2,-h/2,w*reveal,h)
+   ctx.clip()
+  }
+  if(e.type==='rotate')ctx.rotate(u*e.degrees*Math.PI/180)
+  if(e.type==='scale'){
+   let b=e.bounce?1+2.70158*(p-1)**3+1.70158*(p-1)**2:p
+   ctx.scale(...e.initial.map((a,i)=>a+(e.final[i]-a)*b))
+  }
+  if(e.type==='pulse_glow'){
+   let pulse=Math.sin(u*Math.PI*2)*0.045
+   ctx.scale(1+pulse,1+pulse)
+   glowP=Math.abs(Math.sin(u*Math.PI*2))
+  }
+  if(e.type==='shimmer'){
+   if(u>0&&u<1)shimmerP=u
+  }
+  if(e.type==='wipe'||e.type==='split'||e.type==='barn'){
+   ctx.beginPath()
+   if(e.type==='wipe'){
+    let horiz=/left|right/.test(dir),rtl=dir==='left'||dir==='fromright',btt=dir==='up'||dir==='frombottom'
+    ctx.rect(-w/2+(rtl?w*(1-p):0),-h/2+(btt?h*(1-p):0),horiz?w*p:w,horiz?h:h*p)
+   }else{
+    let vert=dir.includes('vertical'),inside=dir.endsWith('in')
+    if(inside){ctx.rect(-w/2,-h/2,w,h);p=1-p}
+    ctx.rect(vert?-w*p/2:-w/2,vert?-h/2:-h*p/2,vert?w*p:w,vert?h:h*p)
+   }
+   ctx.clip('evenodd')
+  }
+  if(e.type==='wheel'){
+   let spokes=Math.max(1,Math.min(8,parseInt(dir,10)||1)),r=Math.hypot(w,h)
+   ctx.beginPath()
+   for(let s=0;s<spokes;s++){
+    let a0=-Math.PI/2+(2*Math.PI*s)/spokes,a1=a0+(2*Math.PI*p)/spokes
+    ctx.moveTo(0,0);ctx.arc(0,0,r,a0,a1);ctx.closePath()
+   }
+   ctx.clip()
+  }
+  if(e.type==='blinds'){
+   let slats=6,vert=dir.includes('vert')
+   ctx.beginPath()
+   for(let i=0;i<slats;i++){
+    if(vert){let sw=w/slats;ctx.rect(-w/2+i*sw,-h/2,sw*p,h)}
+    else{let sh=h/slats;ctx.rect(-w/2,-h/2+i*sh,w,sh*p)}
+   }
+   ctx.clip()
+  }
+  if(e.type==='circle'||e.type==='diamond'||e.type==='plus'){
+   let r=Math.hypot(w,h)*0.55*p
+   ctx.beginPath()
+   if(e.type==='circle')ctx.arc(0,0,r,0,Math.PI*2)
+   else if(e.type==='diamond'){ctx.moveTo(0,-r);ctx.lineTo(r,0);ctx.lineTo(0,r);ctx.lineTo(-r,0);ctx.closePath()}
+   else{ctx.rect(-w/2,-h*p/2,w,h*p);ctx.rect(-w*p/2,-h/2,w*p,h)}
+   ctx.clip()
+  }
+ }
+ if(glowP!==null){
+  ctx.shadowColor=`rgba(45,212,191,${0.35+0.45*glowP})`;ctx.shadowBlur=18+18*glowP
+ }
+ if(l.frames)ctx.drawImage(image,-w/2,-h/2,w,h)
+ else ctx.drawImage(image,x,y,w,h,-w/2,-h/2,w,h)
+ if(shimmerP!==null){
+  ctx.save();ctx.beginPath();ctx.rect(-w/2,-h/2,w,h);ctx.clip()
+  let sx=-w*0.8+shimmerP*(w*2.6)
+  let grad=ctx.createLinearGradient(sx-90,-h/2,sx+90,h/2)
+  grad.addColorStop(0,'rgba(255,255,255,0)');grad.addColorStop(0.5,'rgba(255,255,255,0.42)');grad.addColorStop(1,'rgba(255,255,255,0)')
+  ctx.fillStyle=grad;ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()
+ }
+ ctx.restore()
+}
+function draw(ms){
+ const frame=Math.round(ms*.03)+(ir.frameOffset||0)
+ ctx.drawImage(images.get('background.png'),0,0)
+ for(let id of ir.zOrder)for(let l of [...ir.layers,...ir.media])if(l.spid===id)paint(l,frame)
+ requestAnimationFrame(draw)
+}
+Promise.all([...ir.layers.map(x=>x.file),...ir.media.flatMap(x=>x.frames)].map(async src=>{let im=new Image();im.src=src;await im.decode();images.set(src,im)})).then(()=>{requestAnimationFrame(draw);window.__SC_READY=true})
+</script>

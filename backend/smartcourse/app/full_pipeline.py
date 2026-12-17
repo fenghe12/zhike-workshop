@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from .selected_media import selected_speech_directory
+
 import copy
 import json
 import os
@@ -164,6 +166,10 @@ class StageInputRequired(RuntimeError):
         super().__init__("请上传参考音频" if asset == "referenceAudio" else "请上传讲者图片")
 
 
+class StageContentReady(RuntimeError):
+    """Whole-course content is saved before media execution."""
+
+
 class StageReviewRequired(RuntimeError):
     pass
 
@@ -185,6 +191,14 @@ class FullPipelineRunner:
         self.source_root = (settings.source_root or Path(".")).resolve()
         self.workspace_root.mkdir(parents=True, exist_ok=True)
         self.resources = ResourceScheduler(settings.data_root)
+
+    def mooc_gateway(self):
+        gateway = copy.copy(self.gateway)
+        if gateway.settings.gateway_model!='codex-independent-supervisor' or gateway.settings.gateway_url!='http://127.0.0.1:17817/v1/chat/completions':
+            raise RuntimeError('MOOC独立审阅尚未载入当前显式监督接口；请用当前项目环境启动自有工作进程，禁止继续调用旧本地审阅模型。')
+        gateway.timeout = max(getattr(gateway, 'timeout', 180),
+                              int(os.environ.get('SMARTCOURSE_MOOC_GATEWAY_TIMEOUT', '3600')))
+        return gateway
 
     def _url(self, path: str | Path | None) -> str | None:
         if not path:
@@ -293,11 +307,16 @@ class FullPipelineRunner:
         self, task_id: str, task: dict[str, Any], progress: ProgressCallback,
         start_stage: int = 1,
     ) -> dict[str, Any]:
+        from .mooc_execution_scope import assert_task_current_scope
+        assert_task_current_scope(task)
         from .execution_journal import ExecutionJournal
         journal = ExecutionJournal(self._task_root(task_id) / 'execution-journal.json',
                                    {**task, 'id': task_id}, self.settings.gateway_model, start_stage)
         try:
             result = self._run(task_id, task, progress, start_stage, journal)
+        except StageContentReady:
+            journal.finish('content_ready',message='本讲课件、讲稿与分镜已保存。')
+            raise
         except StageReviewRequired:
             journal.finish('waiting_review',message='讲稿与译文已生成，等待教师审阅。')
             raise
@@ -336,7 +355,7 @@ class FullPipelineRunner:
             resource, message = self.resources.STAGES[code]
             started = time.perf_counter()
             engine = self.settings.gateway_model if code in {'S1','S2'} else 'CosyVoice3' if code=='S3' else str(task.get('inputs',{}).get('avatarEngine',os.environ.get('SMARTCOURSE_AVATAR_ENGINE','float'))) if code=='S4' else 'FFmpeg'
-            if code=='S1' and task.get('mode')=='topic' and os.environ.get('SMARTCOURSE_PPT_GENERATOR','deeppresenter')!='qwen':
+            if code=='S1' and task.get('mode')=='topic' and task.get('inputs',{}).get('pptGenerator',os.environ.get('SMARTCOURSE_PPT_GENERATOR','deeppresenter'))!='qwen':
                 engine='DeepPresenter'
             journal.stage(code, 'queued', resource=resource, engine=engine)
             progress(int(code[1:]), "queued", 0, {"step": message, "resource": resource})
@@ -382,6 +401,9 @@ class FullPipelineRunner:
         else:
             raise FileNotFoundError(structure_path)
 
+        if start_stage <= 1 and task.get("inputs", {}).get("moocContentPause"):
+            raise StageContentReady("本讲内容已保存，等待整课媒体执行。")
+
         if start_stage <= 2:
             results["s2"] = run_stage(
                 "S2", lambda: self._run_s2(task, root, progress)
@@ -394,6 +416,8 @@ class FullPipelineRunner:
             results["s3"] = run_stage(
                 "S3", lambda: self._run_s3(task, root, progress)
             )
+        if task.get('inputs',{}).get('moocSpeechPause'):
+            raise StageContentReady('本讲真实配音及词级对齐已保存，整课其他讲次继续生成。')
         if start_stage <= 4:
             if not task.get("assets", {}).get("referenceImage"):
                 raise StageInputRequired(4, "referenceImage")
@@ -441,11 +465,21 @@ class FullPipelineRunner:
         structure_path = output_dir / "course_structure.json"
         output_pptx = output_dir / "generated.pptx"
         rag_service = self.rag_service
+        active_gateway = self.mooc_gateway() if task.get('inputs', {}).get('moocContext') else self.gateway
+        if task.get('inputs',{}).get('moocContext'):
+            if task['inputs'].get('pptGenerator')!='deeppresenter-native':
+                raise ValueError('整课课件必须使用 DeepPresenter-native。')
+            from .mooc_content import generate_reviewed_content
+            result=generate_reviewed_content(task,root,active_gateway,progress,actual_runner=self)
+            task['inputs']['repairScope']=copy.deepcopy(result.get('repairScope',[]))
+            result={k:self._url(v) if k in {'courseStructure','lectureScript','pptx','contentAcceptance'} else v for k,v in result.items()}
+            progress(1,'completed',100,result)
+            return result
         if task.get("createdBy"):
             from rag.service import CourseRAGService
             rag_service = CourseRAGService(self.settings.data_root / "rag" / _safe_task_component(task["createdBy"]))
         agent = CourseStructureAgent(
-            self.gateway,
+            active_gateway,
             rag_service=rag_service,
             courseware_skill=self._courseware_skill(),
             quality_system=self._quality_system(),
@@ -519,6 +553,9 @@ class FullPipelineRunner:
             from .teaching_memory import memory_prompt, generation_memory
             teacher_context = memory_prompt(generation_memory(task), 'S1')
             requirements += teacher_context
+            if task.get('inputs', {}).get('moocContext'):
+                from .mooc_plan import teaching_prompt
+                requirements += teaching_prompt(task['inputs']['moocContext'])
             if task.get('inputs', {}).get('answerSourceContext') is not None:
                 requirements = reviewed_generation_requirements(output_dir, requirements)
             progress(1, "running", 20, {"step": "正在生成课程课件"})
@@ -527,22 +564,35 @@ class FullPipelineRunner:
             source_material=task.get('inputs',{}).get('answerSourceContext')
             if source_material is None and rag_service is not None and rag_service.status().get('ready'):
                 source_material=rag_service.query({'query':topic,'topK':8,'generate':False}).get('context')
-            generation = generate_course(
-                topic, output_pptx, pages=pages,
-                language=language,
-                audience=str(
-                    task.get("inputs", {}).get("targetLearners", "高校本科生")
-                ),
-                minutes=int(
-                    task.get("inputs", {}).get("durationMinutes", 45)
-                ),
-                requirements=requirements,
-                source_material=source_material,
-            )
+            generation_options = {
+                'pages': pages, 'language': language,
+                'audience': str(task.get('inputs', {}).get('targetLearners', '高校本科生')),
+                'minutes': int(task.get('inputs', {}).get('durationMinutes', 45)),
+                'requirements': requirements, 'source_material': source_material,
+            }
+            mooc_context = task.get('inputs', {}).get('moocContext')
+            if mooc_context:
+                if task['inputs'].get('pptGenerator') != 'deeppresenter-native':
+                    raise ValueError('整课课件必须使用 DeepPresenter-native，不能使用简化生成路径。')
+                generation_options.update(gateway=active_gateway, generator='deeppresenter-native')
+            for scope_attempt in range(3 if mooc_context else 1):
+                generation = generate_course(topic, output_pptx, **generation_options)
+                structure = agent.from_pptx(output_pptx, task['id'])
+                if not mooc_context:
+                    break
+                from .mooc_scope import inspect_scope, scope_repair_requirements
+                report = inspect_scope(structure, mooc_context)
+                _write_json(output_dir/'mooc'/f'scope-review-{scope_attempt+1}.json', report)
+                if report['passed']:
+                    break
+                shutil.copy2(output_pptx, output_dir/'mooc'/f'rejected-scope-{scope_attempt+1}.pptx')
+                if scope_attempt == 2:
+                    raise ValueError('本讲课件仍在解释后续讲次内容，请查看本讲 scope-review 记录。')
+                generation_options['requirements'] = scope_repair_requirements(requirements, report, mooc_context)
+                progress(1, 'running', 32, {'step': '根据具体页面问题修订本讲内容范围', 'attempt': scope_attempt+1})
             generation_manifest = Path(generation.get('manifest', ''))
             if generation_manifest.is_file():
                 generation['reviewStatus'] = json.loads(generation_manifest.read_text(encoding='utf-8')).get('status')
-            structure = agent.from_pptx(output_pptx, task["id"])
             generated_structure = None
             if generation.get('course_structure'):
                 generated_structure = json.loads(Path(generation['course_structure']).read_text(encoding='utf-8'))
@@ -645,6 +695,15 @@ class FullPipelineRunner:
                 "code2video_manifest": code_result["manifest"],
                 "pages": pages,
             }
+        if task.get('inputs', {}).get('moocContext'):
+            from .mooc_narrative import build_narrative, apply_narrative
+            from .pptx_render import render_pptx
+            from .pptx_notes import write_speaker_notes
+            images = render_pptx(output_pptx, output_dir/'source-slide-images', width=1280)
+            progress(1, 'running', 82, {'step': '结合整课方案生成本讲讲稿与 Manim 分镜'})
+            narrative = build_narrative(task, structure, active_gateway, output_dir/'mooc', images)
+            structure = apply_narrative(structure, narrative)
+            write_speaker_notes(output_pptx, structure['pages'])
         save_structure(structure, structure_path)
         from .narration import export_lecture_text
         lecture_path=export_lecture_text(structure,output_dir/'lecture.txt')
@@ -998,6 +1057,7 @@ Source page:
             progress(2,'completed',100,result)
             return result
         source_pages = source.get("pages", [])
+        native_mooc=bool(task.get('inputs',{}).get('moocContext')) and task['inputs'].get('pptGenerator')=='deeppresenter-native'
         from .pptx_names import discover_person_names, restore_person_fields
         names_file = root / "s2" / "person_names.json"
         if names_file.exists():
@@ -1155,7 +1215,7 @@ Source page:
             from .pptx_render import render_pptx
             previews = render_pptx(pptx_path, directory / "preview", pdf_name="translated.pdf")
             from .pptx_text_fit import fit_visual_collisions
-            collision_fit = [] if task.get("mode") == "upload" else fit_visual_collisions(
+            collision_fit = [] if task.get("mode") == "upload" or native_mooc else fit_visual_collisions(
                 pptx_path, directory / "preview" / "translated.pdf")
             if collision_fit:
                 previews = render_pptx(pptx_path, directory / "preview", pdf_name="translated.pdf")
@@ -1163,7 +1223,11 @@ Source page:
             _write_json(directory / "layout-check-report.json", {
                 "passed": True,
                 "visualCollisionsFixed": collision_fit,
+                **({'method':'native_identity_deck_preserved_for_independent_final_review',
+                    'actualSourceBytesPreserved':pptx_path.read_bytes()==original_pptx.read_bytes()} if native_mooc and identity else {}),
             })
+            if native_mooc and identity and pptx_path.read_bytes()!=original_pptx.read_bytes():
+                raise ValueError('原语种 Native 课件在复制阶段发生了内容或布局改变，需重新审查。')
             outputs[code] = {
                 "language": SUPPORTED_LANGUAGES[code],
                 "translatedStructure": self._url(structure_path),
@@ -1184,6 +1248,25 @@ Source page:
     def _run_s3(
         self, task: dict[str, Any], root: Path, progress: ProgressCallback
     ) -> dict[str, Any]:
+        codes = [_language_code(value) for value in task.get("targetLanguages", [])]
+        if task.get('inputs',{}).get('qualifiedComponentRevisionChoices')is not None:
+            from .mooc_p6_pronunciation_revision import prepare as prepare_pronunciation
+            for code in codes:prepare_pronunciation(self,task,root,code)
+            from .mooc_qualified_revision_assets import review_and_select_qualified_component_speech,existing_qualified_component_speech_ready
+            outputs={}
+            for code in codes:
+                if existing_qualified_component_speech_ready(self,task,root,code):
+                    from .selected_media import reuse_selected_speech
+                    result=reuse_selected_speech(self,task,root,[code],progress);outputs.update(result['languages'])
+                else:outputs.update(review_and_select_qualified_component_speech(self,task,root,code,progress))
+            result={'languageCount':len(outputs),'languages':outputs}
+            progress(3,'completed',100,result);return result
+        if task.get('inputs',{}).get('speechSentenceRevision') is not None:
+            from .selected_media import revise_selected_speech
+            return revise_selected_speech(self,task,root,codes,progress)
+        if task.get('inputs',{}).get('moocContext') and any((Path(root)/'runtime'/code/'selected-media-version.json').is_file()for code in codes):
+            from .selected_media import reuse_selected_speech
+            return reuse_selected_speech(self,task,root,codes,progress)
         TTSAgent, _AvatarAgent, _BBoxAgent, _ComposeAgent = self._agent_modules()
         reference_audio = self._resolve_asset(
             task.get("assets", {}).get("referenceAudio"),
@@ -1196,11 +1279,17 @@ Source page:
         outputs: dict[str, Any] = {}
         from .narration import export_lecture_text
         export_lecture_text(json.loads((root/'s1/course_structure.json').read_text(encoding="utf-8")),root/'s1/lecture.txt')
+        mooc_voice_options={'tts_speed':1.0,'silence_sec':0.0} if task.get('inputs',{}).get('moocContext') else {}
         agent = TTSAgent(
             workspace_root=str(runtime),
             speaker_prompt=str(reference_audio),
             whisper_model=os.environ.get("SMARTCOURSE_WHISPER_MODEL", "tiny"),
+            **mooc_voice_options,
         )
+        if task.get('inputs',{}).get('moocContext'):
+            from s3_tts_agent import FasterWhisperAligner
+            agent.aligner=FasterWhisperAligner(model_size=os.environ.get('SMARTCOURSE_WHISPER_MODEL','small'))
+            agent.aligner.auto_detect_language=True
         try:
             for index, code in enumerate(codes, start=1):
                 source_json = root / "s2" / code / "translated_structure.json"
@@ -1214,8 +1303,8 @@ Source page:
                         json.loads(previous_narration.read_text(encoding='utf-8')),task['inputs']['repairScope'],code)
                 source_json = prepare_narration(narration_input, self.gateway,
                                                 root / "s3" / code / "narration_structure.json",
-                                                preserve_script=task.get('mode') == 'upload' or bool(task.get('inputs',{}).get('repairScope')),
-                                                enforce_direct_style=not bool(task.get('inputs',{}).get('script')),
+                                                preserve_script=task.get('mode') == 'upload' or bool(task.get('inputs',{}).get('repairScope')) or bool(task.get('inputs',{}).get('moocContext')),
+                                                enforce_direct_style=not bool(task.get('inputs',{}).get('script') or task.get('inputs',{}).get('moocContext')),
                                                 review_content=task.get('mode') == 'topic' and os.environ.get('SMARTCOURSE_STRICT_NARRATION_REVIEW') == '1',
                                                 target_duration_seconds=(float(task.get('inputs',{}).get('durationMinutes',10))*60
                                                                          if task.get('mode') == 'topic' else None),
@@ -1227,7 +1316,8 @@ Source page:
                 oral_structure=json.loads(source_json.read_text(encoding="utf-8"))
                 oral_text=export_lecture_text(oral_structure,source_json.parent/'lecture.txt')
                 from .narrated_document import prepare_narrated_document
-                final_document=prepare_narrated_document(root/'s2'/code,source_json.parent,oral_structure,code)
+                final_document=prepare_narrated_document(root/'s2'/code,source_json.parent,oral_structure,code,
+                    preserve_native_layout=bool(task.get('inputs',{}).get('moocContext'))and task['inputs'].get('pptGenerator')=='deeppresenter-native')
                 def speech_progress(completed, total, phase, page_id):
                     progress(3, "running", min(99, round(((index-1)+completed/max(1,total))*100/max(1,len(codes)))),
                              {"language":code,"page":page_id,"processed":completed,"total":total,
@@ -1241,10 +1331,25 @@ Source page:
                 )
                 if result.get("error"):
                     raise RuntimeError(f"{code} 语音合成失败：{result['error']}")
+                if task.get('inputs', {}).get('moocContext'):
+                    from .mooc_acceptance import require_speech_duration,AcceptanceError
+                    failure=root/'mooc-checks'/f'speech-duration-failure-{code}.json'
+                    try:
+                        measured = require_speech_duration(result['full_audio_path'],float(task['inputs']['durationMinutes']))
+                    except AcceptanceError as error:
+                        _write_json(failure,{'language':code,'audio':result['full_audio_path'],
+                            'timeline':result['timeline_path'],'issues':error.problems,'contentRevision':json.loads((root/'s1/mooc/narrative.json').read_text())['revision']})
+                        raise
+                    failure.unlink(missing_ok=True)
+                    result['total_duration'] = measured['durationSeconds']
+                    _write_json(root/'mooc-checks'/f'speech-duration-{code}.json', measured)
                 requested_seconds = float(task.get('inputs',{}).get('durationMinutes',10))*60
                 if task.get('mode') == 'topic' and float(result.get('total_duration',0)) > requested_seconds*1.25:
                     raise ValueError('实际口播时长超过目标时长的 125%，需要重新组织讲稿后生成')
                 actual_pages=json.loads(Path(result['timeline_path']).read_text(encoding="utf-8"))['pages']
+                if task.get('inputs',{}).get('moocContext'):
+                    from .mooc_alignment import inspect_lecture_speech
+                    inspect_lecture_speech(task,root,code,{'pages':actual_pages})
                 if len(actual_pages)!=len(oral_structure['pages']):
                     raise ValueError('语音页面数量与逐页讲稿不一致')
                 for page,actual in zip(oral_structure['pages'],actual_pages):
@@ -1283,6 +1388,14 @@ Source page:
     def _run_s4(
         self, task: dict[str, Any], root: Path, progress: ProgressCallback
     ) -> dict[str, Any]:
+        from .mooc_qualified_revision_assets import generate_qualified_component_avatars
+        qualified=generate_qualified_component_avatars(self,task,root,
+            [_language_code(value)for value in task.get('targetLanguages',[])],progress)
+        if qualified is not None:return qualified
+        from .mooc_incremental_media import generate_normal_incremental_avatars
+        incremental=generate_normal_incremental_avatars(self,task,root,
+            [_language_code(value) for value in task.get('targetLanguages',[])],progress)
+        if incremental is not None:return incremental
         _TTSAgent, AvatarAgent, BBoxAgent, _ComposeAgent = self._agent_modules()
         reference_image = self._resolve_asset(
             task.get("assets", {}).get("referenceImage"),
@@ -1299,7 +1412,7 @@ Source page:
         if avatar_engine == "flashhead":
             from agents.flashhead_agent import FlashHeadAvatarAgent
             avatar_agent = FlashHeadAvatarAgent(workspace_root=str(runtime), ref_image=str(reference_image))
-        elif avatar_engine != "longcat-avatar-1.5":
+        elif avatar_engine not in ("longcat-avatar-1.5", "vidu_s3_v3"):
             avatar_agent = AvatarAgent(
                 workspace_root=str(runtime),
                 float_dir=str(self.source_root / "float"),
@@ -1312,7 +1425,7 @@ Source page:
             structure_file=root/'s2'/code/'translated_structure.json'
             if structure_file.is_file() and json.loads(structure_file.read_text(encoding="utf-8")).get('input_mode')=='existing_pdf':
                 pptx=root/'s2'/code/'translated.pdf'
-            timeline = runtime / code / "s3_output" / "timeline.json"
+            timeline = (selected_speech_directory(root,code) if task.get("inputs",{}).get("moocContext") else runtime/code/"s3_output")/"timeline.json"
             if task.get("mode") == "code" and task.get("inputs", {}).get("lessonId"):
                 bbox_path = runtime / code / "s4_output" / "bbox.json"
                 bbox_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1389,7 +1502,29 @@ Source page:
                     "pages": avatar_result["pages"],
                 }
             else:
-                if avatar_engine == "flashhead":
+                if avatar_engine == "vidu_s3_v3":
+                    from .v3_panoramic_choreographer import build_fullbody_stage_segments, ensure_wav_16k_mono, render_vidu_16x9_clip
+                    m4_root = Path(os.environ.get("SMARTCOURSE_M4_RUNTIME", "/root/fh2/smartcourse/v2-runtime/m4-avatar")).resolve()
+                    tl_data = json.loads(timeline.read_text(encoding="utf-8"))
+                    av_dir = runtime / code / "s4_output" / "avatars"
+                    av_dir.mkdir(parents=True, exist_ok=True)
+                    sp_id = str(task.get("inputs", {}).get("speakerId", "teacher_a_fullbody"))
+                    pages_out = []
+                    tl_pages = tl_data.get("pages", [])
+                    for pi, pg in enumerate(tl_pages, start=1):
+                        progress(4, "running", min(99, round(((index-1)+(pi-1)/max(1,len(tl_pages)))*100/max(1,len(codes)))),
+                                 {"language": code, "page": pi, "processed": pi-1, "total": len(tl_pages), "step": "Vidu-S3 全身多动作数字人生成"})
+                        p_wav = Path(pg["audio_path"]) if pg.get("audio_path") else (timeline.parent / f"page_{pi:03d}.wav")
+                        p_dur = max(3.0, float(pg.get("duration", float(pg.get("end_time", 6.0)) - float(pg.get("start_time", 0.0)))))
+                        w16 = ensure_wav_16k_mono(p_wav, av_dir / f"p{pi:03d}_16k.wav", duration_sec=p_dur)
+                        segs = build_fullbody_stage_segments(sp_id, p_dur, [(max(0.5, p_dur*0.25), min(p_dur-0.5, p_dur*0.52))])
+                        out_mp4 = av_dir / f"page_{pi:03d}_avatar.mp4"
+                        render_vidu_16x9_clip(runtime_root=m4_root, audio_16k_wav=w16, speaker_id=sp_id, segments=segs,
+                                              job_dir=av_dir / f"job_p{pi:03d}", out_30fps_mp4=out_mp4, mux_audio_wav=p_wav,
+                                              duration_sec=p_dur, override_ref_image=reference_image if reference_image.is_file() else None)
+                        pages_out.append({"page": pi, "video_path": str(out_mp4), "duration": p_dur, "engine": "vidu_s3_v3"})
+                    avatar = {"avatars_dir": str(av_dir), "engine": "vidu_s3_v3", "total_pages": len(tl_pages), "success_pages": len(pages_out), "pages": pages_out}
+                elif avatar_engine == "flashhead":
                     def avatar_progress(completed, total, page_id):
                         progress(4, "running", min(99,round(((index-1)+completed/max(1,total))*100/max(1,len(codes)))),
                                  {"language":code,"page":page_id,"processed":completed,"total":total,"step":"数字人分段生成"})
@@ -1438,7 +1573,35 @@ Source page:
         pdf_input=json.loads((root/'s1'/'course_structure.json').read_text(encoding="utf-8")).get('input_mode')=='existing_pdf'
         for index, code in enumerate(codes, start=1):
             language_root = runtime / code
-            if task.get("mode") == "code" and task.get("inputs", {}).get("lessonId"):
+            selected_speech = selected_speech_directory(root,code) if task.get("inputs",{}).get("moocContext") else language_root/"s3_output"
+            if task.get('inputs', {}).get('moocContext'):
+                from .mooc_media import compose_mooc
+                from .mooc_incremental_media import normal_revision_plan
+                normal_candidate=normal_revision_plan(task,root)
+                from .mooc_qualified_revision_assets import qualified_component_revision_plan,prepare_qualified_composition_contract
+                qualified_plan=qualified_component_revision_plan(self,task,root)
+                def mixed_progress(completed, total, page_id, step):
+                    progress(5, 'running', min(99, round(((index-1)+completed/max(1,total))*100/max(1,len(codes)))),
+                             {'language': code, 'page': page_id, 'step': step})
+                from .mooc_reviewed_final_records import reviewed_final_runner_result_before_composition
+                actual_reviewed_result=(reviewed_final_runner_result_before_composition(self,task,root,code)
+                    if normal_candidate is not None or qualified_plan is not None else None)
+                if actual_reviewed_result is not None:
+                    result=actual_reviewed_result
+                    if qualified_plan is not None:normal_candidate=qualified_plan
+                elif qualified_plan is not None:
+                    from .mooc_qualified_revision_content import bind_qualified_current_math_after_speech
+                    bind_qualified_current_math_after_speech(self,task,root,code,qualified_plan,self.mooc_gateway(),progress=mixed_progress)
+                    prepare_qualified_composition_contract(self,task,root,code,qualified_plan)
+                    from .mooc_incremental_business_s5 import compose_qualified_component_revision
+                    result=compose_qualified_component_revision(self,task,root,code,qualified_plan,progress=mixed_progress)
+                    normal_candidate=qualified_plan
+                elif normal_candidate is not None:
+                    from .mooc_incremental_business_s5 import compose_normal_revision_business
+                    result=compose_normal_revision_business(self,task,root,code,progress=mixed_progress)
+                else:
+                    result = compose_mooc(self, task, root, code, compose_agent, mixed_progress)
+            elif task.get("mode") == "code" and task.get("inputs", {}).get("lessonId"):
                 structure = json.loads(
                     (root / "s1" / "course_structure.json").read_text(encoding="utf-8")
                 )
@@ -1446,7 +1609,7 @@ Source page:
                 lesson_id = str(task.get("inputs", {}).get("lessonId", "")).strip()
                 timed_spec = get_lesson_spec(lesson_id)
                 timeline_value = json.loads(
-                    (language_root / "s3_output" / "timeline.json").read_text(encoding="utf-8")
+                    (selected_speech / "timeline.json").read_text(encoding="utf-8")
                 )
                 page_durations = {
                     int(page["page_id"]): float(page["duration"])
@@ -1464,9 +1627,9 @@ Source page:
                 result = code_compose.run(
                     task_id=code,
                     scene_videos=[str(path) for path in timed_code_result.get("sceneVideos", [])],
-                    timeline_json=str(language_root / "s3_output/timeline.json"),
+                    timeline_json=str(selected_speech / "timeline.json"),
                     avatars_dir=str(language_root / "s4_output/avatars"),
-                    subtitle_srt=str(language_root / "s3_output/subtitles.srt"),
+                    subtitle_srt=str(selected_speech / "subtitles.srt"),
                 )
                 result = {
                     "output_path": result["outputPath"],
@@ -1483,10 +1646,10 @@ Source page:
                 result = compose_agent.run(
                     task_id=code,
                     pptx_path=str(root / "s2" / code / ("translated.pdf" if pdf_input else "translated.pptx")),
-                    timeline_json=str(language_root / "s3_output/timeline.json"),
+                    timeline_json=str(selected_speech / "timeline.json"),
                     avatars_dir=str(language_root / "s4_output/avatars"),
                     bbox_json=str(language_root / "s4_output/bbox.json"),
-                    subtitle_srt=(str(language_root / "s3_output/subtitles.srt")
+                    subtitle_srt=(str(selected_speech / "subtitles.srt")
                                   if task.get('inputs', {}).get('subtitlesEnabled', True) else None),
                     progress_callback=compose_progress,
                 )
@@ -1494,6 +1657,68 @@ Source page:
                 raise RuntimeError(f"{code} 视频合成失败：{result}")
             from .course_duration import probe_video_duration
             video_duration = probe_video_duration(result['output_path'])
+            from .lesson_risk_review import review_composition
+            post_review = review_composition(task,root,code,selected_speech,result,primary=index==1,progress=progress)
+            if post_review is not None:
+                result['riskReview'] = post_review
+
+            if task.get('inputs', {}).get('moocContext'):
+                from .mooc_reviewed_final_records import reviewed_final_import_for_worker
+                imported_final=(reviewed_final_import_for_worker(self,task,root,code,result['output_path'])
+                    if normal_candidate is not None else None)
+                from .mooc_acceptance import AcceptanceError
+                if imported_final is None:
+                    from .mooc_acceptance import inspect_final_duration, AcceptanceError
+                    inspected = inspect_final_duration(selected_speech/'full_audio.wav',
+                        result['output_path'], float(task['inputs']['durationMinutes']))
+                    _write_json(root/'mooc-checks'/f'final-duration-{code}.json', inspected)
+                    if not inspected['passed']:
+                        raise AcceptanceError('实际课程成片', inspected['issues'])
+                    video_duration = inspected['video']['durationSeconds']
+                    from .mooc_acceptance import read_report,check_record
+                    narrative=json.loads((root/'s1/mooc/narrative.json').read_text())
+                    report=read_report(root/'mooc-checks/acceptance.json',task['id'],narrative['revision'])
+                    report['checks']['Q16']=check_record('Q16','passed',method='independent_ffprobe_real_audio_and_final_video',
+                        artifacts=[selected_speech/'full_audio.wav',result['output_path'],root/'mooc-checks'/f'final-duration-{code}.json'],
+                        measurements=inspected['duration'])
+                    _write_json(root/'mooc-checks/acceptance.json',report)
+                    if normal_candidate is not None:
+                        from .mooc_incremental_generation_checks import inspect_normal_generated_candidate
+                        actual_checks=inspect_normal_generated_candidate(task,root,code,result,actual_runner=self)
+                        candidate_output={'video':self._url(result['output_path']),
+                            'coursePptx':self._url(result['actualPptxUsed']),
+                            'lectureScript':self._url(root/'s3'/code/'lecture.txt'),
+                            'srt':self._url(selected_speech/'subtitles.srt'),'audio':self._url(selected_speech/'full_audio.wav'),
+                            'timeline':self._url(selected_speech/'timeline.json'),'words':self._url(selected_speech/'words.json'),
+                            'moocManifest':self._url(result['mooc_manifest']),
+                            'actualCandidateGenerationChecks':self._url(actual_checks),
+                            'durationSeconds':video_duration,'status':'generated_pending_review',
+                            'finalVideoAcceptance':'pending','teacherAcceptance':'pending_user',
+                            'actualNewFinalAsrSyncNetOrTenPointMeasurementExecuted':False}
+                        progress(5,'generated_pending_review',95,{'languageCount':1,'languages':{code:candidate_output},
+                            'actualNormalCandidateGeneration':True,'actualFinalAcceptanceTransferred':False})
+                        from .mooc_acceptance import require_lecture_acceptance
+                        require_lecture_acceptance(root,phase='final')
+                selection=self.artifact_root/'mooc'/task['inputs']['moocCourseId']/'selected-sync-points.json'
+                from .mooc_incremental_sync import normal_sync_selection
+                from .mooc_qualified_revision_sync import normal_qualified_sync_selection
+                normal_selection=normal_qualified_sync_selection(task,root)
+                if normal_selection is None:normal_selection=normal_sync_selection(task,root)
+                if normal_selection is not None:selection=normal_selection
+                if not selection.is_file():raise AcceptanceError('独立同步测量',['缺少生成前记录的十个同步对应点'])
+                points=[p for p in json.loads(selection.read_text())['points'] if p['lessonId']==task['inputs']['moocLessonId']]
+                already_reviewed=imported_final or result.get('independentFinalReview',{})
+                actual_stat=Path(result['output_path']).stat()
+                current_review=(already_reviewed.get('passed') is True and
+                    already_reviewed.get('bytes')==actual_stat.st_size and
+                    already_reviewed.get('modifiedNs')==actual_stat.st_mtime_ns)
+                if not current_review:
+                    from .mooc_final_review import review_final_sync_points
+                    review_final_sync_points(task,root,code,result['output_path'],points,self.mooc_gateway())
+                    from .mooc_final_checks import review_complete_final_media
+                    review_complete_final_media(task,root,code,result['output_path'],self.mooc_gateway())
+                from .mooc_acceptance import require_lecture_acceptance
+                require_lecture_acceptance(root,phase='final')
             if pdf_input:
                 from .pdf_delivery import package_pdf_result
                 packaged=package_pdf_result(root,code,task['name'],result['output_path'])
@@ -1515,8 +1740,8 @@ Source page:
                 'lecture.txt':root/'s3'/code/'lecture.txt',
                 'translated-lecture.txt':root/'s2'/code/'lecture.txt',
                 'source-lecture.txt':root/'s1/lecture.txt',
-                'subtitles.srt':language_root/'s3_output/subtitles.srt',
-                'timeline.json':language_root/'s3_output/timeline.json',
+                'subtitles.srt':selected_speech/'subtitles.srt',
+                'timeline.json':selected_speech/'timeline.json',
             }
             for name,source_file in delivery_files.items():
                 if source_file.is_file():shutil.copy2(source_file,delivery/name)
@@ -1524,13 +1749,13 @@ Source page:
             shutil.copytree(portable,delivery/'preview',dirs_exist_ok=True)
             from .page_video_delivery import export_page_videos
             page_videos = export_page_videos(result['output_path'],
-                json.loads((language_root / 's3_output/timeline.json').read_text(encoding="utf-8")), delivery / 'pages')
+                json.loads((selected_speech / 'timeline.json').read_text(encoding="utf-8")), delivery / 'pages')
             (delivery/'README.txt').write_text(f"{task['name']}\n语种：{code}\n页数：{result.get('total_pages')}\n"
                 'course.pptx 的备注页对应 lecture.txt 和视频讲解。translated-lecture.txt 保留译文讲稿。\n'
                 '字幕时间来自实际语音。数字讲者依据当前任务上传的照片和参考声音生成。\n',encoding='utf-8')
             from .offline_course import write_offline_course
             offline = write_offline_course(delivery,task['name'],code,
-                json.loads((language_root / 's3_output/timeline.json').read_text(encoding="utf-8")))
+                json.loads((selected_speech / 'timeline.json').read_text(encoding="utf-8")))
             from .course_archive import archive_course
             bundle=archive_course(delivery, root/'delivery'/f'{code}.zip')
             outputs[code] = {
@@ -1540,8 +1765,9 @@ Source page:
                 "warning": task.get("outputs",{}).get("s3",{}).get("languages",{}).get(code,{}).get("warning", ""),
                 "pageVideos": [{**item, 'path': self._url(item['path'])} for item in page_videos],
                 "offlinePage": self._url(offline),
-                "srt": self._url(language_root / "s3_output/subtitles.srt"),
-                "timeline": self._url(language_root / "s3_output/timeline.json"),
+                "srt": self._url(selected_speech / "subtitles.srt"),
+                "timeline": self._url(selected_speech / "timeline.json"),
+                "riskReview": result.get("riskReview"),
                 "pageCount": result.get("total_pages"),
                 "segmentCount": result.get("composed_segments"),
                 "fileSizeMb": result.get("file_size_mb"),

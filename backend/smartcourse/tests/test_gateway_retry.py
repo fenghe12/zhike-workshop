@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import stat
 import tempfile
 import unittest
@@ -7,10 +8,81 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from app.gateway import GatewayError, GatewayJSONError, ResponsesGateway, extract_json
+from app.gateway import COMPACT_JSON_GBNF, GatewayError, GatewayJSONError, ResponsesGateway, extract_json
 
 
 class GatewayRetryTests(unittest.TestCase):
+    def test_changing_frames_follow_complete_text_context_without_losing_images_or_memory(self):
+        from app.teaching_memory import use_memory,apply_current_memory
+        url='http://127.0.0.1:17813/v1/chat/completions'
+        gateway=ResponsesGateway(SimpleNamespace(gateway_url=url,gateway_model='Qwen3.6-fixture',gateway_token='fixture-token'))
+        prefix='Complete source conditions and 中文 teaching context.\n';specific='Actual frames with all object and action states.'
+        images=['https://example.invalid/before.png','https://example.invalid/after.png'];captured=[]
+        def reply(req,**kwargs):
+            captured.append(json.loads(req.data));return io.BytesIO(b'{"choices":[{"message":{"content":"{}"}}]}')
+        with use_memory({'enabled':True,'style':'Preserve all original source conditions.'},'S5'):
+            expected=apply_current_memory(prefix+specific)
+            with patch.dict(os.environ,{'SMARTCOURSE_LLAMA_CONTEXT_MESSAGES_URL':url}),patch('app.gateway.request.urlopen',side_effect=reply):
+                gateway.respond_json(prefix+specific,context_prefix_characters=len(prefix),context_images_in_prefix=False,
+                    image_urls=images,response_schema={'type':'object'})
+        messages=captured[0]['messages'];self.assertEqual(messages[0]['content'],prefix)
+        self.assertEqual(messages[0]['content']+messages[1]['content'][0]['text'],expected)
+        self.assertEqual([item['image_url']['url']for item in messages[1]['content'][1:]],images)
+        self.assertEqual(captured[0]['response_format']['schema'],{'type':'object'})
+
+    def test_verified_context_boundary_keeps_all_text_memory_images_and_schema(self):
+        from app.teaching_memory import use_memory,apply_current_memory
+        url='http://127.0.0.1:17813/v1/chat/completions'
+        gateway=ResponsesGateway(SimpleNamespace(gateway_url=url,gateway_model='Qwen3.6-fixture',gateway_token='fixture-token'))
+        prefix='Complete original context with 中文 and spaces.\n';feedback='Repair the actual wrong field only.'
+        schema={'type':'object','required':['ok']};captured=[]
+        def reply(req,**kwargs):
+            captured.append(json.loads(req.data));return io.BytesIO(b'{"choices":[{"message":{"content":"{\\"ok\\":true}"}}]}')
+        with use_memory({'enabled':True,'style':'Keep every original teaching requirement.'},'S1'):
+            expected=apply_current_memory(prefix+feedback)
+            with patch.dict(os.environ,{'SMARTCOURSE_LLAMA_CONTEXT_MESSAGES_URL':url}),patch('app.gateway.request.urlopen',side_effect=reply):
+                gateway.respond_json(prefix+feedback,context_prefix_characters=len(prefix),
+                    image_urls=['https://example.invalid/fixture.png'],response_schema=schema)
+        messages=captured[0]['messages']
+        self.assertEqual([m['role']for m in messages],['user','user'])
+        self.assertEqual(messages[0]['content'][0]['text'],prefix)
+        self.assertEqual(messages[0]['content'][0]['text']+messages[1]['content'],expected)
+        self.assertEqual(messages[0]['content'][1]['image_url']['url'],'https://example.invalid/fixture.png')
+        self.assertEqual(captured[0]['response_format']['schema'],schema)
+        self.assertTrue(captured[0]['cache_prompt'])
+
+    def test_unverified_endpoint_retains_one_complete_message(self):
+        url='http://127.0.0.1:17814/v1/chat/completions'
+        gateway=ResponsesGateway(SimpleNamespace(gateway_url=url,gateway_model='Qwen3.6-fixture',gateway_token='fixture-token'));captured=[]
+        def reply(req,**kwargs):
+            captured.append(json.loads(req.data));return io.BytesIO(b'{"choices":[{"message":{"content":"{}"}}]}')
+        with patch.dict(os.environ,{'SMARTCOURSE_LLAMA_CONTEXT_MESSAGES_URL':'http://127.0.0.1:17813/v1/chat/completions'}),patch('app.gateway.request.urlopen',side_effect=reply):
+            gateway.respond_json('Complete context. Actual repair.',context_prefix_characters=18)
+        self.assertEqual(captured[0]['messages'],[{'role':'user','content':'Complete context. Actual repair.'}])
+
+    def test_compact_decoder_is_opt_in_and_never_replaces_a_real_field_schema(self):
+        url='http://127.0.0.1:17813/v1/chat/completions'
+        gateway=ResponsesGateway(SimpleNamespace(gateway_url=url,gateway_model='Qwen3.6-fixture',gateway_token='fixture-token'))
+        payload={'choices':[{'message':{'content':'{"text":"a b\\nc"}'},'finish_reason':'stop'}]};captured=[]
+        def reply(req,**kwargs):
+            captured.append(json.loads(req.data));return io.BytesIO(json.dumps(payload).encode())
+        with patch.dict(os.environ,{'SMARTCOURSE_LLAMA_COMPACT_JSON_URL':url}),patch('app.gateway.request.urlopen',side_effect=reply):
+            self.assertEqual(gateway.respond_json('Explicit fixture JSON')['text'],'a b\nc')
+            gateway.respond_json('Explicit field-schema fixture',response_schema={'type':'object','required':['text']})
+        self.assertEqual(captured[0]['grammar'],COMPACT_JSON_GBNF)
+        self.assertNotIn('response_format',captured[0])
+        self.assertEqual(captured[1]['response_format']['schema']['required'],['text'])
+        self.assertNotIn('grammar',captured[1])
+
+    def test_changing_the_provider_endpoint_keeps_its_original_json_handling(self):
+        gateway=ResponsesGateway(SimpleNamespace(gateway_url='http://127.0.0.1:17814/v1/chat/completions',
+            gateway_model='Qwen3.6-fixture',gateway_token='fixture-token'));captured=[]
+        def reply(req,**kwargs):
+            captured.append(json.loads(req.data));return io.BytesIO(json.dumps({'choices':[{'message':{'content':'{}'}}]}).encode())
+        with patch.dict(os.environ,{'SMARTCOURSE_LLAMA_COMPACT_JSON_URL':'http://127.0.0.1:17813/v1/chat/completions'}),patch('app.gateway.request.urlopen',side_effect=reply):
+            gateway.respond_json('Explicit different-endpoint fixture')
+        self.assertIn('response_format',captured[0]);self.assertNotIn('grammar',captured[0])
+
     def test_local_json_requests_enable_server_grammar_and_keep_explicit_schema(self):
         gateway=ResponsesGateway(SimpleNamespace(gateway_url='http://127.0.0.1:17814/v1/chat/completions',
             gateway_model='fixture-model',gateway_token='fixture-token'))

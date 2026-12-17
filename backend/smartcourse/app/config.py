@@ -17,6 +17,21 @@ SUPPORTED_LANGUAGES = {
 }
 
 
+def configured_persistent_storage_root() -> Path:
+    """Keep the school root and allow an explicit persistent local source root."""
+    declared=Path(os.environ.get('SMARTCOURSE_PERSISTENT_ROOT','/root/fh2')).expanduser()
+    if not declared.is_absolute():
+        raise RuntimeError('SMARTCOURSE_PERSISTENT_ROOT must be an absolute persistent directory.')
+    root=declared.resolve()
+    for temporary in (Path('/tmp'),Path('/var/tmp'),Path('/private/tmp'),Path('/private/var/tmp')):
+        temporary=temporary.resolve()
+        if root==temporary or root.is_relative_to(temporary):
+            raise RuntimeError('SMARTCOURSE_PERSISTENT_ROOT cannot use temporary storage.')
+    if not root.is_dir()or not os.access(root,os.W_OK):
+        raise RuntimeError('Configured persistent storage is absent or not writable: '+str(root))
+    return root
+
+
 @dataclass(frozen=True)
 class Settings:
     data_root: Path
@@ -66,9 +81,7 @@ class Settings:
                 "https://api.kimi.com/coding/v1/chat/completions",
             ),
             gateway_model=os.environ.get("SMARTCOURSE_GATEWAY_MODEL", "k3"),
-            gateway_token=os.environ.get(
-                "KIMI_API_KEY", os.environ.get("SMARTCOURSE_GW_TOKEN", "")
-            ),
+            gateway_token=(os.environ.get("KIMI_API_KEY") or os.environ.get("SMARTCOURSE_GW_TOKEN", "")),
             host=os.environ.get("SMARTCOURSE_HOST", "0.0.0.0"),
             port=int(os.environ.get("SMARTCOURSE_PORT", "8080")),
             source_root=source_root,

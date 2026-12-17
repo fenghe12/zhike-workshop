@@ -14,43 +14,45 @@
 .marketing-shell .main-shell{margin-left:0;padding-top:0}
 .marketing-shell main{max-width:none;padding:0}
 
-/* MOOC course-shell: shared presentation for every workspace screen. */
+/* MOOC course-shell: unified Warm Porcelain & Deep Jade Studio design system. */
+body{background:#f7f6f2;color:#141e27}
+:root{--el-color-primary:#0f5c4e;--el-color-primary-light-3:#3d8476;--el-color-primary-light-5:#77aba0;--el-color-primary-light-7:#b3d4cc;--el-color-primary-light-8:#d1e6e1;--el-color-primary-light-9:#ebf5f2;--el-color-primary-dark-2:#0b473c;--el-border-radius-base:10px}
 @media(min-width:1441px){
-  body{background:#f4f6f8;color:#243b53}
-  .sidebar{position:fixed;inset:0 0 auto 0;width:100%;height:68px;padding:0 38px;display:flex;flex-direction:row;align-items:center;background:#fff;border-right:0;border-bottom:1px solid #e4e9ee;box-shadow:0 1px 8px #23384a0b}
-  .brand{flex:none;padding:0;font-size:20px;color:#163f34}
-  .brand-symbol{width:34px;height:36px;border-radius:8px;background:#0b7657}
-  .brand small{font-size:7px;color:#91a39d;letter-spacing:1.5px}
+  body{background:#f7f6f2;color:#141e27}
+  .sidebar{position:fixed;inset:0 0 auto 0;width:100%;height:68px;padding:0 38px;display:flex;flex-direction:row;align-items:center;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-right:0;border-bottom:1px solid #e5e3dc;box-shadow:0 1px 10px rgba(15,23,42,.04)}
+  .brand{flex:none;padding:0;font-size:19px;color:#141e27;letter-spacing:-.02em}
+  .brand-symbol{width:34px;height:36px;border-radius:10px;background:linear-gradient(145deg,#0f5c4e,#187a68);box-shadow:0 4px 12px rgba(15,92,78,.24)}
+  .brand small{font-size:7.5px;color:#6c7a86;letter-spacing:1.6px}
   .workspace-label,.nav-caption,.sidebar-foot>button{display:none}
-  .sidebar nav{display:flex;align-items:stretch;gap:2px;margin-left:42px;height:68px}
-  .sidebar nav button{width:auto;height:68px;padding:0 16px;margin:0;border-radius:0;color:#52606d;font-size:14px;position:relative}
-  .sidebar nav button .el-icon{font-size:16px}
-  .sidebar nav button.active{background:transparent;color:#0b7657;font-weight:700}
-  .sidebar nav button.active:after{content:'';position:absolute;left:16px;right:16px;bottom:0;height:3px;background:#0b7657;border-radius:3px 3px 0 0}
+  .sidebar nav{display:flex;align-items:stretch;gap:4px;margin-left:40px;height:68px}
+  .sidebar nav button{width:auto;height:68px;padding:0 15px;margin:0;border-radius:0;color:#52616e;font-size:13.5px;font-weight:500;position:relative}
+  .sidebar nav button .el-icon{font-size:15.5px}
+  .sidebar nav button.active{background:transparent;color:#0f5c4e;font-weight:650}
+  .sidebar nav button.active:after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:2.5px;background:#0f5c4e;border-radius:3px 3px 0 0}
   .active-dot{display:none}
-  .secondary-nav{display:flex!important;align-items:stretch;gap:2px;margin-left:auto;height:68px}
-  .secondary-nav a{width:auto;height:68px;padding:0 12px;margin:0;border-radius:0;color:#687787;font-size:13px}
+  .secondary-nav{display:flex!important;align-items:stretch;gap:4px;margin-left:auto;height:68px}
+  .secondary-nav a{width:auto;height:68px;padding:0 12px;margin:0;border-radius:0;color:#5c6b77;font-size:13px}
   .secondary-nav a .el-icon{font-size:15px}
-  .secondary-nav a:hover,.secondary-nav a.active{background:transparent;color:#0b7657}
+  .secondary-nav a:hover,.secondary-nav a.active{background:transparent;color:#0f5c4e}
   .sidebar-foot{display:flex;align-items:center;margin:0 0 0 20px}
-  .account{border:0;margin:0;padding:0 0 0 16px;border-left:1px solid #e4e9ee}
-  .account .el-button{font-size:12px;color:#0b7657}
+  .account{border:0;margin:0;padding:0 0 0 16px;border-left:1px solid #e5e3dc}
+  .account .el-button{font-size:12px;color:#0f5c4e}
   .main-shell{margin-left:0;padding-top:68px}
-  .topbar{height:50px;padding:0 40px;background:#fff;border-bottom:1px solid #edf0f3}
-  .topbar .el-breadcrumb{font-size:12px;color:#7b8794}
-  main{max-width:1320px;padding:34px 42px 52px}
+  .topbar{height:48px;padding:0 40px;background:#fafaf7;border-bottom:1px solid #e5e3dc}
+  .topbar .el-breadcrumb{font-size:12px;color:#6c7a86}
+  main{max-width:1320px;padding:34px 42px 56px}
   .heading{margin-bottom:26px}
-  .heading h1{font-size:30px;color:#243b53;letter-spacing:-.5px}
-  .heading>div>p:last-child{color:#7b8794}
-  .eyebrow{color:#0b7657;letter-spacing:1.5px}
-  .panel,.task-card,.stats>div,.empty,.course-info{border-color:#e2e8ee;border-radius:5px;box-shadow:0 2px 8px #25384a0a}
-  .welcome{border-radius:5px;background:linear-gradient(112deg,#0b5e49,#13825f 62%,#2ca36b);box-shadow:0 8px 22px #0a5b431c}
-  .task-card:hover{box-shadow:0 10px 24px #243b5317;transform:translateY(-2px)}
-  .course-cover{background:linear-gradient(120deg,#e8f3ef,#dcefe8)}
-  .stats strong{color:#0b7657}
-  .toolbar .is-active .el-radio-button__inner{background:#e5f3ed;color:#0b7657}
-  .el-button--primary{--el-button-bg-color:#0b7657;--el-button-border-color:#0b7657;--el-button-hover-bg-color:#09634a;--el-button-hover-border-color:#09634a}
-  .el-tag--primary{--el-tag-bg-color:#e5f3ed;--el-tag-border-color:#b8ddcf;--el-tag-text-color:#0b7657}
+  .heading h1{font-size:28px;color:#141e27;letter-spacing:-.025em;font-weight:700}
+  .heading>div>p:last-child{color:#5c6b77}
+  .eyebrow{color:#0f5c4e;letter-spacing:1.6px}
+  .panel,.task-card,.stats>div,.empty,.course-info{border-color:#e5e3dc;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.03),0 8px 24px rgba(15,23,42,.04)}
+  .welcome{border-radius:18px;background:linear-gradient(120deg,#102623,#0f5c4e 58%,#1c7f6c);box-shadow:0 14px 36px rgba(15,62,53,.2)}
+  .task-card:hover{box-shadow:0 14px 32px rgba(15,23,42,.09);transform:translateY(-2px)}
+  .course-cover{background:linear-gradient(125deg,#ebf5f2,#dceee8)}
+  .stats strong{color:#0f5c4e}
+  .toolbar .is-active .el-radio-button__inner{background:#ebf5f2;color:#0f5c4e}
+  .el-button--primary{--el-button-bg-color:#0f5c4e;--el-button-border-color:#0f5c4e;--el-button-hover-bg-color:#0b473c;--el-button-hover-border-color:#0b473c}
+  .el-tag--primary{--el-tag-bg-color:#ebf5f2;--el-tag-border-color:#b7ddd3;--el-tag-text-color:#0f5c4e}
 }
 
 @media(max-width:1440px){.sidebar{transform:translateX(-100%);transition:.2s;width:232px;overflow-y:auto}.sidebar.open{transform:translateX(0)}.main-shell{margin-left:0}.mobile-menu{display:inline-flex!important}}

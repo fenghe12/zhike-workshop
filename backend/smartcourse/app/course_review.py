@@ -25,6 +25,22 @@ def load_course(root, code=None):
 
 
 def build_quality_report(task, root, memory=None):
+    if task.get('inputs',{}).get('moocContext'):
+        from .mooc_acceptance import read_report,require_checks,AcceptanceError,LECTURE_CHECKS
+        narrative=Path(root)/'s1/mooc/narrative.json'
+        revision=json.loads(narrative.read_text()).get('revision',0) if narrative.is_file() else 0
+        report=read_report(Path(root)/'mooc-checks/acceptance.json',task['id'],revision);checks=[]
+        for identifier in LECTURE_CHECKS:
+            record=report['checks'][identifier];actual=record['status'];valid=False
+            try:require_checks(report,[identifier],'当前讲次质量检查',revision=revision);valid=True
+            except AcceptanceError:pass
+            status='passed' if valid else 'failed' if actual=='failed' else 'needs_review' if actual=='passed' else 'not_checked'
+            checks.append({'page':None,'language':'all','type':{'Q07':'visual_content','Q15':'lip_sync'}.get(identifier,identifier),
+                'checkId':identifier,'status':status,'actualStatus':actual,'message':record['title'],
+                'detail':record,'currentRevision':revision})
+        return {'checks':checks,'counts':{state:sum(c['status']==state for c in checks) for state in ('passed','failed','needs_review','not_checked')},
+            'specification':report['specification'],'revision':revision,'humanReview':'separately_recorded',
+            'courseChecks':'整课结构、十点同步、修改复用与完整交付在整课工作区记录'}
     names = {'zh-CN':'Simplified Chinese','en-US':'English','ja-JP':'Japanese','ko-KR':'Korean',
              'de-DE':'German','fr-FR':'French','ru-RU':'Russian','es-ES':'Spanish'}
     source = load_course(root)

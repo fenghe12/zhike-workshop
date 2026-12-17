@@ -21,6 +21,7 @@ import CourseProfileFields from './CourseProfileFields.vue'
 import CourseWorkspace from './CourseWorkspace.vue'
 import CourseMemorySource from './CourseMemorySource.vue'
 import CoursePlanner from './CoursePlanner.vue'
+import MoocStudio from './MoocStudio.vue'
 import {recordUsage} from './usage'
 import {loadDraft,saveDraft,deleteDraft} from './draft-store'
 import {resumableUpload} from './resumable-upload'
@@ -29,10 +30,10 @@ type CourseTask=Task&{sourceLanguage?:string;mode?:string;createdAt?:string;inpu
 const route=useRoute(),router=useRouter()
 const memoryCourseId=ref(String(route.query.memoryCourseId||'')),templateId=ref(''),reviewBeforeMedia=ref(false)
 const page=computed(()=>route.path.split('/')[1]||'home')
-const titles:Record<string,string>={home:'任务工作台',create:'新建课程',results:'结果中心',studio:'课程工作区',planner:'课程方案',settings:'设置',feedback:'使用反馈',admin:'管理后台',task:'任务详情',login:'登录',register:'注册',agents:'制作流程'}
+const titles:Record<string,string>={home:'任务工作台',create:'新建课程',results:'结果中心',mooc:'整课与Manim',studio:'课程工作区',planner:'课程方案',settings:'设置',feedback:'使用反馈',admin:'管理后台',task:'任务详情',login:'登录',register:'注册',agents:'制作流程'}
 const languages=[['zh-CN','中文','ZH'],['en-US','英语','EN'],['ja-JP','日语','JA'],['ko-KR','韩语','KO'],['de-DE','德语','DE'],['fr-FR','法语','FR'],['ru-RU','俄语','RU'],['es-ES','西班牙语','ES']]
 const stageTitles=['课件与讲稿','翻译与校验','语音生成','数字人生成','视频与字幕']
-const statusNames:Record<string,string>={queued:'已排队',processing:'生成中',running:'生成中',completed:'已完成',failed:'需处理',waiting_review:'等待讲稿审阅',waiting_input:'待补充',cancelled:'已取消',needs_regeneration:'需处理',needs_review:'待审核'}
+const statusNames:Record<string,string>={queued:'已排队',processing:'生成中',running:'生成中',content_ready:'课件与讲稿已完成',completed:'已完成',failed:'需处理',waiting_review:'等待讲稿审阅',waiting_input:'待补充',cancelled:'已取消',needs_regeneration:'需处理',needs_review:'待审核'}
 const adminAccess=ref(false)
 async function loadAdminAccess(){try{adminAccess.value=(await api<any>('/v1/admin/access')).isAdmin}catch{adminAccess.value=false}}
 const user=ref<any>(null),ready=ref(false),busy=ref(false),loading=ref(false),error=ref(''),notice=ref(''),mediaReady=ref(false),connected=ref(false)
@@ -167,7 +168,7 @@ provideInputContext(()=>({language:form.value.sourceLanguage,context:{name:form.
  <div class="mobile-shell" :class="{'auth-shell':!user||agreementRequired||['login','register'].includes(page)}">
    <header class="mobile-top">
     <template v-if="!user||agreementRequired||['login','register'].includes(page)"><div class="auth-brand"><AppLogo compact /><div><b>智课工坊</b><small>SMARTCOURSE</small></div></div><LanguageSwitcher /></template>
-    <template v-else><button v-if="['task','agents'].includes(page)" :aria-label='t("返回任务")' @click="go('/home')">‹</button><AppLogo v-else compact /><strong>{{t(titles[page]||"智课工坊")}}</strong><button @click="go('/studio')" aria-label="课程工作区">课程工作区</button><LanguageSwitcher /><span class="connection-dot" :class="{online:connected}" :aria-label="connected?t('服务已连接'):t('服务连接中')"></span></template>
+    <template v-else><button v-if="['task','agents'].includes(page)" :aria-label='t("返回任务")' @click="go('/home')">‹</button><AppLogo v-else compact /><strong>{{t(titles[page]||"智课工坊")}}</strong><button class="workspace-shortcut" @click="go('/studio')" aria-label="课程工作区">课程区</button><LanguageSwitcher /><span class="connection-dot" :class="{online:connected}" :aria-label="connected?t('服务已连接'):t('服务连接中')"></span></template>
    </header>
   <main v-if="!ready" class="mobile-page"><div class="surface empty"><div class="loading-dot"></div><p>{{t("正在进入智课工坊…")}}</p></div></main>
   <main v-else-if="!user||agreementRequired||['login','register'].includes(page)" class="auth-page">
@@ -205,7 +206,7 @@ provideInputContext(()=>({language:form.value.sourceLanguage,context:{name:form.
    </template>
    <template v-else-if="page==='results'"><div class="page-heading"><div class="eyebrow">GENERATED OUTPUTS</div><h1>{{t("结果中心")}}</h1><p>{{t("预览和下载已完成的课程视频。")}}</p></div><section v-for="task in done" :key="task.id" class="surface result-card"><video v-if="outputEntries(task)[0]?.[1]?.video" :src="outputEntries(task)[0]?.[1]?.video" controls playsinline preload="metadata"></video><div class="result-copy"><h3>{{task.name}}</h3><div class="language-row"><span v-for="language in task.targetLanguages" :key="language">{{languageName(language)}}</span></div><p>{{time(task.updatedAt)}} <span v-if="outputEntries(task)[0]?.[1]?.durationSeconds">· {{duration(outputEntries(task)[0]?.[1]?.durationSeconds)}}</span></p></div><button class="secondary" @click="go('/task?id='+task.id)">{{t("视频与文件 ›")}}</button></section><div v-if="!done.length" class="surface empty"><span class="empty-mark">影</span><h3>{{t("暂无已完成结果")}}</h3><p>{{t("完成的视频会显示在这里，生成过程中可关闭页面稍后查看。")}}</p><button class="text-button" @click="go('/home')">{{t("查看我的任务 ›")}}</button></div></template>
    <template v-else-if="page==='admin'"><AdminConsole/></template>
-   <template v-else-if="page==='studio'||page==='editor'"><CourseWorkspace/></template><template v-else-if="page==='planner'"><CoursePlanner/></template><template v-else-if="page==='feedback'"><CourseFeedback/></template>
+   <template v-else-if="page==='studio'||page==='editor'"><CourseWorkspace/></template><template v-else-if="page==='mooc'"><MoocStudio/></template><template v-else-if="page==='planner'"><CoursePlanner/></template><template v-else-if="page==='feedback'"><CourseFeedback/></template>
    <template v-else-if="page==='settings'"><section class="surface profile-card"><div class="avatar-badge">{{displayName.slice(0,1)}}</div><div><h2>{{displayName}}</h2><p>{{user.institution}}</p><small>{{account}}</small></div><span class="status-pill completed">{{t("已登录")}}</span></section><h2 class="section-title">{{t("系统状态")}}</h2><section class="surface settings-card"><div><span>{{t("课程任务服务")}}</span><b :class="{accent:connected}">{{connected?t("已连接"):t("连接中")}}</b></div><div><span>{{t("视频生成算力")}}</span><b>{{mediaReady?t("可生成"):t("暂未启动")}}</b></div><p>{{t("任务和素材按账号分别保存，可稍后回来查看进度。")}}</p></section><section class="surface settings-card"><TeachingMemory :key="user.id"/></section><h2 class="section-title">{{t("翻译校验参数")}}</h2><section class="surface settings-card"><label class="mobile-threshold">{{t("语义相似度阈值")}}<input v-model.number="translationPolicy.semantic_similarity" type="number" min="0.85" max="1" step="0.01"></label><label class="mobile-threshold">{{t("术语覆盖率阈值")}}<input v-model.number="translationPolicy.terminology_coverage" type="number" min="0.9" max="1" step="0.01"></label><label class="mobile-threshold">{{t("最大自动修正次数")}}<input v-model.number="translationPolicy.maxRetries" type="number" min="0" max="3" step="1"></label><button class="secondary" :disabled="busy" @click="savePolicy">{{t("保存校验参数")}}</button></section><h2 class="section-title">{{t("协议与隐私")}}</h2><section class="surface settings-card"><PolicyLinks /><p>{{t("协议同意与素材处理授权分别确认。")}}</p></section><h2 class="section-title">{{t('存储与费用')}}</h2><section class="surface settings-card"><StorageTools /><ComputePanel /></section><section v-if="adminAccess" class="surface settings-card"><button class="secondary" @click="go('/admin')">管理后台</button></section><h2 class="section-title">{{t("使用反馈")}}</h2><section class="surface settings-card"><button class="secondary" @click="go('/feedback')">{{t("提交反馈与查看记录")}}</button></section><h2 class="section-title">{{t("账号管理")}}</h2><section class="surface settings-card"><AccountTools :user="user" @updated="accountUpdated" /><button class="logout" :disabled="busy" @click="logout">{{t("退出登录")}} <span>›</span></button></section><p class="version-info">{{t("智课工坊 · 多语种课程视频生成")}}</p></template>
    <template v-else-if="page==='agents'"><div class="page-heading"><div class="eyebrow">COURSE PRODUCTION</div><h1>{{t("从课件到课程视频")}}</h1><p>{{t("照片和课件提交后，按以下顺序处理。")}}</p></div><section v-for="(title,index) in stageTitles" :key="title" class="surface process-card"><span class="stage-number">{{index+1}}</span><div><h3>{{t(title)}}</h3><p>{{[t("读取课件内容，整理逐页讲稿。"),t("生成目标语言课件和讲稿，并检查术语。"),t("根据讲稿与所选声音生成讲解音频。"),t("结合教师照片和音频生成人物视频。"),t("合成课件、人物、声音和字幕，提供下载。")][index]}}</p></div></section></template>
   </main>
@@ -227,4 +228,5 @@ provideInputContext(()=>({language:form.value.sourceLanguage,context:{name:form.
 @media(max-width:400px){.auth-shell .mobile-top{height:72px;padding:0 20px}.auth-page{padding:6px 20px 0}.auth-brand{gap:6px}.auth-brand b{font-size:17px}.auth-shell .ui-language-select{width:123px}.auth-footer{font-size:9px}.auth-shell .mobile-top .workshop-logo.compact{width:38px;height:38px}}
 
 .estimate-panel{padding:15px;margin:15px 0;font-size:12px;line-height:1.8;color:#647b6c}.estimate-panel p{margin:8px 0}
+.mobile-top .workspace-shortcut{font-size:11px;width:auto;line-height:1.4;white-space:nowrap;flex-shrink:0}.mobile-top>strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mobile-top .connection-dot{flex-shrink:0;margin:0}
 </style>

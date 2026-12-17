@@ -32,7 +32,13 @@ class LongCatAvatarAgent:
             "entrypoint": (self.longcat_root / "run_demo_avatar_single_audio_to_video.py").is_file(),
             "avatarConfig": (self.checkpoint_dir / "base_model_int8" / "config.json").is_file(),
             "avatarWeights": any((self.checkpoint_dir / "base_model_int8").glob("*.safetensors")),
-            "distillLora": (self.checkpoint_dir / "lora" / "dmd_lora.safetensors").is_file(),
+            "distillLora": (
+                (self.checkpoint_dir / "lora" / "dmd_lora.safetensors").is_file()
+                or (
+                    (self.checkpoint_dir / "loraA" / "lora.safetensors").is_file()
+                    and (self.checkpoint_dir / "loraB" / "lora.safetensors").is_file()
+                )
+            ),
             "whisper": (self.checkpoint_dir / "whisper-large-v3").is_dir(),
             "vocalSeparator": (self.checkpoint_dir / "vocal_separator" / "Kim_Vocal_2.onnx").is_file(),
             "tokenizer": (base_dir / "tokenizer").is_dir(),

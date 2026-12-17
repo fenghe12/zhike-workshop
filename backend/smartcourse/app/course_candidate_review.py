@@ -52,6 +52,6 @@ def recover_candidate(scp, host, remote, destination, request, log):
         pending = destination.with_suffix('.reviewed-pending.pptx')
         shutil.copy2(candidate, pending)
         pending.replace(destination)
-        return {'engine': 'DeepPresenter-9B', 'generated_pptx': str(destination), 'remoteDirectory': remote,
+        return {'engine': 'DeepPresenter-native', 'generated_pptx': str(destination), 'remoteDirectory': remote,
                 'validationMode': 'independent_content_review', 'reviewPath': str(root / f'content-review-{index}.json')}
     return None
