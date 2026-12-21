@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>智课工坊 · 完整动态课件与连续音频插问演示</title>
+<style>
+  :root {
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --teal: #0f766e;
+    --blue: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 28px auto 48px;
+    padding: 0 20px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .sub {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0f172a;
+    border-radius: 8px;
+    display: block;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 12px;
+  }
+  button, a.dl {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  button:hover, a.dl:hover {
+    background: #f1f5f9;
+  }
+  a.dl {
+    margin-left: auto;
+    background: var(--teal);
+    color: #ffffff;
+    border-color: var(--teal);
+  }
+  a.dl:hover {
+    background: #0d625b;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+  }
+  th {
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 600;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+  .grid-img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    display: block;
+    margin-top: 10px;
+  }
+  .cap {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>完整动态课件与连续音频插问演示</h1>
+  <p class="sub">1920×1080 · 30fps · 总时长 221.87 秒（3 分 42 秒，低于 5 分钟上限）· 74 秒主课 + 3 次句间停顿插问 · 全程低音量循环 MOOC 背景音与人声自动压低</p>
+
+  <section class="card">
+    <video id="lectureVideo" controls preload="metadata" src="./smartcourse_natural_interruption_ppt_audio_1080p.mp4"></video>
+    <div class="bar">
+      <button type="button" data-seek="0">从头播放 (0:00)</button>
+      <button type="button" data-seek="15.67">第 1 次插问 (0:15.7)</button>
+      <button type="button" data-seek="93.53">第 2 次插问 (1:33.5)</button>
+      <button type="button" data-seek="169.83">第 3 次插问 (2:49.8)</button>
+      <a class="dl" href="./smartcourse_interruption_answer_slides.pptx" download>下载 3 页可编辑 PPTX</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>编号</th>
+          <th>所在主课页</th>
+          <th>原课停顿点</th>
+          <th>成片起止时间</th>
+          <th>插问时长</th>
+          <th>学生提问 / 动态课件内容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>i1</td>
+          <td>第 1 页</td>
+          <td>15.65s</td>
+          <td>15.67s – 61.20s</td>
+          <td>45.53s</td>
+          <td>大户型单价变低时，线性回归还能用吗？（散点、直线误差、平方特征曲线动画）</td>
+        </tr>
+        <tr>
+          <td>i2</td>
+          <td>第 2 页</td>
+          <td>47.98s</td>
+          <td>93.53s – 152.17s</td>
+          <td>58.63s</td>
+          <td>用 Python 矩阵乘法一次预测五套房（逐行代码高亮与沙箱实算表格）</td>
+        </tr>
+        <tr>
+          <td>i3</td>
+          <td>第 3 页</td>
+          <td>65.65s</td>
+          <td>169.83s – 213.53s</td>
+          <td>43.70s</td>
+          <td>学习率太大时，为什么机器人越跳越远？（lr=0.15 与 lr=1.08 双轨抛物线动画）</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <p class="cap">9 格关键帧检查（主课居中优化、学生提问实时声波、3 段 HTML 浏览器录制动画、缩放过渡与结尾）</p>
+    <img class="grid-img" src="./natural_ppt_lecture_9f.jpg" alt="完整动态课件与连续音频插问 9 格关键帧检查" />
+  </section>
+
+  <section class="card">
+    <p class="cap">原生可编辑 3 页 PPTX 实测渲染图（LibreOffice 导出，含原生文本框、6×4 可编辑表格与独立图表）</p>
+    <img class="grid-img" src="./pptx_slides_3f.jpg" alt="原生可编辑 3 页 PPTX LibreOffice 渲染预览" />
+  </section>
+</div>
+
+<script>
+const video = document.getElementById('lectureVideo');
+document.querySelectorAll('button[data-seek]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const sec = Number(btn.getAttribute('data-seek') || 0);
+    video.currentTime = sec;
+    video.play().catch(() => {});
+  });
+});
+</script>
+</body>
+</html>

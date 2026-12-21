@@ -4,6 +4,18 @@ import json
 from pathlib import Path
 from .config import SUPPORTED_LANGUAGES
 
+MAX_OFFLINE_INTERRUPTION_SEC = 300.0
+
+
+def validate_interruption_duration(duration_sec, max_sec=MAX_OFFLINE_INTERRUPTION_SEC):
+    """Ensure offline interruption answers remain within the 5-minute ceiling."""
+    value = float(duration_sec)
+    if not math.isfinite(value) or value <= 0.0:
+        raise ValueError('答疑视频时长无效')
+    if value > float(max_sec):
+        raise ValueError(f'离线答疑总时长 {value:.1f} 秒超过上限 {float(max_sec):.0f} 秒')
+    return value
+
 
 def load_interruption_context(task, payload, artifact_root):
     language = payload.get('targetLanguage')

@@ -17,7 +17,8 @@ from .resource_scheduler import ResourceScheduler
 def public_interruption(record):
     fields = ('id', 'courseId', 'status', 'stage', 'question', 'targetLanguage', 'resumePosition',
               'createdAt', 'updatedAt', 'videoUrl', 'audioUrl', 'answer', 'statusUrl', 'message',
-              'sourcePages', 'needsClarification', 'slideOutline', 'needsSlides', 'generationTaskId', 'durationSeconds', 'pptUrl')
+              'sourcePages', 'needsClarification', 'slideOutline', 'needsSlides', 'generationTaskId',
+              'durationSeconds', 'pptUrl', 'slideImageUrl', 'seamlessEpisodeUrl', 'transitionSec', 'pointerTargets')
     result = {key: record[key] for key in fields if key in record}
     if (record.get('purpose') == 'quiz_remediation'
             and isinstance(record.get('videoUrl'),str) and record['videoUrl'].endswith('.mp4')):
@@ -207,7 +208,8 @@ def retry_interruption(application, task, identifier):
 
 def execute_interruption(application, task, context, identifier):
     def media_call(function, *args, **kwargs):
-        with ResourceScheduler(application.settings.data_root).acquire_media('avatar'):
+        data_root = getattr(application.settings, 'data_root', application.settings.artifact_root)
+        with ResourceScheduler(data_root).acquire_media('avatar'):
             return function(*args, **kwargs)
 
     def update(**fields):
@@ -220,15 +222,17 @@ def execute_interruption(application, task, context, identifier):
         update(status='running', stage='answering')
         runner = application.pipeline_runner
         previous = application.store.snapshot()['interruptions'][identifier]
+        interruption_mode = os.environ.get('SMARTCOURSE_INTERRUPTION_AVATAR_MODE', 'photo').strip().lower()
         if previous.get('generationTaskId') and previous.get('needsSlides'):
             answer = {key: previous[key] for key in ('answer','needsSlides','slideOutline','sourcePages','needsClarification')}
         else:
-            language_resource=ResourceScheduler(application.settings.data_root).STAGES['S2'][0]
-            with ResourceScheduler(application.settings.data_root).acquire(language_resource):
+            data_root = getattr(application.settings, 'data_root', application.settings.artifact_root)
+            language_resource = ResourceScheduler(data_root).STAGES['S2'][0]
+            with ResourceScheduler(data_root).acquire(language_resource):
                 answer = generate_interruption_answer(context, runner.gateway)
         if previous.get('purpose') == 'quiz_remediation':
             answer['needsSlides'] = False
-        if answer.get('needsSlides'):
+        if answer.get('needsSlides') and not (interruption_mode == 'fullbody_stage' and previous.get('purpose') != 'quiz_remediation'):
             if previous.get('generationTaskId'):
                 child = application.get_task(previous['generationTaskId'])
                 if child.get('createdBy') != task['createdBy'] or child.get('inputs',{}).get('interruptionParent') != task['id']:
@@ -277,7 +281,8 @@ def execute_interruption(application, task, context, identifier):
         else:
             # Use the same IndexTTS2 implementation as the validated S3 stage
             # when CosyVoice is not configured on the production worker.
-            with ResourceScheduler(application.settings.data_root).acquire_media('speech'):
+            data_root = getattr(application.settings, 'data_root', application.settings.artifact_root)
+            with ResourceScheduler(data_root).acquire_media('speech'):
                 if os.environ.get('SMARTCOURSE_COSYVOICE_ROOT') and os.environ.get('SMARTCOURSE_COSYVOICE_MODEL'):
                     from agents.cosyvoice_engine import CosyVoiceEngine
                     engine = CosyVoiceEngine()
@@ -297,7 +302,6 @@ def execute_interruption(application, task, context, identifier):
                                                    'duration': duration, 'script_text': answer['answer']}]},
                                       ensure_ascii=False), encoding='utf-8')
         update(stage='generating_avatar')
-        interruption_mode = os.environ.get('SMARTCOURSE_INTERRUPTION_AVATAR_MODE', 'photo').strip().lower()
         if previous.get('purpose') == 'quiz_remediation':
             video = root / 'answer.mp4'
             avatar_video=None
@@ -318,6 +322,71 @@ def execute_interruption(application, task, context, identifier):
         elif interruption_mode == 'photo':
             video = root / 'answer.mp4'
             compose_photo_answer_video(reference_image, audio, video, duration)
+        elif interruption_mode == 'fullbody_stage':
+            from .interruption import validate_interruption_duration
+            from .offline_interruption_stage import (
+                build_live_answer_slide_and_pptx,
+                compose_fullbody_interruption_answer,
+                plan_dynamic_answer_panels_and_cues,
+            )
+            validate_interruption_duration(duration)
+            cjk_font = os.environ.get('SMARTCOURSE_CJK_FONT') or '/root/fh2/smartcourse/system/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
+            slide_png = root / 'answer_slide.png'
+            slide_pptx = root / 'answer_slide.pptx'
+            outline = list(answer.get('slideOutline') or [])
+            panels, utterances = plan_dynamic_answer_panels_and_cues(
+                question=context['question'],
+                answer_text=str(answer.get('answer', '')),
+                outline=outline,
+                duration_sec=duration,
+                visual_artifact=answer.get('visualArtifact'),
+            )
+            slide_info = build_live_answer_slide_and_pptx(
+                title=f"课中答疑（第 {context['resumePosition']['currentPage']} 页）",
+                subtitle='Offline Full-Body Stage Answer with Semantic Pointer Alignment',
+                student_question=context['question'],
+                panels=panels,
+                out_png=slide_png,
+                out_pptx=slide_pptx,
+                cjk_font_path=cjk_font,
+            )
+            video = root / 'answer.mp4'
+            avatar_src = Path(os.environ.get('SMARTCOURSE_FULLBODY_AVATAR_SOURCE') or '')
+            stage_bg_png = Path(os.environ.get('SMARTCOURSE_FULLBODY_STAGE_BG') or '')
+            matting_dir = Path(os.environ.get('SMARTCOURSE_MATTING_MODELS_DIR') or '')
+            screen_rect_env = os.environ.get('SMARTCOURSE_STAGE_SCREEN_RECT', '118,183,1029,563')
+            screen_rect = [int(v.strip()) for v in screen_rect_env.split(',') if v.strip()]
+            cw_env = os.environ.get('SMARTCOURSE_FULLBODY_COURSEWARE_VIDEO', '').strip()
+            ma_env = os.environ.get('SMARTCOURSE_FULLBODY_MASTER_AUDIO', '').strip()
+            srt_env = os.environ.get('SMARTCOURSE_FULLBODY_MASTER_SRT', '').strip()
+            stage_res = compose_fullbody_interruption_answer(
+                slide_png=slide_png,
+                audio_wav=audio,
+                output_mp4=video,
+                duration_sec=duration,
+                avatar_video=avatar_src,
+                stage_bg_png=stage_bg_png,
+                screen_rect=screen_rect,
+                matting_models_dir=matting_dir,
+                cjk_font_path=cjk_font,
+                utterances=utterances,
+                panel_bboxes_1280x720=slide_info['panel_bboxes_1280x720'],
+                anchor_sec=float(context['resumePosition']['currentTime']),
+                courseware_video=Path(cw_env) if cw_env else None,
+                master_audio_wav=Path(ma_env) if ma_env else None,
+                master_srt_path=Path(srt_env) if srt_env else None,
+                scenario_id=identifier,
+                transition_sec=0.55,
+            )
+            extra_fields = {
+                'slideImageUrl': runner._url(slide_png),
+                'pptUrl': runner._url(slide_pptx),
+                'transitionSec': 0.55,
+                'pointerTargets': slide_info['panel_bboxes_1280x720'],
+            }
+            if stage_res.get('seamless_episode_mp4'):
+                extra_fields['seamlessEpisodeUrl'] = runner._url(Path(stage_res['seamless_episode_mp4']))
+            update(**extra_fields)
         else:
             flashhead_command = os.environ.get('SMARTCOURSE_FLASHHEAD_COMMAND')
             if os.environ.get('SMARTCOURSE_REMOTE_MEDIA') == '1' or (flashhead_command and os.path.isfile(flashhead_command)):
