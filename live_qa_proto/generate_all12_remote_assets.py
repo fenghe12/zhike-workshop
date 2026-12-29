@@ -378,6 +378,19 @@ def generate_all_vidu(courses: list[dict[str, Any]], tts_map: dict[str, dict[str
         r_worker = "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_film_proto_20261228/vidu_worker/remote_vidu_worker.py"
         subprocess.run(_ssh_cmd() + [f"mkdir -p '{r_vidu_in}' '{r_vidu_out}' '{REMOTE_BASE}/tmp' '{REMOTE_BASE}/cache'"], check=True)
 
+        # Pull any clips already persisted on the remote shared volume before sharding GPUs!
+        subprocess.run(
+            [
+                "rsync", "-az",
+                "-e", f"ssh -p {REMOTE_PORT} -o BatchMode=yes -o StrictHostKeyChecking=no",
+                f"{REMOTE_HOST}:{r_vidu_out}/", f"{VIDU_DIR}/",
+            ],
+            check=True,
+        )
+        pending = [cs for cs in clip_specs if not ((VIDU_DIR / f"{cs['clip_id']}_fgr.mp4").is_file() and (VIDU_DIR / f"{cs['clip_id']}_pha.mp4").is_file())]
+        print(f"Vidu S3 clips after remote-volume sync: total={len(clip_specs)}, cached={len(clip_specs)-len(pending)}, pending={len(pending)}", flush=True)
+
+    if pending:
         # Batch upload all pending WAVs in one fast rsync call!
         wav_stage = TMP_DIR / "vidu_wav_stage"
         wav_stage.mkdir(parents=True, exist_ok=True)
