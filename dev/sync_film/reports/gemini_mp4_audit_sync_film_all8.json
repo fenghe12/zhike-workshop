@@ -1,0 +1,382 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "01_stanax__seg1_opening.mp4",
+        "defects": [
+          "[00:03-00:20] Slide 1 (hero_cover / Vidu host) visual_quality_and_cropping: Visible faint rectangular compositing box seam and blurred ghosted text artifact in the Vidu digital-human host background behind her upper torso and to the left of her right arm throughout the slide.",
+          "[00:23-00:31] Slide 2 (figure_focus) misaligned_cue: While Card 1 ('setStartPoint 与 setEndPoint') is active, the left figure spotlight dims the top 'setStartPoint(x, y) / setEndPoint(x, y)' API specification table and illuminates only the middle LineGeometryExample code box.",
+          "[00:31-00:36] Slide 2 (figure_focus) misaligned_cue & av_sync_drift: While both the narrator and subtitle explicitly explain using setEndPoint(x, y) for rubber-band line dragging, the active highlight/underline/frame switches to Card 2 ('几何查询: getStartPoint / getEndPoint'), dims Card 1 ('setStartPoint 与 setEndPoint'), and lights up the static LineGeometryExample output window (which contains no getStartPoint/getEndPoint content). In addition, at 00:32-00:34 the TTS audio garbles 'setEndPoint'.",
+          "[00:37-00:42] Slide 3 (flow_pipeline) text_or_subtitle_occlusion & visual_quality_and_cropping: The caption under Node 01 ('点击鼠标或敲击键盘，发生时刻不可预知') overflows past the left edge of the dark rounded pipeline container; the character '点' sits outside the container on the teal backdrop and the container's left border line cuts vertically through '击'.",
+          "[00:41-00:42] Slide 3 (flow_pipeline) transition_or_flicker_glitch: When shifting spotlight from Node 01 to Node 02 at 00:41.0-00:41.3, the bright rectangular spotlight cutout slides horizontally across the empty gap between nodes and vertically bisects Node 02 into a bright-white left third and dimmed-gray right two-thirds, leaving a faint brighter rectangular halo patch on the dark container backdrop around Node 02."
+        ],
+        "is_studio_vidu": true,
+        "note": "Opening intro (00:00-00:03) and Slide 1 pillar cue timing (00:08-00:20) are aligned, figure_focus keeps the full original slide visible without zoom cropping, and all reveals finish before highlights appear. However, the clip fails QA due to Vidu host background seam/ghosting on Slide 1, severe cue/narration mismatch and TTS garbling of setEndPoint on Slide 2, left-border text overflow on Slide 3 Node 01, and a split-card sliding spotlight box artifact on Slide 3 at 00:41.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 3,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "01_stanax__seg2_templates.mp4",
+        "defects": [
+          "[00:00-00:06] Slide 5 (formula_derivation) misaligned_cue: While Step 1 ('传统写法: function clickAction(e) { ... }') is active on the right and voice/subtitle explain traditional function shorthand, the left comparison table ('两种写法对比说明') highlights the wrong row — Row 2 ('赋值声明: let name = function(p) { ... };') — in place of Row 1 ('传统简写: function name(p) { ... }').",
+          "[00:06-00:14] Slide 5 (formula_derivation) misaligned_cue: When Step 2 ('赋值写法: let clickAction = function(e) { ... };') activates and narration emphasizes assignment syntax and the required trailing semicolon, the left comparison table drops its row highlight completely without highlighting Row 2 ('赋值声明') or Row 3 ('末尾分号').",
+          "[00:06-00:07] Slide 5 (formula_derivation) transition_or_flicker_glitch: At 00:06.1 Step 2 fades in behind a dark rectangular dimming veil, and at 00:06.25-00:06.35 the sliding outer spotlight window horizontally bisects both white formula cards simultaneously (splitting the 'let clickAction = function(e)' line across bright and dimmed halves)."
+        ],
+        "is_studio_vidu": false,
+        "note": "Typography, underline clearance below descenders/punctuation, progressive reveal gating (zero premature cues), Slide 6 (dual_mapping) per-row switching, Slide 7 (custom_mechanism) layout/cursor rendering, and end-of-slide spotlight releases (00:14.5, 00:35.8) are clean. However, Slide 5 fails QA due to an off-by-one/mismatched row highlight in the left comparison table (00:00-00:14) and a split-card sliding spotlight cutout across both formula cards at 00:06.25-00:06.35.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 3,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 5
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "01_stanax (01_stanax_tech)",
+    "course_summary": "Audited both rendered clips of 01_stanax (01_stanax_tech) (0/2 passed). Progressive reveal gating, zero-cropped figure framing, underline clearance, Slide 6 dual_mapping, and Slide 7 custom_mechanism render cleanly. Key defects requiring fixes: (1) Clip 1 Slide 1 (00:03-00:20) has a visible rectangular compositing box seam and blurred ghosted text in the Vidu host background; (2) Clip 1 Slide 2 (00:23-00:36) dims the setStartPoint/setEndPoint API table during Card 1, switches cues to the unrelated getStartPoint/getEndPoint card while narration and subtitle discuss setEndPoint(x, y) (00:31-00:36), and garbles 'setEndPoint' in TTS at 00:32-00:34; (3) Clip 1 Slide 3 (00:37-00:42) overflows Node 01's caption across the left container border and shows a sliding rectangular spotlight cutout bisecting Node 02 at 00:41; (4) Clip 2 Slide 5 (00:00-00:14) highlights Row 2 ('赋值声明') in the left table during Step 1 ('传统写法'), omits table highlighting during Step 2, and horizontally bisects both white formula cards during the sliding spotlight transition at 00:06.25-00:06.35."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "02_prob__seg1_opening.mp4",
+        "defects": [
+          "00:40-00:42 (Slide 3, dual_mapping) [misaligned_cue / av_sync_drift]: As the narrator says \"今天聚焦条件概率\", Row 3 reveals (00:40.4) and lights up (00:40.8-00:42.0), highlighting \"经典实例与生日悖论\" (an unspoken Last Time item) and underlining \"全概率公式 (Law of Total Probability)\", while the actual \"条件概率 (Conditional Probability)\" card in Row 1 Right is dimmed dark. Earlier at 00:36.8-00:40.4, while the narrator only recites Last Time topics (\"样本空间、概率公理与均匀概率\"), paired Row 1 Right (\"条件概率\") and Row 2 Right (\"贝叶斯定理\") are already highlighted and underlined ahead of the narration.",
+          "00:04-00:22 (Slide 1, hero_cover) [av_sync_drift / misaligned_cue]: Tab \"01 条件概率定义\" and bottom Card 1 light up immediately at 00:04.0 and remain highlighted for ~12s while the narration introduces CSE 312 Lecture 5 and discusses the lightning comic (00:04-00:15) rather than the conditional probability definition. When the three core topics are listed at 00:17-00:22, Tab 02 (\"贝叶斯定理\") lags ~0.7s (switching at ~00:19.9) and Tab 03 (\"全概率公式\") lags ~0.9s (switching at ~00:21.9, already into the next clause)."
+        ],
+        "is_studio_vidu": true,
+        "note": "Intro card (00:00-00:02) and Slide 2 concept_cards (00:26.8-00:36.2) are clean: Slide 2 progressive reveals finish before highlighter sweeps/underlines, outer spotlight dims Card 1 smoothly and releases to 100% bright at 00:35.5-00:35.8 before transition. All curved underlines across Slides 2-3 clear descenders (including 'y' in Probability/Bayes) with ~4px gap, and subtitle bars have zero overlap. Vidu S3 host on Slide 1 has clean matte edges, natural hands/lip-sync, and full uncropped comic image (minor faint static blurred studio reflection left of host's right arm at 00:03-00:26, no hard seam). Slide 3 also has a brief ~0.2s unlit dark gap between row switches at 00:38.6 and 00:40.6 (minor). Clip fails due to Slide 3 misaligned row-3 cue during \"今天聚焦条件概率\" and Slide 1 premature/lagging tab cues.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "02_prob__seg2_templates.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clip spans Slides 10-14 (figure_focus on Slides 10, 11, 12, 14; concept_cards on Slide 13; slice ends at 00:39.96 inside Slide 14). Every card finishes revealing cleanly to 100% opacity before warm multiply highlighter sweeps and curved blue underlines begin; all 9 underlines maintain clean pixel clearance below subscripts (D_1, D_2) and parentheses, with zero subtitle overlap. Outer block spotlight dims inactive cards smoothly (~30%) and releases to 100% full bright ~0.5-0.6s prior to every slide transition (00:09.5, 00:18.6, 00:27.6, 00:37.2) with no flicker or backdrop box artifacts. All figure_focus panels show full uncropped UW CSE 312 figures with crisp glyphs and no yellow corner brackets or laser dots. Two minor acceptable notes: (1) on Slide 12 at 00:19-00:25, the feathered right edge of the left-equation spotlight extends ~12px onto the left edge of the red D1=2..D1=6 column labels; (2) on Slide 11 at 00:16-00:18, Card 2 headline (\"计算条件概率 P(A | B)\") reveals as narration concludes \"圈定条件事件 B\" (its body text matches finding event B first).",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 10
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 1,
+    "course_name": "02_prob (02_prob_math)",
+    "course_summary": "Audited both rendered clips for 02_prob (02_prob_math): 1 of 2 passed. 02_prob__seg2_templates.mp4 (Slides 10-14) passed cleanly across all 6 dimensions with zero premature cues, zero text/underline/subtitle occlusion, zero figure cropping, and smooth spotlight releases before transitions. 02_prob__seg1_opening.mp4 (Intro + Slides 1-3) failed due to AV sync drift and misaligned cues: on Slide 3 (00:40-00:42), Row 3 highlights \"经典实例与生日悖论\" and underlines \"全概率公式 (Law of Total Probability)\" right as the narrator says \"今天聚焦条件概率\" (while \"条件概率\" in Row 1 Right is dimmed), and paired Right-column Today cards highlight prematurely during the 00:36-00:40 Last Time review; on Slide 1 (00:04-00:22), Tab 01 + Card 1 stay lit for 12s during the lightning comic intro and Tabs 02/03 lag ~0.7-0.9s behind their spoken mentions."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "03_wpi__seg1_opening.mp4",
+        "defects": [
+          "[00:23-00:30] Slide 2 (flow_pipeline) text-border overlap: the two-line caption under Step 01 ('即将进入：分类图表、数值图') extends past the left edge of the rounded inner container frame so the vertical border slices between '即' and '将'; from 00:27-00:30 the caption under Step 03 ('警惕多轴堆砌、非零坐标起点') similarly extends past the right border, slicing through '起'/'点'.",
+          "[00:30-00:39] Slide 3 (comparison_matrix) A/V clause-sync drift: the 4 columns step on fixed ~2.3s intervals ahead of the narration—Column 1 ('定性有序变量') highlights during the generic intro ('选对图表取决于变量类型', 00:30-00:32); Column 3 ('定量离散变量') reveals and takes active highlight at 00:35 while the voice is still finishing the qualitative clause ('定性分类变量分为有序和无序两类', ending 00:36) and ~1.8s before '定量数值变量' starts at 00:37; Column 4 ('定量连续变量') then takes over at 00:37 while '离散' is spoken.",
+          "[00:35-00:38] Slide 3 (comparison_matrix) sliding spotlight split artifact: at 00:35.0-00:35.2 and 00:37.3-00:37.5, the outer block spotlight glides a single narrow-feathered cutout box horizontally across adjacent white cards, splitting both cards into stark half-bright/half-dimmed vertical bands; at 00:35.0, the grey dim curtain already covers the left quarter of Column 2 ('Unordered') while its active orange header/border is still lit."
+        ],
+        "is_studio_vidu": true,
+        "note": "Intro title card (00:00-00:03), Slide 1 module 2/3 switches (00:17-00:20), Slide 2 progressive step reveals (00:23/00:25/00:27), Vidu S3 host matting/lighting/shadow/lip-sync, and end-of-slide full-bright releases (00:20.8, 00:29.8, 00:40.0) are clean, with zero empty/premature cues and zero 1-frame flickers. Minor notes: Slide 1 activates module 01 early at 00:04 during the chapter title intro (before module 01 is named at 00:13), and a subtle rectangular bounding edge is faintly visible on the low-opacity ambient slide reflection behind the host on Slides 1-2 (00:03-00:30). Failed due to Slide 2 border-slicing text overflow, Slide 3 ~1.8s premature column sync drift, and Slide 3 sliding spotlight split bands.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "03_wpi__seg2_templates.mp4",
+        "defects": [
+          "[00:20-00:28] Slide 5 (custom_mechanism, Pareto Chart) right-axis label occlusion: when the amber 80% threshold line appears at 00:20, the yellow '80%' pill badge on the right Y-axis directly overlaps and clips the top of the '75%' tick label immediately below it, leaving '75%' darkened and nearly illegible through the end of the slide at 00:28.",
+          "[00:18-00:24] Slide 5 (custom_mechanism) right-card A/V sync drift: the bottom Excel card ('实操步骤 (imgdpops.xlsx 组合图)') reveals and takes the active amber focus border at 00:18.7—roughly 5.3s before the spoken Excel clause ('表格中用美元符号锁定总和，即可算出累计值', 00:24-00:27)—while narration is still explaining the 80% reference line and top 3 categories (00:18.7-00:23.5).",
+          "[00:04, 00:27, 00:35] Sliding spotlight split artifact and unreleased highlight: during vertical spotlight transitions on Slide 4 (00:04.1-00:04.4) and Slide 6 (00:35.3-00:35.6), the single sliding bright cutout splits both right-side white cards horizontally into bright and dimmed bands across the gap; on Slide 5 (00:19-00:28), the top card ('核心结构') never dims when '实操步骤' activates, and the amber border on '实操步骤' stays on through 00:27.8 without releasing before the 00:28.0 crossfade."
+        ],
+        "is_studio_vidu": false,
+        "note": "Slides 4 and 6 (figure_focus) preserve full zero-cropped original figures with clean hairline frames, legible highlights/curved underlines, accurate clause sync, and clean end-of-slide full-bright releases (00:09.4, 00:39.8). Slide 5's dual-axis Pareto bar/line/80%-zone animation is sharp and well-synced to speech. Minor polish note: Slide 6 Card 1 ('部分与整体', 00:28-00:40) wraps '28.6%' with an orphan '%' at the start of line 2. Failed due to the persistent 80%-badge vs 75%-label overlap on Slide 5, ~5.3s early activation of Slide 5's Excel card, and horizontal sliding-spotlight splits on Slides 4/6 plus Slide 5's unreleased card border.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 4
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "03_wpi (03_wpi_editorial)",
+    "course_summary": "Audited both rendered MP4 clips (Slides 1-6) of 03_wpi (03_wpi_editorial); 0/2 clips passed strict QA. Visual rendering quality, zero-cropped figure_focus panels, Vidu S3 digital-human keying/lip-sync, progressive reveal order (zero empty/premature cues), and absence of 1-frame flickers are solid. Four concrete defects require fixes: (1) Slide 2 (00:23-00:30 in seg1) left/right step captions overflow and get sliced by the inner container border; (2) Slide 5 (00:20-00:28 in seg2) amber '80%' right-axis badge collides with and obscures the '75%' tick label; (3) clause-sync drift on Slide 3 (seg1 00:35, Column 3 activates ~1.8s before the quantitative clause) and Slide 5 (seg2 00:18.7, Excel steps card activates ~5.3s before the Excel formula clause); and (4) linear sliding spotlight cutout splits adjacent white cards into half-bright/half-dimmed bands during switches (seg1 00:35/00:37, seg2 00:04/00:35), plus Slide 5 keeping both right cards bright and holding its amber border into the 00:28 transition."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "04_ill__seg1_opening.mp4",
+        "defects": [
+          "[00:23-00:27] Slide 2 (concept_cards) AV sync and card-mapping mismatch: Card 1 ('自包含: 构造器递归引用自身类型') ends after ~1.3s on the intro phrase ('递归类型的核心在于，'), dimming right before the host explains self-inclusion ('一个正在定义的类型可以将自身作为内部组件'). Card 2 ('基础情形: 必须包含非递归终止分支') reveals and stays highlighted for ~3.8s across that entire self-inclusion clause even though the narration never mentions base/termination branches.",
+          "[00:38-00:41] Slide 3 (formula_derivation) misaligned left-table row cue: During Step 2 ('编译器确认') while the voice narrates 'Node 携带左右两棵子树，构成递归分支', the left summary table ('构造器与类型要素') clears briefly at 00:37.5 and then re-highlights Row 1 ('类型名称: int_Bin_Tree') and Row 2 ('叶构造器: Leaf of int')—the same two rows as Step 1—never highlighting Row 3 ('节点构造器: Node of (int_Bin_Tree × int_Bin_Tree)') or Row 4 ('递归位置: Node 参数中两次引用自身')."
+        ],
+        "is_studio_vidu": true,
+        "note": "Intro (00:00-00:03) and Slide 1 hero_cover (00:03-00:21) are clean: 3D curved screen modules 01/02/03 and matching bottom cards switch cleanly on spoken clauses (00:09, 00:16, 00:19), all math glyphs (Γ ⊢ e : τ) render crisply, and spotlight releases cleanly before every slide transition (00:20.7, 00:31.2, 00:41.2). All underlines clear descenders cleanly (verified at 2x zoom), bottom subtitles never occlude content, and all cues animate strictly after element reveals complete. Minor acceptable items: (1) ~0.2s vertical spotlight aperture glide briefly bisects adjacent white cards at 00:23.3 and 00:37.5 (zero flicker, zero dark backdrop boxes); (2) Vidu S3 host matting/silhouette is seamless, with only a very faint (~5% luminance delta) blurred studio-wall echo of the flat 2D slide behind her torso on Slides 1-2; (3) Slide 3 left table Row 3 text shrinks noticeably smaller than adjacent rows to fit column width. Clip fails due to Slide 2 (00:23-00:27) card/clause mismatch and Slide 3 (00:38-00:41) left-table re-highlighting Rows 1-2 instead of Node rows 3-4.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "04_ill__seg2_templates.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Slides 5 (figure_focus, 00:00-00:12), 6 (formula_derivation, 00:12-00:23), 7 (concept_cards, 00:23-00:35), and trailing partial Slide 8 (00:36-00:40) pass all 6 visual/sync criteria. Slide 5 displays the full uncropped tree diagram with a clean thin gold hairline frame (no zoom cropping, no yellow corner brackets, no red laser dot) and switches cleanly from Card 1 ('根节点') to Card 2 ('叶节点层') on the 00:09.0 pause. Slide 6 aligns Step 1 ('递归定义' + left Row 3 '递归分支', 00:13-00:20) and Step 2 ('实际调用' + left Row 4 '调用结果', 00:20-00:23) cleanly on the 00:20.0 pause, with full unclipped OCaml formulas and crisp underline clearance below all descenders. All cues start strictly post-reveal, bottom subtitles never occlude content, and spotlight releases cleanly to 100% full-bright ~0.5s before every slide transition (00:12.2, 00:23.2, 00:35.2). Minor acceptable items: (1) on Slide 7 (00:29.4-00:32.1), Card 2 ('运算项: MonOpAppExp 与 BinOpAppExp') activates at the 00:29.4 sentence pause (~2.5s before the 0.8s word '运算' at 00:32.2), so '变量、常量' (00:31.2-00:32.2, ~1s) is spoken while Card 2 is active instead of Card 1; (2) ~0.2s vertical spotlight aperture glide briefly bisects stacked white cards at 00:09.2, 00:20.2, 00:29.6, and 00:33.6 (no rapid flicker or backdrop dark boxes); (3) minor TTS audio mispronunciation at 00:28 reading 'exp' as 'E-X-C'.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 5
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 1,
+    "course_name": "04_ill (04_ill_violet)",
+    "course_summary": "Audited both 1080p24 clips for 04_ill (04_ill_violet): 1/2 passed (04_ill__seg2_templates.mp4 passed; 04_ill__seg1_opening.mp4 failed). Visual rendering quality, zero-cropped figure_focus framing, post-reveal cue gating, underline-to-descender spacing, subtitle clearance, Vidu S3 host matting, and pre-transition spotlight release are all clean across both clips. Two real defects caused seg1 to fail: (1) Slide 3 (00:38-00:41) re-highlights left-table Rows 1-2 ('类型名称', '叶构造器') during Step 2 while narrating Node recursive branches, leaving Rows 3-4 ('节点构造器', '递归位置') unhighlighted; (2) Slide 2 (00:23-00:27) switches off Card 1 ('自包含') after 1.3s and holds Card 2 ('必须包含非递归终止分支') across the entire 3.8s self-inclusion clause. On seg2, Slides 5, 6, and partial Slide 8 are tightly synced and visually clean, with only minor acceptable timing overlap on Slide 7 (00:29-00:32, Card 2 activating at the sentence pause ~1s ahead of '变量、常量') and a minor TTS pronunciation slip ('E-X-C' for 'exp' at 00:28)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "05_oregon__seg1_opening.mp4",
+        "defects": [
+          "[av_sync_drift] 00:09–00:14 (Slide 1): Cue 01 ('01 线性代数基石' tab and bottom card '空间、基向量、标架与齐次坐标矩阵') highlights prematurely at 00:09.2 while the narrator is still announcing instructor Hank Childs and the Lecture 5 title with Subtitle 1 active—about 5.0s before the corresponding spoken clause ('本讲从空间、基与标架讲起') starts at 00:14.2.",
+          "[visual_quality_and_cropping] 00:03–00:23 (Slide 1): The Vidu S3 digital-human host composite shows a visible rectangular matte box seam behind and to the left of her upper torso/right arm containing a faint blurry cyan studio background ghost patch, plus a smudged dark-cyan keying halo behind her right shoe/ankle.",
+          "[transition_or_flicker_glitch] 00:30–00:31 (Slide 2) & 00:35–00:36 (Slide 3): When the outer block spotlight moves vertically from Card 1 to Card 2 (00:30.6–00:30.8 on Slide 2; 00:35.9–00:36.2 on Slide 3), the sliding rectangular cutout cuts horizontally across the middle of both stacked cards simultaneously, leaving Card 1 half-dimmed/half-bright and Card 2 half-bright/half-dimmed for ~0.3s."
+        ],
+        "is_studio_vidu": true,
+        "note": "Opening title bumper (00:00–00:02) is clean, Slides 2–3 original figures are uncropped with clean highlight/underline clearance and post-reveal cue onset, and Slide 1 cues 02/03 plus Slides 2–3 audio sync are tight. Fails QA due to ~5s premature Cue 01 timing on Slide 1 (00:09.2 vs 00:14.2), a visible Vidu host rectangular compositing seam with faint ghost patch and shoe halo (00:03–00:23), and half-card horizontal spotlight slicing during card switches on Slides 2–3.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "05_oregon__seg2_templates.mp4",
+        "defects": [
+          "[text_or_subtitle_occlusion] 00:19–00:27 (Slide 5): Under Step 01 ('课前看视频'), the first glyph '周' of '周四上课前看完相机专题' overflows past the left vertical border of the dark-navy flow container so the border line slices through the character; under Step 03 (00:24–00:27), '换' in '围绕相机参数与矩阵变换' sits almost flush (~4px) against the right container border.",
+          "[visual_quality_and_cropping] 00:19–00:27 (Slide 5): Besides the Step 01 caption overflowing the left container border, the active outer golden hairline frame on Steps 01/02/03 passes horizontally across the edges of the top orange '01'/'02'/'03' number pill badges.",
+          "[transition_or_flicker_glitch] 00:03 (Slide 3) & 00:11, 00:16 (Slide 4): The vertically sliding outer spotlight cutout slices horizontally through adjacent stacked cards at 00:03.2–00:03.5 (Slide 3), 00:11.1–00:11.3 (Slide 4 Card 1 to 2), and 00:16.1–00:16.3 (Slide 4 Card 2 to 3), briefly leaving adjacent cards split into half-gray and half-bright horizontal bands.",
+          "[transition_or_flicker_glitch] 00:22–00:25 (Slide 5): As the outer spotlight moves horizontally between pipeline nodes (00:22.5–00:22.7 from Step 01 to 02; 00:24.4–00:24.5 from Step 02 to 03), a pale blurry rectangular spotlight box visibly drifts across the empty dark-navy container backdrop between steps.",
+          "[transition_or_flicker_glitch] 00:33 & 00:36–00:37 (Slide 6): During the switch from Row 1 to Row 2 at 00:33.0–00:33.2, all four cards abruptly drop to dark navy simultaneously for ~0.3s before Row 2 turns cream (full-slide dark blink); during the final ~0.7s (00:36.8–00:37.5), all four cards again snap to dark navy instead of releasing to full-bright before cross-dissolving to Slide 7."
+        ],
+        "is_studio_vidu": false,
+        "note": "Audio-visual clause sync, cue-to-card alignment, post-reveal cue onset, underline/subtitle clearance, and uncropped original figures on Slides 3 and 7 are all clean. Fails QA due to recurring outer-spotlight transition glitches across Slides 3–6 (half-card horizontal slicing on Slides 3–4, drifting rectangular spotlight cutout box over empty backdrop on Slide 5, and full-slide dark blackout blink plus dark exit on Slide 6) and Slide 5 Step 01 caption text overflowing the container left border.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 3,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 3
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "05_oregon (05_oregon_cg)",
+    "course_summary": "Audited 2/2 clips for 05_oregon (05_oregon_cg); 0/2 passed. Core strengths: original figures/tables on Slides 2, 3, and 7 are completely uncropped, highlights/underlines strictly wait until reveals finish with clean text/subtitle spacing, and AV sync across Slides 2–7 is accurate. Blocking defects to fix: (1) Slide 1 Cue 01 fires ~5.0s early at 00:09.2 before the '空间、基与标架' clause at 00:14.2; (2) Slide 1 Vidu S3 host layer shows a rectangular matte seam with a faint cyan ghost patch beside her right arm and a keying smudge behind her right heel; (3) the sliding rectangular spotlight cutout slices adjacent stacked cards half-dark/half-bright on Slides 2–4 and visibly drifts as a pale box across empty space on Slide 5, while Slide 6 blinks all 4 cards dark at 00:33.0–00:33.2 and exits dark at 00:36.8–00:37.5; (4) Slide 5 Step 01 caption glyph '周' crosses over the container's left border line and the active hairline frame intersects the '01'/'02'/'03' pill badges."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "06_astro__seg1_opening.mp4",
+        "defects": [
+          "00:11-00:15 (Slide 01/09, misaligned_cue & av_sync_drift): While the narrator describes the red/blue spots representing primordial density and temperature perturbations and the subtitle reads '红蓝斑块记录了早期宇宙原始密度扰动的空间分布', the active highlight box and tab underline jump away from Card 1 ('红蓝交替分布标示早期宇宙密度扰动印记') onto Tab 02 ('02 观测精度跃迁') and Card 2 ('从 COBE、Boomerang 到 WMAP 与 Planck'), which are never mentioned in the spoken clause.",
+          "00:15-00:18 (Slide 01/09, misaligned_cue & av_sync_drift): While the narrator says '它们正是后来星系和大尺度结构的种子' (still referring to the density perturbations), the highlight switches to Tab 03 ('03 声学功率谱') and Card 3 ('通过球谐展开与主峰位置测定宇宙几何与组分'), showing time-sliced cycling unrelated to the spoken clauses.",
+          "00:04-00:18 (Slide 01/09, visual_quality_and_cropping): A persistent translucent mirrored ghost copy of the COBE red/blue oval rectangle and slide banner floats on the dark starry studio backdrop between the right edge of the 3D curved screen and the Vidu host's right arm/shoulder.",
+          "00:18.6-00:18.7 (Slide 01/09 -> 02/09, transition_or_flicker_glitch): The Vidu digital-human host cuts out abruptly (100% to 0% in <=0.1s) before Slide 01's 3D curved screen finishes crossfading into Slide 02.",
+          "00:19-00:41 (Slide 02/09, visual_quality_and_cropping & text_or_subtitle_occlusion): Thick bright yellow corner brackets are drawn around the active tile in the left 3x3 spherical harmonics grid throughout the slide; the top-left corner bracket directly overlaps the tiny original 'l=..., m=...' mode labels above each ellipse, and those labels are rendered in near-invisible dark gray on pure black (#000000).",
+          "00:29-00:30 (Slide 02/09, av_sync_drift): When the narrator begins '从上到下，多极矩 l 增大' at 00:29 and the subtitle updates, the active selector remains on Row 1 Col 3 (l=2, m=2) through 00:29.8 and lags by ~1.0s before moving down to Row 2 (l=4, m=2) at 00:30.2.",
+          "00:38-00:41 (Slide 02/09, misaligned_cue): Severe visual/label mismatch between the left grid and right live preview — the yellow corner brackets select Row 3 Col 3 (the purely vertical-striped sectoral mode l=8, m=8 with zero latitude nodes, matching the narration '逐渐变为经向分瓣'), while the right preview panel labels and renders Y_{8,6}(θ, φ) (多极矩 ℓ = 8, 方位模态 m = 6), a tesseral checkerboard pattern with three horizontal latitude bands."
+        ],
+        "is_studio_vidu": true,
+        "note": "Audited full 42.0s clip covering opening intro (00:00-00:03), Slide 01/09 hero_cover with Vidu host (00:03-00:18.7), Slide 02/09 custom_mechanism (00:18.7-00:41.5), and the entrance of Slide 03/09 custom_mechanism (00:41.5-00:42.0, trimmed at clip end). Major defects include semantically misaligned card/tab highlights on Slide 01, thick yellow corner brackets overlapping illegible dark-on-black mode labels on Slide 02, a l=8,m=8 vs Y_{8,6} mismatch between left selector and right live preview at 00:38-00:41, a mirrored COBE ghost floating behind the Vidu host on Slide 01, and an abrupt early Vidu host pop-out at 00:18.6-00:18.7. Minor cosmetic notes: literal 'Y_lm' underscore in Slide 02 English subtitle and extra trailing advance space after full-width degree glyphs (e.g. '100°  )', '1°  )'). No tofu/missing glyphs and no premature cues.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 3,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 3
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "06_astro__seg2_templates.mp4",
+        "defects": [
+          "00:16.5-00:33.0 (Slide 05/09, visual_quality_and_cropping): A persistent translucent horizontally-mirrored ghost copy of the WMAP oval CMB map and right-side blue card pills floats on the dark starry studio backdrop directly behind the Vidu digital-human host's torso and right arm.",
+          "00:32.7-00:33.1 (Slide 05/09 -> 06/09, transition_or_flicker_glitch): The Vidu digital-human host fades out prematurely (~0.2-0.3s before Slide 05's 3D curved screen starts crossfading into Slide 06); at 00:32.8 the mirrored blue ghost WMAP oval bleeds directly through the host's fading chest, and at 00:32.9-00:33.0 the host is completely gone while Slide 05 ('05 / 09') and the large ghost WMAP oval remain exposed on the empty right side before Slide 06 fades in."
+        ],
+        "is_studio_vidu": false,
+        "note": "Audited full 40.0s clip covering Slide 04/09 Boomerang (00:00-00:15.8), Slide 05/09 WMAP with Vidu host (00:16.0-00:33.0), and the first clause of Slide 06/09 Planck (00:33.1-00:40.0, trimmed at clip end). Audio-visual sync, progressive card reveals, post-reveal highlights/underlines, figure region spotlighting, pre-transition spotlight releases (Slides 04 and 05), zero-cropped figures, and glyph rendering (including script ℓ) are all clean across Slides 04-06 (scores 0 on sync, alignment, occlusion, and premature cues). However, Slide 05/09 fails visual quality and transition checks due to the mirrored WMAP slide ghost floating behind the Vidu host and the host fading out 0.2-0.3s before the 3D screen crossfade, exposing the ghost oval through and behind her. Minor cosmetic note: extra trailing spacing after full-width degree glyphs ('1°  ', '7°  ', '0.2°  。').",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 4
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "06_astro (06_astro_cosmos)",
+    "course_summary": "Audited both rendered MP4 clips (06_astro__seg1_opening.mp4, 42s; 06_astro__seg2_templates.mp4, 40s); 0 of 2 clips passed strict QA. Slide templates on Slides 04-06 demonstrate clean AV sync, strict post-reveal cue ordering, zero figure cropping, crisp math glyphs, and smooth spotlight dimming/release. However, five recurring or high-impact defects require fixes before sign-off: (1) Slide 01/09 (00:11-00:18) highlights Tabs/Cards 02 and 03 out of semantic sync with spoken clauses about primordial red/blue perturbations; (2) Slide 02/09 (00:19-00:41) uses forbidden thick yellow corner brackets that overlap near-invisible dark-on-black 'l, m' labels; (3) Slide 02/09 (00:38-00:41) selects the purely sectoral l=8, m=8 tile on the left grid while rendering and labeling tesseral Y_{8,6} (m=6) on the right panel; (4) both Vidu host slides (Slide 01 at 00:04-00:18 and Slide 05 at 00:16.5-00:33.0) show a translucent horizontally-mirrored ghost reflection of the CMB map/cards on the studio backdrop behind the host; and (5) on both host-slide exits (00:18.6-00:18.7 in seg1 and 00:32.7-00:33.1 in seg2), the Vidu host cuts/fades out early before the 3D curved screen finishes crossfading, exposing the backdrop ghost."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "07_texas__seg1_opening.mp4",
+        "defects": [
+          "[00:08-00:20] Slide 1 (hero_cover) av_sync_drift & misaligned_cue: The three roadmap pillar highlights on the 3D curved screen cycle on an unaligned fixed timer one clause ahead of the narration. Pillar 01 ('类星体与喷流' / '从 3C 273 到 M87 相对论喷流的能量之谜') lights up at 00:08-00:11 during the general course title intro; at 00:12-00:16, right when the host explicitly describes M87's relativistic jet ('画面中是巨椭圆星系 M87 中心喷射出的高亮相对论喷流') and the subtitle switches to 'M 87 星系核喷流', the highlight jumps AWAY from Pillar 01 to Pillar 02 ('引力吸积引擎' / '黑洞吸积效率远超核聚变，解释超高光度'); then at 00:17-00:20, when the host describes the driving cosmic engine ('驱动它的宇宙终极引擎'), the highlight jumps AWAY from Pillar 02 to Pillar 03 ('星系核动力学' / '凭恒星光谱实测 M31、M32 与 M33 核心质量'), which is never mentioned in Slide 1's narration."
+        ],
+        "is_studio_vidu": true,
+        "note": "Opening intro (00:00-00:02), Vidu S3 host + 3D curved screen Slide 1 (00:03-00:21), Slide 2 Hercules A (00:21-00:32), and Slide 3 3C 273 (00:32-00:42 clip end) were inspected end-to-end. Vidu host compositing, lip/gesture quality, uncropped figures, progressive card reveals, post-reveal highlight pills + curved golden underlines, subtitle clearance, and ~0.5-0.6s pre-transition spotlight releases on Slides 1-2 are all clean. However, Slide 1 fails av_sync_drift (2) and misaligned_cue (2) because its three roadmap pillar cues run one clause ahead of the spoken M87 jet and cosmic-engine clauses at 00:08-00:20. Slides 2 and 3 in this clip are clean with accurate central-galaxy / full-lobe and 3C 273 core-plus-jet figure boxes.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "07_texas__seg2_templates.mp4",
+        "defects": [
+          "[00:24-00:30] Slide 5 (figure_focus, Cygnus A) misaligned_cue (Step 1): While Card 1 ('细长喷流贯穿星系际空间') and narration describe the narrow collimated jet emerging from the central core ('从中心亮点射出极细的准直喷流'), the hairline highlight box places the central bright core dot in its far top-left corner while the thin relativistic jet ascends diagonally straight out of the top edge of the box, leaving roughly 85% of the highlighted rectangle covering empty dark-red background below the jet.",
+          "[00:31-00:34] Slide 5 (figure_focus, Cygnus A) misaligned_cue (Step 2 - severe): While Card 2 ('双侧热点储存海量能量') and narration explicitly describe BOTH giant bilateral radio lobes ('向两侧庞大的射电瓣持续输送能量'), the hairline highlight box encloses ONLY the lower-left radio lobe and dims the entire upper-right radio lobe and its prominent bright hotspot outside the box."
+        ],
+        "is_studio_vidu": false,
+        "note": "Slides 3 (00:00-00:11), 4 (00:12-00:23), 5 (00:23-00:34), and the opening of Slide 6 (00:35-00:40) were inspected end-to-end. Slide 3 (3C 273) is clean with accurate core+jet framing, post-reveal underlines, and clean spotlight release at 00:11.4. Slide 4 (TIME cover) is visually clean and uncropped with clean release at 00:22.8, with only a minor ~2.5s delay before switching from Card 1 to Card 2 after the energy-demand clause starts at 00:17 (Card 2 activates at 00:19.6 on '黑洞引擎假说'). Slide 5 (Cygnus A) fails misaligned_cue (3) severely on both figure region boxes: Step 1 (00:24-00:30) clips off the ascending jet and mostly frames empty dark red space beneath it, and Step 2 (00:31-00:34) highlights only the lower-left radio lobe while excluding and dimming the upper-right radio lobe/hotspot despite narrating bilateral lobes ('两侧庞大的射电瓣' / '双侧热点'); additionally, at 00:34.3 the lower-left figure box lingers briefly (~0.2-0.3s) while Slide 5 cards have already released spotlight (minor transition score 1). Slide 6 (00:35-00:40) renders cleanly with crisp custom SMBH diagram, formulas, and fusion bar animation, with only minor polish notes (Row 3 sits at 'ε ≈ 0% (10% - 40%)' prior to its animation and Row 4 displays its gold border at full brightness before being narrated).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 3,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 3
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "07_texas (07_texas_cosmos)",
+    "course_summary": "Audited both rendered clips for 07_texas (07_texas_cosmos); 0 of 2 clips passed strict QA. Core visual engineering (1080p24 Skia typography, Vidu S3 host integration, uncropped figure panels, post-reveal highlight + curved underline sequencing, subtitle spacing, and spotlight dimming/release without flicker or backdrop seams) is consistently strong across Slides 1-6. Two real cue-alignment defects require fixes: (1) in seg1_opening.mp4 on Slide 1 (00:08-00:20), the three roadmap pillar highlights advance one clause ahead of the narration, moving off the M87 jet pillar right as M87's jet is narrated (00:12-00:16) and off the accretion-engine pillar right as the cosmic engine is narrated (00:17-00:20); (2) in seg2_templates.mp4 on Slide 5 (Cygnus A), the Step 1 figure box (00:24-00:30) cuts off the diagonally ascending relativistic jet while mostly framing empty background beneath it, and the Step 2 figure box (00:31-00:34) encloses only the lower-left radio lobe while dimming the entire upper-right radio lobe and hotspot despite describing bilateral lobes and hotspots."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "08_bio__seg1_opening_mech.mp4",
+        "defects": [
+          "[00:03-00:17] Vidu host backdrop ghosting and rectangular seam: a faint rectangular tonal boundary (x~1250-1750, y~250-590) containing blurred ghosted text/lines appears on the emerald background behind the host's torso and right arm, remaining briefly visible at 00:17 after the host fades out.",
+          "[00:18-00:27] Text occlusion on Slide 2 textbook figure: the bottom horizontal stroke of the orange highlight frame cuts directly through and bisects the '8 km' scale label on the Hostetler & Holling (2000) diagram.",
+          "[00:22-00:24, 00:31-00:33] Text overlap on Slide 2 top-left panel: the moving yellow circular scanning reticle sweeps directly across 'Range' in 'Tract / Home Range'.",
+          "[00:28-00:36] Text occlusion on Slide 2 textbook figure: the bottom horizontal stroke of the green highlight frame cuts directly through and bisects the '0.2 km' scale label on the Hostetler & Holling (2000) diagram.",
+          "[00:28-00:36] Text overlap on Slide 2 bottom-left panel: bright green circular patch nodes and the yellow path sit directly over the same-hue green label 'Micro Habitat & Food Patches' (obscuring 'Habitat' and 'Food')."
+        ],
+        "is_studio_vidu": true,
+        "note": "Intro bumper (00:00-00:02) and Slide 1 narration/cue alignment (00:03-00:17) are strong, with clean 3D screen card highlights (01 at 00:06, 02 at 00:09, 03 at 00:14) releasing cleanly at 00:17 and natural Vidu host lip/gesture sync; no subtitle occlusion and no zoom cropping on the Hostetler & Holling figure. Fails QA due to (1) visible rectangular seam and blurred ghosted text residual behind the Vidu host throughout 00:03-00:17, and (2) multiple Slide 2 text occlusions (orange/green highlight box borders bisecting '8 km' and '0.2 km' labels on the textbook figure, green patch circles overlapping 'Micro Habitat & Food Patches', and scanning reticle crossing 'Tract / Home Range'). Minor: brief ~0.3s horizontal chrome pill smear during Slide 1->2 crossfade at 00:17 and ~2s early switch to 'Food Patches' at 00:31.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "08_bio__seg2_mech_outro.mp4",
+        "defects": [
+          "[00:00-00:02] Text occlusion carried over on Slide 2: the bottom stroke of the green highlight box bisects the '0.2 km' scale label on the Hostetler & Holling (2000) textbook figure, and green patch circles overlap the green label 'Micro Habitat & Food Patches' in the bottom-left card.",
+          "[00:17-00:21] Severe premature/empty-space cue on Slide 3 N(t) plot: when the K-selected phase starts at 00:17.5, a vertical grey scanline and glowing white probe dot spawn at x~51% ahead of the green K-selected curve (which starts at x=0%), first sitting on the yellow r-selected curve (00:17-00:18) and then floating in empty black plot space along the unrevealed future K-curve trajectory (00:18-00:21) until the green curve catches up at 00:21.5; afterward (00:22-00:31) the scanline lags behind the green drawing tip.",
+          "[00:05-00:31] Plot curve geometry artifacts on Slide 3 N(t) graph: the first peak of the yellow r-selected curve forms an abrupt triangular cusp/kink (unlike the smooth second peak), and the start of the green K-selected logistic curve (00:18-00:31) runs completely flat horizontally before bending upward at a sharp corner."
+        ],
+        "is_studio_vidu": false,
+        "note": "Slide 2->3 transition (00:02-00:03), Slide 3 narration-to-card/subtitle synchronization (r-selected 00:03-00:17, K-selected 00:17-00:31), Slide 3 text/subtitle clearance, and outro bumper (00:32-00:35) are clean with no flicker or dark spotlight boxes. Fails QA primarily due to a severe premature probe cue on Slide 3's population plot where a vertical scanline and white dot float in empty black space on the unrevealed future K-curve from 00:17 to 00:21, along with Slide 2 text occlusions at 00:00-00:02 ('0.2 km' bisected by green frame and 'Micro Habitat & Food Patches' overlapped by green circles) and sharp curve-kink geometry artifacts on Slide 3's yellow first peak and green logistic onset (minor typography inconsistency: lowercase 'ants'/'bears' vs capitalized 'Weeds'/'Trees').",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 3,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 2
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "08_bio (08_bio_emerald)",
+    "course_summary": "Audited both rendered 1080p24 clips for 08_bio (08_bio_emerald); 0 of 2 clips passed strict QA. Voice narration sync, subtitle placement, full-figure framing (zero zoom cropping), and intro/outro bumpers are clean overall, but concrete rendering defects require fixes across all three slides: (1) Slide 1 (seg1 00:03-00:17): a visible blurred ghosted text smudge and faint rectangular tonal seam remain on the emerald backdrop behind the Vidu host's torso; (2) Slide 2 (seg1 00:18-00:36, seg2 00:00-00:02): the orange and green highlight boxes drawn over the Hostetler & Holling (2000) diagram bisect the '8 km' and '0.2 km' scale labels, green patch circles overlap the same-hue 'Micro Habitat & Food Patches' label, and the hawk scanning reticle crosses 'Tract / Home Range'; (3) Slide 3 (seg2 00:05-00:31): a vertical scanline and white probe dot appear prematurely at 00:17.5 and float in empty dark plot space ahead of the drawing green K-curve until 00:21.5, and both plotted curves show angular kinks (sharp cusp on the first r-selected peak and flat horizontal shelf with a sharp elbow at the K-selected onset)."
+  }
+]

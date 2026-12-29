@@ -1,0 +1,184 @@
+[
+  {
+    "slide_num": 1,
+    "title_text": "Environmental Grain (coarse-grained and fine-grained)Landscape Ecology",
+    "has_native_timing": false,
+    "step_count": 3,
+    "cue_count": 2,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 13.76,
+      "cue_checks": [
+        {
+          "cue_id": "s01_c01",
+          "primitive": "clean_underline",
+          "painted_px": 6205,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s01_c02",
+          "primitive": "clean_underline",
+          "painted_px": 3514,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_01/slide_01_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_01/slide_01_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_01/slide_01_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_01/slide_01_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 2,
+    "title_text": "Representation of scale-dependent landscape structures responded to by a wren an",
+    "has_native_timing": false,
+    "step_count": 7,
+    "cue_count": 3,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 24.55,
+      "cue_checks": [
+        {
+          "cue_id": "s02_c01",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 0.9995,
+          "target_luma_retention": 0.9963
+        },
+        {
+          "cue_id": "s02_c02",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 0.9995,
+          "target_luma_retention": 0.9963
+        },
+        {
+          "cue_id": "s02_c03",
+          "primitive": "multiply_highlight",
+          "painted_px": 167868,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9325
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9325,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_02/slide_02_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_02/slide_02_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_02/slide_02_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_02/slide_02_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 3,
+    "title_text": "r vs. k selection life history strategies",
+    "has_native_timing": false,
+    "step_count": 5,
+    "cue_count": 5,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 36.54,
+      "cue_checks": [
+        {
+          "cue_id": "s03_c01",
+          "primitive": "multiply_highlight",
+          "painted_px": 39499,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9397
+        },
+        {
+          "cue_id": "s03_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 23437,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9397
+        },
+        {
+          "cue_id": "s03_c03",
+          "primitive": "clean_underline",
+          "painted_px": 2348,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s03_c04",
+          "primitive": "multiply_highlight",
+          "painted_px": 34070,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9397
+        },
+        {
+          "cue_id": "s03_c05",
+          "primitive": "clean_underline",
+          "painted_px": 2212,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9397,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_03/slide_03_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_03/slide_03_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_03/slide_03_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/slides_rendered/slide_03/slide_03_audit_try0.jpg"
+    }
+  }
+]

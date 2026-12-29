@@ -1,0 +1,1355 @@
+{
+  "pptx_path": "/Users/Apple/Documents/New project/SmartCourse-RealSlides-20261227/PPTX-8/03-wpi-present-data.pptx",
+  "filename": "03-wpi-present-data.pptx",
+  "total_orig_slides": 51,
+  "hidden_slides_filtered": [],
+  "visible_slide_count": 51,
+  "recommended_theme": "editorial_coral",
+  "recommended_theme_name": "刊印珊瑚蓝（数据可视化与设计）",
+  "slides": [
+    {
+      "visible_page": 1,
+      "orig_page": 1,
+      "title": "Presenting Data",
+      "texts": [
+        "IMGD 2905",
+        "Chapter 2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s01_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.6167,
+            0.576,
+            0.8102,
+            0.9138
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-01.png"
+    },
+    {
+      "visible_page": 2,
+      "orig_page": 2,
+      "title": "Outline",
+      "texts": [
+        "Types of Charts\t\t\t(next)",
+        "Guidelines for Charts",
+        "Common Mistakes"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-02.png"
+    },
+    {
+      "visible_page": 3,
+      "orig_page": 3,
+      "title": "“Right” Chart Depends on Variable Type",
+      "texts": [
+        "3",
+        "Qualitative (Categorical) variables",
+        "Can have states or subclasses",
+        "e.g., position: [striker, goalie, midfield]",
+        "Can be ordered or unordered",
+        "e.g., bronze, silver, gold  ordered",
+        "e.g., support, tank, jungler  unordered",
+        "Quantitative (Numeric) variables",
+        "Numeric levels",
+        "Discrete or continuous",
+        "e.g., goals in season, speed in meters",
+        "e.g., kills / deaths ratio, win percentage",
+        "Variables",
+        "Qualitative",
+        "Ordered",
+        "Unordered",
+        "Discrete",
+        "Continuous",
+        "Quantitative"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-03.png"
+    },
+    {
+      "visible_page": 4,
+      "orig_page": 4,
+      "title": "Categorical: Bar Chart",
+      "texts": [
+        "Chart containing rectangles (“bars”) where length represents count, amount, or percent",
+        "Better than table for comparing numbers",
+        "Note: bars could be sideways, too",
+        "http://www.cs.wpi.edu/~claypool/mqp/paywall/",
+        "“Exploring Exer-Walls as a Healthy Alternative to Paywalls in Mobile Games”",
+        "Demo: imgdpops.xlsx"
+      ],
+      "tables": [],
+      "notes": "Philipp Baumann and Anthony Gallo. Exploring Exer-Walls as a Healthy Alternative to Paywalls in Mobile Games, Major Qualifying Project MQP-EOA-0030, Computer Science, Spring 2016. (Advisors Emmanuel Agu and Mark Claypool) Online at: http://www.cs.wpi.edu/~claypool/mqp/paywall/\nFigure 2 This chart shows the user responses to the question “If you were playing a game and had to get through a wall for X dollars, how long would you instead walk to get through the wall?” The x-axis shows how much the wall would cost while the yaxis shows how long (on average) the users were willing to walk. A standard deviation of approximately 18 applies to each set of data.",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s04_img1.wmf",
+          "ext": "wmf",
+          "norm_box": [
+            0.1063,
+            0.324,
+            0.8963,
+            0.9129
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-04.png"
+    },
+    {
+      "visible_page": 5,
+      "orig_page": 5,
+      "title": "Categorical: Pareto Chart",
+      "texts": [
+        "Bar chart, arranged most to least frequent",
+        "Line showing cumulative percent",
+        "Helps identify most common",
+        "Demo: imgdpops.xlsx",
+        "Sort by column D.",
+        "New column E for percent [=D2/SUM(D$2:D$12)]",
+        "New column F for running [=SUM(E$2:E2)]",
+        "Note: $ “locks” value in (e.g., D$12 versus D12)",
+        "Select 2:11 in B, E and F. Insert combo plot",
+        "https://usercontent2.hubstatic.com/3767965_f520.jpg"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s05_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.4434,
+            0.2111,
+            0.9767,
+            0.7444
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-05.png"
+    },
+    {
+      "visible_page": 6,
+      "orig_page": 6,
+      "title": "Categorical: Pie Chart",
+      "texts": [
+        "Wedge-shaped areas (“pie slices”) – represent count, amount or percent of each category from whole",
+        "Compare relative amounts at a glace",
+        "Best if few slices since quantifying “size” of pie difficult",
+        "Comparing pies also difficult",
+        "“The Effects of Latency and Jitter on a First Person Shooter: Team Fortress 2”",
+        "http://www.cs.wpi.edu/~claypool/iqp/tf2/",
+        "Demo: imgdpops.xlsx"
+      ],
+      "tables": [],
+      "notes": "Joseph Blackman, Stephen Lafortune, and Adam Myers. The Effects of Latency and Jitter on a First Person Shooter: Team Fortress 2, Interactive Qualifying Project IQP-MLC-LJ15, Worcester Polytechnic Institute, Spring 2016. (Advisor Mark Claypool) Online at: http://www.cs.wpi.edu/~claypool/iqp/tf2/\n\nFigure 5.1: Age and Experience Distributions of Participants",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s06_img1.wmf",
+          "ext": "wmf",
+          "norm_box": [
+            0.5229,
+            0.2932,
+            0.9263,
+            0.7488
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-06.png"
+    },
+    {
+      "visible_page": 7,
+      "orig_page": 7,
+      "title": "Categorical: Cross-Classification Table",
+      "texts": [
+        "Multi-column table that presents count or percent for 2+ categorical variables",
+        "Good for comparison across multi-categorical data",
+        "Demo: grades.xlsx",
+        "Insert Pivot Chart",
+        "Select Major through Grade",
+        "Drag Majors to Axis",
+        "Drag Grade to Axis",
+        "Drag Grade to Values"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s07_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.179,
+            0.3621,
+            0.7769,
+            0.7352
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-07.png"
+    },
+    {
+      "visible_page": 8,
+      "orig_page": 8,
+      "title": "Numeric: Frequency Distribution",
+      "texts": [
+        "Groups of numeric values and frequency",
+        "e.g., Survey of Champion “skins” bought with RP",
+        "1, 2, 1, 0, 3, 4, 0, 1, 1, 1, 2, 2, 3, 2, 3, 2, 1, 4, 0, 0",
+        "Cluster into groups",
+        "Report frequency per group",
+        "May include percentage",
+        "Typically equal size",
+        "Sometimes ends are open (for extremes)",
+        "Bin size/number variable",
+        "Too many and not readable",
+        "Guide: given data points",
+        "100 or fewer\t7-10",
+        "101-200\t11-15",
+        "200+\t\t13-20",
+        "Skins\tFreq.\tPercent",
+        "0\t4\t20%",
+        "1\t6\t30%",
+        "2\t5\t25%",
+        "3\t3\t15%",
+        "4\t2\t10%"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-08.png"
+    },
+    {
+      "visible_page": 9,
+      "orig_page": 9,
+      "title": "Cumulative Distribution",
+      "texts": [
+        "Cumulative amount of data with value or less",
+        "Easy to see min, max, median",
+        "Compare shapes of distributions",
+        "“Nerfs, Buffs and Bugs - Analysis of the Impact of Patching on League of Legends”",
+        "http://www.cs.wpi.edu/~claypool/papers/lol-crawler/",
+        "Demo: lol-patches.xlsx",
+        "Select column R (Bug Fixes)",
+        "Sort low to high",
+        "New column S for percent [=ROW()/164]",
+        "Select column  paste down all",
+        "Select both column R and S",
+        "Insert  Scatter plot with lines"
+      ],
+      "tables": [],
+      "notes": "Artian Kica, Andrew La Manna, Lindsay O'Donnell, Tom Paolillo and Mark Claypool. Nerfs, Buffs and Bugs - Analysis of the Impact of Patching on League of Legends, In Proceedings of the 2nd International Workshop on Collaboration and Gaming (CoGames), Orlando, Florida, USA, October 31 - November 4, 2016. Online at: http://www.cs.wpi.edu/~claypool/papers/lol-crawler/",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s09_img1.wmf",
+          "ext": "wmf",
+          "norm_box": [
+            0.4583,
+            0.2333,
+            0.9917,
+            0.7364
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-09.png"
+    },
+    {
+      "visible_page": 10,
+      "orig_page": 10,
+      "title": "Histogram",
+      "texts": [
+        "Bar chart for grouped numerical data",
+        "No (or small) gaps btwn adjacent bars",
+        "Demo: grades.xlsx",
+        "https://www.mathsisfun.com/data/images/bar-chart-vs-histogram.gif",
+        "https://www.reddit.com/r/leagueoflegends/comments/4x5s9m/analysis_of_age_in_league_of_legends/",
+        "Ages of professional League players",
+        "http://www.leaguemath.com/early-vs-late-game-champions/",
+        "Select GPA data",
+        "Insert  Statistics Chart  Histogram",
+        "Can adjust bins, overflow/underflow"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s10_img1.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.0158,
+            0.3923,
+            0.3707,
+            0.6256
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s10_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.4936,
+            0.1488,
+            0.9978,
+            0.653
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s10_img3.png",
+          "ext": "png",
+          "norm_box": [
+            0.0333,
+            0.5662,
+            0.5158,
+            0.9875
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-10.png"
+    },
+    {
+      "visible_page": 11,
+      "orig_page": 11,
+      "title": "Stem and Leaf Display",
+      "texts": [
+        "11",
+        "“Histogram-lite” for analysis w/out software",
+        "e.g., exam scores: 34, 81, 75, 51, 82, 96, 55, 66, 95, 87, 82, 88, 99, 50, 85, 72",
+        "9| 6 5 9",
+        "8| 1 2 7 2 8 5",
+        "7| 5 2",
+        "6| 6",
+        "5| 1 5 0",
+        "4|",
+        "3| 4"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-11.png"
+    },
+    {
+      "visible_page": 12,
+      "orig_page": 12,
+      "title": "Time Series Plot",
+      "texts": [
+        "Associate data with date",
+        "Line graph with dates (proportionally spaced!)",
+        "http://www.soundandvision.com/content/violence-and-video-games",
+        "http://www.polygon.com/2014/9/12/6141515/do-violent-video-games-actually-reduce-real-world-crime",
+        "Demo: majors.xlsx",
+        "Sel. year and majors",
+        "Insert  Line Chart",
+        " More Line Charts"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s12_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0142,
+            0.5494,
+            0.7142,
+            0.9866
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s12_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.4096,
+            0.1444,
+            0.9964,
+            0.523
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-12.png"
+    },
+    {
+      "visible_page": 13,
+      "orig_page": 13,
+      "title": "Scatter Plot",
+      "texts": [
+        "Two numerical variables, one on each axis",
+        "Reveal patterns in relationship",
+        "Setup “right” models (later)",
+        "http://www.cs.wpi.edu/~claypool/mqp/onlive/",
+        "“Intelligent Simulation of Worldwide Application Distribution for OnLive's Server Network”",
+        "Demo: lol-rates.xlsx",
+        "Select two of {win, pick, ban}",
+        "Insert  scatter plot"
+      ],
+      "tables": [],
+      "notes": "Samuel Jaffe, Brendan Stephen, and Thinh Nguyen. Intelligent Simulation of Worldwide Application Distribution for OnLive's Server Network, Major Qualifying Project E-project-033014-145824, Computer Science, Spring 2014. (Advisors Mark Claypool and David Finkel) Online at: http://www.cs.wpi.edu/~claypool/mqp/onlive/\n\nFigure 25: Failure Rate vs. Number of AppHosts with 1000 second average session length",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s13_img1.wmf",
+          "ext": "wmf",
+          "norm_box": [
+            0.0613,
+            0.3778,
+            0.7337,
+            0.9667
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s13_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.8167,
+            0.0112,
+            0.9778,
+            0.3205
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-13.png"
+    },
+    {
+      "visible_page": 14,
+      "orig_page": 14,
+      "title": "Radar Plot",
+      "texts": [
+        "14",
+        "Also called “star charts” or “kiviat plots”",
+        "Good for quick visual comparison, especially when axes unequal",
+        "http://www.thescoreesports.com/lol/news/2561-using-gold-distribution-to-understand-team-dynamic-global-na-lcs-and-lpl",
+        "Gold compared to average, LoL NA teams, by role",
+        "Demo: lol-rates.xlsx",
+        "Select top line {win, pick, ban} + 1 row num",
+        "Insert  Other  Radar scatter plot"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s14_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.2417,
+            0.1456,
+            0.9898,
+            0.8984
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-14.png"
+    },
+    {
+      "visible_page": 15,
+      "orig_page": 15,
+      "title": "Many More Charts!",
+      "texts": [
+        "Bubble",
+        "Waterfall",
+        "Tree",
+        "Gap",
+        "Polar",
+        "Violin",
+        "Candlestick",
+        "Kagi",
+        "Gantt",
+        "Nolan",
+        "Pert",
+        "Smith",
+        "Skyline",
+        "Vowel",
+        "Nomogram",
+        "Natal",
+        "https://en.wikipedia.org/wiki/Chart",
+        "If common chart effective for message, use",
+        "Learn/use other charts as needed"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-15.png"
+    },
+    {
+      "visible_page": 16,
+      "orig_page": 16,
+      "title": "Game Analytics Charts",
+      "texts": [
+        "Gunter Wallner and Simone Kriglstein. “An Introduction to Gameplay Data Visualization”, Game Research Methods, pages 231-250, ETC Press,  ISBN: 978-1-312-88473-1, 2015. http://dl.acm.org/citation.cfm?id=2812792",
+        "Player choices (e.g., build units)",
+        "Density of activities (e.g., where spend time on map)",
+        "Movement through levels"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-16.png"
+    },
+    {
+      "visible_page": 17,
+      "orig_page": 17,
+      "title": "Player Choices – Pie-Chart",
+      "texts": [
+        "(Custom game, comparative study)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s17_img1.wmf",
+          "ext": "wmf",
+          "norm_box": [
+            0.0417,
+            0.1268,
+            0.9827,
+            0.9759
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-17.png"
+    },
+    {
+      "visible_page": 18,
+      "orig_page": 18,
+      "title": "Player Location – Heat Map (1 of 2)",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s18_img1.wmf",
+          "ext": "wmf",
+          "norm_box": [
+            0.0278,
+            0.2556,
+            0.9722,
+            0.8483
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-18.png"
+    },
+    {
+      "visible_page": 19,
+      "orig_page": 19,
+      "title": "Player Location – Heat Map (2 of 2)",
+      "texts": [
+        "http://www.gamasutra.com/blogs/JonathanDankoff/20140320/213624/Game_Telemetry_with_DNA_Tracking_on_Assassins_Creed.php",
+        "Assassin’s Creed",
+        "Where play testers failed",
+        "Result: Make red areas easier"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s19_img1.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.1083,
+            0.2222,
+            0.7167,
+            0.9187
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-19.png"
+    },
+    {
+      "visible_page": 20,
+      "orig_page": 20,
+      "title": "Note, Heat Map for Tables, Too!",
+      "texts": [
+        "Excel tutorial at: https://trumpexcel.com/heat-map-excel/",
+        "Red means sales are low"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s20_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.1885,
+            0.245,
+            0.5776,
+            0.755
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-20.png"
+    },
+    {
+      "visible_page": 21,
+      "orig_page": 21,
+      "title": "Movement (1 of 2)",
+      "texts": [
+        "(game: Infinite Mario, clone of Super Mario Bros.)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s21_img1.wmf",
+          "ext": "wmf",
+          "norm_box": [
+            0.325,
+            0.0111,
+            0.9615,
+            0.9902
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-21.png"
+    },
+    {
+      "visible_page": 22,
+      "orig_page": 22,
+      "title": "Movement (2 of 2)",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s22_img1.wmf",
+          "ext": "wmf",
+          "norm_box": [
+            0.0333,
+            0.2425,
+            0.9738,
+            0.9253
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-22.png"
+    },
+    {
+      "visible_page": 23,
+      "orig_page": 23,
+      "title": "Player Behavior - Node-link",
+      "texts": [
+        "Game: DOGeometry - build road to veterinary house",
+        "Shows exploration, where stuck"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s23_img1.wmf",
+          "ext": "wmf",
+          "norm_box": [
+            0.1917,
+            0.0556,
+            0.9667,
+            0.9585
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-23.png"
+    },
+    {
+      "visible_page": 24,
+      "orig_page": 24,
+      "title": "Outline",
+      "texts": [
+        "Types of Charts\t\t\t\t(done)",
+        "Guidelines for Charts\t\t\t(next)",
+        "Again, “art” not “rules”.  Learn with experience.  Recognize good/bad when see it.",
+        "Common Mistakes",
+        "https://xkcd.com/833"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s24_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.1333,
+            0.6222,
+            0.9042,
+            0.9542
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-24.png"
+    },
+    {
+      "visible_page": 25,
+      "orig_page": 25,
+      "title": "Guidelines for Good Charts (1 of 5)",
+      "texts": [
+        "Require minimum effort from reader",
+        "Perhaps most important metric",
+        "Given two, can pick one that takes less reader effort",
+        "25",
+        "a",
+        "b",
+        "c",
+        "Direct Labeling",
+        "a",
+        "b",
+        "c",
+        "Legend Box",
+        "e.g.,"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-25.png"
+    },
+    {
+      "visible_page": 26,
+      "orig_page": 26,
+      "title": "Guidelines for Good Charts (2 of 5)",
+      "texts": [
+        "Maximize information",
+        "Make self-sufficient",
+        "Key words in place of symbols",
+        "e.g.,  “Gold IV” and not “Player A”",
+        "e.g.,  “Daily Games Played” not “Games Played”",
+        "Axis labels as informative as possible",
+        "e.g.,  “Game Time (seconds)” not “Game Time”",
+        "Help by using captions (or title, if stand-alone)",
+        "e.g.,  “Game time in seconds versus player skill in total hours played”",
+        "26",
+        "http://www.phplot.com/phplotdocs/conc-labels.html"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-26.png"
+    },
+    {
+      "visible_page": 27,
+      "orig_page": 27,
+      "title": "Guidelines for Good Charts (3 of 5)",
+      "texts": [
+        "Minimize ink (1 of 2)",
+        "Maximize information-to-ink ratio",
+        "Too much unnecessary ink makes chart cluttered, hard to read",
+        "e.g.,  no gridlines unless needed to help read",
+        "Chart that gives easier-to-read for same data is preferred",
+        "27",
+        "1",
+        "Uptime",
+        ".1",
+        "Downtime",
+        "Same data",
+        "Downtime = 1 – uptime",
+        "Right “better”"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-27.png"
+    },
+    {
+      "visible_page": 28,
+      "orig_page": 28,
+      "title": "Guidelines for Good Charts (3 of 5)",
+      "texts": [
+        "Minimize ink (2 of 2)",
+        "https://www.slideshare.net/NicoleMarinsek/darkhorse-line-chart"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-28.png"
+    },
+    {
+      "visible_page": 29,
+      "orig_page": 29,
+      "title": "Guidelines for Good Charts (4 of 5)",
+      "texts": [
+        "Use commonly accepted practices",
+        "Present what people expect",
+        "e.g.,  origin at (0,0)",
+        "e.g.,  independent (cause) on x-axis, dependent (effect) on y-axis",
+        "e.g.,  x-axis scale is linear",
+        "e.g.,  increase left to right, bottom to top",
+        "e.g.,  scale divisions equal",
+        "Departures are permitted, but require extra effort from reader  so use sparingly!",
+        "29",
+        "vs."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s29_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.5,
+            0.2445,
+            0.6771,
+            0.5265
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s29_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.784,
+            0.2084,
+            0.9611,
+            0.5265
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-29.png"
+    },
+    {
+      "visible_page": 30,
+      "orig_page": 30,
+      "title": "Guidelines for Good Charts (5 of 5)",
+      "texts": [
+        "Avoid ambiguity",
+        "Show coordinate axes",
+        "at right angles",
+        "Show origin",
+        "usually at (0,0)",
+        "Identify individual curves and bars",
+        "With key/legend or label",
+        "Do not plot multiple variables on same chart",
+        "Single y-axis",
+        "30",
+        "http://www.carltonassociatesinc.com/images/confusion-new.jpg",
+        "vs."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s30_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.525,
+            0.2177,
+            0.9365,
+            0.4594
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s30_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.5792,
+            0.5325,
+            0.9125,
+            0.7436
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-30.png"
+    },
+    {
+      "visible_page": 31,
+      "orig_page": 31,
+      "title": "Checklist for Good Charts",
+      "texts": [
+        "Axes",
+        "Are both axes labeled?",
+        "Are the axis labels self-explanatory and concise?",
+        "Are the scale and divisions shown on both axes?",
+        "Are the min and max ranges appropriate?",
+        "Are the units indicated?",
+        "Lines/Curves/Points",
+        "Is the number of lines/curves reasonably small?",
+        "Are curves labeled?",
+        "Are all symbols clearly distinguishable?",
+        "Is a concise, clear legend provided?",
+        "Does the legend obscure any data?",
+        "Information",
+        "If the y-axis is variable, is an indication of spread (error bars) shown?",
+        "Are grid lines required to read data (if not, then remove)?",
+        "Scale",
+        "Are units increasing left to right (x-axis) and bottom to top (y-axis)?",
+        "Do all charts use the same scale?",
+        "Are the scales contiguous?",
+        "Is bar chart order systematic?",
+        "Are bars appropriate width, spacing?",
+        "Overall",
+        "Does the whole chart add information to reader?",
+        "Are there no curves/symbols/text that can be removed and still have the same information?",
+        "Does the chart have a title or caption (not both)?",
+        "Is the chart self-explanatory and concise?",
+        "Do the variables plotted give more information than alternatives?",
+        "Is chart referenced and discussed in any accompanying report?"
+      ],
+      "tables": [],
+      "notes": "Based on Raj Jain, The Art of Computer Systems Performance Analysis, Box 10.1",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-31.png"
+    },
+    {
+      "visible_page": 32,
+      "orig_page": 32,
+      "title": "Describing Chart in Report & Presentation",
+      "texts": [
+        "“Formula”",
+        "Describe all axes",
+        "E.g., “The x-axis is time since game began, in seconds”",
+        "Describe data sets/trendlines",
+        "E.g., “The blue dots are the average maze completion time”",
+        "Then provide message",
+        "E.g., “Notice how the red bar is higher than the blue, indicating that …”",
+        "Example on Web page",
+        "http://web.cs.wpi.edu/~imgd2905/d17/samples/analysis-example.html"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-32.png"
+    },
+    {
+      "visible_page": 33,
+      "orig_page": 33,
+      "title": "Guidelines for Good Charts (Summary)",
+      "texts": [
+        "33",
+        "For each chart, go over “checklist”",
+        "The more “yes” answers, the better",
+        "Remember, while guidelines, art and not science",
+        "So, may consciously decide not to follow these guidelines if better without them  but have good reason!",
+        "In practice, takes several trials before arriving at “best” chart",
+        "Want to present message the most: accurately, simply, concisely, logically",
+        "Accompany with description!  Text or verbal",
+        "Remember, audience/reader has not seen! – Make sure to introduce"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s33_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.6671,
+            0.6111,
+            0.975,
+            0.9146
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-33.png"
+    },
+    {
+      "visible_page": 34,
+      "orig_page": 34,
+      "title": "Outline",
+      "texts": [
+        "Types of Charts\t\t\t\t(done)",
+        "Guidelines for Charts\t\t\t(done)",
+        "Common Mistakes\t\t\t\t(next)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-34.png"
+    },
+    {
+      "visible_page": 35,
+      "orig_page": 35,
+      "title": "Common Mistakes (1 of 6)",
+      "texts": [
+        "35",
+        "Presenting too many alternatives on one chart",
+        "Guidelines",
+        "More than 5 to 7 messages is too many",
+        "(Maybe related to the limit of human short-term memory?)",
+        "Line chart with 6+ curves",
+        "Column chart with 10+ bars",
+        "Pie chart with 8+ components",
+        "Each cell in histogram fewer than 5 values"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-35.png"
+    },
+    {
+      "visible_page": 36,
+      "orig_page": 36,
+      "title": "Common Mistakes (2 of 6)",
+      "texts": [
+        "36",
+        "Presenting many y-variables on single chart",
+        "Better to make separate graphs",
+        "Plotting many y-variables saves space, but better to requires reader to figure out relationship",
+        "Sometimes, space constraints (e.g., journal/conference papers),",
+        "So may “bend” but better to remove than “break”",
+        "minions killed",
+        "gold/second",
+        "points"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-36.png"
+    },
+    {
+      "visible_page": 37,
+      "orig_page": 37,
+      "title": "Common Mistakes (3 of 6)",
+      "texts": [
+        "37",
+        "Using symbols in place of text",
+        "More difficult to read symbols than text",
+        "Reader must flip through report to see symbol mapping to text",
+        "Even if “save” writers time, really “wastes” it since reader is likely to skip!",
+        "Y=1",
+        "Y=3",
+        "Y=5",
+        "",
+        "",
+        "1 game/sec",
+        "3 games/sec",
+        "5 games/sec",
+        "Player arrival rate",
+        "Game launch rate"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-37.png"
+    },
+    {
+      "visible_page": 38,
+      "orig_page": 38,
+      "title": "Common Mistakes (4 of 6)",
+      "texts": [
+        "38",
+        "Placing extraneous information on chart",
+        "Goal to convey message, so extra information  distracting",
+        "e.g.,  Using gridlines only when exact values needed",
+        "e.g.,  Showing “per-user” data when only average user data needed"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s38_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.15,
+            0.4082,
+            0.8333,
+            0.9784
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-38.png"
+    },
+    {
+      "visible_page": 39,
+      "orig_page": 39,
+      "title": "Common Mistakes (5 of 6)",
+      "texts": [
+        "Selecting scale ranges improperly",
+        "Most prepared by automatic rules",
+        "Give good first-guess",
+        "But",
+        "May include outlying data points, shrinking body",
+        "May have endpoints hard to read since on axis",
+        "May place too many (or too few) tics",
+        "In practice, (almost) always over-ride scale values",
+        "39",
+        "https://goo.gl/jC9QrA"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-39.png"
+    },
+    {
+      "visible_page": 40,
+      "orig_page": 40,
+      "title": "Common Mistakes (6 of 6)",
+      "texts": [
+        "40",
+        "Using line chart instead of column chart",
+        "Lines joining successive points signify that they can be approximately interpolated",
+        "If don’t have meaning, should not use line chart",
+        "jungle",
+        "top",
+        "mid",
+        "support",
+        "MIPS",
+        "- No linear relationship",
+        "between champion types",
+        "Instead, use column",
+        "chart"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-40.png"
+    },
+    {
+      "visible_page": 41,
+      "orig_page": 41,
+      "title": "Misleading Charts",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-41.png"
+    },
+    {
+      "visible_page": 42,
+      "orig_page": 42,
+      "title": "Non-Zero Origins to Emphasize(1 of 3)",
+      "texts": [
+        "42",
+        "Normally, both axes meet at origin",
+        "By moving and scaling, can magnify (or reduce!) difference",
+        "MINE",
+        "YOURS",
+        "2600",
+        "2610",
+        "MINE",
+        "YOURS",
+        "0",
+        "5200",
+        "Which graph is better?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-42.png"
+    },
+    {
+      "visible_page": 43,
+      "orig_page": 43,
+      "title": "Non-Zero Origins to Emphasize(2 of 3)",
+      "texts": [
+        "Dun’s Review, 1938"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s43_img1.wmf",
+          "ext": "wmf",
+          "norm_box": [
+            0.1917,
+            0.2556,
+            0.7682,
+            0.8239
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-43.png"
+    },
+    {
+      "visible_page": 44,
+      "orig_page": 44,
+      "title": "Non-Zero Origins to Emphasize(3 of 3)",
+      "texts": [
+        "44",
+        "Choose scale so that vertical height of highest point is at least ¾ of the horizontal offset of right-most point",
+        "Three-quarters rule",
+        "(And represent origin as 0,0)",
+        "MINE",
+        "YOURS",
+        "0",
+        "2600"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-44.png"
+    },
+    {
+      "visible_page": 45,
+      "orig_page": 45,
+      "title": "Using Double-Whammy Graph",
+      "texts": [
+        "45",
+        "Two curves can have twice as much impact",
+        "But if two metrics are related, knowing one predicts other … so use one!",
+        "Response Time",
+        "Goodput",
+        "Number of Users"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-45.png"
+    },
+    {
+      "visible_page": 46,
+      "orig_page": 46,
+      "title": "Plotting Quantities without Measure of Spread",
+      "texts": [
+        "46",
+        "When random quantification, representing mean (or median) alone (or single data point!) not enough",
+        "MINE",
+        "YOURS",
+        "MINE",
+        "YOURS",
+        "(Worse)",
+        "(Better)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-46.png"
+    },
+    {
+      "visible_page": 47,
+      "orig_page": 47,
+      "title": "Pictograms Scaled by Height",
+      "texts": [
+        "47",
+        "If scaling pictograms, do by area not height since eye drawn to area",
+        "e.g.,  twice as good  doubling height quadruples area",
+        "MINE",
+        "YOURS",
+        "MINE",
+        "YOURS",
+        "(Worse)",
+        "(Better)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-47.png"
+    },
+    {
+      "visible_page": 48,
+      "orig_page": 48,
+      "title": "Using Inappropriate Cell Size in Histogram",
+      "texts": [
+        "48",
+        "Getting cell size “right” always takes more than one attempt",
+        "If too large, all points in same cell",
+        "If too small, lacks smoothness",
+        "(0-2]",
+        "(2-4]",
+        "(4-6]",
+        "(6-8]",
+        "(8-10]",
+        "Frequency",
+        "0-6]",
+        "(6-10",
+        "Frequency",
+        "Same data.  Left is “normal” and",
+        "right is “exponential”"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-48.png"
+    },
+    {
+      "visible_page": 49,
+      "orig_page": 49,
+      "title": "Using Broken Scales in Column Charts",
+      "texts": [
+        "49",
+        "By breaking scale in middle, can exaggerate differences",
+        "May be trivial, but then looks significant",
+        "Similar to “zero origin” problem",
+        "System A-F",
+        "System A-F"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s49_img1.wmf",
+          "ext": "wmf",
+          "norm_box": [
+            0.5727,
+            0.5933,
+            0.9884,
+            0.919
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-49.png"
+    },
+    {
+      "visible_page": 50,
+      "orig_page": 50,
+      "title": "Pictorial Games (1 of 2)",
+      "texts": [
+        "50",
+        "Can deceive as easily as can convey meaning"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s50_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.2639,
+            0.1259,
+            0.7278,
+            1.1371
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-50.png"
+    },
+    {
+      "visible_page": 51,
+      "orig_page": 51,
+      "title": "Pictorial Games (2 of 2)",
+      "texts": [
+        "Can deceive as easily as can convey meaning"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/embedded_images/s51_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.2614,
+            0.0736,
+            0.7552,
+            1.1625
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/slide_pngs/page-51.png"
+    }
+  ]
+}

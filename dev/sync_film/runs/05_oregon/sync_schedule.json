@@ -1,0 +1,7980 @@
+{
+  "slug": "05_oregon",
+  "course_slug": "05_oregon_cg",
+  "total_slides": 141,
+  "total_sync_items": 331,
+  "vidu_clips_reused": 18,
+  "slides": [
+    {
+      "page": 1,
+      "dur_s": 20.91,
+      "release_start_s": 20.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "欢迎学习俄勒冈大学 CIS 441 计算机图形学第五讲，",
+          "start_s": 0.3,
+          "end_s": 5.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "主讲人 Hank Childs，",
+          "start_s": 5.5,
+          "end_s": 7.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "主题是相机、",
+          "start_s": 7.675,
+          "end_s": 8.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "矩阵与项目 1E。",
+          "start_s": 8.975,
+          "end_s": 10.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "本讲从空间、",
+          "start_s": 10.98,
+          "end_s": 12.205,
+          "beat_idx": 1
+        },
+        {
+          "text": "基与标架讲起，",
+          "start_s": 12.205,
+          "end_s": 13.63,
+          "beat_idx": 1
+        },
+        {
+          "text": "完整贯通三维相机变换、",
+          "start_s": 13.63,
+          "end_s": 15.88,
+          "beat_idx": 1
+        },
+        {
+          "text": "透视投影与齐次除法，",
+          "start_s": 15.88,
+          "end_s": 17.905,
+          "beat_idx": 1
+        },
+        {
+          "text": "并落地到项目 1E 编程实战。",
+          "start_s": 17.905,
+          "end_s": 20.46,
+          "beat_idx": 1
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 10.84,
+          "reveal_end_s": 11.18,
+          "has_cue": true,
+          "cue_start_s": 11.3,
+          "cue_end_s": 13.58,
+          "matched_clause": "本讲从空间、基与标架讲起，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 13.49,
+          "reveal_end_s": 13.83,
+          "has_cue": true,
+          "cue_start_s": 13.95,
+          "cue_end_s": 17.855,
+          "matched_clause": "完整贯通三维相机变换、透视投影与齐次除法，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 17.765,
+          "reveal_end_s": 18.105,
+          "has_cue": true,
+          "cue_start_s": 18.225,
+          "cue_end_s": 20.24,
+          "matched_clause": "并落地到项目 1E 编程实战。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 2,
+      "dur_s": 8.59,
+      "release_start_s": 7.97,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "首先是课程通知：",
+          "start_s": 0.3,
+          "end_s": 1.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "期中学习体验调查于 4 月 19 日至 23 日在 Duckweb 开放，",
+          "start_s": 1.8,
+          "end_s": 6.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "欢迎大家提交反馈。",
+          "start_s": 6.45,
+          "end_s": 8.14,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.86,
+          "cue_end_s": 6.4,
+          "matched_clause": "期中学习体验调查于 4 月 19 日至 23 日在 Duckweb 开放，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.31,
+          "reveal_end_s": 6.65,
+          "has_cue": true,
+          "cue_start_s": 6.77,
+          "cue_end_s": 7.92,
+          "matched_clause": "欢迎大家提交反馈。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 3,
+      "dur_s": 8.35,
+      "release_start_s": 7.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "大纲调整提议：",
+          "start_s": 0.3,
+          "end_s": 1.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "五次测验各占 5 分，",
+          "start_s": 1.575,
+          "end_s": 3.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "计划在第 10 周增设一次更高难度的补考，",
+          "start_s": 3.2,
+          "end_s": 6.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "成绩取较高值。",
+          "start_s": 6.625,
+          "end_s": 7.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.15,
+          "matched_clause": "大纲调整提议：五次测验各占 5 分，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.06,
+          "reveal_end_s": 3.4,
+          "has_cue": true,
+          "cue_start_s": 3.52,
+          "cue_end_s": 7.68,
+          "matched_clause": "计划在第 10 周增设一次更高难度的补考，成绩取较高值。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 4,
+      "dur_s": 10.39,
+      "release_start_s": 9.77,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "周四课程采用录播加答疑。",
+          "start_s": 0.3,
+          "end_s": 2.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "特别提醒：",
+          "start_s": 2.75,
+          "end_s": 3.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "1E 正确截止日期是 2021 年 4 月 27 日，",
+          "start_s": 3.925,
+          "end_s": 7.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "周四上午 9 点线上讨论。",
+          "start_s": 7.725,
+          "end_s": 9.94,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.875,
+          "matched_clause": "周四课程采用录播加答疑。特别提醒："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.785,
+          "reveal_end_s": 4.125,
+          "has_cue": true,
+          "cue_start_s": 4.245,
+          "cue_end_s": 7.675,
+          "matched_clause": "1E 正确截止日期是 2021 年 4 月 27 日，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 7.585,
+          "reveal_end_s": 7.925,
+          "has_cue": true,
+          "cue_start_s": 8.045,
+          "cue_end_s": 9.72,
+          "matched_clause": "周四上午 9 点线上讨论。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 5,
+      "dur_s": 8.91,
+      "release_start_s": 8.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "周四安排很清晰：",
+          "start_s": 0.3,
+          "end_s": 1.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "课前看完指定视频，",
+          "start_s": 1.875,
+          "end_s": 3.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "上午九点准时连线，",
+          "start_s": 3.725,
+          "end_s": 5.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "围绕相机相关问题展开小组讨论。",
+          "start_s": 5.475,
+          "end_s": 8.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.675,
+          "matched_clause": "周四安排很清晰：课前看完指定视频，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.585,
+          "reveal_end_s": 3.925,
+          "has_cue": true,
+          "cue_start_s": 4.045,
+          "cue_end_s": 5.425,
+          "matched_clause": "上午九点准时连线，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.335,
+          "reveal_end_s": 5.675,
+          "has_cue": true,
+          "cue_start_s": 5.795,
+          "cue_end_s": 8.24,
+          "matched_clause": "围绕相机相关问题展开小组讨论。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 6,
+      "dur_s": 9.63,
+      "release_start_s": 9.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "课程进度方面，",
+          "start_s": 0.3,
+          "end_s": 1.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "老师与助教正在筹备 OpenGL 项目 2。",
+          "start_s": 1.775,
+          "end_s": 5.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "1E 与 1F 编码相对简洁，",
+          "start_s": 5.225,
+          "end_s": 7.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "难点在数学概念。",
+          "start_s": 7.5,
+          "end_s": 9.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.835,
+          "cue_end_s": 5.175,
+          "matched_clause": "老师与助教正在筹备 OpenGL 项目 2。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.085,
+          "reveal_end_s": 5.425,
+          "has_cue": true,
+          "cue_start_s": 5.545,
+          "cue_end_s": 8.96,
+          "matched_clause": "1E 与 1F 编码相对简洁，难点在数学概念。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 7,
+      "dur_s": 10.27,
+      "release_start_s": 9.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第 4 至 7 周进度表：",
+          "start_s": 0.3,
+          "end_s": 2.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "第 4 周交 1D，",
+          "start_s": 2.225,
+          "end_s": 3.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "第 5 周交 1E，",
+          "start_s": 3.5,
+          "end_s": 5.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "第 6 周交 1F ",
+          "start_s": 5.0,
+          "end_s": 6.203,
+          "beat_idx": 0
+        },
+        {
+          "text": "与 2A 并测验三，",
+          "start_s": 6.203,
+          "end_s": 7.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "第 7 周讲光线追踪。",
+          "start_s": 7.85,
+          "end_s": 9.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.95,
+          "matched_clause": "第 4 至 7 周进度表：第 4 周交 1D，第 5 周交 1E，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.86,
+          "reveal_end_s": 5.2,
+          "has_cue": true,
+          "cue_start_s": 5.32,
+          "cue_end_s": 9.6,
+          "matched_clause": "第 6 周交 1F 与 2A 并测验三，第 7 周讲光线追踪。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 8,
+      "dur_s": 8.91,
+      "release_start_s": 8.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第 8 至 10 周专注期末项目并讲授拓展专题。",
+          "start_s": 0.3,
+          "end_s": 4.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "三次测验依次考查矩阵、",
+          "start_s": 4.2,
+          "end_s": 6.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "OpenGL 与期末专题内容。",
+          "start_s": 6.25,
+          "end_s": 8.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.15,
+          "matched_clause": "第 8 至 10 周专注期末项目并讲授拓展专题。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.06,
+          "reveal_end_s": 4.4,
+          "has_cue": true,
+          "cue_start_s": 4.52,
+          "cue_end_s": 8.24,
+          "matched_clause": "三次测验依次考查矩阵、OpenGL 与期末专题内容。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.51,
+          "reveal_end_s": 4.85,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 9,
+      "dur_s": 8.87,
+      "release_start_s": 8.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第 4 周答疑时间：",
+          "start_s": 0.3,
+          "end_s": 1.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "助教 Abhishek 负责周一、",
+          "start_s": 1.8,
+          "end_s": 4.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "周二和周四上午，",
+          "start_s": 4.075,
+          "end_s": 5.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "Hank 老师在周三下午两点半答疑。",
+          "start_s": 5.5,
+          "end_s": 8.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.86,
+          "cue_end_s": 5.45,
+          "matched_clause": "助教 Abhishek 负责周一、周二和周四上午，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.36,
+          "reveal_end_s": 5.7,
+          "has_cue": true,
+          "cue_start_s": 5.82,
+          "cue_end_s": 8.2,
+          "matched_clause": "Hank 老师在周三下午两点半答疑。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 10,
+      "dur_s": 9.19,
+      "release_start_s": 8.57,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "现在正式进入本讲核心专题：",
+          "start_s": 0.3,
+          "end_s": 2.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "相机与矩阵。",
+          "start_s": 2.8,
+          "end_s": 4.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "这部分数学非常关键，",
+          "start_s": 4.125,
+          "end_s": 6.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "下周还会对重点做回顾强化。",
+          "start_s": 6.05,
+          "end_s": 8.74,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.66,
+          "reveal_end_s": 3.0,
+          "has_cue": true,
+          "cue_start_s": 3.12,
+          "cue_end_s": 4.075,
+          "matched_clause": "相机与矩阵。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 3.985,
+          "reveal_end_s": 4.325,
+          "has_cue": true,
+          "cue_start_s": 4.445,
+          "cue_end_s": 8.52,
+          "matched_clause": "这部分数学非常关键，下周还会对重点做回顾强化。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 11,
+      "dur_s": 9.31,
+      "release_start_s": 8.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "我们的总体目标：",
+          "start_s": 0.3,
+          "end_s": 1.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "把三维三角形从世界空间依次送过相机、",
+          "start_s": 1.85,
+          "end_s": 5.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "图像、",
+          "start_s": 5.5,
+          "end_s": 6.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "屏幕空间，",
+          "start_s": 6.075,
+          "end_s": 7.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "最终抵达设备像素。",
+          "start_s": 7.075,
+          "end_s": 8.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.91,
+          "cue_end_s": 5.45,
+          "matched_clause": "把三维三角形从世界空间依次送过相机、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.36,
+          "reveal_end_s": 5.7,
+          "has_cue": true,
+          "cue_start_s": 5.82,
+          "cue_end_s": 6.17,
+          "matched_clause": "图像、"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 5.935,
+          "reveal_end_s": 6.275,
+          "has_cue": true,
+          "cue_start_s": 6.395,
+          "cue_end_s": 7.025,
+          "matched_clause": "屏幕空间，"
+        },
+        {
+          "idx": 4,
+          "reveal_start_s": 6.935,
+          "reveal_end_s": 7.275,
+          "has_cue": true,
+          "cue_start_s": 7.395,
+          "cue_end_s": 8.64,
+          "matched_clause": "最终抵达设备像素。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 12,
+      "dur_s": 10.07,
+      "release_start_s": 9.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "先看即将登场的五个数学概念：",
+          "start_s": 0.3,
+          "end_s": 3.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "空间、基、",
+          "start_s": 3.575,
+          "end_s": 4.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "坐标、",
+          "start_s": 4.55,
+          "end_s": 5.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "标架和矩阵，",
+          "start_s": 5.075,
+          "end_s": 6.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "它们将层层搭起三维变换大厦。",
+          "start_s": 6.5,
+          "end_s": 9.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.635,
+          "cue_end_s": 4.5,
+          "matched_clause": "空间、基、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.41,
+          "reveal_end_s": 4.75,
+          "has_cue": true,
+          "cue_start_s": 4.87,
+          "cue_end_s": 5.22,
+          "matched_clause": "坐标、"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 4.75,
+          "reveal_end_s": 5.09,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 4,
+          "reveal_start_s": 5.09,
+          "reveal_end_s": 5.43,
+          "has_cue": true,
+          "cue_start_s": 5.55,
+          "cue_end_s": 9.4,
+          "matched_clause": "标架和矩阵，它们将层层搭起三维变换大厦。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 13,
+      "dur_s": 7.07,
+      "release_start_s": 6.469,
+      "release_dur_s": 0.601,
+      "clauses": [
+        {
+          "text": "点亮数学清单第一项：",
+          "start_s": 0.3,
+          "end_s": 2.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "空间（Spaces）。",
+          "start_s": 2.15,
+          "end_s": 3.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们先用直观几何图理解什么是空间。",
+          "start_s": 3.4,
+          "end_s": 6.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.21,
+          "cue_end_s": 6.419,
+          "matched_clause": "空间（Spaces）。我们先用直观几何图理解什么是空间。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 14,
+      "dur_s": 8.67,
+      "release_start_s": 8.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "什么是空间？简单说，",
+          "start_s": 0.3,
+          "end_s": 1.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "空间就是一个点的集合。",
+          "start_s": 1.95,
+          "end_s": 4.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "数学与图形学里存在多种不同类型的空间。",
+          "start_s": 4.45,
+          "end_s": 8.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.4,
+          "matched_clause": "什么是空间？简单说，空间就是一个点的集合。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.31,
+          "reveal_end_s": 4.65,
+          "has_cue": true,
+          "cue_start_s": 4.77,
+          "cue_end_s": 8.0,
+          "matched_clause": "数学与图形学里存在多种不同类型的空间。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.76,
+          "reveal_end_s": 5.1,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 15,
+      "dur_s": 7.91,
+      "release_start_s": 7.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "来看直观例子：",
+          "start_s": 0.3,
+          "end_s": 1.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "把图中这片蓝色不规则图形内部的所有点，",
+          "start_s": 1.575,
+          "end_s": 4.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "整体定义为一个二维空间 S。",
+          "start_s": 4.975,
+          "end_s": 7.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.24,
+          "matched_clause": "来看直观例子：把图中这片蓝色不规则图形内部的所有点，整体定义为一个二维空间 S。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 16,
+      "dur_s": 7.27,
+      "release_start_s": 6.652,
+      "release_dur_s": 0.618,
+      "clauses": [
+        {
+          "text": "接下来，",
+          "start_s": 0.3,
+          "end_s": 1.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们在空间 S 中任意挑选一个参考基准点，",
+          "start_s": 1.05,
+          "end_s": 4.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "称作原点，",
+          "start_s": 4.4,
+          "end_s": 5.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "并记为字母 O。",
+          "start_s": 5.55,
+          "end_s": 6.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.11,
+          "cue_end_s": 6.602,
+          "matched_clause": "我们在空间 S 中任意挑选一个参考基准点，称作原点，并记为字母 O。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 17,
+      "dur_s": 7.23,
+      "release_start_s": 6.615,
+      "release_dur_s": 0.615,
+      "clauses": [
+        {
+          "text": "有了原点 O，",
+          "start_s": 0.3,
+          "end_s": 1.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "再引入两个不共线的方向向量 D1 和 D2，",
+          "start_s": 1.35,
+          "end_s": 4.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "规定每一步的方向和步长。",
+          "start_s": 4.575,
+          "end_s": 6.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.565,
+          "matched_clause": "有了原点 O，再引入两个不共线的方向向量 D1 和 D2，规定每一步的方向和步长。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 18,
+      "dur_s": 7.87,
+      "release_start_s": 7.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "类似象棋棋子按规则走步，",
+          "start_s": 0.3,
+          "end_s": 2.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "现在你住在原点 O，",
+          "start_s": 2.575,
+          "end_s": 4.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "只能沿 D1 或 D2 方向走，",
+          "start_s": 4.275,
+          "end_s": 6.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "能走到 X 吗？",
+          "start_s": 6.375,
+          "end_s": 7.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 2.525,
+          "matched_clause": "类似象棋棋子按规则走步，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.435,
+          "reveal_end_s": 2.775,
+          "has_cue": true,
+          "cue_start_s": 2.895,
+          "cue_end_s": 7.2,
+          "matched_clause": "现在你住在原点 O，只能沿 D1 或 D2 方向走，能走到 X 吗？"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 19,
+      "dur_s": 7.63,
+      "release_start_s": 7.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "完全可以！",
+          "start_s": 0.3,
+          "end_s": 1.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "从原点 O 先沿 D1 走一步，",
+          "start_s": 1.25,
+          "end_s": 3.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "再沿 D2 走一步，",
+          "start_s": 3.45,
+          "end_s": 4.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "正好精准落在目标点 X 上。",
+          "start_s": 4.9,
+          "end_s": 7.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.31,
+          "cue_end_s": 3.4,
+          "matched_clause": "从原点 O 先沿 D1 走一步，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.31,
+          "reveal_end_s": 3.65,
+          "has_cue": true,
+          "cue_start_s": 3.77,
+          "cue_end_s": 6.96,
+          "matched_clause": "再沿 D2 走一步，正好精准落在目标点 X 上。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 20,
+      "dur_s": 8.11,
+      "release_start_s": 7.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "反过来先沿 D2 走一步、",
+          "start_s": 0.3,
+          "end_s": 2.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "再沿 D1 走一步，",
+          "start_s": 2.4,
+          "end_s": 3.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "同样能到 X，",
+          "start_s": 3.875,
+          "end_s": 5.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "说明关键是各方向的总步数。",
+          "start_s": 5.025,
+          "end_s": 7.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.975,
+          "matched_clause": "反过来先沿 D2 走一步、再沿 D1 走一步，同样能到 X，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.885,
+          "reveal_end_s": 5.225,
+          "has_cue": true,
+          "cue_start_s": 5.345,
+          "cue_end_s": 7.44,
+          "matched_clause": "说明关键是各方向的总步数。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 21,
+      "dur_s": 8.11,
+      "release_start_s": 7.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "回到空图看点 X：",
+          "start_s": 0.3,
+          "end_s": 1.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "无论走步顺序怎么换，",
+          "start_s": 1.725,
+          "end_s": 3.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "从 O 到 X 所需两个方向的净步数都是唯一确定的。",
+          "start_s": 3.55,
+          "end_s": 7.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.785,
+          "cue_end_s": 7.44,
+          "matched_clause": "无论走步顺序怎么换，从 O 到 X 所需两个方向的净步数都是唯一确定的。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 22,
+      "dur_s": 7.83,
+      "release_start_s": 7.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "换一个目标点 X2：",
+          "start_s": 0.3,
+          "end_s": 1.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "它落在 D2 方向的射线上，",
+          "start_s": 1.85,
+          "end_s": 4.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "但距离原点不到完整一步，",
+          "start_s": 4.0,
+          "end_s": 6.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "该怎么到达？",
+          "start_s": 6.25,
+          "end_s": 7.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.16,
+          "matched_clause": "换一个目标点 X2：它落在 D2 方向的射线上，但距离原点不到完整一步，该怎么到达？"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 23,
+      "dur_s": 9.47,
+      "release_start_s": 8.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "答案是允许走小数步：",
+          "start_s": 0.3,
+          "end_s": 2.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "沿 D2 方向前进大约 0.7 步，",
+          "start_s": 2.6,
+          "end_s": 5.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "沿 D1 走 0 步，",
+          "start_s": 5.4,
+          "end_s": 6.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "就能正好停在 X2 上。",
+          "start_s": 6.875,
+          "end_s": 9.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.8,
+          "matched_clause": "答案是允许走小数步：沿 D2 方向前进大约 0.7 步，沿 D1 走 0 步，就能正好停在 X2 上。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 24,
+      "dur_s": 8.15,
+      "release_start_s": 7.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "再看原点左下方的 X3：",
+          "start_s": 0.3,
+          "end_s": 2.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "沿 D2 反方向退回一小步，",
+          "start_s": 2.325,
+          "end_s": 4.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "也就是取负数步长，",
+          "start_s": 4.65,
+          "end_s": 6.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "就能抵达 X3。",
+          "start_s": 6.45,
+          "end_s": 7.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.6,
+          "matched_clause": "再看原点左下方的 X3：沿 D2 反方向退回一小步，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.51,
+          "reveal_end_s": 4.85,
+          "has_cue": true,
+          "cue_start_s": 4.97,
+          "cue_end_s": 7.48,
+          "matched_clause": "也就是取负数步长，就能抵达 X3。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 25,
+      "dur_s": 7.55,
+      "release_start_s": 6.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "最后一个挑战是右上角的 X4：",
+          "start_s": 0.3,
+          "end_s": 2.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "它偏离两根方向线，",
+          "start_s": 2.8,
+          "end_s": 4.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "需要把 D1 和 D2 多步组合起来。",
+          "start_s": 4.475,
+          "end_s": 7.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 2.75,
+          "matched_clause": "最后一个挑战是右上角的 X4："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.66,
+          "reveal_end_s": 3.0,
+          "has_cue": true,
+          "cue_start_s": 3.12,
+          "cue_end_s": 6.88,
+          "matched_clause": "它偏离两根方向线，需要把 D1 和 D2 多步组合起来。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 26,
+      "dur_s": 7.15,
+      "release_start_s": 6.542,
+      "release_dur_s": 0.608,
+      "clauses": [
+        {
+          "text": "看图中折线：",
+          "start_s": 0.3,
+          "end_s": 1.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "先沿 D2 向前走 3 步，",
+          "start_s": 1.525,
+          "end_s": 3.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "再沿 D1 反向退 2 步，",
+          "start_s": 3.45,
+          "end_s": 5.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "正好抵达 X4。",
+          "start_s": 5.4,
+          "end_s": 6.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.585,
+          "cue_end_s": 3.4,
+          "matched_clause": "先沿 D2 向前走 3 步，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.31,
+          "reveal_end_s": 3.65,
+          "has_cue": true,
+          "cue_start_s": 3.77,
+          "cue_end_s": 6.492,
+          "matched_clause": "再沿 D1 反向退 2 步，正好抵达 X4。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 27,
+      "dur_s": 7.83,
+      "release_start_s": 7.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "现在定下坐标约定：",
+          "start_s": 0.3,
+          "end_s": 1.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "用数对 a、",
+          "start_s": 1.85,
+          "end_s": 3.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "b 表示沿 D1 走 a 步、",
+          "start_s": 3.025,
+          "end_s": 4.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "沿 D2 走 b 步，",
+          "start_s": 4.775,
+          "end_s": 6.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "正负小数皆可。",
+          "start_s": 6.025,
+          "end_s": 7.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.16,
+          "matched_clause": "现在定下坐标约定：用数对 a、b 表示沿 D1 走 a 步、沿 D2 走 b 步，正负小数皆可。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ],
+        []
+      ]
+    },
+    {
+      "page": 28,
+      "dur_s": 9.03,
+      "release_start_s": 8.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "随堂练习：",
+          "start_s": 0.3,
+          "end_s": 1.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "负 3、",
+          "start_s": 1.325,
+          "end_s": 1.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "2 在哪里？",
+          "start_s": 1.875,
+          "end_s": 2.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "从原点 O 先沿 D1 反向走 3 步，",
+          "start_s": 2.975,
+          "end_s": 5.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "再沿 D2 正向走 2 步即到达。",
+          "start_s": 5.9,
+          "end_s": 8.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.385,
+          "cue_end_s": 5.85,
+          "matched_clause": "负 3、2 在哪里？从原点 O 先沿 D1 反向走 3 步，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.76,
+          "reveal_end_s": 6.1,
+          "has_cue": true,
+          "cue_start_s": 6.22,
+          "cue_end_s": 8.36,
+          "matched_clause": "再沿 D2 正向走 2 步即到达。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 29,
+      "dur_s": 7.19,
+      "release_start_s": 6.579,
+      "release_dur_s": 0.611,
+      "clauses": [
+        {
+          "text": "回到数学清单，",
+          "start_s": 0.3,
+          "end_s": 1.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "接下来点亮第二和第三项：",
+          "start_s": 1.65,
+          "end_s": 3.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "基（Basis）与坐标（Coordinates）。",
+          "start_s": 3.95,
+          "end_s": 6.74,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.81,
+          "reveal_end_s": 4.15,
+          "has_cue": true,
+          "cue_start_s": 4.27,
+          "cue_end_s": 6.529,
+          "matched_clause": "基（Basis）与坐标（Coordinates）。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.26,
+          "reveal_end_s": 4.6,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 30,
+      "dur_s": 7.71,
+      "release_start_s": 7.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "严格定义：",
+          "start_s": 0.3,
+          "end_s": 1.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "若空间中每点都能唯一写成集合 B 的线性组合，",
+          "start_s": 1.2,
+          "end_s": 4.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "B 就是一组基，",
+          "start_s": 4.975,
+          "end_s": 6.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "系数即坐标。",
+          "start_s": 6.175,
+          "end_s": 7.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.76,
+          "reveal_end_s": 1.1,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.1,
+          "reveal_end_s": 1.44,
+          "has_cue": true,
+          "cue_start_s": 1.56,
+          "cue_end_s": 7.04,
+          "matched_clause": "若空间中每点都能唯一写成集合 B 的线性组合，B 就是一组基，系数即坐标。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 31,
+      "dur_s": 9.43,
+      "release_start_s": 8.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "为何强调唯一？",
+          "start_s": 0.3,
+          "end_s": 1.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "若二维平面塞进 D1、",
+          "start_s": 1.825,
+          "end_s": 3.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "D2、",
+          "start_s": 3.9,
+          "end_s": 4.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "D3 三个方向，",
+          "start_s": 4.275,
+          "end_s": 5.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "同一点会出现多组坐标产生歧义。",
+          "start_s": 5.7,
+          "end_s": 8.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.65,
+          "matched_clause": "为何强调唯一？若二维平面塞进 D1、D2、D3 三个方向，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.56,
+          "reveal_end_s": 5.9,
+          "has_cue": true,
+          "cue_start_s": 6.02,
+          "cue_end_s": 8.76,
+          "matched_clause": "同一点会出现多组坐标产生歧义。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 32,
+      "dur_s": 7.63,
+      "release_start_s": 7.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "构成基意味着每个向量都能唯一展开为基向量线性组合，",
+          "start_s": 0.3,
+          "end_s": 4.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "原点加上该向量就唯一标定了点 P。",
+          "start_s": 4.525,
+          "end_s": 7.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.475,
+          "matched_clause": "构成基意味着每个向量都能唯一展开为基向量线性组合，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.385,
+          "reveal_end_s": 4.725,
+          "has_cue": true,
+          "cue_start_s": 4.845,
+          "cue_end_s": 6.96,
+          "matched_clause": "原点加上该向量就唯一标定了点 P。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "page": 33,
+      "dur_s": 8.35,
+      "release_start_s": 7.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "复盘三个术语：",
+          "start_s": 0.3,
+          "end_s": 1.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "方向集合叫基，",
+          "start_s": 1.725,
+          "end_s": 3.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "单个箭头叫基向量，",
+          "start_s": 3.175,
+          "end_s": 5.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "各方向走的步数系数就叫坐标。",
+          "start_s": 5.0,
+          "end_s": 7.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.785,
+          "cue_end_s": 3.125,
+          "matched_clause": "方向集合叫基，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.035,
+          "reveal_end_s": 3.375,
+          "has_cue": true,
+          "cue_start_s": 3.495,
+          "cue_end_s": 4.95,
+          "matched_clause": "单个箭头叫基向量，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.86,
+          "reveal_end_s": 5.2,
+          "has_cue": true,
+          "cue_start_s": 5.32,
+          "cue_end_s": 7.68,
+          "matched_clause": "各方向走的步数系数就叫坐标。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 34,
+      "dur_s": 7.91,
+      "release_start_s": 7.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "最常见的基就是 X、Y、",
+          "start_s": 0.3,
+          "end_s": 2.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "Z 三根标准轴。",
+          "start_s": 2.175,
+          "end_s": 3.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "坐标 2、",
+          "start_s": 3.275,
+          "end_s": 4.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "负 3、",
+          "start_s": 4.125,
+          "end_s": 4.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "5 就表示沿三轴分别走对应步数。",
+          "start_s": 4.675,
+          "end_s": 7.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.235,
+          "cue_end_s": 3.225,
+          "matched_clause": "Z 三根标准轴。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.135,
+          "reveal_end_s": 3.475,
+          "has_cue": true,
+          "cue_start_s": 3.595,
+          "cue_end_s": 7.24,
+          "matched_clause": "坐标 2、负 3、5 就表示沿三轴分别走对应步数。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "page": 35,
+      "dur_s": 9.83,
+      "release_start_s": 9.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "同一空间也可换基。",
+          "start_s": 0.3,
+          "end_s": 2.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "若把基 1 的 X 和 Y 轴对调得到基 2，",
+          "start_s": 2.5,
+          "end_s": 6.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "原坐标 a、b、",
+          "start_s": 6.175,
+          "end_s": 7.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "c 会变成 b、a、c。",
+          "start_s": 7.45,
+          "end_s": 9.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 6.125,
+          "matched_clause": "同一空间也可换基。若把基 1 的 X 和 Y 轴对调得到基 2，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.035,
+          "reveal_end_s": 6.375,
+          "has_cue": true,
+          "cue_start_s": 6.495,
+          "cue_end_s": 9.16,
+          "matched_clause": "原坐标 a、b、c 会变成 b、a、c。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 36,
+      "dur_s": 8.35,
+      "release_start_s": 7.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "接下来点亮数学清单第四项：",
+          "start_s": 0.3,
+          "end_s": 2.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "标架（Frames），",
+          "start_s": 2.975,
+          "end_s": 4.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "它把方向基与具体原点绑定到空间里。",
+          "start_s": 4.325,
+          "end_s": 7.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.835,
+          "reveal_end_s": 3.175,
+          "has_cue": true,
+          "cue_start_s": 3.295,
+          "cue_end_s": 7.68,
+          "matched_clause": "标架（Frames），它把方向基与具体原点绑定到空间里。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 3.285,
+          "reveal_end_s": 3.625,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 37,
+      "dur_s": 9.47,
+      "release_start_s": 8.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "标架由一组基向量加一个参考原点组成。",
+          "start_s": 0.3,
+          "end_s": 4.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "平时说坐标 3、4、6，",
+          "start_s": 4.225,
+          "end_s": 6.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "其实默认原点在零点。",
+          "start_s": 6.7,
+          "end_s": 9.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.175,
+          "matched_clause": "标架由一组基向量加一个参考原点组成。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.085,
+          "reveal_end_s": 4.425,
+          "has_cue": true,
+          "cue_start_s": 4.545,
+          "cue_end_s": 8.8,
+          "matched_clause": "平时说坐标 3、4、6，其实默认原点在零点。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.535,
+          "reveal_end_s": 4.875,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 38,
+      "dur_s": 9.51,
+      "release_start_s": 8.89,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "做一道标架题：",
+          "start_s": 0.3,
+          "end_s": 1.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "标架 F 原点在 3、4，",
+          "start_s": 1.7,
+          "end_s": 3.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "基向量为 0、",
+          "start_s": 3.9,
+          "end_s": 5.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "负 1 与 1、0，",
+          "start_s": 5.025,
+          "end_s": 6.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "求点 6、",
+          "start_s": 6.55,
+          "end_s": 7.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "6 在 F 下的坐标。",
+          "start_s": 7.35,
+          "end_s": 9.06,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.975,
+          "matched_clause": "做一道标架题：标架 F 原点在 3、4，基向量为 0、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.885,
+          "reveal_end_s": 5.225,
+          "has_cue": true,
+          "cue_start_s": 5.345,
+          "cue_end_s": 8.84,
+          "matched_clause": "负 1 与 1、0，求点 6、6 在 F 下的坐标。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "page": 39,
+      "dur_s": 8.67,
+      "release_start_s": 8.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "答案是负 2、3。",
+          "start_s": 0.3,
+          "end_s": 1.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "点到原点差值为 3、2，",
+          "start_s": 1.625,
+          "end_s": 3.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "因 v1 朝下需走负 2 步，",
+          "start_s": 3.9,
+          "end_s": 6.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "再沿朝右的 v2 走 3 步。",
+          "start_s": 6.075,
+          "end_s": 8.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.85,
+          "matched_clause": "答案是负 2、3。点到原点差值为 3、2，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.76,
+          "reveal_end_s": 4.1,
+          "has_cue": true,
+          "cue_start_s": 4.22,
+          "cue_end_s": 8.0,
+          "matched_clause": "因 v1 朝下需走负 2 步，再沿朝右的 v2 走 3 步。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 40,
+      "dur_s": 8.07,
+      "release_start_s": 7.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "回看五大空间流程图：",
+          "start_s": 0.3,
+          "end_s": 2.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "其实每个方框都是一个标架，",
+          "start_s": 2.175,
+          "end_s": 4.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "方框间每个箭头都是一次标架转换。",
+          "start_s": 4.6,
+          "end_s": 7.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.235,
+          "cue_end_s": 7.4,
+          "matched_clause": "其实每个方框都是一个标架，方框间每个箭头都是一次标架转换。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 1.51,
+          "reveal_end_s": 1.85,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 4,
+          "reveal_start_s": 1.96,
+          "reveal_end_s": 2.3,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 41,
+      "dur_s": 9.27,
+      "release_start_s": 8.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "结合项目背景：",
+          "start_s": 0.3,
+          "end_s": 1.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "模型存在世界标架，",
+          "start_s": 1.775,
+          "end_s": 3.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "光栅化在设备标架运行，",
+          "start_s": 3.7,
+          "end_s": 6.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们将用矩阵乘法打通转换。",
+          "start_s": 6.05,
+          "end_s": 8.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.36,
+          "reveal_end_s": 0.7,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "dual_column_mode": {
+        "left_start_s": 0.72,
+        "left_end_s": 5.99,
+        "right_start_s": 6.13,
+        "right_end_s": 8.59
+      },
+      "symbol_links": []
+    },
+    {
+      "page": 42,
+      "dur_s": 7.55,
+      "release_start_s": 6.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "要变换整个三角形，",
+          "start_s": 0.3,
+          "end_s": 1.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "只需把它的三个顶点分别乘以变换矩阵，",
+          "start_s": 1.775,
+          "end_s": 4.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "即可得到新标架里的三个顶点。",
+          "start_s": 4.8,
+          "end_s": 7.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.88,
+          "matched_clause": "要变换整个三角形，只需把它的三个顶点分别乘以变换矩阵，即可得到新标架里的三个顶点。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "page": 43,
+      "dur_s": 9.11,
+      "release_start_s": 8.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "矩阵的威力远不止标架换算，",
+          "start_s": 0.3,
+          "end_s": 3.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "缩放、",
+          "start_s": 3.125,
+          "end_s": 3.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "旋转、",
+          "start_s": 3.825,
+          "end_s": 4.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "平移都靠它。",
+          "start_s": 4.6,
+          "end_s": 5.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "下面我们全面熟悉矩阵运算。",
+          "start_s": 5.8,
+          "end_s": 8.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.75,
+          "matched_clause": "矩阵的威力远不止标架换算，缩放、旋转、平移都靠它。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.66,
+          "reveal_end_s": 6.0,
+          "has_cue": true,
+          "cue_start_s": 6.12,
+          "cue_end_s": 8.44,
+          "matched_clause": "下面我们全面熟悉矩阵运算。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 44,
+      "dur_s": 8.03,
+      "release_start_s": 7.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "这里是原课节间衔接点，",
+          "start_s": 0.3,
+          "end_s": 2.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "下面系统进入矩阵代数，",
+          "start_s": 2.2,
+          "end_s": 4.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "梳理二维变换、",
+          "start_s": 4.425,
+          "end_s": 5.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "齐次坐标",
+          "start_s": 5.725,
+          "end_s": 6.478,
+          "beat_idx": 0
+        },
+        {
+          "text": "与 GPU 加速。",
+          "start_s": 6.478,
+          "end_s": 7.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.285,
+          "reveal_end_s": 4.625,
+          "has_cue": true,
+          "cue_start_s": 4.745,
+          "cue_end_s": 6.428,
+          "matched_clause": "梳理二维变换、齐次坐标"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.338,
+          "reveal_end_s": 6.678,
+          "has_cue": true,
+          "cue_start_s": 6.798,
+          "cue_end_s": 7.36,
+          "matched_clause": "与 GPU 加速。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 45,
+      "dur_s": 9.83,
+      "release_start_s": 9.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "矩阵是按行列排列的数字矩形阵列。",
+          "start_s": 0.3,
+          "end_s": 4.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "例如这个两行三列数阵，",
+          "start_s": 4.05,
+          "end_s": 6.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "描述尺寸时先说行数再说列数。",
+          "start_s": 6.275,
+          "end_s": 9.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 9.16,
+          "matched_clause": "矩阵是按行列排列的数字矩形阵列。例如这个两行三列数阵，描述尺寸时先说行数再说列数。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "page": 46,
+      "dur_s": 8.59,
+      "release_start_s": 7.97,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "用图解记住行列下标：",
+          "start_s": 0.3,
+          "end_s": 2.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "m 行 n 列矩阵中，",
+          "start_s": 2.225,
+          "end_s": 3.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "行号 i 纵向向下递增，",
+          "start_s": 3.9,
+          "end_s": 6.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "列号 j 横向向右递增。",
+          "start_s": 6.075,
+          "end_s": 8.14,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.025,
+          "matched_clause": "用图解记住行列下标：m 行 n 列矩阵中，行号 i 纵向向下递增，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.935,
+          "reveal_end_s": 6.275,
+          "has_cue": true,
+          "cue_start_s": 6.395,
+          "cue_end_s": 7.92,
+          "matched_clause": "列号 j 横向向右递增。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 47,
+      "dur_s": 8.71,
+      "release_start_s": 8.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "矩阵支持转置、",
+          "start_s": 0.3,
+          "end_s": 1.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "求逆、",
+          "start_s": 1.6,
+          "end_s": 2.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "加减等运算，",
+          "start_s": 2.275,
+          "end_s": 3.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "但在计算机图形学里，",
+          "start_s": 3.45,
+          "end_s": 5.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "最核心且最常用的是矩阵乘法。",
+          "start_s": 5.45,
+          "end_s": 8.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 2.225,
+          "matched_clause": "矩阵支持转置、求逆、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.135,
+          "reveal_end_s": 2.475,
+          "has_cue": true,
+          "cue_start_s": 2.595,
+          "cue_end_s": 5.4,
+          "matched_clause": "加减等运算，但在计算机图形学里，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.31,
+          "reveal_end_s": 5.65,
+          "has_cue": true,
+          "cue_start_s": 5.77,
+          "cue_end_s": 8.04,
+          "matched_clause": "最核心且最常用的是矩阵乘法。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 48,
+      "dur_s": 7.07,
+      "release_start_s": 6.469,
+      "release_dur_s": 0.601,
+      "clauses": [
+        {
+          "text": "两个 2 乘 2 矩阵相乘时，",
+          "start_s": 0.3,
+          "end_s": 2.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "左矩阵的每一行与右矩阵的每一列对应相乘再相加求点积。",
+          "start_s": 2.15,
+          "end_s": 6.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 6.419,
+          "matched_clause": "两个 2 乘 2 矩阵相乘时，左矩阵的每一行与右矩阵的每一列对应相乘再相加求点积。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 49,
+      "dur_s": 8.47,
+      "release_start_s": 7.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "矩阵一大核心用途是变换点：",
+          "start_s": 0.3,
+          "end_s": 2.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "本课程把点写成行向量放在左侧，",
+          "start_s": 2.7,
+          "end_s": 5.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "乘以右侧变换矩阵得到新坐标。",
+          "start_s": 5.45,
+          "end_s": 8.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.8,
+          "matched_clause": "矩阵一大核心用途是变换点：本课程把点写成行向量放在左侧，乘以右侧变换矩阵得到新坐标。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ],
+        []
+      ]
+    },
+    {
+      "page": 50,
+      "dur_s": 7.83,
+      "release_start_s": 7.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "先看单位矩阵：",
+          "start_s": 0.3,
+          "end_s": 1.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "主对角线为 1，",
+          "start_s": 1.675,
+          "end_s": 2.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "其余为 0。",
+          "start_s": 2.95,
+          "end_s": 3.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "任何点乘上单位矩阵都保持原坐标不变。",
+          "start_s": 3.875,
+          "end_s": 7.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.16,
+          "matched_clause": "先看单位矩阵：主对角线为 1，其余为 0。任何点乘上单位矩阵都保持原坐标不变。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "page": 51,
+      "dur_s": 9.35,
+      "release_start_s": 8.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把单位矩阵左上角改为 2，",
+          "start_s": 0.3,
+          "end_s": 2.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "坐标 a、",
+          "start_s": 2.975,
+          "end_s": 3.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "b 乘完变为 2a、b，",
+          "start_s": 3.9,
+          "end_s": 5.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "实现了只拉伸 X 轴的单轴缩放。",
+          "start_s": 5.725,
+          "end_s": 8.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.68,
+          "matched_clause": "把单位矩阵左上角改为 2，坐标 a、b 乘完变为 2a、b，实现了只拉伸 X 轴的单轴缩放。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 52,
+      "dur_s": 8.71,
+      "release_start_s": 8.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把对角线元素设为 s 和 t，",
+          "start_s": 0.3,
+          "end_s": 2.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "坐标变为 s 乘 a、",
+          "start_s": 2.9,
+          "end_s": 4.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "t 乘 b，",
+          "start_s": 4.55,
+          "end_s": 5.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "可以同时独立缩放两个维度。",
+          "start_s": 5.425,
+          "end_s": 8.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.04,
+          "matched_clause": "把对角线元素设为 s 和 t，坐标变为 s 乘 a、t 乘 b，可以同时独立缩放两个维度。"
+        }
+      ],
+      "symbol_links": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "page": 53,
+      "dur_s": 8.15,
+      "release_start_s": 7.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "将主对角线归零、",
+          "start_s": 0.3,
+          "end_s": 1.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "反对角线设为负 1 和 1，",
+          "start_s": 1.75,
+          "end_s": 3.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "相乘得到 b 和负 a，",
+          "start_s": 3.9,
+          "end_s": 5.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "实现顺时针旋转 90 度。",
+          "start_s": 5.7,
+          "end_s": 7.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.48,
+          "matched_clause": "将主对角线归零、反对角线设为负 1 和 1，相乘得到 b 和负 a，实现顺时针旋转 90 度。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "page": 54,
+      "dur_s": 7.79,
+      "release_start_s": 7.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把反对角线正负号互换，",
+          "start_s": 0.3,
+          "end_s": 2.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "相乘得到负 b 和 a，",
+          "start_s": 2.425,
+          "end_s": 4.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "正好实现绕原点逆时针旋转 90 度。",
+          "start_s": 4.3,
+          "end_s": 7.34,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.12,
+          "matched_clause": "把反对角线正负号互换，相乘得到负 b 和 a，正好实现绕原点逆时针旋转 90 度。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "page": 55,
+      "dur_s": 7.83,
+      "release_start_s": 7.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "推广到任意角度，",
+          "start_s": 0.3,
+          "end_s": 1.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "在矩阵中填入余弦和正负正弦项，",
+          "start_s": 1.825,
+          "end_s": 4.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "就能将点绕原点旋转任意角度。",
+          "start_s": 4.825,
+          "end_s": 7.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.16,
+          "matched_clause": "推广到任意角度，在矩阵中填入余弦和正负正弦项，就能将点绕原点旋转任意角度。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 56,
+      "dur_s": 10.35,
+      "release_start_s": 9.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "如何先顺时针转 90 度再把 X 拉伸两倍？",
+          "start_s": 0.3,
+          "end_s": 4.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "提前把两个矩阵相乘合成为单个矩阵，",
+          "start_s": 4.4,
+          "end_s": 8.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "效率极高。",
+          "start_s": 8.675,
+          "end_s": 9.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 4.46,
+          "cue_end_s": 9.68,
+          "matched_clause": "提前把两个矩阵相乘合成为单个矩阵，效率极高。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          2
+        ],
+        []
+      ]
+    },
+    {
+      "page": 57,
+      "dur_s": 8.31,
+      "release_start_s": 7.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "注意顺序至关重要！",
+          "start_s": 0.3,
+          "end_s": 1.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "先缩放再旋转",
+          "start_s": 1.95,
+          "end_s": 3.064,
+          "beat_idx": 0
+        },
+        {
+          "text": "与先旋转再缩放得到的合成矩阵完全不同，",
+          "start_s": 3.064,
+          "end_s": 6.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "乘法不可交换。",
+          "start_s": 6.575,
+          "end_s": 7.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.014,
+          "matched_clause": "注意顺序至关重要！先缩放再旋转"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.924,
+          "reveal_end_s": 3.264,
+          "has_cue": true,
+          "cue_start_s": 3.384,
+          "cue_end_s": 6.525,
+          "matched_clause": "与先旋转再缩放得到的合成矩阵完全不同，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.435,
+          "reveal_end_s": 6.775,
+          "has_cue": true,
+          "cue_start_s": 6.895,
+          "cue_end_s": 7.64,
+          "matched_clause": "乘法不可交换。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 58,
+      "dur_s": 7.55,
+      "release_start_s": 6.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "缩放旋转都能放进 2 乘 2 矩阵乘法，",
+          "start_s": 0.3,
+          "end_s": 3.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "但平移是坐标加法，",
+          "start_s": 3.1,
+          "end_s": 4.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "无法直接用 2 乘 2 矩阵表达。",
+          "start_s": 4.875,
+          "end_s": 7.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.825,
+          "matched_clause": "缩放旋转都能放进 2 乘 2 矩阵乘法，但平移是坐标加法，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.735,
+          "reveal_end_s": 5.075,
+          "has_cue": true,
+          "cue_start_s": 5.195,
+          "cue_end_s": 6.88,
+          "matched_clause": "无法直接用 2 乘 2 矩阵表达。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.185,
+          "reveal_end_s": 5.525,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 59,
+      "dur_s": 8.35,
+      "release_start_s": 7.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "破解之道叫做齐次坐标：",
+          "start_s": 0.3,
+          "end_s": 2.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "在二维点末尾多加一个维度 1，",
+          "start_s": 2.45,
+          "end_s": 5.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "改用 3 乘 3 矩阵进行统一运算。",
+          "start_s": 5.15,
+          "end_s": 7.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.68,
+          "matched_clause": "破解之道叫做齐次坐标：在二维点末尾多加一个维度 1，改用 3 乘 3 矩阵进行统一运算。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "page": 60,
+      "dur_s": 8.63,
+      "release_start_s": 8.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把平移量 dx、",
+          "start_s": 0.3,
+          "end_s": 1.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "dy 填入 3 乘 3 矩阵第三行，",
+          "start_s": 1.725,
+          "end_s": 4.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "行向量相乘正好得到 x 加 dx、",
+          "start_s": 4.225,
+          "end_s": 7.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "y 加 dy！",
+          "start_s": 7.3,
+          "end_s": 8.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.96,
+          "matched_clause": "把平移量 dx、dy 填入 3 乘 3 矩阵第三行，行向量相乘正好得到 x 加 dx、y 加 dy！"
+        }
+      ],
+      "symbol_links": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 61,
+      "dur_s": 8.51,
+      "release_start_s": 7.89,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "三维图形学中，",
+          "start_s": 0.3,
+          "end_s": 1.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "标架转换",
+          "start_s": 1.7,
+          "end_s": 2.519,
+          "beat_idx": 0
+        },
+        {
+          "text": "与几何变换统一用 4 乘 4 齐次矩阵完成，",
+          "start_s": 2.519,
+          "end_s": 6.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "且能预合成大幅提速。",
+          "start_s": 6.15,
+          "end_s": 8.06,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 2.469,
+          "matched_clause": "三维图形学中，标架转换"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.379,
+          "reveal_end_s": 2.719,
+          "has_cue": true,
+          "cue_start_s": 2.839,
+          "cue_end_s": 6.1,
+          "matched_clause": "与几何变换统一用 4 乘 4 齐次矩阵完成，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.01,
+          "reveal_end_s": 6.35,
+          "has_cue": true,
+          "cue_start_s": 6.47,
+          "cue_end_s": 7.84,
+          "matched_clause": "且能预合成大幅提速。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 62,
+      "dur_s": 7.91,
+      "release_start_s": 7.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "回顾硬件历史：",
+          "start_s": 0.3,
+          "end_s": 1.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "1981 年创立的 SGI ",
+          "start_s": 1.625,
+          "end_s": 3.208,
+          "beat_idx": 0
+        },
+        {
+          "text": "与 Onyx 工作站，",
+          "start_s": 3.208,
+          "end_s": 4.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "最早为 4 乘 4 矩阵打造专用硬件。",
+          "start_s": 4.625,
+          "end_s": 7.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.685,
+          "cue_end_s": 3.158,
+          "matched_clause": "1981 年创立的 SGI "
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.068,
+          "reveal_end_s": 3.408,
+          "has_cue": true,
+          "cue_start_s": 3.528,
+          "cue_end_s": 7.24,
+          "matched_clause": "与 Onyx 工作站，最早为 4 乘 4 矩阵打造专用硬件。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 63,
+      "dur_s": 8.87,
+      "release_start_s": 8.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "随后消费级 3D 加速卡 3dfx Voodoo 登场，",
+          "start_s": 0.3,
+          "end_s": 4.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "将硬件实时光栅化带进了普通个人电脑。",
+          "start_s": 4.5,
+          "end_s": 8.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.2,
+          "matched_clause": "随后消费级 3D 加速卡 3dfx Voodoo 登场，将硬件实时光栅化带进了普通个人电脑。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 64,
+      "dur_s": 7.27,
+      "release_start_s": 6.652,
+      "release_dur_s": 0.618,
+      "clauses": [
+        {
+          "text": "早期 GPU 的核心使命非常明确：",
+          "start_s": 0.3,
+          "end_s": 2.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "就是专门用于大规模并行执行 4 乘 4 矩阵运算的硬件。",
+          "start_s": 2.7,
+          "end_s": 6.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.56,
+          "reveal_end_s": 2.9,
+          "has_cue": true,
+          "cue_start_s": 3.02,
+          "cue_end_s": 6.602,
+          "matched_clause": "就是专门用于大规模并行执行 4 乘 4 矩阵运算的硬件。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 65,
+      "dur_s": 8.63,
+      "release_start_s": 8.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "现代 GPU 拥有海量计算核心，",
+          "start_s": 0.3,
+          "end_s": 2.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "虽单核不如典型 CPU 强大，",
+          "start_s": 2.65,
+          "end_s": 5.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "但极度擅长海量顶点",
+          "start_s": 5.0,
+          "end_s": 6.693,
+          "beat_idx": 0
+        },
+        {
+          "text": "与像素并行计算。",
+          "start_s": 6.693,
+          "end_s": 8.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 6.643,
+          "matched_clause": "现代 GPU 拥有海量计算核心，虽单核不如典型 CPU 强大，但极度擅长海量顶点"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.553,
+          "reveal_end_s": 6.893,
+          "has_cue": true,
+          "cue_start_s": 7.013,
+          "cue_end_s": 7.96,
+          "matched_clause": "与像素并行计算。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 66,
+      "dur_s": 8.11,
+      "release_start_s": 7.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "矩阵代数基础到此完结。",
+          "start_s": 0.3,
+          "end_s": 2.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "下半场我们逐一深潜五大坐标空间、",
+          "start_s": 2.325,
+          "end_s": 5.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "相机视锥体",
+          "start_s": 5.275,
+          "end_s": 6.199,
+          "beat_idx": 0
+        },
+        {
+          "text": "与三大核心矩阵。",
+          "start_s": 6.199,
+          "end_s": 7.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.149,
+          "matched_clause": "矩阵代数基础到此完结。下半场我们逐一深潜五大坐标空间、相机视锥体"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.059,
+          "reveal_end_s": 6.399,
+          "has_cue": true,
+          "cue_start_s": 6.519,
+          "cue_end_s": 7.44,
+          "matched_clause": "与三大核心矩阵。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 67,
+      "dur_s": 6.55,
+      "release_start_s": 5.993,
+      "release_dur_s": 0.557,
+      "clauses": [
+        {
+          "text": "顺着五级管线逐站细讲，",
+          "start_s": 0.3,
+          "end_s": 2.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "先红框锁定第一站：",
+          "start_s": 2.375,
+          "end_s": 4.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "世界空间（World Space）。",
+          "start_s": 4.075,
+          "end_s": 6.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.435,
+          "cue_end_s": 5.943,
+          "matched_clause": "先红框锁定第一站：世界空间（World Space）。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 1.51,
+          "reveal_end_s": 1.85,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 4,
+          "reveal_start_s": 1.96,
+          "reveal_end_s": 2.3,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 68,
+      "dur_s": 7.67,
+      "release_start_s": 7.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "世界空间是用户自定义的场景坐标系，",
+          "start_s": 0.3,
+          "end_s": 3.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "可以不设边界，",
+          "start_s": 3.325,
+          "end_s": 4.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "也可以由用户自行指定有效范围。",
+          "start_s": 4.625,
+          "end_s": 7.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.275,
+          "matched_clause": "世界空间是用户自定义的场景坐标系，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 3.185,
+          "reveal_end_s": 3.525,
+          "has_cue": true,
+          "cue_start_s": 3.645,
+          "cue_end_s": 7.0,
+          "matched_clause": "可以不设边界，也可以由用户自行指定有效范围。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 69,
+      "dur_s": 7.79,
+      "release_start_s": 7.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "从世界空间跨向相机空间的桥梁叫做相机变换，",
+          "start_s": 0.3,
+          "end_s": 4.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "负责把顶点改写到相对相机的位置。",
+          "start_s": 4.275,
+          "end_s": 7.34,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.12,
+          "matched_clause": "从世界空间跨向相机空间的桥梁叫做相机变换，负责把顶点改写到相对相机的位置。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 70,
+      "dur_s": 9.15,
+      "release_start_s": 8.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "红框聚焦第二站：",
+          "start_s": 0.3,
+          "end_s": 1.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "相机空间。",
+          "start_s": 1.75,
+          "end_s": 2.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "在这里相机位于原点并朝向负 Z 方向，",
+          "start_s": 2.95,
+          "end_s": 6.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "顶点全部使用相对坐标。",
+          "start_s": 6.3,
+          "end_s": 8.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.81,
+          "cue_end_s": 6.25,
+          "matched_clause": "相机空间。在这里相机位于原点并朝向负 Z 方向，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.16,
+          "reveal_end_s": 6.5,
+          "has_cue": true,
+          "cue_start_s": 6.62,
+          "cue_end_s": 8.48,
+          "matched_clause": "顶点全部使用相对坐标。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.61,
+          "reveal_end_s": 6.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 71,
+      "dur_s": 23.79,
+      "release_start_s": 23.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "如何定义一台相机？",
+          "start_s": 0.3,
+          "end_s": 2.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "图形学用被近远平面截断的观察金字塔，",
+          "start_s": 2.0,
+          "end_s": 5.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "即视锥体，",
+          "start_s": 5.4,
+          "end_s": 6.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "由位置、",
+          "start_s": 6.525,
+          "end_s": 7.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "注视点、",
+          "start_s": 7.025,
+          "end_s": 7.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "向上方向、",
+          "start_s": 7.825,
+          "end_s": 8.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "视角与近远面六个参数决定。",
+          "start_s": 8.8,
+          "end_s": 11.26,
+          "beat_idx": 0
+        },
+        {
+          "text": "看实时动画：",
+          "start_s": 11.54,
+          "end_s": 12.765,
+          "beat_idx": 1
+        },
+        {
+          "text": "左侧相机绕三维模型旋转时同步构造正交基 u、v、",
+          "start_s": 12.765,
+          "end_s": 17.765,
+          "beat_idx": 1
+        },
+        {
+          "text": "w 与视锥体，",
+          "start_s": 17.765,
+          "end_s": 19.065,
+          "beat_idx": 1
+        },
+        {
+          "text": "右侧用真实矩阵实时投影出相机看到的画面。",
+          "start_s": 19.065,
+          "end_s": 23.34,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    },
+    {
+      "page": 72,
+      "dur_s": 8.51,
+      "release_start_s": 7.89,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "什么是相机的向上轴 Up？很形象，",
+          "start_s": 0.3,
+          "end_s": 3.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "就是从鼻梁底部指向额头的方向，",
+          "start_s": 3.275,
+          "end_s": 6.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "决定画面是否歪斜。",
+          "start_s": 6.275,
+          "end_s": 8.06,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.225,
+          "matched_clause": "什么是相机的向上轴 Up？很形象，就是从鼻梁底部指向额头的方向，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.135,
+          "reveal_end_s": 6.475,
+          "has_cue": true,
+          "cue_start_s": 6.595,
+          "cue_end_s": 7.84,
+          "matched_clause": "决定画面是否歪斜。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 73,
+      "dur_s": 8.15,
+      "release_start_s": 7.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "来看直观对比：",
+          "start_s": 0.3,
+          "end_s": 1.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "头部正立、",
+          "start_s": 1.65,
+          "end_s": 2.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "Up 竖直朝上观察三维流体块，",
+          "start_s": 2.625,
+          "end_s": 5.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "屏幕渲染出的画面端端正正。",
+          "start_s": 5.175,
+          "end_s": 7.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.71,
+          "cue_end_s": 5.125,
+          "matched_clause": "头部正立、Up 竖直朝上观察三维流体块，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.035,
+          "reveal_end_s": 5.375,
+          "has_cue": true,
+          "cue_start_s": 5.495,
+          "cue_end_s": 7.48,
+          "matched_clause": "屏幕渲染出的画面端端正正。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 74,
+      "dur_s": 9.27,
+      "release_start_s": 8.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "若位置和注视点不变，",
+          "start_s": 0.3,
+          "end_s": 2.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "但像躺着看电视一样把头横过来，",
+          "start_s": 2.125,
+          "end_s": 5.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "Up 转向左侧，",
+          "start_s": 5.25,
+          "end_s": 6.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "渲染图也随之横转 90 度。",
+          "start_s": 6.475,
+          "end_s": 8.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 2.075,
+          "matched_clause": "若位置和注视点不变，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 1.985,
+          "reveal_end_s": 2.325,
+          "has_cue": true,
+          "cue_start_s": 2.445,
+          "cue_end_s": 8.6,
+          "matched_clause": "但像躺着看电视一样把头横过来，Up 转向左侧，渲染图也随之横转 90 度。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 75,
+      "dur_s": 8.27,
+      "release_start_s": 7.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把红色 Up 向量标到视锥体上，",
+          "start_s": 0.3,
+          "end_s": 2.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "相机姿态就全部齐备，",
+          "start_s": 2.8,
+          "end_s": 4.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "下一步要把斜梯形视锥送进图像空间。",
+          "start_s": 4.65,
+          "end_s": 7.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.6,
+          "matched_clause": "把红色 Up 向量标到视锥体上，相机姿态就全部齐备，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.51,
+          "reveal_end_s": 4.85,
+          "has_cue": true,
+          "cue_start_s": 4.97,
+          "cue_end_s": 7.6,
+          "matched_clause": "下一步要把斜梯形视锥送进图像空间。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 76,
+      "dur_s": 7.91,
+      "release_start_s": 7.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "连接相机空间",
+          "start_s": 0.3,
+          "end_s": 1.381,
+          "beat_idx": 0
+        },
+        {
+          "text": "与图像空间的第二个箭头是视图变换，",
+          "start_s": 1.381,
+          "end_s": 4.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "负责把截头金字塔规整为标准立方体。",
+          "start_s": 4.425,
+          "end_s": 7.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.24,
+          "matched_clause": "连接相机空间与图像空间的第二个箭头是视图变换，负责把截头金字塔规整为标准立方体。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 77,
+      "dur_s": 8.31,
+      "release_start_s": 7.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "红框聚焦第三站：",
+          "start_s": 0.3,
+          "end_s": 1.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "图像空间。",
+          "start_s": 1.85,
+          "end_s": 2.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "这里所有可见物体全部落入负 1 到正 1 的规范三维立方体。",
+          "start_s": 2.8,
+          "end_s": 7.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.86,
+          "cue_end_s": 7.64,
+          "matched_clause": "这里所有可见物体全部落入负 1 到正 1 的规范三维立方体。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 78,
+      "dur_s": 8.23,
+      "release_start_s": 7.61,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "严格定义图像空间：",
+          "start_s": 0.3,
+          "end_s": 1.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "它是视图变换输出的三维立方体，",
+          "start_s": 1.8,
+          "end_s": 4.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "三轴范围在负 1 到正 1 之间，",
+          "start_s": 4.3,
+          "end_s": 6.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "并包含屏幕空间。",
+          "start_s": 6.45,
+          "end_s": 7.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.86,
+          "cue_end_s": 4.25,
+          "matched_clause": "它是视图变换输出的三维立方体，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.16,
+          "reveal_end_s": 4.5,
+          "has_cue": true,
+          "cue_start_s": 4.62,
+          "cue_end_s": 7.56,
+          "matched_clause": "三轴范围在负 1 到正 1 之间，并包含屏幕空间。"
+        }
+      ],
+      "symbol_links": [
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "page": 79,
+      "dur_s": 8.79,
+      "release_start_s": 8.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "图中标出了视锥六个面的去向：",
+          "start_s": 0.3,
+          "end_s": 2.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "左右对应 X 正负 1，",
+          "start_s": 2.75,
+          "end_s": 4.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "上下对应 Y 正负 1，",
+          "start_s": 4.65,
+          "end_s": 6.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "近远面对应 Z 正负 1。",
+          "start_s": 6.45,
+          "end_s": 8.34,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.12,
+          "matched_clause": "图中标出了视锥六个面的去向：左右对应 X 正负 1，上下对应 Y 正负 1，近远面对应 Z 正负 1。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 80,
+      "dur_s": 9.67,
+      "release_start_s": 9.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "红框推进到第四站：",
+          "start_s": 0.3,
+          "end_s": 2.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "屏幕空间（Screen Space），",
+          "start_s": 2.3,
+          "end_s": 4.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "即横纵坐标仍在负 1 到正 1 的二维规范平面。",
+          "start_s": 4.8,
+          "end_s": 9.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.84,
+          "reveal_end_s": 1.18,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 2.16,
+          "reveal_end_s": 2.5,
+          "has_cue": true,
+          "cue_start_s": 2.62,
+          "cue_end_s": 9.0,
+          "matched_clause": "屏幕空间（Screen Space），即横纵坐标仍在负 1 到正 1 的二维规范平面。"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 2.61,
+          "reveal_end_s": 2.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 81,
+      "dur_s": 9.55,
+      "release_start_s": 8.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "屏幕空间是图像空间沿平行投影落到 z 等于 0 平面的结果，",
+          "start_s": 0.3,
+          "end_s": 5.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "例如 0、0、",
+          "start_s": 5.9,
+          "end_s": 7.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "z 恒落在屏幕正中央。",
+          "start_s": 7.0,
+          "end_s": 9.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.88,
+          "matched_clause": "屏幕空间是图像空间沿平行投影落到 z 等于 0 平面的结果，例如 0、0、z 恒落在屏幕正中央。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 82,
+      "dur_s": 8.55,
+      "release_start_s": 7.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "这就是屏幕空间示意图：",
+          "start_s": 0.3,
+          "end_s": 2.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "彩色球团铺满负 1 到正 1 的正方形区域，",
+          "start_s": 2.4,
+          "end_s": 5.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "此时仍与具体分辨率无关。",
+          "start_s": 5.825,
+          "end_s": 8.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 7.88,
+          "matched_clause": "这就是屏幕空间示意图：彩色球团铺满负 1 到正 1 的正方形区域，此时仍与具体分辨率无关。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 83,
+      "dur_s": 7.91,
+      "release_start_s": 7.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "最后红框抵达终点站：",
+          "start_s": 0.3,
+          "end_s": 2.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "设备空间（Device Space），",
+          "start_s": 2.225,
+          "end_s": 4.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "坐标直接对应图像的像素宽高。",
+          "start_s": 4.525,
+          "end_s": 7.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 0.82,
+          "reveal_end_s": 1.16,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 1.16,
+          "reveal_end_s": 1.5,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 4,
+          "reveal_start_s": 1.5,
+          "reveal_end_s": 1.84,
+          "has_cue": true,
+          "cue_start_s": 1.96,
+          "cue_end_s": 7.24,
+          "matched_clause": "最后红框抵达终点站：设备空间（Device Space），坐标直接对应图像的像素宽高。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 84,
+      "dur_s": 9.11,
+      "release_start_s": 8.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "设备空间最贴近硬件，",
+          "start_s": 0.3,
+          "end_s": 2.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "是 n 乘 m 的像素阵列。",
+          "start_s": 2.2,
+          "end_s": 4.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "本课程把左下角定为 0、0，",
+          "start_s": 4.45,
+          "end_s": 7.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "每像素宽高为 1。",
+          "start_s": 7.1,
+          "end_s": 8.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.4,
+          "matched_clause": "设备空间最贴近硬件，是 n 乘 m 的像素阵列。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.31,
+          "reveal_end_s": 4.65,
+          "has_cue": true,
+          "cue_start_s": 4.77,
+          "cue_end_s": 8.44,
+          "matched_clause": "本课程把左下角定为 0、0，每像素宽高为 1。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.76,
+          "reveal_end_s": 5.1,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 85,
+      "dur_s": 11.27,
+      "release_start_s": 10.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "看这张 16 乘 16 设备空间示例：",
+          "start_s": 0.3,
+          "end_s": 4.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "左下角是像素 0、0，",
+          "start_s": 4.05,
+          "end_s": 6.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "内部标出 3、7，",
+          "start_s": 6.725,
+          "end_s": 8.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "右上角是 15、15。",
+          "start_s": 8.525,
+          "end_s": 10.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 4.11,
+          "cue_end_s": 6.675,
+          "matched_clause": "左下角是像素 0、0，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.585,
+          "reveal_end_s": 6.925,
+          "has_cue": true,
+          "cue_start_s": 7.045,
+          "cue_end_s": 10.6,
+          "matched_clause": "内部标出 3、7，右上角是 15、15。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 86,
+      "dur_s": 7.31,
+      "release_start_s": 6.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "为支持遮挡消隐，",
+          "start_s": 0.3,
+          "end_s": 1.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们把图像空间的深度 z 保留进设备空间，",
+          "start_s": 1.7,
+          "end_s": 5.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "供后续深度缓冲使用。",
+          "start_s": 5.1,
+          "end_s": 6.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.64,
+          "matched_clause": "为支持遮挡消隐，我们把图像空间的深度 z 保留进设备空间，供后续深度缓冲使用。"
+        }
+      ],
+      "symbol_links": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "page": 87,
+      "dur_s": 9.23,
+      "release_start_s": 8.61,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "全局怎么实施？",
+          "start_s": 0.3,
+          "end_s": 1.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "由相机算出标架与三大矩阵并合成为总矩阵 M，",
+          "start_s": 1.7,
+          "end_s": 5.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "再逐三角形变换顶点并光栅化。",
+          "start_s": 5.9,
+          "end_s": 8.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.76,
+          "cue_end_s": 5.85,
+          "matched_clause": "由相机算出标架与三大矩阵并合成为总矩阵 M，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.76,
+          "reveal_end_s": 6.1,
+          "has_cue": true,
+          "cue_start_s": 6.22,
+          "cue_end_s": 8.56,
+          "matched_clause": "再逐三角形变换顶点并光栅化。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 88,
+      "dur_s": 7.95,
+      "release_start_s": 7.33,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "三大矩阵先易后难：",
+          "start_s": 0.3,
+          "end_s": 2.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "红框标出的最后一步——图像空间到设备空间最简单，",
+          "start_s": 2.0,
+          "end_s": 6.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们先来推导它。",
+          "start_s": 6.025,
+          "end_s": 7.5,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.06,
+          "cue_end_s": 5.975,
+          "matched_clause": "红框标出的最后一步——图像空间到设备空间最简单，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.885,
+          "reveal_end_s": 6.225,
+          "has_cue": true,
+          "cue_start_s": 6.345,
+          "cue_end_s": 7.28,
+          "matched_clause": "我们先来推导它。"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 6.335,
+          "reveal_end_s": 6.675,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 89,
+      "dur_s": 8.87,
+      "release_start_s": 8.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把负 1 到正 1 线性映射到 0 到 n，",
+          "start_s": 0.3,
+          "end_s": 3.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "只需算 n 乘 x 加 1 再除以 2，",
+          "start_s": 3.05,
+          "end_s": 5.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "写成 4 乘 4 矩阵就是设备矩阵。",
+          "start_s": 5.675,
+          "end_s": 8.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.625,
+          "matched_clause": "把负 1 到正 1 线性映射到 0 到 n，只需算 n 乘 x 加 1 再除以 2，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.535,
+          "reveal_end_s": 5.875,
+          "has_cue": true,
+          "cue_start_s": 5.995,
+          "cue_end_s": 8.2,
+          "matched_clause": "写成 4 乘 4 矩阵就是设备矩阵。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 90,
+      "dur_s": 8.27,
+      "release_start_s": 7.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "推导另外两个矩阵前，",
+          "start_s": 0.3,
+          "end_s": 2.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "先快速补齐四个向量工具与齐次投影，",
+          "start_s": 2.1,
+          "end_s": 5.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "也可参考 Ken Joy 的图形学笔记。",
+          "start_s": 5.175,
+          "end_s": 7.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.84,
+          "reveal_end_s": 1.18,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.96,
+          "reveal_end_s": 2.3,
+          "has_cue": true,
+          "cue_start_s": 2.42,
+          "cue_end_s": 7.6,
+          "matched_clause": "先快速补齐四个向量工具与齐次投影，也可参考 Ken Joy 的图形学笔记。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 91,
+      "dur_s": 7.91,
+      "release_start_s": 7.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第一个工具是向量模长，",
+          "start_s": 0.3,
+          "end_s": 2.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "物理上就是向量的几何长度，",
+          "start_s": 2.375,
+          "end_s": 4.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "等于各分量平方和再开根号。",
+          "start_s": 4.95,
+          "end_s": 7.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 7.24,
+          "matched_clause": "第一个工具是向量模长，物理上就是向量的几何长度，等于各分量平方和再开根号。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 92,
+      "dur_s": 10.99,
+      "release_start_s": 10.37,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "模长为 1 的向量叫归一化单位向量，",
+          "start_s": 0.3,
+          "end_s": 4.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "求法是除以自身模长。",
+          "start_s": 4.125,
+          "end_s": 6.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "例如 3、4、",
+          "start_s": 6.725,
+          "end_s": 7.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "0 归一化得 0.6、",
+          "start_s": 7.9,
+          "end_s": 9.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "0.8、0。",
+          "start_s": 9.625,
+          "end_s": 10.54,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.075,
+          "matched_clause": "模长为 1 的向量叫归一化单位向量，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.985,
+          "reveal_end_s": 4.325,
+          "has_cue": true,
+          "cue_start_s": 4.445,
+          "cue_end_s": 10.32,
+          "matched_clause": "求法是除以自身模长。例如 3、4、0 归一化得 0.6、0.8、0。"
+        }
+      ],
+      "symbol_links": [
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 93,
+      "dur_s": 9.39,
+      "release_start_s": 8.77,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "点积把两向量对应分量相乘求和，",
+          "start_s": 0.3,
+          "end_s": 3.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "几何上等于模长乘积乘夹角余弦；",
+          "start_s": 3.55,
+          "end_s": 6.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "两向量垂直时点积为 0。",
+          "start_s": 6.675,
+          "end_s": 8.94,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.5,
+          "matched_clause": "点积把两向量对应分量相乘求和，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.41,
+          "reveal_end_s": 3.75,
+          "has_cue": true,
+          "cue_start_s": 3.87,
+          "cue_end_s": 8.72,
+          "matched_clause": "几何上等于模长乘积乘夹角余弦；两向量垂直时点积为 0。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 94,
+      "dur_s": 6.55,
+      "release_start_s": 5.993,
+      "release_dur_s": 0.557,
+      "clauses": [
+        {
+          "text": "叉积计算出一个同时垂直于两个输入向量的新向量，",
+          "start_s": 0.3,
+          "end_s": 3.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "是接下来构造相机正交轴的核心利器。",
+          "start_s": 3.6,
+          "end_s": 6.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.943,
+          "matched_clause": "叉积计算出一个同时垂直于两个输入向量的新向量，是接下来构造相机正交轴的核心利器。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 95,
+      "dur_s": 9.39,
+      "release_start_s": 8.77,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "从射影几何看齐次坐标：",
+          "start_s": 0.3,
+          "end_s": 2.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "它让我们能用统一的 4 乘 4 矩阵表达包含透视投影在内的全部三维变换。",
+          "start_s": 2.5,
+          "end_s": 8.94,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.72,
+          "matched_clause": "从射影几何看齐次坐标：它让我们能用统一的 4 乘 4 矩阵表达包含透视投影在内的全部三维变换。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 96,
+      "dur_s": 10.11,
+      "release_start_s": 9.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "齐次坐标中的点是四维 x、y、z、w，",
+          "start_s": 0.3,
+          "end_s": 3.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "普通三维点都位于 w 等于 1 的切片。",
+          "start_s": 3.825,
+          "end_s": 7.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "那 w 不等于 1 时怎么办？",
+          "start_s": 7.275,
+          "end_s": 9.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 9.44,
+          "matched_clause": "齐次坐标中的点是四维 x、y、z、w，普通三维点都位于 w 等于 1 的切片。那 w 不等于 1 时怎么办？"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 97,
+      "dur_s": 9.15,
+      "release_start_s": 8.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "看这张四维示意图：",
+          "start_s": 0.3,
+          "end_s": 2.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "日常所有三维点都排在 w 等于 1 的水平线上，",
+          "start_s": 2.025,
+          "end_s": 5.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们需要规则处理偏离该线的点。",
+          "start_s": 5.825,
+          "end_s": 8.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.085,
+          "cue_end_s": 5.775,
+          "matched_clause": "日常所有三维点都排在 w 等于 1 的水平线上，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.685,
+          "reveal_end_s": 6.025,
+          "has_cue": true,
+          "cue_start_s": 6.145,
+          "cue_end_s": 8.48,
+          "matched_clause": "我们需要规则处理偏离该线的点。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 98,
+      "dur_s": 9.43,
+      "release_start_s": 8.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "投影思路非常巧妙：",
+          "start_s": 0.3,
+          "end_s": 2.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "从四维点 P 向原点画一条直线，",
+          "start_s": 2.175,
+          "end_s": 5.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "它与 w 等于 1 水平线的交点 Q 就是投影点。",
+          "start_s": 5.075,
+          "end_s": 8.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.025,
+          "matched_clause": "投影思路非常巧妙：从四维点 P 向原点画一条直线，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.935,
+          "reveal_end_s": 5.275,
+          "has_cue": true,
+          "cue_start_s": 5.395,
+          "cue_end_s": 8.76,
+          "matched_clause": "它与 w 等于 1 水平线的交点 Q 就是投影点。"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 5.385,
+          "reveal_end_s": 5.725,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 99,
+      "dur_s": 7.43,
+      "release_start_s": 6.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "图中画出这条连接点 P 与原点的斜线段，",
+          "start_s": 0.3,
+          "end_s": 3.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "它穿过 w 等于 1 虚线的位置就是目标投影点 Q。",
+          "start_s": 3.4,
+          "end_s": 6.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.35,
+          "matched_clause": "图中画出这条连接点 P 与原点的斜线段，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.26,
+          "reveal_end_s": 3.6,
+          "has_cue": true,
+          "cue_start_s": 3.72,
+          "cue_end_s": 6.76,
+          "matched_clause": "它穿过 w 等于 1 虚线的位置就是目标投影点 Q。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 100,
+      "dur_s": 11.03,
+      "release_start_s": 10.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "用相似三角形立即可得：",
+          "start_s": 0.3,
+          "end_s": 2.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "大三角形高为 w，",
+          "start_s": 2.95,
+          "end_s": 4.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "小三角形高为 1，",
+          "start_s": 4.65,
+          "end_s": 6.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "因此把 x、y、",
+          "start_s": 6.475,
+          "end_s": 7.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "z 全部除以 w 就得到点 Q！",
+          "start_s": 7.875,
+          "end_s": 10.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.825,
+          "matched_clause": "用相似三角形立即可得：大三角形高为 w，小三角形高为 1，因此把 x、y、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.735,
+          "reveal_end_s": 8.075,
+          "has_cue": true,
+          "cue_start_s": 8.195,
+          "cue_end_s": 10.36,
+          "matched_clause": "z 全部除以 w 就得到点 Q！"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 101,
+      "dur_s": 8.91,
+      "release_start_s": 8.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "现在正式攻克相机变换：",
+          "start_s": 0.3,
+          "end_s": 2.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "先构造相机标架，",
+          "start_s": 2.45,
+          "end_s": 4.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "再算出从笛卡尔标架转换到相机标架的 4 乘 4 矩阵。",
+          "start_s": 4.0,
+          "end_s": 8.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.95,
+          "matched_clause": "现在正式攻克相机变换：先构造相机标架，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.86,
+          "reveal_end_s": 4.2,
+          "has_cue": true,
+          "cue_start_s": 4.32,
+          "cue_end_s": 8.24,
+          "matched_clause": "再算出从笛卡尔标架转换到相机标架的 4 乘 4 矩阵。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.31,
+          "reveal_end_s": 4.65,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 102,
+      "dur_s": 8.31,
+      "release_start_s": 7.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "相机三轴必须构成合法的基：",
+          "start_s": 0.3,
+          "end_s": 2.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "既要张成整个三维空间，",
+          "start_s": 2.85,
+          "end_s": 4.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "又要彼此线性无关，",
+          "start_s": 4.875,
+          "end_s": 6.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "不存在多余轴。",
+          "start_s": 6.55,
+          "end_s": 7.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.91,
+          "cue_end_s": 4.825,
+          "matched_clause": "既要张成整个三维空间，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.735,
+          "reveal_end_s": 5.075,
+          "has_cue": true,
+          "cue_start_s": 5.195,
+          "cue_end_s": 6.5,
+          "matched_clause": "又要彼此线性无关，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.41,
+          "reveal_end_s": 6.75,
+          "has_cue": true,
+          "cue_start_s": 6.87,
+          "cue_end_s": 7.64,
+          "matched_clause": "不存在多余轴。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 103,
+      "dur_s": 8.19,
+      "release_start_s": 7.57,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "复盘前面 D1、",
+          "start_s": 0.3,
+          "end_s": 1.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "D2、",
+          "start_s": 1.35,
+          "end_s": 1.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "D3 的例子，",
+          "start_s": 1.75,
+          "end_s": 2.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "线性相关会破坏坐标唯一性，",
+          "start_s": 2.7,
+          "end_s": 5.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "因此相机三轴必须彼此垂直独立。",
+          "start_s": 5.025,
+          "end_s": 7.74,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.975,
+          "matched_clause": "复盘前面 D1、D2、D3 的例子，线性相关会破坏坐标唯一性，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.885,
+          "reveal_end_s": 5.225,
+          "has_cue": true,
+          "cue_start_s": 5.345,
+          "cue_end_s": 7.52,
+          "matched_clause": "因此相机三轴必须彼此垂直独立。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 104,
+      "dur_s": 9.11,
+      "release_start_s": 8.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "构造相机标架第一步：",
+          "start_s": 0.3,
+          "end_s": 2.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "原点 O 取相机位置；",
+          "start_s": 2.175,
+          "end_s": 4.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "第三轴 w 取 O 减 focus，",
+          "start_s": 4.125,
+          "end_s": 6.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "这样视线正好指向负 Z。",
+          "start_s": 6.575,
+          "end_s": 8.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.075,
+          "matched_clause": "构造相机标架第一步：原点 O 取相机位置；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.985,
+          "reveal_end_s": 4.325,
+          "has_cue": true,
+          "cue_start_s": 4.445,
+          "cue_end_s": 8.44,
+          "matched_clause": "第三轴 w 取 O 减 focus，这样视线正好指向负 Z。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 105,
+      "dur_s": 8.43,
+      "release_start_s": 7.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "接着用 Up 叉乘 w 得到向右的 u 轴。",
+          "start_s": 0.3,
+          "end_s": 3.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "但直接令 v 等于 Up 有隐患：",
+          "start_s": 3.15,
+          "end_s": 5.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "用户给的 Up 未必垂直于视线。",
+          "start_s": 5.475,
+          "end_s": 7.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.1,
+          "matched_clause": "接着用 Up 叉乘 w 得到向右的 u 轴。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.01,
+          "reveal_end_s": 3.35,
+          "has_cue": true,
+          "cue_start_s": 3.47,
+          "cue_end_s": 7.76,
+          "matched_clause": "但直接令 v 等于 Up 有隐患：用户给的 Up 未必垂直于视线。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 106,
+      "dur_s": 8.67,
+      "release_start_s": 8.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "解决办法是用两次叉积：",
+          "start_s": 0.3,
+          "end_s": 3.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "先算 u 等于 Up 叉乘 w，",
+          "start_s": 3.0,
+          "end_s": 4.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "再用 w 叉乘 u 重算严格垂直的 v 轴。",
+          "start_s": 4.725,
+          "end_s": 8.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.86,
+          "reveal_end_s": 3.2,
+          "has_cue": true,
+          "cue_start_s": 3.32,
+          "cue_end_s": 8.0,
+          "matched_clause": "先算 u 等于 Up 叉乘 w，再用 w 叉乘 u 重算严格垂直的 v 轴。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 107,
+      "dur_s": 9.07,
+      "release_start_s": 8.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "汇总相机标架公式：",
+          "start_s": 0.3,
+          "end_s": 2.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "确定 O、w、u、",
+          "start_s": 2.075,
+          "end_s": 3.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "v 四要素后，",
+          "start_s": 3.075,
+          "end_s": 4.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "千万别忘记把 u、v、",
+          "start_s": 4.6,
+          "end_s": 6.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "w 三个方向全部归一化！",
+          "start_s": 6.5,
+          "end_s": 8.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.45,
+          "matched_clause": "汇总相机标架公式：确定 O、w、u、v 四要素后，千万别忘记把 u、v、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.36,
+          "reveal_end_s": 6.7,
+          "has_cue": true,
+          "cue_start_s": 6.82,
+          "cue_end_s": 8.4,
+          "matched_clause": "w 三个方向全部归一化！"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 108,
+      "dur_s": 7.71,
+      "release_start_s": 7.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第一项任务——构造相机标架——已经打勾完成！",
+          "start_s": 0.3,
+          "end_s": 3.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "下一步推导对应的 4 乘 4 相机变换矩阵。",
+          "start_s": 3.825,
+          "end_s": 7.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.775,
+          "matched_clause": "第一项任务——构造相机标架——已经打勾完成！"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.685,
+          "reveal_end_s": 4.025,
+          "has_cue": true,
+          "cue_start_s": 4.145,
+          "cue_end_s": 7.04,
+          "matched_clause": "下一步推导对应的 4 乘 4 相机变换矩阵。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.135,
+          "reveal_end_s": 4.475,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 109,
+      "dur_s": 9.55,
+      "release_start_s": 8.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "先埋一个巧妙伏笔：",
+          "start_s": 0.3,
+          "end_s": 1.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "任何笛卡尔点都能写成行向量 x、y、z、",
+          "start_s": 1.975,
+          "end_s": 5.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "1 乘以世界标准三轴与原点组成的列。",
+          "start_s": 5.75,
+          "end_s": 9.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.88,
+          "matched_clause": "先埋一个巧妙伏笔：任何笛卡尔点都能写成行向量 x、y、z、1 乘以世界标准三轴与原点组成的列。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "page": 110,
+      "dur_s": 8.91,
+      "release_start_s": 8.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把相机变换涉及的两个标架并排对照：",
+          "start_s": 0.3,
+          "end_s": 3.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "左边是世界笛卡尔标架，",
+          "start_s": 3.625,
+          "end_s": 5.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "右边是刚算好的相机正交标架。",
+          "start_s": 5.75,
+          "end_s": 8.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 8.24,
+          "matched_clause": "把相机变换涉及的两个标架并排对照：左边是世界笛卡尔标架，右边是刚算好的相机正交标架。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 111,
+      "dur_s": 8.11,
+      "release_start_s": 7.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "因为相机标架是完备标架，",
+          "start_s": 0.3,
+          "end_s": 2.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "世界三根坐标轴",
+          "start_s": 2.275,
+          "end_s": 3.601,
+          "beat_idx": 0
+        },
+        {
+          "text": "与世界原点都可以唯一写成 u、v、",
+          "start_s": 3.601,
+          "end_s": 6.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "w 的线性组合。",
+          "start_s": 6.45,
+          "end_s": 7.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 0.82,
+          "reveal_end_s": 1.16,
+          "has_cue": true,
+          "cue_start_s": 1.28,
+          "cue_end_s": 7.44,
+          "matched_clause": "因为相机标架是完备标架，世界三根坐标轴与世界原点都可以唯一写成 u、v、w 的线性组合。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 112,
+      "dur_s": 8.63,
+      "release_start_s": 8.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "写出这四组线性组合方程，",
+          "start_s": 0.3,
+          "end_s": 2.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "共引入 12 个待定系数 e，",
+          "start_s": 2.375,
+          "end_s": 4.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "其中世界原点拆成组合再加上相机原点 O。",
+          "start_s": 4.65,
+          "end_s": 8.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.435,
+          "cue_end_s": 7.96,
+          "matched_clause": "共引入 12 个待定系数 e，其中世界原点拆成组合再加上相机原点 O。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 113,
+      "dur_s": 9.35,
+      "release_start_s": 8.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把四条方程打包进 4 乘 4 矩阵：",
+          "start_s": 0.3,
+          "end_s": 3.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "世界标架列等于系数矩阵 E 乘以相机标架列，",
+          "start_s": 3.15,
+          "end_s": 7.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "末列为 0、0、0、1。",
+          "start_s": 7.1,
+          "end_s": 8.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.05,
+          "matched_clause": "把四条方程打包进 4 乘 4 矩阵：世界标架列等于系数矩阵 E 乘以相机标架列，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.96,
+          "reveal_end_s": 7.3,
+          "has_cue": true,
+          "cue_start_s": 7.42,
+          "cue_end_s": 8.68,
+          "matched_clause": "末列为 0、0、0、1。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 114,
+      "dur_s": 8.75,
+      "release_start_s": 8.13,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "关键代换技巧来了！",
+          "start_s": 0.3,
+          "end_s": 1.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "把前面两条等式联立，",
+          "start_s": 1.95,
+          "end_s": 3.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "只要把右边的世界标架整体替换为 E 乘相机标架即可。",
+          "start_s": 3.825,
+          "end_s": 8.3,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 8.08,
+          "matched_clause": "关键代换技巧来了！把前面两条等式联立，只要把右边的世界标架整体替换为 E 乘相机标架即可。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "page": 115,
+      "dur_s": 8.51,
+      "release_start_s": 7.89,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "代入后利用结合律把点行向量与 E 括在一起，",
+          "start_s": 0.3,
+          "end_s": 3.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "它正是点在相机标架里的坐标！",
+          "start_s": 3.825,
+          "end_s": 6.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "因此 E 就是相机矩阵。",
+          "start_s": 6.175,
+          "end_s": 8.06,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.775,
+          "matched_clause": "代入后利用结合律把点行向量与 E 括在一起，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.685,
+          "reveal_end_s": 4.025,
+          "has_cue": true,
+          "cue_start_s": 4.145,
+          "cue_end_s": 7.84,
+          "matched_clause": "它正是点在相机标架里的坐标！因此 E 就是相机矩阵。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "page": 116,
+      "dur_s": 8.35,
+      "release_start_s": 7.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "利用克莱默法则可写出各系数的混合积通解。",
+          "start_s": 0.3,
+          "end_s": 3.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "在单位正交基下分母等于 1，",
+          "start_s": 3.975,
+          "end_s": 6.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "公式会极度化简。",
+          "start_s": 6.5,
+          "end_s": 7.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.925,
+          "matched_clause": "利用克莱默法则可写出各系数的混合积通解。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.835,
+          "reveal_end_s": 4.175,
+          "has_cue": true,
+          "cue_start_s": 4.295,
+          "cue_end_s": 7.68,
+          "matched_clause": "在单位正交基下分母等于 1，公式会极度化简。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 117,
+      "dur_s": 10.11,
+      "release_start_s": 9.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "化简后的相机变换矩阵极其简洁：",
+          "start_s": 0.3,
+          "end_s": 3.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "前三列直接填 u、v、w，",
+          "start_s": 3.45,
+          "end_s": 5.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "第四行填它们",
+          "start_s": 5.8,
+          "end_s": 7.04,
+          "beat_idx": 0
+        },
+        {
+          "text": "与负 O 的点积，",
+          "start_s": 7.04,
+          "end_s": 8.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "右下角为 1。",
+          "start_s": 8.45,
+          "end_s": 9.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.51,
+          "cue_end_s": 6.99,
+          "matched_clause": "前三列直接填 u、v、w，第四行填它们"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.9,
+          "reveal_end_s": 7.24,
+          "has_cue": true,
+          "cue_start_s": 7.36,
+          "cue_end_s": 9.44,
+          "matched_clause": "与负 O 的点积，右下角为 1。"
+        }
+      ],
+      "symbol_links": [
+        [],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "page": 118,
+      "dur_s": 8.71,
+      "release_start_s": 8.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "设备矩阵与相机矩阵均已攻克，",
+          "start_s": 0.3,
+          "end_s": 2.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "现在红框锁定最后一座桥梁：",
+          "start_s": 2.975,
+          "end_s": 5.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "相机空间到图像空间的视图变换。",
+          "start_s": 5.45,
+          "end_s": 8.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 8.04,
+          "matched_clause": "设备矩阵与相机矩阵均已攻克，现在红框锁定最后一座桥梁：相机空间到图像空间的视图变换。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 0.93,
+          "reveal_end_s": 1.27,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 119,
+      "dur_s": 9.91,
+      "release_start_s": 9.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "看相机空间里的视锥体：",
+          "start_s": 0.3,
+          "end_s": 2.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "左图展示原点处的 u、v、",
+          "start_s": 2.6,
+          "end_s": 5.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "w 坐标轴，",
+          "start_s": 5.025,
+          "end_s": 6.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "右图侧面清晰标出张角与近远距离。",
+          "start_s": 6.025,
+          "end_s": 9.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.975,
+          "matched_clause": "看相机空间里的视锥体：左图展示原点处的 u、v、w 坐标轴，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.885,
+          "reveal_end_s": 6.225,
+          "has_cue": true,
+          "cue_start_s": 6.345,
+          "cue_end_s": 9.24,
+          "matched_clause": "右图侧面清晰标出张角与近远距离。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 120,
+      "dur_s": 9.99,
+      "release_start_s": 9.37,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "视图变换把左侧视锥扭成右侧单位方块，",
+          "start_s": 0.3,
+          "end_s": 4.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "蓝矩形变成前宽后窄的梯形，",
+          "start_s": 4.075,
+          "end_s": 6.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "靠简单仿射变换是做不到的。",
+          "start_s": 6.8,
+          "end_s": 9.54,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.75,
+          "matched_clause": "视图变换把左侧视锥扭成右侧单位方块，蓝矩形变成前宽后窄的梯形，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.66,
+          "reveal_end_s": 7.0,
+          "has_cue": true,
+          "cue_start_s": 7.12,
+          "cue_end_s": 9.32,
+          "matched_clause": "靠简单仿射变换是做不到的。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 121,
+      "dur_s": 7.71,
+      "release_start_s": 7.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "视图矩阵的完整代数推导见 Ken Joy 讲义，",
+          "start_s": 0.3,
+          "end_s": 3.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "课堂上我们直接给出精确矩阵并用数值实例验证。",
+          "start_s": 3.475,
+          "end_s": 7.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.425,
+          "matched_clause": "视图矩阵的完整代数推导见 Ken Joy 讲义，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.335,
+          "reveal_end_s": 3.675,
+          "has_cue": true,
+          "cue_start_s": 3.795,
+          "cue_end_s": 7.04,
+          "matched_clause": "课堂上我们直接给出精确矩阵并用数值实例验证。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 3.785,
+          "reveal_end_s": 4.125,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 122,
+      "dur_s": 9.63,
+      "release_start_s": 9.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "这就是 4 乘 4 视图矩阵：",
+          "start_s": 0.3,
+          "end_s": 2.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "前两项为半角余切，",
+          "start_s": 2.625,
+          "end_s": 4.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "第三行末位的负 1 把负 z 送进 w，",
+          "start_s": 4.55,
+          "end_s": 7.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "触发透视除法。",
+          "start_s": 7.7,
+          "end_s": 9.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 8.96,
+          "matched_clause": "这就是 4 乘 4 视图矩阵：前两项为半角余切，第三行末位的负 1 把负 z 送进 w，触发透视除法。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "page": 123,
+      "dur_s": 8.07,
+      "release_start_s": 7.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "马上用一组直观参数实算：",
+          "start_s": 0.3,
+          "end_s": 2.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "设视角为 90 度、",
+          "start_s": 2.525,
+          "end_s": 4.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "近平面 n 等于 5、",
+          "start_s": 4.35,
+          "end_s": 5.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "远平面 f 等于 10。",
+          "start_s": 5.875,
+          "end_s": 7.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.4,
+          "matched_clause": "马上用一组直观参数实算：设视角为 90 度、近平面 n 等于 5、远平面 f 等于 10。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 124,
+      "dur_s": 10.43,
+      "release_start_s": 9.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "代入算出来全都是干净整数：",
+          "start_s": 0.3,
+          "end_s": 3.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "半角余切等于 1，",
+          "start_s": 3.575,
+          "end_s": 5.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "深度项分别等于 3 ",
+          "start_s": 5.225,
+          "end_s": 7.105,
+          "beat_idx": 0
+        },
+        {
+          "text": "和 20，",
+          "start_s": 7.105,
+          "end_s": 7.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "方便我们手算验证。",
+          "start_s": 7.85,
+          "end_s": 9.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.175,
+          "matched_clause": "代入算出来全都是干净整数：半角余切等于 1，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.085,
+          "reveal_end_s": 5.425,
+          "has_cue": true,
+          "cue_start_s": 5.545,
+          "cue_end_s": 9.76,
+          "matched_clause": "深度项分别等于 3 和 20，方便我们手算验证。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 125,
+      "dur_s": 7.91,
+      "release_start_s": 7.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "挑两个同高度 y 等于 7 的点测试：",
+          "start_s": 0.3,
+          "end_s": 3.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "z 等于负 6 在视锥外部，",
+          "start_s": 3.125,
+          "end_s": 5.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "z 等于负 8 落在视锥内部。",
+          "start_s": 5.225,
+          "end_s": 7.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.075,
+          "matched_clause": "挑两个同高度 y 等于 7 的点测试："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.985,
+          "reveal_end_s": 3.325,
+          "has_cue": true,
+          "cue_start_s": 3.445,
+          "cue_end_s": 7.24,
+          "matched_clause": "z 等于负 6 在视锥外部，z 等于负 8 落在视锥内部。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 126,
+      "dur_s": 9.91,
+      "release_start_s": 9.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "乘完再除以 w：",
+          "start_s": 0.3,
+          "end_s": 1.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "负 6 的点算得 y 等于 1.16 越界不可见，",
+          "start_s": 1.85,
+          "end_s": 5.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "负 8 的点全部落在负 1 到正 1 内部！",
+          "start_s": 5.875,
+          "end_s": 9.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.825,
+          "matched_clause": "乘完再除以 w：负 6 的点算得 y 等于 1.16 越界不可见，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.735,
+          "reveal_end_s": 6.075,
+          "has_cue": true,
+          "cue_start_s": 6.195,
+          "cue_end_s": 9.24,
+          "matched_clause": "负 8 的点全部落在负 1 到正 1 内部！"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 127,
+      "dur_s": 9.83,
+      "release_start_s": 9.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "继续测试从负 4 到负 11 共六个深度点：",
+          "start_s": 0.3,
+          "end_s": 4.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "近平面负 5 精准映射为正 1，",
+          "start_s": 4.1,
+          "end_s": 6.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "远平面负 10 映射为负 1。",
+          "start_s": 6.925,
+          "end_s": 9.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.875,
+          "matched_clause": "继续测试从负 4 到负 11 共六个深度点：近平面负 5 精准映射为正 1，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.785,
+          "reveal_end_s": 7.125,
+          "has_cue": true,
+          "cue_start_s": 7.245,
+          "cue_end_s": 9.16,
+          "matched_clause": "远平面负 10 映射为负 1。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 128,
+      "dur_s": 7.31,
+      "release_start_s": 6.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "回到左右对照图，",
+          "start_s": 0.3,
+          "end_s": 1.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "接下来把刚才算出的六个点逐一画在视锥与图像空间里，",
+          "start_s": 1.575,
+          "end_s": 5.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "观察它们的规律。",
+          "start_s": 5.575,
+          "end_s": 6.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 1.435,
+          "reveal_end_s": 1.775,
+          "has_cue": true,
+          "cue_start_s": 1.895,
+          "cue_end_s": 6.64,
+          "matched_clause": "接下来把刚才算出的六个点逐一画在视锥与图像空间里，观察它们的规律。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 129,
+      "dur_s": 9.11,
+      "release_start_s": 8.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "连线后发现关键特性：",
+          "start_s": 0.3,
+          "end_s": 2.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "深度映射呈非线性分布！",
+          "start_s": 2.325,
+          "end_s": 4.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "近处跨度宽、精度高，",
+          "start_s": 4.7,
+          "end_s": 6.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "远处则被明显压缩。",
+          "start_s": 6.775,
+          "end_s": 8.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 2.275,
+          "matched_clause": "连线后发现关键特性："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.185,
+          "reveal_end_s": 2.525,
+          "has_cue": true,
+          "cue_start_s": 2.645,
+          "cue_end_s": 8.44,
+          "matched_clause": "深度映射呈非线性分布！近处跨度宽、精度高，远处则被明显压缩。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 130,
+      "dur_s": 9.35,
+      "release_start_s": 8.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "所有零件全部就绪！",
+          "start_s": 0.3,
+          "end_s": 2.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "下面把相机变换、",
+          "start_s": 2.1,
+          "end_s": 3.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "视图变换、",
+          "start_s": 3.7,
+          "end_s": 4.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "透视除法",
+          "start_s": 4.7,
+          "end_s": 5.504,
+          "beat_idx": 0
+        },
+        {
+          "text": "与设备映射组装成完整三维渲染管线。",
+          "start_s": 5.504,
+          "end_s": 8.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.16,
+          "cue_end_s": 3.65,
+          "matched_clause": "下面把相机变换、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.56,
+          "reveal_end_s": 3.9,
+          "has_cue": true,
+          "cue_start_s": 4.02,
+          "cue_end_s": 5.454,
+          "matched_clause": "视图变换、透视除法"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.364,
+          "reveal_end_s": 5.704,
+          "has_cue": true,
+          "cue_start_s": 5.824,
+          "cue_end_s": 8.68,
+          "matched_clause": "与设备映射组装成完整三维渲染管线。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 131,
+      "dur_s": 23.35,
+      "release_start_s": 22.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "看四阶段实时管线演算：",
+          "start_s": 0.3,
+          "end_s": 2.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "动态三角形先经相机矩阵进入相机空间，",
+          "start_s": 2.2,
+          "end_s": 5.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "再经视图矩阵进入带真实深度分量 w 的四维裁剪空间。",
+          "start_s": 5.325,
+          "end_s": 9.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "接着除以 w 投回规范图像立方体，",
+          "start_s": 9.78,
+          "end_s": 13.08,
+          "beat_idx": 1
+        },
+        {
+          "text": "再经设备矩阵映射到 16 乘 16 像素并实时点亮。",
+          "start_s": 13.08,
+          "end_s": 17.53,
+          "beat_idx": 1
+        },
+        {
+          "text": "编程时可先合成单一总矩阵 M，",
+          "start_s": 17.53,
+          "end_s": 20.93,
+          "beat_idx": 1
+        },
+        {
+          "text": "乘顶点后再除以 w。",
+          "start_s": 20.93,
+          "end_s": 22.9,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    },
+    {
+      "page": 132,
+      "dur_s": 8.47,
+      "release_start_s": 7.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "理论推导全部完结，",
+          "start_s": 0.3,
+          "end_s": 2.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "最后十页带大家落地编程实战 Project 1E，",
+          "start_s": 2.025,
+          "end_s": 5.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "理清代码接口与避坑要点。",
+          "start_s": 5.7,
+          "end_s": 8.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 1.975,
+          "matched_clause": "理论推导全部完结，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 1.885,
+          "reveal_end_s": 2.225,
+          "has_cue": true,
+          "cue_start_s": 2.345,
+          "cue_end_s": 5.65,
+          "matched_clause": "最后十页带大家落地编程实战 Project 1E，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.56,
+          "reveal_end_s": 5.9,
+          "has_cue": true,
+          "cue_start_s": 6.02,
+          "cue_end_s": 7.8,
+          "matched_clause": "理清代码接口与避坑要点。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 133,
+      "dur_s": 10.47,
+      "release_start_s": 9.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "Project 1E 占总评 6%，",
+          "start_s": 0.3,
+          "end_s": 2.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "4 月 27 日周二截止。",
+          "start_s": 2.475,
+          "end_s": 4.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "基于 1D 接入 9 兆几何数据",
+          "start_s": 4.425,
+          "end_s": 7.094,
+          "beat_idx": 0
+        },
+        {
+          "text": "与矩阵相机文件，",
+          "start_s": 7.094,
+          "end_s": 8.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "直接编译。",
+          "start_s": 8.95,
+          "end_s": 10.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.9,
+          "matched_clause": "Project 1E 占总评 6%，4 月 27 日周二截止。基于 1D 接入 9 兆几何数据与矩阵相机文件，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.81,
+          "reveal_end_s": 9.15,
+          "has_cue": true,
+          "cue_start_s": 9.27,
+          "cue_end_s": 9.8,
+          "matched_clause": "直接编译。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 134,
+      "dur_s": 9.15,
+      "release_start_s": 8.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "课程已提供完整的 Matrix.cxx，",
+          "start_s": 0.3,
+          "end_s": 3.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "内置 4 乘 4 数组、",
+          "start_s": 3.075,
+          "end_s": 4.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "点变换函数、",
+          "start_s": 4.6,
+          "end_s": 5.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "矩阵合成函数以及打印调试接口。",
+          "start_s": 5.75,
+          "end_s": 8.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.55,
+          "matched_clause": "课程已提供完整的 Matrix.cxx，内置 4 乘 4 数组、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.46,
+          "reveal_end_s": 4.8,
+          "has_cue": true,
+          "cue_start_s": 4.92,
+          "cue_end_s": 8.48,
+          "matched_clause": "点变换函数、矩阵合成函数以及打印调试接口。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "page": 135,
+      "dur_s": 9.91,
+      "release_start_s": 9.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "你要编写的核心是 Camera.cxx：",
+          "start_s": 0.3,
+          "end_s": 3.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "依据六个相机参数，",
+          "start_s": 3.475,
+          "end_s": 5.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "补全相机、",
+          "start_s": 5.525,
+          "end_s": 6.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "视图和设备三个变换矩阵函数。",
+          "start_s": 6.375,
+          "end_s": 9.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.425,
+          "matched_clause": "你要编写的核心是 Camera.cxx："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.335,
+          "reveal_end_s": 3.675,
+          "has_cue": true,
+          "cue_start_s": 3.795,
+          "cue_end_s": 9.24,
+          "matched_clause": "依据六个相机参数，补全相机、视图和设备三个变换矩阵函数。"
+        }
+      ],
+      "symbol_links": [
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "page": 136,
+      "dur_s": 10.75,
+      "release_start_s": 10.13,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "1E 需交付四张图，",
+          "start_s": 0.3,
+          "end_s": 2.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "对应 GetCamera 的第 0、",
+          "start_s": 2.225,
+          "end_s": 4.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "250、",
+          "start_s": 4.65,
+          "end_s": 5.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "500、",
+          "start_s": 5.4,
+          "end_s": 6.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "750 帧；",
+          "start_s": 6.0,
+          "end_s": 6.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "千帧完整电影建议留到 1F 制作。",
+          "start_s": 6.95,
+          "end_s": 10.3,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.9,
+          "matched_clause": "1E 需交付四张图，对应 GetCamera 的第 0、250、500、750 帧；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.81,
+          "reveal_end_s": 7.15,
+          "has_cue": true,
+          "cue_start_s": 7.27,
+          "cue_end_s": 10.08,
+          "matched_clause": "千帧完整电影建议留到 1F 制作。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 137,
+      "dur_s": 11.83,
+      "release_start_s": 11.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "主循环蓝图：",
+          "start_s": 0.3,
+          "end_s": 1.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "读网格并分配画布，",
+          "start_s": 1.675,
+          "end_s": 3.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "循环 4 帧清屏、",
+          "start_s": 3.975,
+          "end_s": 5.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "取相机、",
+          "start_s": 5.625,
+          "end_s": 6.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "变换顶点、",
+          "start_s": 6.7,
+          "end_s": 7.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "光栅化存图，",
+          "start_s": 7.925,
+          "end_s": 9.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "注意保护原网格。",
+          "start_s": 9.4,
+          "end_s": 11.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.925,
+          "matched_clause": "主循环蓝图：读网格并分配画布，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.835,
+          "reveal_end_s": 4.175,
+          "has_cue": true,
+          "cue_start_s": 4.295,
+          "cue_end_s": 6.65,
+          "matched_clause": "循环 4 帧清屏、取相机、"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.56,
+          "reveal_end_s": 6.9,
+          "has_cue": true,
+          "cue_start_s": 7.02,
+          "cue_end_s": 7.875,
+          "matched_clause": "变换顶点、"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 7.785,
+          "reveal_end_s": 8.125,
+          "has_cue": true,
+          "cue_start_s": 8.245,
+          "cue_end_s": 11.16,
+          "matched_clause": "光栅化存图，注意保护原网格。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 138,
+      "dur_s": 10.83,
+      "release_start_s": 10.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "这里给出第 0 帧全套精确标准答案：",
+          "start_s": 0.3,
+          "end_s": 4.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "含原点 40、",
+          "start_s": 4.025,
+          "end_s": 5.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "40、",
+          "start_s": 5.025,
+          "end_s": 5.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "40、",
+          "start_s": 5.625,
+          "end_s": 5.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "三轴、",
+          "start_s": 5.975,
+          "end_s": 6.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "两大矩阵及两点校验值，",
+          "start_s": 6.675,
+          "end_s": 9.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "方便比对。",
+          "start_s": 9.4,
+          "end_s": 10.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.84,
+          "reveal_end_s": 1.18,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.535,
+          "reveal_end_s": 6.875,
+          "has_cue": true,
+          "cue_start_s": 6.995,
+          "cue_end_s": 10.16,
+          "matched_clause": "两大矩阵及两点校验值，方便比对。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "page": 139,
+      "dur_s": 9.15,
+      "release_start_s": 8.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "前两个高频易错点：",
+          "start_s": 0.3,
+          "end_s": 1.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "顶点输入输出必须都传 4 维数组避免内存错误，",
+          "start_s": 1.95,
+          "end_s": 6.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "且矩阵乘完千万别漏掉除以 w。",
+          "start_s": 6.05,
+          "end_s": 8.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.01,
+          "cue_end_s": 8.48,
+          "matched_clause": "顶点输入输出必须都传 4 维数组避免内存错误，且矩阵乘完千万别漏掉除以 w。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 140,
+      "dur_s": 8.91,
+      "release_start_s": 8.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "另外三个注意点：",
+          "start_s": 0.3,
+          "end_s": 1.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "用打印函数防矩阵转置、",
+          "start_s": 1.6,
+          "end_s": 3.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "牢记行向量左乘矩阵，",
+          "start_s": 3.625,
+          "end_s": 5.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "以及多帧循环每帧清屏并还原顶点。",
+          "start_s": 5.5,
+          "end_s": 8.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.66,
+          "cue_end_s": 3.575,
+          "matched_clause": "用打印函数防矩阵转置、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.485,
+          "reveal_end_s": 3.825,
+          "has_cue": true,
+          "cue_start_s": 3.945,
+          "cue_end_s": 5.45,
+          "matched_clause": "牢记行向量左乘矩阵，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.36,
+          "reveal_end_s": 5.7,
+          "has_cue": true,
+          "cue_start_s": 5.82,
+          "cue_end_s": 8.24,
+          "matched_clause": "以及多帧循环每帧清屏并还原顶点。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 141,
+      "dur_s": 12.47,
+      "release_start_s": 11.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "最后预告 Project 1F，",
+          "start_s": 0.3,
+          "end_s": 2.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "占总评 8%，",
+          "start_s": 2.35,
+          "end_s": 3.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "5 月 3 日周一截止，",
+          "start_s": 3.6,
+          "end_s": 5.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "目标是在相机管线中加入光照着色并合成三维电影。",
+          "start_s": 5.45,
+          "end_s": 10.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "本讲到此结束！",
+          "start_s": 10.5,
+          "end_s": 12.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 2.21,
+          "reveal_end_s": 2.55,
+          "has_cue": true,
+          "cue_start_s": 2.67,
+          "cue_end_s": 5.4,
+          "matched_clause": "占总评 8%，5 月 3 日周一截止，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.31,
+          "reveal_end_s": 5.65,
+          "has_cue": true,
+          "cue_start_s": 5.77,
+          "cue_end_s": 11.8,
+          "matched_clause": "目标是在相机管线中加入光照着色并合成三维电影。本讲到此结束！"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.76,
+          "reveal_end_s": 6.1,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "course_slug": "01_stanax_tech",
+  "course_tag": "交互图形",
+  "course_code": "CS 106AX",
+  "theme_id": "tech_cyan",
+  "slides": [
+    {
+      "page": 1,
+      "section": "交互图形导学",
+      "template": "hero_cover",
+      "kicker": "STANFORD UNIVERSITY  ·  CS 106AX  ·  JERRY CAIN",
+      "headline": "Interactive Graphics 交互式图形编程",
+      "subhead": "JavaScript 事件驱动模型、一等函数、闭包与实时交互画布",
+      "tagline": "从静态绘图进阶到响应鼠标点击与拖拽的现代交互式图形程序",
+      "chips": [
+        {
+          "title": "事件驱动模型",
+          "desc": "由用户动作异步触发监听回调函数"
+        },
+        {
+          "title": "一等函数与闭包",
+          "desc": "函数可作为数据传递并捕获外部窗口变量 gw"
+        },
+        {
+          "title": "DrawDots / DrawLines",
+          "desc": "实战点击画点与鼠标橡皮筋拖拽画线"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "欢迎学习斯坦福大学 CS 106AX 交互式图形编程，本节讲解如何让图形程序实时响应用户的鼠标操作。",
+          "subtitle": "斯坦福 CS 106AX：Interactive Graphics 交互式图形编程导学"
+        },
+        {
+          "narration": "我们将依次掌握事件驱动模型、一等函数、闭包机制，并通过点击画点与拖拽画线两个实例完整演示。",
+          "subtitle": "核心主线：事件驱动 → 一等函数与闭包 → DrawDots / DrawLines 实战"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "GLine 几何方法",
+      "template": "figure_focus",
+      "headline": "GLine 线段对象的扩展几何方法",
+      "subhead": "ADDITIONAL METHODS FOR GLINE · LINEGEOMETRYEXAMPLE",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "端点更新",
+          "title": "setStartPoint 与 setEndPoint",
+          "desc": "可在创建线段后动态修改起点或终点坐标，这是实现鼠标拖拽实时拉伸线条的核心接口。",
+          "zoom": 1.15,
+          "focus_xy": [0.5, 0.42]
+        },
+        {
+          "badge": "几何查询",
+          "title": "getStartPoint / getEndPoint",
+          "desc": "读取线段当前两端点坐标，配合画布重绘完成动态几何图形构建。",
+          "zoom": 1.05,
+          "focus_xy": [0.5, 0.72]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "在进入交互编程前，先补充 GLine 对象的扩展几何方法，最关键的是动态更新起止点的接口。",
+          "subtitle": "GLine 扩展方法：支持动态读取与修改线段的起点和终点坐标"
+        },
+        {
+          "narration": "后续写拖拽画线程序时，正是靠不断调用 setEndPoint 让线段终点跟着鼠标实时移动。",
+          "subtitle": "setEndPoint(x, y) 是实现橡皮筋拖拽画线的关键接口"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "section": "事件驱动模型",
+      "template": "flow_pipeline",
+      "headline": "JavaScript 事件驱动编程模型",
+      "subhead": "THE JAVASCRIPT EVENT MODEL · ASYNCHRONOUS LISTENER EXECUTION",
+      "steps": [
+        {
+          "node": "用户动作",
+          "sub": "Click / Key",
+          "caption": "点击鼠标或敲击键盘，发生时刻不可预知"
+        },
+        {
+          "node": "生成事件",
+          "sub": "Event Object",
+          "caption": "系统将动作封装为带坐标等信息的事件"
+        },
+        {
+          "node": "触发监听",
+          "sub": "Listener fn",
+          "caption": "匹配已注册的监听器并自动回调执行"
+        },
+        {
+          "node": "更新画布",
+          "sub": "GWindow",
+          "caption": "在图形窗口中实时添加或修改图形对象"
+        }
+      ],
+      "takeaway": "交互式程序不主动停下来等输入，由系统在事件发生时自动调用已注册的监听函数",
+      "beats": [
+        {
+          "narration": "现代图形程序的用户输入时刻无法预先确定，因此采用事件驱动模型。",
+          "subtitle": "用户输入（鼠标点击、按键）发生时间异步，采用事件驱动模型"
+        },
+        {
+          "narration": "程序员只需为特定事件类型编写并注册监听函数，当事件发生时，系统会自动触发该函数去更新画布。",
+          "subtitle": "用户动作 → 生成事件对象 → 自动触发监听函数 → 更新图形窗口"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "section": "一等函数特性",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "JavaScript 的一等函数（First-Class Functions）",
+      "subhead": "FUNCTIONS TREATED JUST LIKE ANY OTHER DATA VALUE",
+      "anchor_badge": "核心语言特性",
+      "anchor_title": "一等函数 First-Class Functions",
+      "anchor_summary": "在 JavaScript 中，函数和数字、字符串一样属于普通数据值，这是编写事件监听回调的基石。",
+      "cards": [
+        {
+          "tag": "能力 01",
+          "title": "赋值给变量（Assign to Variable）",
+          "desc": "可以用 let fn = function(...) 的形式把函数存进普通变量中随时调用。"
+        },
+        {
+          "tag": "能力 02",
+          "title": "作为参数传递（Pass as Parameter）",
+          "desc": "直接把监听函数传给 gw.addEventListener(\"click\", clickAction)。"
+        },
+        {
+          "tag": "能力 03",
+          "title": "作为返回值返回（Return from Function）",
+          "desc": "可以在一个函数内部动态构造并返回另一个函数，便于构建函数表或生成器。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "编写监听函数依赖 JavaScript 极其重要的一等函数特性，也就是把函数当作普通数据值来使用。",
+          "subtitle": "一等函数（First-Class Functions）：函数可以像普通数据值一样操作"
+        },
+        {
+          "narration": "具体来说，一个函数既可以赋值给变量，也能作为参数传给其他函数，还可以作为返回值从函数里返回。",
+          "subtitle": "三大核心能力：赋值给变量、作为参数传递、作为函数返回值"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "section": "函数赋值语法",
+      "template": "formula_derivation",
+      "headline": "使用赋值语法声明函数",
+      "subhead": "DECLARING FUNCTIONS USING ASSIGNMENT SYNTAX",
+      "legend_title": "两种写法对比说明",
+      "symbols": [
+        {"label": "传统简写", "expr": "function name(p) { ... }"},
+        {"label": "赋值声明", "expr": "let name = function(p) { ... };"},
+        {"label": "末尾分号", "expr": "必须以分号 ; 结尾"},
+        {"label": "适用场景", "expr": "定义局部回调函数与闭包"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "传统写法",
+          "title": "常见函数定义本质上是赋值声明的语法简写",
+          "formula": "function  clickAction(e)  {  ...  }"
+        },
+        {
+          "badge": "赋值写法",
+          "title": "显式将匿名函数赋值给局部变量（末尾需加分号）",
+          "formula": "let  clickAction  =  function(e)  {  ...  };"
+        }
+      ],
+      "takeaway": "赋值形式明确体现了函数本身就是一个可存入局部变量的数值对象，结尾需要分号",
+      "beats": [
+        {
+          "narration": "大家平时用的 function 声明方式，本质上是把函数赋值给变量的一种简写。",
+          "subtitle": "传统 function 定义本质是函数赋值声明的简写形式"
+        },
+        {
+          "narration": "JavaScript 允许直接写成 let 变量等于 function 的形式，注意这是一条变量声明语句，末尾必须加上分号。",
+          "subtitle": "赋值语法：let fn = function(e) { ... }; （声明语句末尾需加分号）"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "section": "闭包核心机制",
+      "template": "dual_mapping",
+      "headline": "闭包（Closures）：函数定义与栈帧环境的组合",
+      "subhead": "COMBINING A LOCAL FUNCTION WITH ITS ENCLOSING STACK FRAME",
+      "left_header": "程序代码结构",
+      "right_header": "运行时闭包机制",
+      "rows": [
+        {
+          "left_title": "外层函数局部变量（如 gw）",
+          "left_desc": "在 DrawDots 函数内部声明的图形窗口变量 gw 与半径常量",
+          "right_title": "保留外层栈帧环境引用",
+          "right_desc": "即使 DrawDots 主体执行完毕，变量 gw 依然留在闭包环境中"
+        },
+        {
+          "left_title": "内层局部函数（如 clickAction）",
+          "left_desc": "使用赋值语法在外层函数内部定义的事件监听回调函数",
+          "right_title": "函数体 + 局部变量 = Closure",
+          "right_desc": "两者共同打包形成闭包，使后续异步回调仍能直接读写 gw"
+        },
+        {
+          "left_title": "交互式图形程序刚需",
+          "left_desc": "鼠标事件在未来任意时刻触发，回调参数中并不自带窗口对象",
+          "right_title": "无需全局变量即可安全共享状态",
+          "right_desc": "通过闭包将窗口与绘图状态封装在函数作用域内，代码干净可靠"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "在顶层用赋值语法写函数优势不大，真正的威力在于把一个函数声明为另一个函数内部的局部变量。",
+          "subtitle": "将回调函数声明为外层函数的局部变量，构成闭包基础"
+        },
+        {
+          "narration": "内层函数定义连同它所在栈帧里的外层局部变量打包在一起，就叫做闭包。这使得未来点击触发时，回调函数仍能访问窗口变量 gw。",
+          "subtitle": "闭包（Closure）= 函数定义 + 外层栈帧局部变量环境"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "section": "DrawDots 实例",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/cs01_p07_drawdots_closure.py",
+      "headline": "DrawDots.js：闭包捕获 gw 与点击回调执行机理",
+      "subhead": "A SIMPLE INTERACTIVE EXAMPLE · CLICKACTION & CLOSURE CAPTURE",
+      "beats": [
+        {
+          "narration": "来看第一个交互实例 DrawDots。它的核心是在内部定义 clickAction 函数，规定鼠标点击画布时创建一个实心圆点 GOval。",
+          "subtitle": "DrawDots.js 核心：定义 clickAction(e) 在鼠标点击处生成圆点"
+        },
+        {
+          "narration": "每当用户在右侧画布点击，系统就触发 clickAction，它通过闭包环境直接访问外部变量 gw，把圆点精确添加到点击坐标上。",
+          "subtitle": "每次点击通过 Closure 捕获的 gw 调用 gw.add(dot) 实时绘点"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "section": "注册事件监听",
+      "template": "flow_pipeline",
+      "headline": "注册事件监听器：gw.addEventListener",
+      "subhead": "REGISTERING AN EVENT LISTENER ON THE GRAPHICS WINDOW",
+      "steps": [
+        {
+          "node": "gw",
+          "sub": "图形窗口",
+          "caption": "接收用户鼠标交互的目标画布对象"
+        },
+        {
+          "node": "\"click\"",
+          "sub": "事件类型名",
+          "caption": "指明只关注鼠标单击这一类事件"
+        },
+        {
+          "node": "clickAction",
+          "sub": "回调函数引用",
+          "caption": "传入函数本身（不加括号），等待系统调用"
+        },
+        {
+          "node": "监听生效",
+          "sub": "等待触发",
+          "caption": "此后每次窗口内单击都会自动调用 clickAction"
+        }
+      ],
+      "takeaway": "gw.addEventListener(\"click\", clickAction) 告诉窗口：每当发生鼠标单击时就调用 clickAction",
+      "beats": [
+        {
+          "narration": "DrawDots 函数的最后一行是 gw 点 addEventListener，依次传入事件名 click 和函数对象 clickAction。",
+          "subtitle": "注册语句：gw.addEventListener(\"click\", clickAction);"
+        },
+        {
+          "narration": "这行代码把监听关系登记到图形窗口上，此后只要用户在窗口内点击，系统就会自动回调 clickAction。",
+          "subtitle": "登记监听后，窗口在每次鼠标单击时自动触发 clickAction"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "section": "回调函数与参数 e",
+      "template": "dual_mapping",
+      "headline": "回调函数与鼠标事件对象参数 e",
+      "subhead": "CALLBACK FUNCTIONS & MOUSE EVENT METHODS  getX() / getY()",
+      "left_header": "事件回调机制",
+      "right_header": "参数 e 提供的坐标接口",
+      "rows": [
+        {
+          "left_title": "回调函数（Callback Function）",
+          "left_desc": "由程序员编写、交给系统在事件发生时反向调用的函数",
+          "right_title": "自动注入事件对象参数 e",
+          "right_desc": "系统触发 clickAction(e) 时，自动把本次鼠标动作详情装入 e"
+        },
+        {
+          "left_title": "水平位置读取",
+          "left_desc": "查询鼠标事件发生瞬间在画布上的横坐标",
+          "right_title": "e.getX()",
+          "right_desc": "返回像素横坐标 x，用于定位新建图形的水平中心"
+        },
+        {
+          "left_title": "垂直位置读取",
+          "left_desc": "查询鼠标事件发生瞬间在画布上的纵坐标",
+          "right_title": "e.getY()",
+          "right_desc": "返回像素纵坐标 y，配合半径偏移精准居中绘制 GOval"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "像 clickAction 这样由系统反向调用的处理函数统称为回调函数，调用时系统会自动传入一个鼠标事件对象 e。",
+          "subtitle": "回调函数（Callback）：事件触发时由系统自动调用并传入参数 e"
+        },
+        {
+          "narration": "本课程最常用的两个方法是 e 点 getX 与 e 点 getY，分别返回事件发生位置的横纵坐标。",
+          "subtitle": "核心方法：e.getX() 与 e.getY() 返回鼠标事件的精确坐标"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "section": "鼠标事件类型表",
+      "template": "comparison_matrix",
+      "headline": "六种鼠标事件类型与触发顺序",
+      "subhead": "MOUSE EVENTS · ONE CLICK GENERATES MOUSEDOWN → MOUSEUP → CLICK",
+      "columns": [
+        {
+          "title": "点击类事件",
+          "metric": "click / dblclk",
+          "items": [
+            "\"click\"：用户在窗口内单击鼠标",
+            "\"dblclk\"：用户在窗口内双击鼠标",
+            "DrawDots.js 仅监听 \"click\"，其余事件自动忽略"
+          ]
+        },
+        {
+          "title": "按键状态事件",
+          "metric": "down / up",
+          "items": [
+            "\"mousedown\"：用户按下鼠标按键",
+            "\"mouseup\"：用户松开鼠标按键",
+            "一次完整单击会依次产生 mousedown → mouseup → click"
+          ]
+        },
+        {
+          "title": "移动与拖拽事件",
+          "metric": "move / drag",
+          "items": [
+            "\"mousemove\"：未按键时移动鼠标",
+            "\"drag\"：按住鼠标按键不放并移动",
+            "未注册监听的事件类型不会触发任何程序动作"
+          ]
+        }
+      ],
+      "takeaway": "同一操作可连续产生多个事件（如单击产生 mousedown → mouseup → click），仅已监听的事件会触发回调",
+      "beats": [
+        {
+          "narration": "鼠标事件共有六种类型，分别是单击、双击、按下、松开、普通移动和按住拖拽。",
+          "subtitle": "六种鼠标事件：click、dblclk、mousedown、mouseup、mousemove、drag"
+        },
+        {
+          "narration": "一次动作可能连续产生多个事件，例如单击会依次触发按下、松开和单击；但只有程序显式注册监听的事件才会执行回调。",
+          "subtitle": "一次单击依次触发 mousedown → mouseup → click，仅监听类型生效"
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "section": "DrawLines 代码结构",
+      "template": "formula_derivation",
+      "headline": "交互画线程序 DrawLines.js 结构解析",
+      "subhead": "A SIMPLE LINE-DRAWING PROGRAM · SHARED CLOSURE STATE",
+      "legend_title": "共享状态与常量",
+      "symbols": [
+        {"label": "窗口宽度", "expr": "GWINDOW_WIDTH = 500"},
+        {"label": "窗口高度", "expr": "GWINDOW_HEIGHT = 300"},
+        {"label": "画布对象", "expr": "let gw = GWindow(500, 300)"},
+        {"label": "共享线段", "expr": "let line = null（跨回调共享）"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "按下回调",
+          "title": "mousedownAction：在按下处新建零长度线段并加入画布",
+          "formula": "line = GLine(e.getX(), e.getY(), e.getX(), e.getY());  gw.add(line);"
+        },
+        {
+          "badge": "拖拽回调",
+          "title": "dragAction：拖拽过程中持续更新当前线段的终点",
+          "formula": "line.setEndPoint(e.getX(), e.getY());"
+        },
+        {
+          "badge": "注册双监听",
+          "title": "两个回调通过同一闭包共享变量 line 与 gw",
+          "formula": "gw.addEventListener(\"mousedown\", ...) & (\"drag\", ...)"
+        }
+      ],
+      "takeaway": "变量 line 定义在两个回调的共同外层作用域中，使按下创建与拖拽拉伸无缝衔接",
+      "beats": [
+        {
+          "narration": "再来看交互画线程序 DrawLines。外层定义了窗口 gw 和共享变量 line，初始为 null。",
+          "subtitle": "DrawLines() 在共同外层声明 gw 与共享变量 line"
+        },
+        {
+          "narration": "按下鼠标时 mousedownAction 在点击点创建零长线段并加入画布；按住拖动时 dragAction 不断调用 setEndPoint 实时拉伸终点。",
+          "subtitle": "mousedown 创建零长 GLine，drag 持续调用 line.setEndPoint 更新终点"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "section": "DrawLines 实时模拟",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/cs01_p12_drawlines_sim.py",
+      "headline": "DrawLines.js 实时模拟：按下建线与拖拽拉伸",
+      "subhead": "SIMULATING DRAWLINES · RUBBER-BANDING INTERACTION LOOP",
+      "beats": [
+        {
+          "narration": "我们实时模拟 DrawLines 的执行过程：先注册两个监听器，按下鼠标触发 mousedown 添加一条零长度线段，随后拖动不断触发 drag 像橡皮筋一样拉长直线。",
+          "subtitle": "模拟过程：注册监听 → mousedown 建零长线 → drag 橡皮筋实时拉伸"
+        },
+        {
+          "narration": "松开鼠标按键时拖拽停止，第一条直线固定在画布上；再次按下并拖拽，就能重复上述过程连续添加新的线段。",
+          "subtitle": "mouseup 结束拖拽并固定线条，重复操作即可绘制多条新线段"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "section": "本节总结",
+      "template": "hero_cover",
+      "kicker": "CS 106AX  ·  SUMMARY",
+      "headline": "交互式图形编程要点回顾",
+      "subhead": "The End · Event-Driven Interactive Graphics",
+      "tagline": "掌握事件监听、一等函数与闭包共享状态，即可构建响应灵活的图形交互应用",
+      "chips": [
+        {
+          "title": "异步事件监听",
+          "desc": "通过 addEventListener 响应 click、mousedown 与 drag"
+        },
+        {
+          "title": "闭包捕获状态",
+          "desc": "回调函数共享外层 gw 与 line，无需全局污染"
+        },
+        {
+          "title": "动态画布更新",
+          "desc": "结合 e.getX()/getY() 与 setEndPoint 实时绘制"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "以上就是交互式图形编程的全部核心内容：借助事件监听、一等函数和闭包机制，我们可以轻松做出点击画点与拖拽画线等实时交互应用。",
+          "subtitle": "本节总结：事件监听 + 一等函数 + 闭包 = 实时交互图形程序"
+        }
+      ]
+    }
+  ]
+}

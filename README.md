@@ -6,6 +6,12 @@ A course generation and multilingual avatar video system, with a Vue workbench, 
 
 The main pipeline turns slides and lecture notes into translated content, speech, timed subtitles, avatars, and course videos. The source also includes course material management, task tracking, result downloads, and knowledge base features.
 
+## Current two-lecture work, December 4, 2026
+
+The current delivery scope is L01 and L02 of the introductory AI course, with ten slides per lecture and full videos of approximately 14:53 and 15:32. Both baseline videos passed the recorded technical checks with the user's explicit lip-synchronization limitation. Teacher acceptance remains pending. The formal script-edit test passed; parameter recovery, layout and definition tests, and the final combined package remain in progress. See the [current handoff](docs/MOOC_HANDOFF_CURRENT_20261128.md).
+
+The current Codex agents provide content planning, design and independent review. Slide graphics use the built-in image tool; slide bodies are raster graphics with editable speaker notes. Manim is used for mathematical visualization. Execution needs the existing configured model and media services and an active Codex agent request handler. Account data, sessions, model weights and installed environments are excluded from the source package.
+
 ## Getting started
 
 ```bash
@@ -30,7 +36,7 @@ Open `http://127.0.0.1:18770` to access the workbench. Full generation requires 
 | `scripts` | Persistent environment setup, installation, startup, and model/OBS downloads |
 | `recovery` | Model inventory, dependency versions, NPU adaptations, build scripts, and launchers |
 
-## Validation status
+## Historical validation, October 2026
 
 On October 21, 2026, six single-slide short courses were generated in Chinese, English, Japanese, Korean, German, and French. Checks covered translated titles, numeric values, subtitle coverage and timing, and video audio tracks. Results are recorded in the [acceptance report](docs/acceptance-20261021.json). Full-length courses were not retested in that session.
 

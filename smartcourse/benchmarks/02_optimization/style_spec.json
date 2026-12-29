@@ -1,0 +1,42 @@
+{
+  "theme_name": "academic_slate_teal",
+  "canvas_size": [
+    1920,
+    1080
+  ],
+  "font_family": "Noto Sans CJK SC",
+  "font_index_sc": 2,
+  "header_rect": [
+    0.0,
+    0.0,
+    1.0,
+    0.085
+  ],
+  "footer_rect": [
+    0.0,
+    0.93,
+    1.0,
+    0.07
+  ],
+  "safe_rect": [
+    0.04,
+    0.11,
+    0.92,
+    0.8
+  ],
+  "sampled_bg_hex": "#F4F7F6",
+  "sampled_header_hex": "#0F4C5C",
+  "sampled_footer_hex": "#0F4C5C",
+  "palette": {
+    "name": "academic_slate_teal",
+    "bg": "#F4F7F6",
+    "header_bg": "#0F4C5C",
+    "header_fg": "#F8FAFC",
+    "footer_bg": "#0F4C5C",
+    "footer_fg": "#E2E8F0",
+    "title": "#0F4C5C",
+    "accent": "#D97706",
+    "text": "#1F2937",
+    "card_bg": "#FFFFFF"
+  }
+}

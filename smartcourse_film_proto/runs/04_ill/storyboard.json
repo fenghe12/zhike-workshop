@@ -1,0 +1,3255 @@
+{
+  "course_slug": "04_ill_violet",
+  "course_tag": "类型系统",
+  "course_code": "CS 421 / UIUC",
+  "theme_id": "violet_logic",
+  "slides": [
+    {
+      "page": 1,
+      "section": "课程导学",
+      "template": "hero_cover",
+      "teacher_host": true,
+      "kicker": "UIUC  ·  CS 421  ·  ELSA L. GUNTER",
+      "headline": "编程语言与编译器：递归类型与类型系统",
+      "subhead": "Recursive Data Types, Type Systems, Soundness & Polymorphic Type Rules",
+      "tagline": "从 OCaml 代数递归数据类型出发，系统构建形式化类型推导与多态类型规则",
+      "chips": [
+        {
+          "title": "递归数据类型",
+          "desc": "代数树、互递归与嵌套递归结构及模式匹配"
+        },
+        {
+          "title": "类型系统可靠性",
+          "desc": "静态与动态类型检查、强类型与可靠性保证"
+        },
+        {
+          "title": "形式推导与多态",
+          "desc": "类型判断 Γ ⊢ e : τ、推导树与 let 多态泛化"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "欢迎学习伊利诺伊大学香槟分校 CS 421 编程语言与编译器，本讲系统讲解递归数据类型与形式化类型系统。",
+          "subtitle": "UIUC CS 421：递归数据类型、类型系统可靠性与多态类型规则"
+        },
+        {
+          "narration": "我们将从 OCaml 代数递归树出发，过渡到静态类型检查与可靠性定义，最终掌握单态与多态类型推导规则。",
+          "subtitle": "核心主线：递归代数类型 → 类型可靠性与检查 → Γ ⊢ e : τ 推导树与 let 多态"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "递归类型概念",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "递归类型（Recursive Types）的核心定义",
+      "subhead": "THE TYPE BEING DEFINED MAY BE A COMPONENT OF ITSELF",
+      "anchor_badge": "自引用结构",
+      "anchor_title": "类型可包含自身作为组成成分",
+      "figure_asset": "slide_png",
+      "anchor_summary": "正在定义的类型 ty，可以直接作为其内部子结构 ty′ 的成员类型，从而表达任意深度的树与链。",
+      "cards": [
+        {
+          "tag": "自包含",
+          "title": "构造器递归引用自身类型",
+          "desc": "类型定义右侧可直接引用正在定义的左侧类型名 ty。"
+        },
+        {
+          "tag": "基础情形",
+          "title": "必须包含非递归终止分支",
+          "desc": "如空表或叶节点构造器，确保有限时间内构造出合法数据值。"
+        },
+        {
+          "tag": "无限族值",
+          "title": "有限定义表达无限结构集合",
+          "desc": "单条类型声明即可统一刻画列表、二叉树与抽象语法树。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "递归类型的核心在于，一个正在定义的类型可以将自身作为内部组件，从而用简短定义刻画任意深度的树形数据。",
+          "subtitle": "递归类型（Recursive Types）：正在定义的类型 ty 可直接作为自身组成部分"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "section": "整型二叉树类型",
+      "template": "formula_derivation",
+      "headline": "递归数据类型示例：整型二叉树 int_Bin_Tree",
+      "subhead": "RECURSIVE DATA TYPES · ALGEBRAIC VARIANT DECLARATION IN OCAML",
+      "legend_title": "构造器与类型要素",
+      "symbols": [
+        {
+          "label": "类型名称",
+          "expr": "int_Bin_Tree"
+        },
+        {
+          "label": "叶构造器",
+          "expr": "Leaf of int"
+        },
+        {
+          "label": "节点构造器",
+          "expr": "Node of (int_Bin_Tree × int_Bin_Tree)"
+        },
+        {
+          "label": "递归位置",
+          "expr": "Node 参数中两次引用自身"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "类型声明",
+          "title": "用竖线分隔基础叶节点与递归内部节点两个分支",
+          "formula": "type int_Bin_Tree = Leaf of int | Node of (int_Bin_Tree * int_Bin_Tree);;"
+        },
+        {
+          "badge": "编译器确认",
+          "title": "OCaml 顶层接受该代数数据类型定义并注册构造器",
+          "formula": "type int_Bin_Tree = Leaf of int | Node of (int_Bin_Tree * int_Bin_Tree)"
+        }
+      ],
+      "takeaway": "Leaf 封装整数作为递归基，Node 接收一对子树完成二叉递归组合",
+      "beats": [
+        {
+          "narration": "在 OCaml 中定义整型二叉树只需一行：Leaf 携带整数作为递归起点，Node 携带左右两棵子树构成递归分支。",
+          "subtitle": "type int_Bin_Tree = Leaf of int | Node of (int_Bin_Tree * int_Bin_Tree);;"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "section": "递归树值与求值",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/ill04_p04_recursive_tree.py",
+      "headline": "递归数据类型值构造与模式匹配求值机理",
+      "subhead": "RECURSIVE DATA TYPE VALUES · let bin_tree = Node(Node(Leaf 3, Leaf 6), Leaf (-7))",
+      "beats": [
+        {
+          "narration": "我们用构造器嵌套创建 bin tree：先生成叶节点 3 和 6 组成左子树，再与右叶负 7 组合成完整二叉树。",
+          "subtitle": "阶段 1：嵌套调用 Leaf 与 Node 自底向上构造 bin_tree : int_Bin_Tree"
+        },
+        {
+          "narration": "当递归函数 sum tree 遍历这棵树时，模式匹配逐层展开调用栈帧，依次取出 3、6 和负 7，最终归约出总和 2。",
+          "subtitle": "阶段 2：模式匹配展开调用栈帧，归约 (3 + 6) + (-7) = 2 : int"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "section": "二叉树层次图",
+      "template": "figure_focus",
+      "headline": "bin_tree 的树形层级结构视图",
+      "subhead": "RECURSIVE DATA TYPE VALUES · TREE DIAGRAM OF bin_tree",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "根节点",
+          "title": "顶层 Node 划分左右子树",
+          "desc": "根节点连接左侧内部节点 Node 与右侧终结叶节点 Leaf (-7)。",
+          "zoom": 1.06,
+          "focus_xy": [
+            0.46,
+            0.45
+          ]
+        },
+        {
+          "badge": "叶节点层",
+          "title": "Leaf 3、Leaf 6 与 Leaf (-7)",
+          "desc": "所有整数数据都存放在 Leaf 构造器中，括号保证负号与函数应用不产生歧义。",
+          "zoom": 1.06,
+          "focus_xy": [
+            0.42,
+            0.62
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "将刚才的嵌套表达式画成树形图就非常直观：根节点向下分出左侧内部节点和右侧叶节点负 7，左子树再分出叶节点 3 和 6。",
+          "subtitle": "bin_tree 树形结构：根 Node → 左子树 Node(Leaf 3, Leaf 6) 与右叶 Leaf (-7)"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "section": "树上的递归函数",
+      "template": "formula_derivation",
+      "headline": "递归函数：提取最左叶节点 first_leaf_value",
+      "subhead": "RECURSIVE FUNCTIONS · PATTERN MATCHING OVER int_Bin_Tree",
+      "legend_title": "函数签名与求值结果",
+      "symbols": [
+        {
+          "label": "函数签名",
+          "expr": "int_Bin_Tree → int"
+        },
+        {
+          "label": "基例分支",
+          "expr": "(Leaf n) → n"
+        },
+        {
+          "label": "递归分支",
+          "expr": "Node (l, r) → 递归左子树"
+        },
+        {
+          "label": "调用结果",
+          "expr": "first_leaf_value bin_tree = 3"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "递归定义",
+          "title": "按构造器分支匹配：遇叶返回整数，遇节点沿左分支递归",
+          "formula": "let rec first_leaf_value tree = match tree with Leaf n → n | Node (l, r) → first_leaf_value l;;"
+        },
+        {
+          "badge": "实际调用",
+          "title": "在 bin_tree 上连续两次进入左子树，命中最左叶节点 3",
+          "formula": "let left = first_leaf_value bin_tree;;   ⇒   val left : int = 3"
+        }
+      ],
+      "takeaway": "定义在递归类型上的函数天然采用结构递归，分支与数据构造器一一对应",
+      "beats": [
+        {
+          "narration": "编写递归函数 first leaf value 时，用模式匹配区分叶节点与内部节点；一路向左递归，便从 bin tree 取出最左叶值 3。",
+          "subtitle": "first_leaf_value : int_Bin_Tree → int，沿左子树递归求得 left = 3"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "section": "抽象语法树类型",
+      "template": "concept_cards",
+      "headline": "用递归数据类型表示编程语言表达式 exp",
+      "subhead": "RECURSIVE DATA TYPES · ABSTRACT SYNTAX TREE (AST) IN COMPILERS",
+      "anchor_badge": "编译器核心",
+      "anchor_title": "type exp 抽象语法树定义",
+      "anchor_summary": "编译器把源程序解析为递归代数类型 exp，涵盖变量、常量、运算、分支、函数定义与调用。",
+      "cards": [
+        {
+          "tag": "原子项",
+          "title": "VarExp 与 ConstExp",
+          "desc": "VarExp of string 承载变量名；ConstExp of const 承载整数、布尔等常量。"
+        },
+        {
+          "tag": "运算项",
+          "title": "MonOpAppExp 与 BinOpAppExp",
+          "desc": "分别表示一元运算 (mon_op * exp) 与二元运算 (bin_op * exp * exp)。"
+        },
+        {
+          "tag": "控制与函数",
+          "title": "IfExp、AppExp 与 FunExp",
+          "desc": "条件分支包含三个子 exp，函数应用含一对 exp，函数抽象绑定形参名与函数体。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "递归数据类型在编译器中最典型的用途就是构建抽象语法树 exp，用七个构造器统一描述变量、常量、运算、条件分支与函数。",
+          "subtitle": "type exp：7 类构造器刻画完整编程语言表达式 AST"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "section": "AST 编码例题 1",
+      "template": "dual_mapping",
+      "headline": "表达式 AST 构造练习：如何表示整数 6？",
+      "subhead": "RECURSIVE DATA TYPES · ENCODING INTEGER LITERAL AS type exp",
+      "left_header": "已声明的代数类型",
+      "right_header": "构造目标与分层思考",
+      "rows": [
+        {
+          "left_title": "type bin_op",
+          "left_desc": "IntPlusOp | IntMinusOp | EqOp | CommaOp | ConsOp | …",
+          "right_title": "二元运算符标签集",
+          "right_desc": "提供加减、相等、元组逗号与列表连接等算符构造器"
+        },
+        {
+          "left_title": "type const",
+          "left_desc": "BoolConst of bool | IntConst of int | …",
+          "right_title": "第一层：包装原始整数 6",
+          "right_desc": "须先借助 IntConst 将 OCaml 整数 6 转为 const 类型"
+        },
+        {
+          "left_title": "type exp",
+          "left_desc": "VarExp of string | ConstExp of const | BinOpAppExp of …",
+          "right_title": "第二层：提升为 exp 表达式",
+          "right_desc": "思考：能否直接写 IntConst 6？需要再套哪一层构造器？"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "已知运算符 bin op、常量 const 和表达式 exp 三个类型，如果要把整数 6 编码成 exp 类型的值，需要套用哪两层构造器？",
+          "subtitle": "思考题：如何用 const 与 exp 的构造器将整数 6 表示为 exp 值？"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "section": "AST 编码解答 1",
+      "template": "flow_pipeline",
+      "headline": "解答：将整数 6 编码为 ConstExp (IntConst 6)",
+      "subhead": "RECURSIVE DATA TYPES · TWO-LAYER CONSTRUCTOR WRAPPING",
+      "steps": [
+        {
+          "node": "6",
+          "sub": "int",
+          "caption": "OCaml 原始整数值"
+        },
+        {
+          "node": "IntConst 6",
+          "sub": "const",
+          "caption": "通过 IntConst 包装为常量类型"
+        },
+        {
+          "node": "ConstExp (…)",
+          "sub": "exp",
+          "caption": "再经 ConstExp 提升为表达式 AST"
+        }
+      ],
+      "takeaway": "答案：ConstExp (IntConst 6) —— 外层括号必不可少，用于指明 IntConst 6 是整体参数",
+      "beats": [
+        {
+          "narration": "答案是 ConstExp 括号 IntConst 6：先由 IntConst 把整数 6 封装为常量，再由 ConstExp 封装为表达式，括号不能省略。",
+          "subtitle": "解答：6 : int → IntConst 6 : const → ConstExp (IntConst 6) : exp"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "section": "AST 编码例题 2",
+      "template": "dual_mapping",
+      "headline": "表达式 AST 构造练习：如何表示二元组 (6, 3)？",
+      "subhead": "RECURSIVE DATA TYPES · REPRESENTING A PAIR VIA CommaOp",
+      "left_header": "目标源码成分",
+      "right_header": "对应的 AST 构造器",
+      "rows": [
+        {
+          "left_title": "逗号构造算符 ( , )",
+          "left_desc": "二元组本质上是以逗号作为二元运算符组合两个子表达式",
+          "right_title": "CommaOp : bin_op",
+          "right_desc": "作为 BinOpAppExp 的第一个参数传入"
+        },
+        {
+          "left_title": "左分量 6",
+          "left_desc": "左侧整数常量需要先转为 exp 类型",
+          "right_title": "ConstExp (IntConst 6) : exp",
+          "right_desc": "作为 BinOpAppExp 的第二个参数"
+        },
+        {
+          "left_title": "右分量 3",
+          "left_desc": "右侧整数常量同样需要转为 exp 类型",
+          "right_title": "ConstExp (IntConst 3) : exp",
+          "right_desc": "作为 BinOpAppExp 的第三个参数"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "进一步思考，如何把二元组 6 逗号 3 表示成 exp？关键在于把逗号视作二元算符 CommaOp，再把 6 和 3 分别封装为子表达式。",
+          "subtitle": "思考题：如何借助 CommaOp 与 BinOpAppExp 编码二元组 (6, 3)？"
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "section": "AST 编码解答 2",
+      "template": "formula_derivation",
+      "headline": "解答：二元组 (6, 3) 的 BinOpAppExp 编码",
+      "subhead": "RECURSIVE DATA TYPES · COMPOSING BINARY OPERATOR AST NODES",
+      "legend_title": "三元组参数位置",
+      "symbols": [
+        {
+          "label": "算符参数",
+          "expr": "CommaOp : bin_op"
+        },
+        {
+          "label": "左子表达式",
+          "expr": "ConstExp (IntConst 6)"
+        },
+        {
+          "label": "右子表达式",
+          "expr": "ConstExp (IntConst 3)"
+        },
+        {
+          "label": "整体类型",
+          "expr": "exp"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "参数签名",
+          "title": "BinOpAppExp 接收运算符与左右两个子表达式",
+          "formula": "BinOpAppExp of (bin_op * exp * exp)"
+        },
+        {
+          "badge": "完整编码",
+          "title": "将 CommaOp 与两个常量表达式组合成二元组 AST 节点",
+          "formula": "BinOpAppExp (CommaOp, ConstExp (IntConst 6), ConstExp (IntConst 3))"
+        }
+      ],
+      "takeaway": "每个子操作数本身都必须是合法的 exp，体现递归数据类型的闭合嵌套结构",
+      "beats": [
+        {
+          "narration": "把算符 CommaOp 与左右两个 ConstExp 子节点传入 BinOpAppExp，就得到了二元组 6 逗号 3 对应的完整抽象语法树节点。",
+          "subtitle": "解答：BinOpAppExp (CommaOp, ConstExp (IntConst 6), ConstExp (IntConst 3))"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "section": "AST 编码解答 3",
+      "template": "flow_pipeline",
+      "headline": "嵌套编码：用 ConsOp 与 NilConst 表示列表 [(6, 3)]",
+      "subhead": "RECURSIVE DATA TYPES · ENCODING SINGLETON LIST OF PAIRS",
+      "steps": [
+        {
+          "node": "ConsOp",
+          "sub": "列表连接 ::",
+          "caption": "单元素列表等价于 (6, 3) :: []"
+        },
+        {
+          "node": "头元素 (6, 3)",
+          "sub": "CommaOp 子树",
+          "caption": "复用上一页构造的二元组 AST"
+        },
+        {
+          "node": "尾空表 []",
+          "sub": "ConstExp NilConst",
+          "caption": "空列表作为常量 NilConst 封装"
+        },
+        {
+          "node": "外层组合",
+          "sub": "BinOpAppExp",
+          "caption": "拼装为完整的嵌套 exp 语法树"
+        }
+      ],
+      "takeaway": "BinOpAppExp (ConsOp, BinOpAppExp (CommaOp, ConstExp (IntConst 6), ConstExp (IntConst 3)), ConstExp NilConst)",
+      "beats": [
+        {
+          "narration": "单元素列表方括号 6 逗号 3 等价于二元组连接到空表；外层用 ConsOp 衔接刚才的二元组子树和常量 NilConst，即得完整 AST。",
+          "subtitle": "[(6, 3)] ≡ (6, 3) :: [] → BinOpAppExp (ConsOp, PairAST, ConstExp NilConst)"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "section": "课堂练习 sum_tree",
+      "template": "concept_cards",
+      "headline": "练习题：编写二叉树求和函数 sum_tree",
+      "subhead": "PROBLEM · WRITE sum_tree : int_Bin_Tree → int",
+      "anchor_badge": "编程练习",
+      "anchor_title": "sum_tree : int_Bin_Tree → int",
+      "anchor_summary": "给定整型二叉树 type int_Bin_Tree = Leaf of int | Node of (int_Bin_Tree * int_Bin_Tree)，累加树中所有整数。",
+      "cards": [
+        {
+          "tag": "步骤 01",
+          "title": "声明递归函数头",
+          "desc": "使用 let rec sum_tree t = 开启递归定义，随后对参数 t 执行模式匹配。"
+        },
+        {
+          "tag": "步骤 02",
+          "title": "处理基例 Leaf n",
+          "desc": "当树仅为单个叶节点时，所有整数之和直接等于该叶节点携带的值 n。"
+        },
+        {
+          "tag": "步骤 03",
+          "title": "处理递归 Node (t_1, t_2)",
+          "desc": "分别递归求左子树 t_1 与右子树 t_2 之和，再将两者相加。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "来看一道随堂练习：在整型二叉树上编写递归函数 sum tree，累加所有叶节点的整数；思考叶节点与内部节点分支该如何写。",
+          "subtitle": "练习：实现 sum_tree : int_Bin_Tree → int，对树中全部整数求和"
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "section": "解答 sum_tree",
+      "template": "formula_derivation",
+      "headline": "sum_tree 完整参考实现",
+      "subhead": "PROBLEM SOLUTION · STRUCTURAL RECURSION OVER int_Bin_Tree",
+      "legend_title": "分支与返回值",
+      "symbols": [
+        {
+          "label": "目标签名",
+          "expr": "int_Bin_Tree → int"
+        },
+        {
+          "label": "叶节点基例",
+          "expr": "Leaf n → n"
+        },
+        {
+          "label": "内部节点",
+          "expr": "Node(t_1, t_2) → 和"
+        },
+        {
+          "label": "递归保障",
+          "expr": "子树严格更小必终止"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "函数定义",
+          "title": "通过 match 穷举 Leaf 与 Node 两个构造器分支",
+          "formula": "let rec sum_tree t = match t with Leaf n → n | Node(t_1, t_2) → sum_tree t_1 + sum_tree t_2"
+        }
+      ],
+      "takeaway": "每个模式分支直接解构构造器参数，递归调用总在严格更小的子树上进行",
+      "beats": [
+        {
+          "narration": "完整实现非常简洁：匹配到 Leaf n 直接返回 n，匹配到 Node t1 t2 则返回左子树之和加上右子树之和，结构清晰且必然终止。",
+          "subtitle": "let rec sum_tree t = match t with Leaf n → n | Node(t_1, t_2) → sum_tree t_1 + sum_tree t_2"
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "section": "表达式树上递归",
+      "template": "flow_pipeline",
+      "teacher_host": true,
+      "headline": "递归数据类型上的结构递归：统计变量次数",
+      "subhead": "RECURSION OVER RECURSIVE DATA TYPES · COUNTING VARIABLES IN exp",
+      "steps": [
+        {
+          "node": "分析构造器",
+          "sub": "5 类分支",
+          "caption": "列出 exp 全部构造器：Var、Const、BinOp、Fun、App"
+        },
+        {
+          "node": "确定基例",
+          "sub": "Var / Const",
+          "caption": "变量出现记 1，常量不含变量记 0"
+        },
+        {
+          "node": "递归合并",
+          "sub": "子树累加",
+          "caption": "对所有内嵌 exp 子树递归调用 varCnt 并求和"
+        },
+        {
+          "node": "绑定形参",
+          "sub": "FunExp (x, e)",
+          "caption": "形参 x 本身也算一次变量出现，记为 1 + varCnt e"
+        }
+      ],
+      "takeaway": "针对任意递归数据类型写函数，通用模板就是为每个构造器写一条模式匹配分支",
+      "beats": [
+        {
+          "narration": "接下来把结构递归推广到更复杂的表达式类型 exp：我们要统计一棵语法树中一共出现多少个变量，只需按构造器逐一分类统计。",
+          "subtitle": "结构递归通用法：按 exp 的每个构造器分支分别统计变量数"
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "section": "varCnt 模式框架",
+      "template": "dual_mapping",
+      "headline": "搭建 varCnt 的模式匹配骨架",
+      "subhead": "RECURSION OVER RECURSIVE DATA TYPES · PATTERN MATCHING SKELETON",
+      "left_header": "构造器模式分支",
+      "right_header": "各分支待填逻辑",
+      "rows": [
+        {
+          "left_title": "VarExp x  /  ConstExp c",
+          "left_desc": "两个无子表达式的终结叶分支",
+          "right_title": "直接返回常量计数",
+          "right_desc": "VarExp 含 1 个变量，ConstExp 含 0 个变量"
+        },
+        {
+          "left_title": "BinOpAppExp (b, e_1, e_2)",
+          "left_desc": "含算符 b 与左右两个子表达式 e_1、e_2",
+          "right_title": "左右子树计数相加",
+          "right_desc": "算符 b 不是变量，只需递归统计 e_1 与 e_2"
+        },
+        {
+          "left_title": "FunExp (x, e)  /  AppExp (e_1, e_2)",
+          "left_desc": "函数抽象带形参 x 与体 e；函数应用含 e_1 与 e_2",
+          "right_title": "计入形参或合并两子项",
+          "right_desc": "FunExp 额外计入形参 x 的 1 次出现，AppExp 合并两子树"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "先写出 varCnt 的模式匹配骨架，把 VarExp、ConstExp、BinOpAppExp、FunExp 和 AppExp 五个分支全部列齐，避免遗漏。",
+          "subtitle": "varCnt 骨架：穷举 exp 全部 5 个构造器模式，确保匹配完备"
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "section": "varCnt 完整实现",
+      "template": "formula_derivation",
+      "headline": "varCnt 变量计数函数的完整递归定义",
+      "subhead": "RECURSION OVER RECURSIVE DATA TYPES · COMPLETE varCnt IMPLEMENTATION",
+      "legend_title": "各分支计数规则",
+      "symbols": [
+        {
+          "label": "VarExp x",
+          "expr": "1"
+        },
+        {
+          "label": "ConstExp c",
+          "expr": "0"
+        },
+        {
+          "label": "FunExp (x, e)",
+          "expr": "1 + varCnt e"
+        },
+        {
+          "label": "BinOp / App",
+          "expr": "varCnt e_1 + varCnt e_2"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "基例分支",
+          "title": "变量表达式计 1，常量表达式计 0",
+          "formula": "match exp with VarExp x → 1 | ConstExp c → 0"
+        },
+        {
+          "badge": "递归分支",
+          "title": "二元运算与应用累加双子树；函数抽象将形参 x 计入 1",
+          "formula": "| BinOpAppExp(_,e_1,e_2) → varCnt e_1 + varCnt e_2 | FunExp(x,e) → 1 + varCnt e | AppExp(e_1,e_2) → varCnt e_1 + varCnt e_2"
+        }
+      ],
+      "takeaway": "FunExp (x, e) 计为 1 + varCnt e，体现按语法树所有变量出现位置计数的定义",
+      "beats": [
+        {
+          "narration": "填完五个分支后，变量返回 1、常量返回 0，二元运算和函数应用累加两棵子树，函数抽象把形参计入 1 再加函数体计数。",
+          "subtitle": "varCnt 完整版：Var→1, Const→0, Fun→1+varCnt e, BinOp/App→双子树之和"
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "section": "随堂实践 MP5",
+      "template": "concept_cards",
+      "headline": "动手实践：尝试完成 MP5 第 3 题",
+      "subhead": "YOUR TURN NOW · TRY PROBLEM 3 ON MP5",
+      "anchor_badge": "课后巩固",
+      "anchor_title": "Problem 3 on MP5 实践要点",
+      "anchor_summary": "将刚刚掌握的代数数据类型与结构递归模板直接应用到课程编程作业 MP5 第 3 题。",
+      "cards": [
+        {
+          "tag": "检查点 01",
+          "title": "先核对目标类型构造器",
+          "desc": "逐一确认所有数据构造器的名称、参数元组顺序与嵌套类型。"
+        },
+        {
+          "tag": "检查点 02",
+          "title": "保持模式匹配完备",
+          "desc": "确保每个构造器都有对应分支，消除编译器非穷举警告。"
+        },
+        {
+          "tag": "检查点 03",
+          "title": "用小树样本手工验算",
+          "desc": "先测试单叶与两层小树输入，确认递归基与组合逻辑无误。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "现在轮到大家动手练习，可以打开课程作业 MP5 第 3 题，用刚才的构造器分解与结构递归模板独立完成编码验证。",
+          "subtitle": "课内实践：运用代数类型与模式匹配模板完成 MP5 Problem 3"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "section": "递归树映射 map",
+      "template": "formula_derivation",
+      "headline": "递归类型上的映射操作：ibtreeMap",
+      "subhead": "MAPPING OVER RECURSIVE TYPES · STRUCTURE-PRESERVING TRANSFORMATION",
+      "legend_title": "高阶映射要素",
+      "symbols": [
+        {
+          "label": "函数签名",
+          "expr": "(int → int) → int_Bin_Tree → int_Bin_Tree"
+        },
+        {
+          "label": "映射函数",
+          "expr": "f : int → int"
+        },
+        {
+          "label": "叶节点变换",
+          "expr": "Leaf n → Leaf (f n)"
+        },
+        {
+          "label": "树形保持",
+          "expr": "Node 原样重建左右子树"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "递归定义",
+          "title": "对每个叶值施加函数 f，同时完整保留原有 Node 拓扑",
+          "formula": "let rec ibtreeMap f tree = match tree with Leaf n → Leaf (f n) | Node (l, r) → Node (ibtreeMap f l, ibtreeMap f r);;"
+        },
+        {
+          "badge": "类型签名",
+          "title": "高阶函数接收变换函数 f 与原树，返回同构新树",
+          "formula": "val ibtreeMap : (int → int) → int_Bin_Tree → int_Bin_Tree = <fun>"
+        }
+      ],
+      "takeaway": "与列表 List.map 同理，树上的 map 只替换叶内数据而不改变树的分支形态",
+      "beats": [
+        {
+          "narration": "和列表映射一样，我们也可以在二叉树上定义高阶函数 ibtreeMap：把变换函数 f 施加到每个叶节点上，同时保持树的拓扑结构不变。",
+          "subtitle": "ibtreeMap : (int → int) → int_Bin_Tree → int_Bin_Tree，保形映射叶值"
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "section": "ibtreeMap 运行实例",
+      "template": "flow_pipeline",
+      "headline": "ibtreeMap 运行示例：全树叶节点统一加 2",
+      "subhead": "MAPPING OVER RECURSIVE TYPES · PARTIAL APPLICATION ((+) 2)",
+      "steps": [
+        {
+          "node": "原树 bin_tree",
+          "sub": "Leaf 3, 6, -7",
+          "caption": "Node (Node (Leaf 3, Leaf 6), Leaf (-7))"
+        },
+        {
+          "node": "柯里化函数",
+          "sub": "(+) 2",
+          "caption": "将中缀加法转为前缀并部分应用，得到加 2 函数"
+        },
+        {
+          "node": "递归映射",
+          "sub": "ibtreeMap ((+) 2)",
+          "caption": "3→5、6→8、-7→-5，Node 结构原封不动"
+        },
+        {
+          "node": "结果新树",
+          "sub": "Leaf 5, 8, -5",
+          "caption": "Node (Node (Leaf 5, Leaf 8), Leaf (-5))"
+        }
+      ],
+      "takeaway": "ibtreeMap ((+) 2) bin_tree 返回新二叉树，原树 bin_tree 保持不可变",
+      "beats": [
+        {
+          "narration": "把部分应用后的加法函数加 2 传给 ibtreeMap 处理 bin tree，原来的叶值 3、6 和负 7 就同步变成了 5、8 和负 5。",
+          "subtitle": "ibtreeMap ((+) 2) bin_tree → Node (Node (Leaf 5, Leaf 8), Leaf (-5))"
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "section": "递归树折叠 fold",
+      "template": "dual_mapping",
+      "headline": "递归类型上的折叠操作：ibtreeFoldRight",
+      "subhead": "FOLDING OVER RECURSIVE TYPES · REPLACING CONSTRUCTORS WITH FUNCTIONS",
+      "left_header": "原始数据构造器",
+      "right_header": "折叠高阶函数参数替换",
+      "rows": [
+        {
+          "left_title": "Leaf n : int → int_Bin_Tree",
+          "left_desc": "原树中的叶节点构造器，接收整数 n",
+          "right_title": "leafFun : int → 'a",
+          "right_desc": "用 leafFun n 将叶节点转换为目标结果类型 'a"
+        },
+        {
+          "left_title": "Node (l, r)",
+          "left_desc": "原树中的内部节点构造器，组合两棵子树",
+          "right_title": "nodeFun : 'a → 'a → 'a",
+          "right_desc": "接收左右子树折叠后的两个 'a 值并合并为最终 'a"
+        },
+        {
+          "left_title": "完整类型签名",
+          "left_desc": "ibtreeFoldRight leafFun nodeFun tree",
+          "right_title": "(int → 'a) → ('a → 'a → 'a) → int_Bin_Tree → 'a",
+          "right_desc": "统一抽象求和、求最大值、展平列表等多种递归归约"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "折叠函数 ibtreeFoldRight 更加通用：它接收 leafFun 和 nodeFun 两个函数，本质上就是把树里的 Leaf 和 Node 构造器分别替换成自定义计算。",
+          "subtitle": "ibtreeFoldRight：用 leafFun 替换 Leaf，用 nodeFun 替换 Node 完成广义归约"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "section": "折叠求和应用",
+      "template": "formula_derivation",
+      "headline": "用 ibtreeFoldRight 一行定义 tree_sum",
+      "subhead": "FOLDING OVER RECURSIVE TYPES · COMPOSING tree_sum WITHOUT EXPLICIT RECURSION",
+      "legend_title": "参数实例化",
+      "symbols": [
+        {
+          "label": "leafFun",
+          "expr": "fun x → x（恒等）"
+        },
+        {
+          "label": "nodeFun",
+          "expr": "(+)（整数相加）"
+        },
+        {
+          "label": "返回类型",
+          "expr": "int_Bin_Tree → int"
+        },
+        {
+          "label": "运行结果",
+          "expr": "tree_sum bin_tree = 2"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "组合定义",
+          "title": "部分应用 ibtreeFoldRight，无需手写 let rec 与 match",
+          "formula": "let tree_sum = ibtreeFoldRight (fun x → x) (+);;"
+        },
+        {
+          "badge": "求值验证",
+          "title": "作用于 bin_tree 计算 (3 + 6) + (-7) 得到 2",
+          "formula": "tree_sum bin_tree;;   ⇒   - : int = 2"
+        }
+      ],
+      "takeaway": "借助折叠抽象，只需传入恒等函数与加法即可一行表达整棵树的求和函数",
+      "beats": [
+        {
+          "narration": "利用折叠，只需把恒等函数和加法算符传给 ibtreeFoldRight，一行就能定义 tree sum，作用于 bin tree 立刻得出 2。",
+          "subtitle": "let tree_sum = ibtreeFoldRight (fun x → x) (+);; ⇒ tree_sum bin_tree = 2"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "section": "互递归类型定义",
+      "template": "dual_mapping",
+      "teacher_host": true,
+      "headline": "互递归数据类型（Mutually Recursive Types）",
+      "subhead": "DEFINING ARBITRARY-BRANCHING TREES WITH OCAML'S 'and' KEYWORD",
+      "left_header": "类型 1：多态多叉树 'a tree",
+      "right_header": "类型 2：非空子树列表 'a treeList",
+      "rows": [
+        {
+          "left_title": "TreeLeaf of 'a",
+          "left_desc": "叶节点携带任意类型 'a 的数据值",
+          "right_title": "Last of 'a tree",
+          "right_desc": "表示子树列表中的最后一棵子树（递归终止）"
+        },
+        {
+          "left_title": "TreeNode of 'a treeList",
+          "left_desc": "内部节点包含一个子树列表 'a treeList",
+          "right_title": "More of ('a tree * 'a treeList)",
+          "right_desc": "将一棵子树与其余子树列表连接起来"
+        },
+        {
+          "left_title": "关键字连接：type ... and ...",
+          "left_desc": "两个类型在彼此定义体中相互引用",
+          "right_title": "同步进入作用域",
+          "right_desc": "使用 and 替代第二个 type，使编译器联合解析二者"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "当两个类型需要互相引用时，OCaml 用关键字 and 声明互递归类型：例如多叉树 tree 的内部节点持有 treeList，而 treeList 的元素又是 tree。",
+          "subtitle": "互递归声明：type 'a tree = ... and 'a treeList = ... 表达任意分支多叉树"
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "section": "互递归树值构造",
+      "template": "formula_derivation",
+      "headline": "构造互递归多叉树值 tree",
+      "subhead": "MUTUALLY RECURSIVE TYPES - VALUES · NESTED TreeNode / More / Last",
+      "legend_title": "节点构造层次",
+      "symbols": [
+        {
+          "label": "第一分支",
+          "expr": "TreeLeaf 5"
+        },
+        {
+          "label": "第二分支",
+          "expr": "TreeNode [3; 2]"
+        },
+        {
+          "label": "第三分支",
+          "expr": "TreeLeaf 7 (Last)"
+        },
+        {
+          "label": "整体类型",
+          "expr": "int tree"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "外层定义",
+          "title": "根 TreeNode 下挂载三个分支，通过 More 与 Last 串接",
+          "formula": "let tree = TreeNode (More (TreeLeaf 5, More (sub_node, Last (TreeLeaf 7))));;"
+        },
+        {
+          "badge": "中间子树",
+          "title": "第二个分支 sub_node 本身也是含叶 3 与叶 2 的 TreeNode",
+          "formula": "sub_node = TreeNode (More (TreeLeaf 3, Last (TreeLeaf 2)))"
+        }
+      ],
+      "takeaway": "每次进入子层列表都须交替使用 TreeNode 与 More/Last 构造器",
+      "beats": [
+        {
+          "narration": "构造一个具体多叉树值时，TreeNode 与 More、Last 交替嵌套：根下挂着叶 5、含 3 和 2 的内部子树，以及末尾叶 7。",
+          "subtitle": "tree : int tree 由 TreeNode、More、Last 与 TreeLeaf 交替嵌套构造"
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "section": "顶层类型推导结果",
+      "template": "flow_pipeline",
+      "headline": "OCaml 顶层对互递归值 tree 的类型确认",
+      "subhead": "MUTUALLY RECURSIVE TYPES - VALUES · TOP-LEVEL TYPE INFERENCE",
+      "steps": [
+        {
+          "node": "检查叶值",
+          "sub": "5, 3, 2, 7",
+          "caption": "全部 TreeLeaf 均携带 int 类型整数"
+        },
+        {
+          "node": "统一类型变量",
+          "sub": "'a = int",
+          "caption": "多态参数 'a 被统一实例化为 int"
+        },
+        {
+          "node": "校验互递归层",
+          "sub": "int treeList",
+          "caption": "确认 More 与 Last 均封装合法的 int tree"
+        },
+        {
+          "node": "输出签名",
+          "sub": "val tree : int tree",
+          "caption": "顶层打印规范缩进后的完整构造值"
+        }
+      ],
+      "takeaway": "val tree : int tree —— OCaml 自动根据叶节点 5、3、2、7 推导出具体类型 int tree",
+      "beats": [
+        {
+          "narration": "OCaml 顶层检验完所有分支后，自动将多态参数实例化为 int，确认 tree 的类型为 int tree 并回显完整构造表达式。",
+          "subtitle": "顶层输出：val tree : int tree（自动实例化 'a = int）"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "section": "互递归底层结构图",
+      "template": "figure_focus",
+      "headline": "互递归树值的底层构造器展开图",
+      "subhead": "MUTUALLY RECURSIVE TYPES - VALUES · EXPLICIT CONSTRUCTOR GRAPH",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "横向链表",
+          "title": "More → More → Last",
+          "desc": "兄弟子树并非直接挂在根下，均通过 treeList 的 More 和 Last 横向串联。",
+          "zoom": 1.05,
+          "focus_xy": [
+            0.46,
+            0.36
+          ]
+        },
+        {
+          "badge": "嵌套子链",
+          "title": "中层 TreeNode 再次展开 More → Last",
+          "desc": "第二分支的 TreeNode 下再挂一条含 TreeLeaf 3 与 TreeLeaf 2 的子链表。",
+          "zoom": 1.05,
+          "focus_xy": [
+            0.48,
+            0.72
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "把 tree 的底层构造器完整展开可以看到，同一层的兄弟节点由 More 和 Last 横向串联成链表，再向下指向各自的 TreeLeaf 或 TreeNode。",
+          "subtitle": "底层构造图：TreeNode 指向 More → More → Last 兄弟链表"
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "section": "多叉树直观视图",
+      "template": "figure_focus",
+      "headline": "隐藏链表包装后的直观多叉树视图",
+      "subhead": "MUTUALLY RECURSIVE TYPES - VALUES · A MORE CONVENTIONAL PICTURE",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "逻辑抽象",
+          "title": "根节点拥有三个分支",
+          "desc": "忽略底层的 More/Last 节点后，根节点直观地分出左叶 5、中子树与右叶 7。",
+          "zoom": 1.06,
+          "focus_xy": [
+            0.48,
+            0.42
+          ]
+        },
+        {
+          "badge": "叶序读取",
+          "title": "从左至右叶序列 [5; 3; 2; 7]",
+          "desc": "中间黑点内部节点再分出叶 3 与叶 2，形成清晰的多分支树形层次。",
+          "zoom": 1.06,
+          "focus_xy": [
+            0.45,
+            0.68
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "如果把底层的 More 和 Last 包装隐藏掉，它就是一棵非常直观的多叉树：根下依次挂着 5、含 3 和 2 的子树以及 7。",
+          "subtitle": "直观多叉树：根 → [5, 子树(3, 2), 7]，叶序列为 [5; 3; 2; 7]"
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "section": "互递归函数 fringe",
+      "template": "formula_derivation",
+      "headline": "互递归函数：收集叶序列 fringe 与 list_fringe",
+      "subhead": "MUTUALLY RECURSIVE FUNCTIONS · let rec ... and ...",
+      "legend_title": "双函数互调签名",
+      "symbols": [
+        {
+          "label": "树提取函数",
+          "expr": "fringe : 'a tree → 'a list"
+        },
+        {
+          "label": "列表提取函数",
+          "expr": "list_fringe : 'a treeList → 'a list"
+        },
+        {
+          "label": "连接关键字",
+          "expr": "let rec ... and ..."
+        },
+        {
+          "label": "列表拼接",
+          "expr": "@ 连接各子树叶表"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "处理 tree",
+          "title": "fringe 遇叶返回单元素表 [x]，遇节点委派给 list_fringe",
+          "formula": "let rec fringe tree = match tree with TreeLeaf x → [x] | TreeNode list → list_fringe list"
+        },
+        {
+          "badge": "处理 treeList",
+          "title": "list_fringe 遇 Last 调用 fringe，遇 More 则拼接首树与余表结果",
+          "formula": "and list_fringe tl = match tl with Last t → fringe t | More (t, l) → (fringe t) @ (list_fringe l);;"
+        }
+      ],
+      "takeaway": "互递归数据类型自然配对互递归函数，用 let rec ... and ... 同步声明",
+      "beats": [
+        {
+          "narration": "要在互递归多叉树上收集所有叶节点，同样用 let rec 加 and 定义互递归函数 fringe 和 list fringe，两者分别处理树和子树列表。",
+          "subtitle": "let rec fringe ... and list_fringe ...：按互递归结构成对遍历"
+        }
+      ]
+    },
+    {
+      "page": 29,
+      "section": "fringe 求值追踪",
+      "template": "flow_pipeline",
+      "headline": "fringe tree 求值输出：[5; 3; 2; 7]",
+      "subhead": "MUTUALLY RECURSIVE FUNCTIONS · EXECUTION TRACE ON tree",
+      "steps": [
+        {
+          "node": "TreeLeaf 5",
+          "sub": "fringe",
+          "caption": "第一分支返回单元素列表 [5]"
+        },
+        {
+          "node": "中层 TreeNode",
+          "sub": "list_fringe",
+          "caption": "递归展开 [3] @ [2] 得到 [3; 2]"
+        },
+        {
+          "node": "Last (Leaf 7)",
+          "sub": "fringe",
+          "caption": "末尾分支返回 [7]"
+        },
+        {
+          "node": "拼接输出",
+          "sub": "int list",
+          "caption": "[5] @ [3; 2] @ [7] = [5; 3; 2; 7]"
+        }
+      ],
+      "takeaway": "# fringe tree;; ⇒ - : int list = [5; 3; 2; 7]，完整保留从左到右的叶序",
+      "beats": [
+        {
+          "narration": "对刚才的多叉树调用 fringe tree，各分支依次返回列表 5、3 2 和 7，经拼接算符组合后得到完整的叶序列 5、3、2、7。",
+          "subtitle": "# fringe tree;; ⇒ - : int list = [5; 3; 2; 7]"
+        }
+      ]
+    },
+    {
+      "page": 30,
+      "section": "练习 tree_size 引入",
+      "template": "concept_cards",
+      "headline": "分步练习：定义多叉树叶计数函数 tree_size",
+      "subhead": "PROBLEM · DEFINE tree_size FOR 'a tree AND 'a treeList",
+      "anchor_badge": "分步推导",
+      "anchor_title": "统计 'a tree 的叶节点总数",
+      "anchor_summary": "已知互递归类型 'a tree 与 'a treeList，我们要从零写出计算树大小（叶节点个数）的互递归函数。",
+      "cards": [
+        {
+          "tag": "类型回顾",
+          "title": "'a tree 两个构造器",
+          "desc": "TreeLeaf of 'a 与 TreeNode of 'a treeList。"
+        },
+        {
+          "tag": "配对类型",
+          "title": "'a treeList 两个构造器",
+          "desc": "Last of 'a tree 与 More of ('a tree * 'a treeList)。"
+        },
+        {
+          "tag": "设计策略",
+          "title": "先写外层再补互递归",
+          "desc": "先搭建 tree_size 的模式框架，再引入辅助函数 treeList_size。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "下面我们分步练习编写多叉树叶节点计数函数 tree size，体会如何顺着互递归类型定义一步步写出完整代码。",
+          "subtitle": "分步练习：基于 'a tree 与 'a treeList 构造叶计数函数 tree_size"
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "section": "tree_size 框架",
+      "template": "dual_mapping",
+      "headline": "第 1 步：写出 tree_size 的模式匹配框架",
+      "subhead": "PROBLEM · STEP 1: SKELETON FOR 'a tree CONSTRUCTORS",
+      "left_header": "tree_size 模式分支",
+      "right_header": "分支设计意图",
+      "rows": [
+        {
+          "left_title": "let rec tree_size t = match t with",
+          "left_desc": "声明递归函数并对输入树 t 做结构匹配",
+          "right_title": "按 'a tree 的构造器分流",
+          "right_desc": "确保覆盖叶节点与内部节点两种情况"
+        },
+        {
+          "left_title": "TreeLeaf _ → …",
+          "left_desc": "用通配符 _ 忽略叶内数据值，因为只关心数量",
+          "right_title": "叶节点计数基例",
+          "right_desc": "单个叶节点贡献 1 个计数"
+        },
+        {
+          "left_title": "| TreeNode ts → …",
+          "left_desc": "绑定内部节点持有的子树列表 ts : 'a treeList",
+          "right_title": "交由列表计数函数处理",
+          "right_desc": "需要一个接受 'a treeList 的配对递归函数"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "第一步先写出 tree size 的模式匹配骨架：叶分支用下划线忽略具体数据值，内部节点分支绑定子树列表 ts。",
+          "subtitle": "Step 1：match t with TreeLeaf _ → … | TreeNode ts → …"
+        }
+      ]
+    },
+    {
+      "page": 32,
+      "section": "tree_size 主体",
+      "template": "formula_derivation",
+      "headline": "第 2 步：填充 tree_size 的返回表达式",
+      "subhead": "PROBLEM · STEP 2: BASE CASE 1 & DELEGATING TO treeList_size",
+      "legend_title": "分支返回值",
+      "symbols": [
+        {
+          "label": "叶节点",
+          "expr": "TreeLeaf _ → 1"
+        },
+        {
+          "label": "内部节点",
+          "expr": "TreeNode ts → treeList_size ts"
+        },
+        {
+          "label": "期望签名",
+          "expr": "tree_size : 'a tree → int"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "完成 tree_size",
+          "title": "叶节点返回 1，内部节点调用尚待定义的 treeList_size",
+          "formula": "let rec tree_size t = match t with TreeLeaf _ → 1 | TreeNode ts → treeList_size ts"
+        }
+      ],
+      "takeaway": "按类型驱动编程：遇到 'a treeList 参数 ts，自然引入对应的 treeList_size 辅助函数",
+      "beats": [
+        {
+          "narration": "第二步填好两个分支：匹配到叶节点直接返回 1，匹配到内部节点则把子树列表 ts 交给辅助函数 treeList size 计算。",
+          "subtitle": "Step 2：TreeLeaf _ → 1，TreeNode ts → treeList_size ts"
+        }
+      ]
+    },
+    {
+      "page": 33,
+      "section": "引入 treeList_size",
+      "template": "flow_pipeline",
+      "headline": "第 3 步：用 and 引入互递归函数 treeList_size",
+      "subhead": "PROBLEM · STEP 3: LINKING MUTUALLY RECURSIVE FUNCTIONS WITH 'and'",
+      "steps": [
+        {
+          "node": "tree_size",
+          "sub": "'a tree → int",
+          "caption": "内部调用 treeList_size 统计子树列表"
+        },
+        {
+          "node": "关键字 and",
+          "sub": "联合绑定",
+          "caption": "将两个函数放入同一递归作用域"
+        },
+        {
+          "node": "treeList_size",
+          "sub": "'a treeList → int",
+          "caption": "内部再回调 tree_size 统计每棵子树"
+        }
+      ],
+      "takeaway": "若误写为两条独立 let rec，前一个函数无法看见后一个函数名，必须使用 and",
+      "beats": [
+        {
+          "narration": "第三步紧接着用关键字 and 声明 treeList size，使 tree size 与 treeList size 处于同一递归作用域并可以相互调用。",
+          "subtitle": "Step 3：使用 and treeList_size ts = 建立双函数互递归绑定"
+        }
+      ]
+    },
+    {
+      "page": 34,
+      "section": "treeList_size 框架",
+      "template": "dual_mapping",
+      "headline": "第 4 步：写出 treeList_size 的模式分支骨架",
+      "subhead": "PROBLEM · STEP 4: MATCHING Last AND More CONSTRUCTORS",
+      "left_header": "treeList 构造器分支",
+      "right_header": "待填充递归动作",
+      "rows": [
+        {
+          "left_title": "Last t → …",
+          "left_desc": "列表中只剩最后一棵子树 t : 'a tree",
+          "right_title": "直接调用 tree_size t",
+          "right_desc": "将单棵子树的叶数作为列表尾部结果返回"
+        },
+        {
+          "left_title": "| More (t, ts′) → …",
+          "left_desc": "拆出首棵子树 t 与剩余子树列表 ts′",
+          "right_title": "首树大小加余表大小",
+          "right_desc": "注意元组构造器在 OCaml 匹配中须写成 More (t, ts′)"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "第四步为 treeList size 列出两个分支：Last t 表示最后一棵子树，More 拆出首棵子树 t 和剩余列表 ts 撇。",
+          "subtitle": "Step 4：match ts with Last t → … | More (t, ts′) → …"
+        }
+      ]
+    },
+    {
+      "page": 35,
+      "section": "treeList_size 完整版",
+      "template": "formula_derivation",
+      "headline": "第 5 步：完成 tree_size 与 treeList_size 全部代码",
+      "subhead": "PROBLEM · STEP 5: COMPLETE MUTUALLY RECURSIVE SOLUTION",
+      "legend_title": "互递归函数对应",
+      "symbols": [
+        {
+          "label": "tree_size",
+          "expr": "'a tree → int"
+        },
+        {
+          "label": "treeList_size",
+          "expr": "'a treeList → int"
+        },
+        {
+          "label": "Last t",
+          "expr": "tree_size t"
+        },
+        {
+          "label": "More (t, ts′)",
+          "expr": "tree_size t + treeList_size ts′"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "树函数",
+          "title": "遇叶计 1，遇节点转入列表计数",
+          "formula": "let rec tree_size t = match t with TreeLeaf _ → 1 | TreeNode ts → treeList_size ts"
+        },
+        {
+          "badge": "列表函数",
+          "title": "单树回调 tree_size，多树累加首树与余表",
+          "formula": "and treeList_size ts = match ts with Last t → tree_size t | More (t, ts′) → tree_size t + treeList_size ts′"
+        }
+      ],
+      "takeaway": "整段代码与互递归类型定义高度对称，自动泛化为多态签名 'a tree → int",
+      "beats": [
+        {
+          "narration": "第五步补全右端表达式：Last t 调用 tree size t，More 分支把首树大小和余表大小相加，完整的互递归叶计数函数就写成了。",
+          "subtitle": "Step 5 完整版：Last t → tree_size t | More (t, ts′) → tree_size t + treeList_size ts′"
+        }
+      ]
+    },
+    {
+      "page": 36,
+      "section": "互递归结构对称",
+      "template": "comparison_matrix",
+      "headline": "互递归设计总结：类型结构决定函数结构",
+      "subhead": "PROBLEM REVIEW · STRUCTURAL SYMMETRY BETWEEN TYPES AND FUNCTIONS",
+      "columns": [
+        {
+          "title": "类型定义层",
+          "metric": "type ... and ...",
+          "items": [
+            "'a tree：TreeLeaf / TreeNode",
+            "'a treeList：Last / More",
+            "两个类型在声明体中互相引用"
+          ]
+        },
+        {
+          "title": "函数实现层",
+          "metric": "let rec ... and ...",
+          "items": [
+            "tree_size 匹配 TreeLeaf / TreeNode",
+            "treeList_size 匹配 Last / More",
+            "两个函数在函数体中互相调用"
+          ]
+        },
+        {
+          "title": "通用编程范式",
+          "metric": "类型驱动递归",
+          "items": [
+            "每个互递归类型对应一个处理函数",
+            "每个构造器对应一条 match 分支",
+            "递归调用严格降阶至更小组成件"
+          ]
+        }
+      ],
+      "takeaway": "记住这一对应关系：看到几组互递归类型，就配对写出几组 let rec ... and ... 函数",
+      "beats": [
+        {
+          "narration": "回顾整道题可以发现一个清晰规律：几组互递归类型定义，就成对写出几个互递归函数，且每个构造器恰好对应一条模式分支。",
+          "subtitle": "互递归设计规律：类型构造器与函数模式分支保持严格一一对称"
+        }
+      ]
+    },
+    {
+      "page": 37,
+      "section": "嵌套递归类型",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "嵌套递归类型（Nested Recursive Types）",
+      "subhead": "EMBEDDING EXISTING POLYMORPHIC TYPE CONSTRUCTORS LIKE 'list'",
+      "anchor_badge": "嵌套递归",
+      "anchor_title": "type 'a labeled_tree",
+      "anchor_summary": "type 'a labeled_tree = TreeNode of ('a * 'a labeled_tree list);; 直接复用内置列表类型 list，不再手写 treeList。",
+      "cards": [
+        {
+          "tag": "单构造器",
+          "title": "每个节点自带标签与子列表",
+          "desc": "TreeNode 携带当前节点标签 'a 以及若干棵子树组成的 'a labeled_tree list。"
+        },
+        {
+          "tag": "自然叶节点",
+          "title": "空列表 [] 即代表叶节点",
+          "desc": "当子树列表为空表 [] 时递归自动终止，无需额外定义 TreeLeaf。"
+        },
+        {
+          "tag": "高复用性",
+          "title": "复用 OCaml 标准 list 生态",
+          "desc": "直接利用 []、:: 及列表高阶函数，类型声明比互递归更精炼。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "其实不用每次都手写 treeList：嵌套递归类型直接把内置的 list 嵌套进定义中，让每个带标签的 TreeNode 持有一个子树列表。",
+          "subtitle": "type 'a labeled_tree = TreeNode of ('a * 'a labeled_tree list);;"
+        }
+      ]
+    },
+    {
+      "page": 38,
+      "section": "带标签树值构造",
+      "template": "formula_derivation",
+      "headline": "构造嵌套递归树值 ltree",
+      "subhead": "NESTED RECURSIVE TYPE VALUES · USING STANDARD OCAML LIST LITERALS",
+      "legend_title": "ltree 节点清单",
+      "symbols": [
+        {
+          "label": "根节点",
+          "expr": "TreeNode (5, [3; 2; 5])"
+        },
+        {
+          "label": "叶节点写法",
+          "expr": "TreeNode (3, [])"
+        },
+        {
+          "label": "二层子树",
+          "expr": "TreeNode (2, [1; 7])"
+        },
+        {
+          "label": "节点总数",
+          "expr": "共 6 个整数标签节点"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "根与子列表",
+          "title": "根节点标签为 5，方括号内列出三棵子树",
+          "formula": "let ltree = TreeNode (5, [TreeNode (3, []); sub_2; TreeNode (5, [])]);;"
+        },
+        {
+          "badge": "中间子树",
+          "title": "标签为 2 的子树再挂载叶节点 1 与叶节点 7",
+          "formula": "sub_2 = TreeNode (2, [TreeNode (1, []); TreeNode (7, [])])"
+        }
+      ],
+      "takeaway": "利用方括号列表字面量与空表 []，多叉树值的构造代码可读性大幅提升",
+      "beats": [
+        {
+          "narration": "借助内置列表语法，带标签多叉树 ltree 的构造简洁许多：根节点 5 下方的方括号里列出 3、含 1 和 7 的子树 2，以及叶节点 5。",
+          "subtitle": "ltree：以 [] 表示叶节点，用方括号列表直接组织任意数量子树"
+        }
+      ]
+    },
+    {
+      "page": 39,
+      "section": "ltree 类型输出",
+      "template": "flow_pipeline",
+      "headline": "OCaml 顶层对 ltree 的类型推导结果",
+      "subhead": "NESTED RECURSIVE TYPE VALUES · val ltree : int labeled_tree",
+      "steps": [
+        {
+          "node": "所有标签",
+          "sub": "5, 3, 2, 1, 7, 5",
+          "caption": "全部节点标签均为整数 int"
+        },
+        {
+          "node": "子列表校验",
+          "sub": "int labeled_tree list",
+          "caption": "每个方括号内元素同属 int labeled_tree"
+        },
+        {
+          "node": "空表多态",
+          "sub": "[] : 'a list",
+          "caption": "空列表自动统一为 int labeled_tree list"
+        },
+        {
+          "node": "推导结论",
+          "sub": "int labeled_tree",
+          "caption": "val ltree : int labeled_tree 确认通过"
+        }
+      ],
+      "takeaway": "顶层自动将多态参数 'a 统一为 int，验证整棵嵌套列表树类型一致",
+      "beats": [
+        {
+          "narration": "OCaml 顶层根据全部节点的整数标签将多态参数推导为 int，空表也自动统一为子树列表类型，输出 val ltree 为 int labeled tree。",
+          "subtitle": "顶层输出：val ltree : int labeled_tree"
+        }
+      ]
+    },
+    {
+      "page": 40,
+      "section": "ltree 列表底层图",
+      "template": "figure_focus",
+      "headline": "ltree 底层由 :: 与 [] 构成的内部链表图",
+      "subhead": "NESTED RECURSIVE TYPE VALUES · INTERNAL CONS-CELL REPRESENTATION",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "链表本质",
+          "title": "方括号列表底层即 :: 与 []",
+          "desc": "根节点 TreeNode(5) 的子列表由三个 :: 节点串联，末端以空表 [] 结束。",
+          "zoom": 1.05,
+          "focus_xy": [
+            0.48,
+            0.36
+          ]
+        },
+        {
+          "badge": "叶终止符",
+          "title": "每个叶节点指向空表 []",
+          "desc": "TreeNode(3)、TreeNode(1)、TreeNode(7) 与 TreeNode(5) 下方均为 []。",
+          "zoom": 1.05,
+          "focus_xy": [
+            0.48,
+            0.72
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "在内存表示层，每个节点的子树列表依然是由列表构造符双冒号与空表串成的链表，只是语言内置语法替我们隐藏了繁琐细节。",
+          "subtitle": "ltree 底层结构：TreeNode 指向 :: → :: → :: → [] 列表链"
+        }
+      ]
+    },
+    {
+      "page": 41,
+      "section": "ltree 直观树形图",
+      "template": "figure_focus",
+      "headline": "ltree 的简洁直观多叉树图形",
+      "subhead": "NESTED RECURSIVE TYPE VALUES · CLEAN LOGICAL TREE VIEW",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "三层结构",
+          "title": "根 5 → [3, 2, 5] → [1, 7]",
+          "desc": "每个内部节点和叶节点都带有整数标签，表达能力比仅叶带值树更强。",
+          "zoom": 1.08,
+          "focus_xy": [
+            0.52,
+            0.54
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "省去列表链表符号后，ltree 就是一棵清爽的三层带标签多叉树：根 5 连着 3、2、5，节点 2 下方再连着 1 和 7。",
+          "subtitle": "ltree 直观树形：5 → (3, 2 → (1, 7), 5)"
+        }
+      ]
+    },
+    {
+      "page": 42,
+      "section": "节点求和 add_node",
+      "template": "formula_derivation",
+      "headline": "嵌套递归树求和：add_node 与 add_nodes",
+      "subhead": "ADD NODES · MUTUALLY RECURSIVE SUM OVER int labeled_tree",
+      "legend_title": "配对求和函数",
+      "symbols": [
+        {
+          "label": "单树求和",
+          "expr": "add_node : int labeled_tree → int"
+        },
+        {
+          "label": "列表求和",
+          "expr": "add_nodes : int labeled_tree list → int"
+        },
+        {
+          "label": "空表基例",
+          "expr": "[] → 0"
+        },
+        {
+          "label": "非空表步",
+          "expr": "lt :: lts → 累加首树与余表"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "树节点求和",
+          "title": "加上当前标签 x 与整条子树列表之和",
+          "formula": "let rec add_node int_ltree = match int_ltree with TreeNode (x, list) → x + add_nodes list"
+        },
+        {
+          "badge": "子列表求和",
+          "title": "对子树列表做标准链表递归并回调 add_node",
+          "formula": "and add_nodes list = match list with [] → 0 | (lt :: lts) → add_node lt + add_nodes lts"
+        }
+      ],
+      "takeaway": "即便类型本身只有一条嵌套定义，遍历它的函数依然自然呈现互递归结构",
+      "beats": [
+        {
+          "narration": "对带标签多叉树所有节点求和时，add node 取出当前标签 x 加上子列表之和，再用 and 定义 add nodes 沿列表逐棵回调 add node。",
+          "subtitle": "add_node 与 add_nodes：嵌套递归类型仍自然配对互递归求和函数"
+        }
+      ]
+    },
+    {
+      "page": 43,
+      "section": "树展平 flatten_tree",
+      "template": "dual_mapping",
+      "headline": "前序展平多叉树：flatten_tree 与 flatten_tree_list",
+      "subhead": "MUTUALLY RECURSIVE FUNCTIONS · PREORDER FLATTENING OF labeled_tree",
+      "left_header": "函数分支实现",
+      "right_header": "列表构造行为",
+      "rows": [
+        {
+          "left_title": "flatten_tree (TreeNode (x, treelist))",
+          "left_desc": "返回 x :: flatten_tree_list treelist",
+          "right_title": "当前标签置于表头",
+          "right_desc": "通过 :: 将根节点标签 x 放在最前，实现前序遍历"
+        },
+        {
+          "left_title": "flatten_tree_list []",
+          "left_desc": "空子树列表直接返回 []",
+          "right_title": "列表递归终止条件",
+          "right_desc": "叶节点的空子树列表停止继续展开"
+        },
+        {
+          "left_title": "flatten_tree_list (labtree :: labtrees)",
+          "left_desc": "flatten_tree labtree @ flatten_tree_list labtrees",
+          "right_title": "按序拼接各子树展平结果",
+          "right_desc": "依次展开每棵兄弟子树并用 @ 合并为扁平列表"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "再看树展平函数 flatten tree：先把节点标签 x 放到结果表头，再调用 flatten tree list 依次展平并拼接所有子树。",
+          "subtitle": "flatten_tree 与 flatten_tree_list：前序展平 'a labeled_tree 为 'a list"
+        }
+      ]
+    },
+    {
+      "page": 44,
+      "section": "嵌套递归核心规律",
+      "template": "flow_pipeline",
+      "headline": "flatten_tree 运行结果与嵌套递归规律总结",
+      "subhead": "NESTED RECURSIVE TYPES LEAD TO MUTUALLY RECURSIVE FUNCTIONS",
+      "steps": [
+        {
+          "node": "flatten_tree",
+          "sub": "'a labeled_tree → 'a list",
+          "caption": "处理单个带标签树节点"
+        },
+        {
+          "node": "flatten_tree_list",
+          "sub": "'a labeled_tree list → 'a list",
+          "caption": "处理内嵌的子树列表"
+        },
+        {
+          "node": "执行 ltree",
+          "sub": "前序遍历",
+          "caption": "先访问根 5，再依次进入 3、2(1,7)、5"
+        },
+        {
+          "node": "输出结果",
+          "sub": "[5; 3; 2; 1; 7; 5]",
+          "caption": "完整保留前序节点标签序列"
+        }
+      ],
+      "takeaway": "核心规律：嵌套递归数据类型（内部含 list 等容器）自然引出互递归处理函数",
+      "beats": [
+        {
+          "narration": "调用 flatten tree ltree 得到前序列表 5、3、2、1、7、5；这也揭示了重要规律：嵌套递归类型往往自然导出互递归函数。",
+          "subtitle": "flatten_tree ltree ⇒ [5; 3; 2; 1; 7; 5]；嵌套递归类型引出互递归函数"
+        }
+      ]
+    },
+    {
+      "page": 45,
+      "section": "为何需要数据类型",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "为什么编程语言需要数据类型？（Why Data Types?）",
+      "subhead": "CORE ROLES OF TYPES IN DESIGN, ANALYSIS & COMPILATION",
+      "anchor_badge": "类型系统总起",
+      "anchor_title": "数据类型的四大核心作用",
+      "anchor_summary": "从设计抽象到静态分析，再到机器码生成与内存布局，数据类型贯穿编程语言与编译器的全过程。",
+      "cards": [
+        {
+          "tag": "程序设计",
+          "title": "数据抽象（Data Abstraction）",
+          "desc": "隐藏底层位模式细节，以高层次结构化接口组织程序模块。"
+        },
+        {
+          "tag": "程序分析",
+          "title": "类型检查（Type Checking）",
+          "desc": "在分析阶段验证运算与数据结构配合是否合法，提前拦截缺陷。"
+        },
+        {
+          "tag": "编译翻译",
+          "title": "编译期代码生成（Code Generation）",
+          "desc": "依据操作数类型精确选择整数、浮点或引用指令序列。"
+        },
+        {
+          "tag": "内存布局",
+          "title": "决定数据布局（Data Layout）",
+          "desc": "明确对象占用多少机器字，以及哪些字存放值、哪些字存放指针。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "接下来进入课程下半部分：类型系统。数据类型不仅支撑数据抽象和类型检查，还直接指导编译器生成机器指令并决定内存布局。",
+          "subtitle": "Why Data Types：数据抽象、类型检查、编译期代码生成与内存布局决定"
+        }
+      ]
+    },
+    {
+      "page": 46,
+      "section": "基本术语定义",
+      "template": "dual_mapping",
+      "headline": "核心术语：类型（Type）与类型系统（Type System）",
+      "subhead": "TERMINOLOGY · TYPES AS VALUE SETS & RULES FOR ASSIGNING TYPES",
+      "left_header": "形式化术语",
+      "right_header": "精确定义与示例",
+      "rows": [
+        {
+          "left_title": "类型（Type t）",
+          "left_desc": "一个类型 t 定义了一组可能的数据值集合",
+          "right_title": "例如 C 语言 short 类型",
+          "right_desc": "表示集合 { x | 2^15 − 1 ≥ x ≥ −2^15 }，属该集合的值即拥有类型 t"
+        },
+        {
+          "left_title": "类型系统（Type System）",
+          "left_desc": "编程语言中一套关于类型的形式化规则体系",
+          "right_title": "两大核心组成部分",
+          "right_desc": "① 规定哪些类型（值集合）可表达；② 规定如何为表达式分配类型"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "先明确两个基础概念：类型 t 定义了合法数据值的集合，例如 C 的 short 表示负 2 的 15 次方到 2 的 15 次方减 1；类型系统则是刻画与分配类型的规则。",
+          "subtitle": "类型 t = 合法数据值集合；类型系统 = 可表达类型规则 + 表达式赋型规则"
+        }
+      ]
+    },
+    {
+      "page": 47,
+      "section": "类型即规约",
+      "template": "concept_cards",
+      "headline": "将类型视为程序规约（Types as Specifications）",
+      "subhead": "DIFFERENT TYPE SYSTEMS DESCRIBE DIFFERENT PROGRAM PROPERTIES",
+      "anchor_badge": "属性刻画",
+      "anchor_title": "类型用于描述程序性质",
+      "anchor_summary": "常见类型系统聚焦数据布局与访问方式，而更丰富的类型系统还能静态表达权限、来源与异常等高级规约。",
+      "cards": [
+        {
+          "tag": "可变性",
+          "title": "只读与可读写区分",
+          "desc": "约束某块数据是只读常量还是允许原地修改。"
+        },
+        {
+          "tag": "安全权限",
+          "title": "访问授权与可信来源",
+          "desc": "校验某项操作是否具备访问权限，以及数据是否来自合规来源。"
+        },
+        {
+          "tag": "控制效应",
+          "title": "异常抛出行为刻画",
+          "desc": "声明某段计算是否可能抛出运行时异常（如 checked exceptions）。"
+        },
+        {
+          "tag": "常见重点",
+          "title": "统一布局与访问接口",
+          "desc": "主流通用语言的类型系统主要聚焦数据内存布局与允许的访问方法。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "从更广的视角看，类型就是程序性质的规约：除常见的数据布局与访问方式外，不同类型系统还可描述只读性、权限、数据来源和异常。",
+          "subtitle": "Types as Specifications：描述读写性、权限、数据来源、异常及数据布局"
+        }
+      ]
+    },
+    {
+      "page": 48,
+      "section": "可靠类型系统",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "可靠类型系统（Sound Type System）",
+      "subhead": "GUARANTEEING EVALUATED VALUES BELONG TO THEIR ASSIGNED TYPE SET",
+      "anchor_badge": "核心性质",
+      "anchor_title": "类型可靠性（Soundness）",
+      "anchor_summary": "若表达式 e 被赋予类型 t，且 e 求值得到结果值 v，则 v 必定落入类型 t 所定义的值集合中。",
+      "cards": [
+        {
+          "tag": "数学承诺",
+          "title": "静态类型与运行结果一致",
+          "desc": "类型系统不会做出虚假承诺：推导出的类型必定忠实约束求值产出。"
+        },
+        {
+          "tag": "可靠语言",
+          "title": "SML、OCaml、Scheme 与 Ada",
+          "desc": "这些语言拥有严格可靠的类型系统，运行值不会违背其声明类型。"
+        },
+        {
+          "tag": "不可靠例",
+          "title": "C 与 C++ 的多数实现",
+          "desc": "因允许越界访问、裸指针强转与未检查联合体，运行值可偏离声明类型。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "什么叫可靠的类型系统？如果一个表达式被赋予类型 t 且求值得到 v，那么 v 必然属于 t 对应的值集合。OCaml 和 Ada 可靠，C 与 C++ 多数实现则不然。",
+          "subtitle": "可靠类型系统：若 e : t 且 e ⇓ v，则必有 v ∈ ValueSet(t)"
+        }
+      ]
+    },
+    {
+      "page": 49,
+      "section": "强类型语言定义",
+      "template": "formula_derivation",
+      "headline": "强类型语言（Strongly Typed Language）",
+      "subhead": "PREVENTING UNCAUGHT RUN-TIME TYPE ERRORS ON OPERATOR APPLICATION",
+      "legend_title": "强类型判定要点",
+      "symbols": [
+        {
+          "label": "核心要求",
+          "expr": "运算符应用无运行期类型错误"
+        },
+        {
+          "label": "OCaml 拒绝",
+          "expr": "1 + 2.3;;  (类型不匹配)"
+        },
+        {
+          "label": "前提依赖",
+          "expr": "取决于何为“类型错误”"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "判定标准",
+          "title": "任何算符作用于实参都不会导致未拦截的运行时类型错误",
+          "formula": "∀ op, args :  well-typed(op(args))  ⇒  无运行时类型错用"
+        },
+        {
+          "badge": "具体反例",
+          "title": "OCaml 拒绝将整数加法 (+) 直接用于 int 与 float",
+          "formula": "# 1 + 2.3;;   ⇒   Error: expected int, got float"
+        }
+      ],
+      "takeaway": "是否属于“强类型”高度依赖语言对“类型错误”范围的明确定义",
+      "beats": [
+        {
+          "narration": "如果一门语言中任何运算符作用于参数都不会引发运行时类型错误，就称为强类型语言；例如 OCaml 会直接拒绝 1 加 2 点 3，但这取决于如何界定类型错误。",
+          "subtitle": "强类型语言：拒绝非法算符参数组合（如 1 + 2.3;;），杜绝未检运行时类型错误"
+        }
+      ]
+    },
+    {
+      "page": 50,
+      "section": "强类型实践辨析",
+      "template": "comparison_matrix",
+      "headline": "强类型实践对比：C++ 与 SML / OCaml",
+      "subhead": "STRONGLY TYPED LANGUAGE · NUANCES OF REAL-WORLD IMPLEMENTATIONS",
+      "columns": [
+        {
+          "title": "C++ 的漏洞",
+          "metric": "名义强类型",
+          "items": [
+            "union 联合体允许按甲类型写入、按乙类型读取",
+            "隐式类型转换可能引发非预期的语义副作用",
+            "缺乏数组越界检查（几乎无运行时安全检查）"
+          ]
+        },
+        {
+          "title": "SML / OCaml 实践",
+          "metric": "静态为主 + 必要动检",
+          "items": [
+            "编译期拦截绝大多数算符与数据结构类型错配",
+            "运行期仍须执行动态数组下标越界检查",
+            "必要时执行运行时类型分支判断及其他安全校验"
+          ]
+        }
+      ],
+      "takeaway": "即便被公认为强类型的 SML 与 OCaml，也通过动静结合来维持完整的运行期安全",
+      "beats": [
+        {
+          "narration": "C++ 常宣称强类型，但联合体混用、隐式强转和缺少数组越界检查都打破了这一承诺；而 OCaml 在强静态检查之外，仍配合运行期数组越界等必要检查。",
+          "subtitle": "C++ 存在 union/强转/越界漏洞；SML/OCaml 仍需动态数组越界与运行期校验"
+        }
+      ]
+    },
+    {
+      "page": 51,
+      "section": "静态与动态类型",
+      "template": "comparison_matrix",
+      "teacher_host": true,
+      "headline": "静态类型 vs 动态类型（Static vs Dynamic Types）",
+      "subhead": "COMPILE-TIME EXPRESSION TYPES VS RUN-TIME STORAGE VALUE TYPES",
+      "columns": [
+        {
+          "title": "静态类型（Static）",
+          "metric": "编译期 · 表达式",
+          "items": [
+            "静态类型：编译期分配给程序表达式的类型",
+            "静态类型语言：编译期为每条表达式都赋予确定类型",
+            "代表语言：OCaml、SML、Haskell、Java"
+          ]
+        },
+        {
+          "title": "动态类型（Dynamic）",
+          "metric": "运行期 · 存储位置",
+          "items": [
+            "动态类型：运行期分配给存储位置所存值的类型",
+            "动态类型语言：表达式的类型推迟到程序运行期确定",
+            "代表语言：LISP、Scheme、Prolog、Python"
+          ]
+        }
+      ],
+      "takeaway": "静态类型绑定在“编译期的表达式”上，动态类型绑定在“运行期的存储值”上",
+      "beats": [
+        {
+          "narration": "静态类型是在编译期赋予表达式的类型，静态类型语言要求编译期给每条表达式定型；动态类型则是运行期赋予存储位置值的类型。",
+          "subtitle": "静态类型（编译期绑定表达式）vs 动态类型（运行期绑定存储位置）"
+        }
+      ]
+    },
+    {
+      "page": 52,
+      "section": "类型检查职责",
+      "template": "flow_pipeline",
+      "headline": "类型检查（Type Checking）的核心任务",
+      "subhead": "WHEN IS op(arg1, …, argn) ALLOWED?",
+      "steps": [
+        {
+          "node": "检查实参数量",
+          "sub": "Arity",
+          "caption": "确认传入参数个数与运算符要求一致"
+        },
+        {
+          "node": "核验参数类型",
+          "sub": "Type Match",
+          "caption": "确认实参类型与规范完全相同"
+        },
+        {
+          "node": "隐式转换校验",
+          "sub": "Coercion",
+          "caption": "若存在预定义隐式类型转换则自动施加"
+        },
+        {
+          "node": "消解重载",
+          "sub": "Overloading",
+          "caption": "依据参数类型区分同名重载算符"
+        }
+      ],
+      "takeaway": "类型检查回答一个核心问题：调用 op(arg_1, …, arg_n) 在当前语境下是否合法",
+      "beats": [
+        {
+          "narration": "类型检查要判断一次算符调用是否合法：它校验参数个数与类型是否匹配、决定是否应用预定义隐式转换，并用于消解运算符重载。",
+          "subtitle": "Type Checking：核验参数个数与类型、处理隐式转换并消解重载"
+        }
+      ]
+    },
+    {
+      "page": 53,
+      "section": "动静检查时机",
+      "template": "dual_mapping",
+      "headline": "类型检查的执行时机：编译期与运行期",
+      "subhead": "TYPE CHECKING MAY BE PERFORMED STATICALLY OR DYNAMICALLY",
+      "left_header": "语言类别",
+      "right_header": "类型检查实施策略",
+      "rows": [
+        {
+          "left_title": "动态类型语言（又称无静态类型语言）",
+          "left_desc": "典型代表：LISP、Prolog",
+          "right_title": "仅在运行期做动态类型检查",
+          "right_desc": "编译阶段不验证表达式类型，全部校验留待运行阶段执行"
+        },
+        {
+          "left_title": "静态类型语言",
+          "left_desc": "典型代表：OCaml、SML、Java、Ada",
+          "right_title": "编译期完成绝大多数类型检查",
+          "right_desc": "仅将依赖运行值的属性（如数组边界）留给少量动态检查"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "类型检查既可在编译期静态完成，也可在运行期动态执行：LISP、Prolog 等动态语言全靠动态检查，而静态语言在编译期完成大部分校验。",
+          "subtitle": "动态语言（LISP/Prolog）仅做动态检查；静态语言编译期完成主要校验"
+        }
+      ]
+    },
+    {
+      "page": 54,
+      "section": "动态检查特征",
+      "template": "concept_cards",
+      "headline": "动态类型检查（Dynamic Type Checking）的执行特征",
+      "subhead": "CHECKED AT RUN-TIME IMMEDIATELY BEFORE EACH OPERATION",
+      "anchor_badge": "动态检查",
+      "anchor_title": "推迟至运行期的灵活赋型",
+      "anchor_summary": "动态检查在每条运算真正执行前一刻校验实参类型，带来极高的编码灵活性。",
+      "cards": [
+        {
+          "tag": "检查时机",
+          "title": "每次运算执行前即时校验",
+          "desc": "运行时系统在执行加法、取索引等操作前先检查操作数标签。"
+        },
+        {
+          "tag": "延迟绑定",
+          "title": "变量与算符类型无需预先声明",
+          "desc": "源码中可省略类型说明，直到程序执行到该位置才确定具体类型。"
+        },
+        {
+          "tag": "多型复用",
+          "title": "同一变量可先后持有不同类型值",
+          "desc": "变量 x 可以先存放整数，下一句改为存放字符串或列表。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "动态类型检查在每次运算前实时执行：变量和算符类型在运行前可以保持未定，同一个变量也能在不同阶段存放不同类型的数据。",
+          "subtitle": "动态类型检查：运算前实时校验、类型推迟确定、同变量可持多种类型"
+        }
+      ]
+    },
+    {
+      "page": 55,
+      "section": "动态检查代价",
+      "template": "dual_mapping",
+      "headline": "动态类型检查的存储开销与延迟暴露风险",
+      "subhead": "DYNAMIC TYPE CHECKING · RUNTIME TAGS & LATE ERROR DETECTION",
+      "left_header": "运行机制要求",
+      "right_header": "工程代价与潜在风险",
+      "rows": [
+        {
+          "left_title": "数据对象必须携带类型信息",
+          "left_desc": "每个运行时对象都须附带额外类型标签字段供操作前查验",
+          "right_title": "额外内存占用与执行开销",
+          "right_desc": "每次存取和算术运算都要检查标签，降低空间与时间效率"
+        },
+        {
+          "left_title": "仅在执行到违规调用时才报错",
+          "left_desc": "未被测试覆盖的冷门分支不会触发动态检查",
+          "right_title": "缺陷可能潜伏数年才暴露",
+          "right_desc": "代码上线多年后，一旦首次走到罕见路径就可能在生产环境崩溃"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "动态检查的代价在于数据对象必须携带类型标签，而且类型违规只有真正执行到那条语句时才会被发现，可能潜伏数年才爆发。",
+          "subtitle": "动态检查代价：对象须带类型标签，违规直到分支实际执行才暴露"
+        }
+      ]
+    },
+    {
+      "page": 56,
+      "section": "静态检查流水线",
+      "template": "flow_pipeline",
+      "headline": "静态类型检查（Static Type Checking）在编译器中的位置",
+      "subhead": "PERFORMED AFTER PARSING, BEFORE CODE GENERATION",
+      "steps": [
+        {
+          "node": "词法与语法分析",
+          "sub": "Parsing",
+          "caption": "将源代码解析为抽象语法树 AST"
+        },
+        {
+          "node": "静态类型检查",
+          "sub": "Type Checking",
+          "caption": "校验每个变量类型与算符签名是否匹配"
+        },
+        {
+          "node": "优化与代码生成",
+          "sub": "Code Generation",
+          "caption": "基于已确认类型生成高效目标机器码"
+        }
+      ],
+      "takeaway": "静态类型检查要求在编译期就能确定每个变量的类型以及每个运算符的完整签名",
+      "beats": [
+        {
+          "narration": "静态类型检查位于编译器流水线的语法分析之后、代码生成之前，它要求编译期就能明确每个变量的类型和每个算符的签名。",
+          "subtitle": "编译流水线：Parsing → Static Type Checking → Code Generation"
+        }
+      ]
+    },
+    {
+      "page": 57,
+      "section": "静态检查优缺点",
+      "template": "comparison_matrix",
+      "headline": "静态类型检查的核心优势与固有局限",
+      "subhead": "STATIC TYPE CHECKING · EARLY DETECTION VS DYNAMIC VALUE LIMITS",
+      "columns": [
+        {
+          "title": "核心优势",
+          "metric": "高效且早发现",
+          "items": [
+            "若无需动态检查，数据对象可省去运行时类型标签",
+            "在最早阶段（编译期）即可拦截大量编程错误",
+            "覆盖全部代码分支，无需实际运行即可验证"
+          ]
+        },
+        {
+          "title": "固有局限",
+          "metric": "无法判定动态值",
+          "items": [
+            "无法静态检查依赖运行期计算结果的性质",
+            "典型例子：数组访问下标是否越界（array bounds）",
+            "此类安全约束仍需配合运行时检查或更强验证工具"
+          ]
+        }
+      ],
+      "takeaway": "静态检查尽早排错并免去标签开销，但对依赖运行期数值的约束（如数组边界）无能为力",
+      "beats": [
+        {
+          "narration": "静态检查既能省去对象里的类型标签、在编译期尽早捕获错误，也有清晰边界：依赖运行期数值的条件，比如数组越界，无法纯静态检查。",
+          "subtitle": "静态检查：免类型标签、早捕错；但无法静态判定数组越界等动态值约束"
+        }
+      ]
+    },
+    {
+      "page": 58,
+      "section": "静态检查语言约束",
+      "template": "concept_cards",
+      "headline": "静态类型检查通常对语言施加的约束",
+      "subhead": "TYPICAL LANGUAGE RESTRICTIONS TO SUPPORT SOUND STATIC TYPING",
+      "anchor_badge": "语言设计",
+      "anchor_title": "支撑静态可靠性的五项约束",
+      "anchor_summary": "为了保证静态类型判断不被内存错乱破坏，静态强类型语言往往在内存管理与变量规则上做出系统限制。",
+      "cards": [
+        {
+          "tag": "内存安全",
+          "title": "垃圾回收 + 引用替代裸指针",
+          "desc": "防止悬空指针与野指针把内存块误解释为其他类型。"
+        },
+        {
+          "tag": "初始化",
+          "title": "所有变量创建时必须初始化",
+          "desc": "消除读取未初始化垃圾位模式导致的类型破坏。"
+        },
+        {
+          "tag": "单型绑定",
+          "title": "变量只用于单一固定类型",
+          "desc": "确保同一变量在作用域内类型唯一，便于静态推导。"
+        },
+        {
+          "tag": "变通警示",
+          "title": "union 变通本质引入动态检查",
+          "desc": "使用带标签联合体绕过单型约束时，实际重新引入了运行时检查。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "为了维持静态类型检查的可靠性，语言通常配合垃圾回收、用引用替代裸指针、强制变量初始化且单变量单类型；用联合体变通实质上会引回动态检查。",
+          "subtitle": "静态强类型常见约束：GC、引用、强制初始化、单变量单类型"
+        }
+      ]
+    },
+    {
+      "page": 59,
+      "section": "类型声明辨析",
+      "template": "dual_mapping",
+      "headline": "类型声明（Type Declarations）与强/静态类型的关系",
+      "subhead": "EXPLICIT TYPE ANNOTATIONS ARE NOT ALWAYS REQUIRED FOR STATIC TYPING",
+      "left_header": "概念与规则",
+      "right_header": "关键澄清",
+      "rows": [
+        {
+          "left_title": "什么是类型声明",
+          "left_desc": "在程序源码中显式为变量赋类型、为函数标注参数与返回签名",
+          "right_title": "强类型语言必须核查声明",
+          "right_desc": "一旦程序员写了类型标注，编译器必须严格校验代码与之相符"
+        },
+        {
+          "left_title": "是否必须手写声明？",
+          "left_desc": "许多人误以为静态类型就必须处处手写类型注解",
+          "right_title": "强类型与静态类型均未必需要显式声明",
+          "right_desc": "能否省略取决于语言是否具备自动类型推导机制（如 OCaml）"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "类型声明是在代码里显式标注变量类型和函数签名；强类型语言必须校验这些声明，但静态和强类型本身并不强迫手写声明，这就要引出类型推导。",
+          "subtitle": "类型声明：强类型语言须校验声明，但静态强类型未必需要处处显式标注"
+        }
+      ]
+    },
+    {
+      "page": 60,
+      "section": "类型推导概述",
+      "template": "flow_pipeline",
+      "teacher_host": true,
+      "headline": "类型推导（Type Inference）的起源与代表语言",
+      "subhead": "ASSIGNING TYPES AUTOMATICALLY FROM PROGRAM CONTEXT · ROBIN MILNER",
+      "steps": [
+        {
+          "node": "程序上下文",
+          "sub": "Program Context",
+          "caption": "读取表达式用法与周边运算符约束"
+        },
+        {
+          "node": "静态分析",
+          "sub": "Type Inference",
+          "caption": "由编译器自动求解表达式最一般类型"
+        },
+        {
+          "node": "ML 开创",
+          "sub": "Robin Milner",
+          "caption": "Robin Milner 在 ML 中首创全静态类型推导"
+        },
+        {
+          "node": "现代生态",
+          "sub": "OCaml / SML / Haskell",
+          "caption": "均采用类型推导（记录类型是经典难点）"
+        }
+      ],
+      "takeaway": "类型推导兼得静态类型安全与脚本般简洁语法，但记录字段同名等问题会增加推导难度",
+      "beats": [
+        {
+          "narration": "类型推导指依据程序上下文自动为表达式计算类型，由 Robin Milner 在 ML 语言中首创，如今被 OCaml、SML 和 Haskell 广泛采用，不过记录类型是推导中的经典难点。",
+          "subtitle": "Type Inference：Robin Milner 于 ML 首创，OCaml / SML / Haskell 核心基石"
+        }
+      ]
+    },
+    {
+      "page": 61,
+      "section": "类型判断格式",
+      "template": "formula_derivation",
+      "headline": "形式化类型判断的格式（Format of Type Judgments）",
+      "subhead": "TYPING ENVIRONMENT Γ · EXPRESSION exp · ASSIGNED TYPE τ",
+      "legend_title": "判断式四要素",
+      "symbols": [
+        {
+          "label": "类型环境 Γ",
+          "expr": "Γ = { x : σ, … }（唯一映射）"
+        },
+        {
+          "label": "推导符号 ⊢",
+          "expr": "读作 turnstile / entails"
+        },
+        {
+          "label": "程序项 exp",
+          "expr": "待确定类型的表达式"
+        },
+        {
+          "label": "目标类型 τ",
+          "expr": "推导赋予 exp 的类型"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "基本判断",
+          "title": "在类型环境 Γ 的假设前提下，可以推导出表达式 exp 具有类型 τ",
+          "formula": "Γ ⊢ exp : τ"
+        },
+        {
+          "badge": "环境唯一性",
+          "title": "环境 Γ 是变量到类型的集合映射，对任意变量 x 至多存在一个 σ",
+          "formula": "Γ = { x : σ, … }    且对任意 x 至多存在唯一 σ 使 (x : σ) ∈ Γ"
+        }
+      ],
+      "takeaway": "符号 ⊢ 读作 turnstile 或 entails，意为“在环境 Γ 下可以推出”",
+      "beats": [
+        {
+          "narration": "形式化类型系统的基本语句叫做类型判断，写作 Gamma 推出 exp 冒号 tau：Gamma 是记录变量类型的环境集合，每个变量至多对应唯一类型。",
+          "subtitle": "类型判断格式：Γ ⊢ exp : τ（在环境 Γ 下推导出 exp 具有类型 τ）"
+        }
+      ]
+    },
+    {
+      "page": 62,
+      "section": "常量公理",
+      "template": "formula_derivation",
+      "headline": "单态公理一：常量规则（Axioms – Constants）",
+      "subhead": "MONOMORPHIC CONSTANT AXIOMS · HOLD IN ANY TYPING ENVIRONMENT Γ",
+      "legend_title": "公理元变量说明",
+      "symbols": [
+        {
+          "label": "环境元变量",
+          "expr": "Γ 可取任意合法环境"
+        },
+        {
+          "label": "常量元变量",
+          "expr": "n 代表任意整数字面量"
+        },
+        {
+          "label": "布尔字面量",
+          "expr": "true / false 恒为 bool"
+        },
+        {
+          "label": "无前提横线",
+          "expr": "公理横线上方为空"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "整数公理",
+          "title": "只要 n 是整数常量，在任何类型环境 Γ 下均可直接推出 int",
+          "formula": "Γ ⊢ n : int    （假设 n 为整数常量）"
+        },
+        {
+          "badge": "布尔公理",
+          "title": "布尔常量 true 与 false 在任何环境 Γ 下均为 bool 类型",
+          "formula": "Γ ⊢ true : bool        Γ ⊢ false : bool"
+        }
+      ],
+      "takeaway": "常量公理不依赖任何前提，在任意类型环境 Γ 下无条件成立",
+      "beats": [
+        {
+          "narration": "第一类最简单的推导规则是常量公理：在任意类型环境 Gamma 下，整数常量 n 类型为 int，布尔常量 true 和 false 类型为 bool，无需任何前置条件。",
+          "subtitle": "常量公理：Γ ⊢ n : int；Γ ⊢ true : bool；Γ ⊢ false : bool"
+        }
+      ]
+    },
+    {
+      "page": 63,
+      "section": "变量公理",
+      "template": "formula_derivation",
+      "headline": "单态公理二：变量规则（Axioms – Variables）",
+      "subhead": "MONOMORPHIC VARIABLE AXIOM · ENVIRONMENT LOOKUP Γ(x) = σ",
+      "legend_title": "环境查表记号",
+      "symbols": [
+        {
+          "label": "函数记号",
+          "expr": "Γ(x) = σ  当 x : σ ∈ Γ"
+        },
+        {
+          "label": "唯一性",
+          "expr": "若 σ 存在则必唯一"
+        },
+        {
+          "label": "未绑定变量",
+          "expr": "若 x ∉ Γ 则无法推导"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "查表定义",
+          "title": "将环境 Γ 视作偏函数，通过 Γ(x) 查询变量 x 所绑定的唯一类型 σ",
+          "formula": "Γ(x) = σ    iff    (x : σ) ∈ Γ"
+        },
+        {
+          "badge": "变量公理",
+          "title": "只要环境中查到 x 的绑定为 σ，即可推出 Γ ⊢ x : σ",
+          "formula": "Γ ⊢ x : σ    if  Γ(x) = σ"
+        }
+      ],
+      "takeaway": "变量本身不携带类型，必须通过查表 Γ(x) 从类型环境中获取其唯一绑定类型",
+      "beats": [
+        {
+          "narration": "第二类公理是变量规则：如果变量 x 冒号 sigma 属于环境 Gamma，就记作 Gamma x 等于 sigma；变量公理允许直接由查表推出 Gamma 下 x 具有类型 sigma。",
+          "subtitle": "变量公理：Γ ⊢ x : σ（当且仅当 Γ(x) = σ）"
+        }
+      ]
+    },
+    {
+      "page": 64,
+      "section": "算术与关系规则",
+      "template": "formula_derivation",
+      "headline": "简单单态规则：算术运算与关系比较",
+      "subhead": "SIMPLE RULES – ARITHMETIC (⊕) & RELATIONS (~)",
+      "legend_title": "运算符集合",
+      "symbols": [
+        {
+          "label": "二元算术 ⊕",
+          "expr": "⊕ ∈ { +, -, *, … }"
+        },
+        {
+          "label": "关系比较 ~",
+          "expr": "~ ∈ { <, >, =, <=, >= }"
+        },
+        {
+          "label": "一般签名",
+          "expr": "(⊕) : τ_1 → τ_2 → τ_3"
+        },
+        {
+          "label": "关系签名",
+          "expr": "(~) : τ → τ → bool"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "二元算术",
+          "title": "前提：Γ ⊢ e_1 : τ_1、Γ ⊢ e_2 : τ_2 且 (⊕) : τ_1 → τ_2 → τ_3",
+          "formula": "Γ ⊢ e_1 ⊕ e_2 : τ_3"
+        },
+        {
+          "badge": "关系特例",
+          "title": "前提：Γ ⊢ e_1 : τ、Γ ⊢ e_2 : τ 且 (~) : τ → τ → bool（此处 τ 先视为 int）",
+          "formula": "Γ ⊢ e_1 ~ e_2 : bool"
+        }
+      ],
+      "takeaway": "二元规则将复合表达式的类型问题拆解为左右两个子表达式的推导子目标",
+      "beats": [
+        {
+          "narration": "对于二元算术运算，只要左右子表达式分别匹配算符签名 tau 1 和 tau 2，就能推出结果类型 tau 3；关系比较作为特例，要求两侧同型并返回 bool。",
+          "subtitle": "二元算术规则：Γ ⊢ e_1 ⊕ e_2 : τ_3；关系特例：Γ ⊢ e_1 ~ e_2 : bool"
+        }
+      ]
+    },
+    {
+      "page": 65,
+      "section": "推导示例 Step 1",
+      "template": "figure_focus",
+      "headline": "推导示例第 1 步：{x:int} ⊢ x + 2 = 3 : bool",
+      "subhead": "BUILDING A DERIVATION TREE BOTTOM-UP · IDENTIFYING THE TOP-LEVEL OPERATOR",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "目标判断",
+          "title": "{x:int} ⊢ x + 2 = 3 : bool",
+          "desc": "先观察整条表达式最外层的运算符：它属于关系比较等号 (=)，高于内部加号。",
+          "zoom": 1.05,
+          "focus_xy": [
+            0.5,
+            0.62
+          ]
+        },
+        {
+          "badge": "思考起点",
+          "title": "第一步需要证明什么？",
+          "desc": "应从底部的目标出发，挑选与最外层结构匹配的关系二元规则展开前提。",
+          "zoom": 1.05,
+          "focus_xy": [
+            0.46,
+            0.36
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "来看一个完整推导例子：在环境 x 为 int 下，证明 x 加 2 等于 3 的类型为 bool；自底向上分析，第一步须先处理最外层的等号比较。",
+          "subtitle": "Step 1：从底部目标 {x:int} ⊢ x + 2 = 3 : bool 识别最外层关系算符 ="
+        }
+      ]
+    },
+    {
+      "page": 66,
+      "section": "推导示例 Step 2",
+      "template": "figure_focus",
+      "headline": "推导示例第 2 步：应用外层 Bin 规则拆解子目标",
+      "subhead": "EXAMPLE DERIVATION · APPLYING RELATION BIN RULE",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "应用 Bin",
+          "title": "拆出左右两个 int 子目标",
+          "desc": "根据 (=) : int → int → bool，须分别证明 {x:int} ⊢ x + 2 : int 与 {x:int} ⊢ 3 : int。",
+          "zoom": 1.06,
+          "focus_xy": [
+            0.52,
+            0.58
+          ]
+        },
+        {
+          "badge": "继续向左",
+          "title": "左侧 x + 2 如何继续推导？",
+          "desc": "左侧是加法复合表达式，下一步须对 x + 2 再次套用算术二元规则。",
+          "zoom": 1.06,
+          "focus_xy": [
+            0.35,
+            0.52
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "对最外层等号应用二元规则 Bin 后，上方拆出两个子目标：左侧是 x 加 2 为 int，右侧是常量 3 为 int；接着继续拆解左侧的加法。",
+          "subtitle": "Step 2：外层 Bin 拆出 {x:int} ⊢ x + 2 : int 与 {x:int} ⊢ 3 : int"
+        }
+      ]
+    },
+    {
+      "page": 67,
+      "section": "推导示例 Step 3",
+      "template": "figure_focus",
+      "headline": "推导示例第 3 步：拆解加法并准备公理收尾",
+      "subhead": "EXAMPLE DERIVATION · REDUCING TO ATOMIC VARIABLE & CONSTANT LEAVES",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "内层 Bin",
+          "title": "拆出 {x:int} ⊢ x : int 与 2 : int",
+          "desc": "对 x + 2 应用算术 Bin 规则后，所有未闭合节点都已化简为单个变量或整数常量。",
+          "zoom": 1.06,
+          "focus_xy": [
+            0.42,
+            0.48
+          ]
+        },
+        {
+          "badge": "收尾问题",
+          "title": "如何闭合全部三个叶子节点？",
+          "desc": "分别使用变量公理 Var 与两条常量公理 Const，为每个叶子画上无前提横线。",
+          "zoom": 1.06,
+          "focus_xy": [
+            0.58,
+            0.48
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "对 x 加 2 再次套用 Bin 规则，拆出变量 x 和常量 2 两个子目标；现在树顶全都是原子项，只需用变量和常量公理就能彻底闭合整棵证明树。",
+          "subtitle": "Step 3：内层 Bin 拆出原子叶子 x、2 与 3，准备用 Var / Const 公理闭合"
+        }
+      ]
+    },
+    {
+      "page": 68,
+      "section": "完整推导树机理",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/ill04_p62_type_derivation.py",
+      "headline": "完整类型推导树：从公理查找至 let 多态规则",
+      "subhead": "COMPLETE PROOF (TYPE DERIVATION) · LIVE Γ LOOKUP & INFERENCE BARS",
+      "beats": [
+        {
+          "narration": "现在完整演示类型推导树的构建过程：先由环境 Gamma 查得 x 为 int，再用常量公理闭合 2 与 3，逐层亮起二元规则横线，证得 x 加 2 等于 3 为 bool。",
+          "subtitle": "阶段 1：{x:int} ⊢ x + 2 = 3 : bool 完整推导树（Var / Const / Bin）"
+        },
+        {
+          "narration": "同一套横线推导引擎也能扩展到高阶函数与 let 多态：先推出恒等函数 alpha 到 alpha 并泛化为全称多态类型，再分别实例化应用到整数 3 与布尔 true。",
+          "subtitle": "阶段 2：推广至 Fun、Gen 泛化、多态实例化 App 与 Let-Poly 完整推导"
+        }
+      ]
+    },
+    {
+      "page": 69,
+      "section": "布尔连接词规则",
+      "template": "formula_derivation",
+      "headline": "简单规则：布尔逻辑连接词 && 与 ||",
+      "subhead": "SIMPLE RULES – BOOLEAN CONNECTIVES",
+      "legend_title": "布尔规则要点",
+      "symbols": [
+        {
+          "label": "逻辑与",
+          "expr": "e_1 && e_2 : bool"
+        },
+        {
+          "label": "逻辑或",
+          "expr": "e_1 || e_2 : bool"
+        },
+        {
+          "label": "前置要求",
+          "expr": "e_1、e_2 均须为 bool"
+        },
+        {
+          "label": "环境传递",
+          "expr": "同一环境 Γ 原样透传"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "逻辑与 &&",
+          "title": "前提：Γ ⊢ e_1 : bool 且 Γ ⊢ e_2 : bool",
+          "formula": "Γ ⊢ e_1 && e_2 : bool"
+        },
+        {
+          "badge": "逻辑或 ||",
+          "title": "前提：Γ ⊢ e_1 : bool 且 Γ ⊢ e_2 : bool",
+          "formula": "Γ ⊢ e_1 || e_2 : bool"
+        }
+      ],
+      "takeaway": "布尔连接词不改变类型环境 Γ，两侧操作数及整体结果均严格要求为 bool",
+      "beats": [
+        {
+          "narration": "布尔逻辑与和逻辑或的推导规则非常对称：只要左右两个子表达式在环境 Gamma 下都是 bool 类型，整条连接表达式的类型就是 bool。",
+          "subtitle": "布尔规则：Γ ⊢ e_1 : bool, Γ ⊢ e_2 : bool ⇒ Γ ⊢ e_1 && e_2 / e_1 || e_2 : bool"
+        }
+      ]
+    },
+    {
+      "page": 70,
+      "section": "规则中的类型元变量",
+      "template": "formula_derivation",
+      "headline": "规则中的类型变量：if-then-else 条件分支规则",
+      "subhead": "TYPE VARIABLES IN RULES · META-VARIABLE τ ENFORCING BRANCH AGREEMENT",
+      "legend_title": "元变量 τ 约束",
+      "symbols": [
+        {
+          "label": "条件分支",
+          "expr": "Γ ⊢ e_1 : bool"
+        },
+        {
+          "label": "then 分支",
+          "expr": "Γ ⊢ e_2 : τ"
+        },
+        {
+          "label": "else 分支",
+          "expr": "Γ ⊢ e_3 : τ"
+        },
+        {
+          "label": "同一性要求",
+          "expr": "所有 τ 须取同一具体类型"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "条件规则",
+          "title": "前提：Γ ⊢ e_1 : bool，Γ ⊢ e_2 : τ，Γ ⊢ e_3 : τ",
+          "formula": "Γ ⊢ (if e_1 then e_2 else e_3) : τ"
+        },
+        {
+          "badge": "元变量含义",
+          "title": "τ 可代表任意类型，但同一次规则应用中三处 τ 必须完全一致",
+          "formula": "type(then 分支) = type(else 分支) = type(整条 if 表达式) = τ"
+        }
+      ],
+      "takeaway": "if-then-else 中条件必为 bool，且 then 分支、else 分支与整个表达式必须共享同一类型 τ",
+      "beats": [
+        {
+          "narration": "在 if then else 规则中，tau 是一个类型元变量，可以代表任意类型；但同一次规则应用里，then 分支、else 分支和整条表达式必须取完全相同的类型 tau。",
+          "subtitle": "if-then-else 规则：e_1 : bool，e_2 : τ，e_3 : τ ⇒ 整式 : τ"
+        }
+      ]
+    },
+    {
+      "page": 71,
+      "section": "条件推导实例",
+      "template": "figure_focus",
+      "headline": "if-then-else 推导实例：验证三项前提",
+      "subhead": "EXAMPLE DERIVATION: IF-THEN-ELSE · UNIFYING BRANCHES TO int",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "环境 Γ",
+          "title": "{x:int, int_of_float:float→int, y:float}",
+          "desc": "环境中同时给定整数 x、浮点数 y 以及浮点转整数函数 int_of_float。",
+          "zoom": 1.04,
+          "focus_xy": [
+            0.46,
+            0.25
+          ]
+        },
+        {
+          "badge": "三前提齐备",
+          "title": "条件 bool · then int · else int",
+          "desc": "(fun y → y > 3) x 为 bool，x + 2 与 int_of_float y 均为 int，故整式推出 int。",
+          "zoom": 1.04,
+          "focus_xy": [
+            0.48,
+            0.58
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "看一个条件表达式推导实例：在给定环境下，函数调用条件推导出 bool，then 分支 x 加 2 与 else 分支 int of float y 都是 int，于是整条语句类型为 int。",
+          "subtitle": "示例推导：条件 : bool，两分支同为 int ⇒ 整个 if-then-else : int"
+        }
+      ]
+    },
+    {
+      "page": 72,
+      "section": "函数应用规则",
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "headline": "函数应用规则（Function Application Rule）",
+      "subhead": "APPLYING FUNCTION EXPRESSION (τ → τ′) TO MATCHING ARGUMENT",
+      "legend_title": "应用规则要素",
+      "symbols": [
+        {
+          "label": "函数表达式",
+          "expr": "Γ ⊢ e_1 : τ_1 → τ_2"
+        },
+        {
+          "label": "实参表达式",
+          "expr": "Γ ⊢ e_2 : τ_1"
+        },
+        {
+          "label": "输入匹配",
+          "expr": "实参类型须等于形参类型 τ_1"
+        },
+        {
+          "label": "调用结果",
+          "expr": "Γ ⊢ (e_1 e_2) : τ_2"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "应用规则",
+          "title": "前提：Γ ⊢ e_1 : τ_1 → τ_2 且 Γ ⊢ e_2 : τ_1",
+          "formula": "Γ ⊢ (e_1 e_2) : τ_2"
+        }
+      ],
+      "takeaway": "函数应用消耗箭头左侧的输入类型 τ_1，产出箭头右侧的返回类型 τ_2",
+      "beats": [
+        {
+          "narration": "函数应用规则是函数式语言的核心：如果表达式 e1 的类型是 tau 1 到 tau 2，而实参 e2 的类型恰好是 tau 1，那么应用表达式 e1 e2 的类型就是 tau 2。",
+          "subtitle": "函数应用规则：Γ ⊢ e_1 : τ_1 → τ_2 且 Γ ⊢ e_2 : τ_1 ⇒ Γ ⊢ (e_1 e_2) : τ_2"
+        }
+      ]
+    },
+    {
+      "page": 73,
+      "section": "函数应用推导例",
+      "template": "dual_mapping",
+      "headline": "函数应用推导示例：Γ ⊢ (fun y → y > 3) x : bool",
+      "subhead": "EXAMPLE: APPLICATION · MATCHING (int → bool) WITH (int)",
+      "left_header": "应用规则前提分解",
+      "right_header": "类型匹配与变量遮蔽注意",
+      "rows": [
+        {
+          "left_title": "左前提：Γ ⊢ (fun y → y > 3) : int → bool",
+          "left_desc": "匿名函数接收整数 y 并与整数 3 比较返回布尔值",
+          "right_title": "形参 y 遮蔽外层 y : float",
+          "right_desc": "即便 Γ 中原有 y : float，fun 绑定的局部形参 y 仍可取 int"
+        },
+        {
+          "left_title": "右前提：Γ ⊢ x : int",
+          "left_desc": "在 Γ = {x:int, int_of_float:float→int, y:float} 中由 Var 查得",
+          "right_title": "实参类型 int 匹配输入 τ_1",
+          "right_desc": "实参 x 的类型 int 与函数箭头左侧的 int 完全吻合"
+        },
+        {
+          "left_title": "导出判断：Γ ⊢ (fun y → y > 3) x : bool",
+          "left_desc": "套用 Application 规则消去 int",
+          "right_title": "返回类型 τ_2 = bool",
+          "right_desc": "这正是上一页 if-then-else 条件部分的完整类型依据"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "将应用规则用在刚才的条件子式上：匿名函数类型为 int 到 bool，变量 x 在环境中查得 int，两者完美匹配，推出调用结果为 bool。",
+          "subtitle": "示例：(fun y → y > 3) : int → bool 应用于 x : int ⇒ 结果 : bool"
+        }
+      ]
+    },
+    {
+      "page": 74,
+      "section": "函数抽象规则 Fun",
+      "template": "formula_derivation",
+      "headline": "函数抽象规则（Fun Rule）与环境扩展",
+      "subhead": "RULES DESCRIBE BOTH TYPES AND HOW ENVIRONMENT Γ MAY CHANGE",
+      "legend_title": "环境更新规则",
+      "symbols": [
+        {
+          "label": "环境扩展",
+          "expr": "{ x : τ_1 } + Γ"
+        },
+        {
+          "label": "覆盖语义",
+          "expr": "新绑定 x : τ_1 优先覆盖旧绑定"
+        },
+        {
+          "label": "函数体推导",
+          "expr": "{ x : τ_1 } + Γ ⊢ e : τ_2"
+        },
+        {
+          "label": "严格守则",
+          "expr": "只允许执行规则明文许可的改动"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "Fun 规则",
+          "title": "将形参假设 { x : τ_1 } 并入环境 Γ，若推出函数体 e : τ_2",
+          "formula": "{ x : τ_1 } + Γ ⊢ e : τ_2    ⇒    Γ ⊢ fun x → e : τ_1 → τ_2"
+        }
+      ],
+      "takeaway": "推导规则不仅决定类型，还严格规定类型环境 Γ 在何时、以何种方式发生更新",
+      "beats": [
+        {
+          "narration": "类型规则不仅描述类型，还规定类型环境如何变化：Fun 规则把形参 x 冒号 tau 1 加入环境后去推导函数体 e 为 tau 2，从而在原环境下推出函数类型 tau 1 到 tau 2。",
+          "subtitle": "Fun 规则：{x : τ_1} + Γ ⊢ e : τ_2 ⇒ Γ ⊢ fun x → e : τ_1 → τ_2"
+        }
+      ]
+    },
+    {
+      "page": 75,
+      "section": "Fun 规则实例",
+      "template": "dual_mapping",
+      "headline": "Fun 规则的两个典型函数推导示例",
+      "subhead": "FUN EXAMPLES · FIRST-ORDER AND HIGHER-ORDER FUNCTION TYPING",
+      "left_header": "扩展环境后的函数体前提",
+      "right_header": "推出的匿名函数类型",
+      "rows": [
+        {
+          "left_title": "{ y : int } + Γ ⊢ y + 3 : int",
+          "left_desc": "在扩展环境中 y 与 3 均为 int，加法推出 int",
+          "right_title": "Γ ⊢ fun y → y + 3 : int → int",
+          "right_desc": "一阶函数示例：接收整数返回整数"
+        },
+        {
+          "left_title": "{ f : int → bool } + Γ ⊢ f 2 :: [true] : bool list",
+          "left_desc": "将 f 2 : bool 用 :: 连接到布尔列表 [true] 头部",
+          "right_title": "Γ ⊢ fun f → (f 2) :: [true] : (int → bool) → bool list",
+          "right_desc": "高阶函数示例：参数 f 本身就是函数类型 (int → bool)"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "看两个 Fun 规则示例：一阶函数把 y 绑定为 int 推出 int 到 int；高阶函数把参数 f 绑定为 int 到 bool，使 f 2 与 true 列表拼接，推出高阶箭头类型。",
+          "subtitle": "Fun 示例：int → int 与高阶函数 (int → bool) → bool list"
+        }
+      ]
+    },
+    {
+      "page": 76,
+      "section": "单态 let 与 let rec",
+      "template": "comparison_matrix",
+      "headline": "单态 let 与 let rec 规则对比",
+      "subhead": "MONOMORPHIC LET AND LET REC · SCOPE OF RECURSIVE BINDING x",
+      "columns": [
+        {
+          "title": "单态 let 规则",
+          "metric": "非递归绑定",
+          "items": [
+            "前提 1：Γ ⊢ e_1 : τ_1（在原环境 Γ 中求 e_1）",
+            "前提 2：{x : τ_1} + Γ ⊢ e_2 : τ_2",
+            "导出判断：Γ ⊢ (let x = e_1 in e_2) : τ_2",
+            "定义体 e_1 内不可引用新变量 x"
+          ]
+        },
+        {
+          "title": "单态 let rec 规则",
+          "metric": "递归绑定",
+          "items": [
+            "前提 1：{x : τ_1} + Γ ⊢ e_1 : τ_1（先将 x 加入环境）",
+            "前提 2：{x : τ_1} + Γ ⊢ e_2 : τ_2",
+            "导出判断：Γ ⊢ (let rec x = e_1 in e_2) : τ_2",
+            "允许 e_1 在定义自身时按类型 τ_1 递归调用 x"
+          ]
+        }
+      ],
+      "takeaway": "let 与 let rec 的唯一区别在于：推导绑定体 e_1 时，是否预先把 {x : τ_1} 放入环境 Γ",
+      "beats": [
+        {
+          "narration": "对比单态 let 与 let rec 规则：let 在原环境推导 e1，再把 x 绑定到环境推导 e2；而 let rec 在推导 e1 时就预先加入 x 冒号 tau 1，以允许函数体自身递归调用。",
+          "subtitle": "单态 let vs let rec：差异在于推导 e_1 时环境是否包含 {x : τ_1}"
+        }
+      ]
+    },
+    {
+      "page": 77,
+      "section": "课堂练习 ACT 4",
+      "template": "concept_cards",
+      "headline": "阶段回顾与随堂练习（In-Class Activity: ACT 4）",
+      "subhead": "REVIEW: APPLYING MONOMORPHIC TYPING RULES TO FULL DERIVATIONS",
+      "anchor_badge": "课堂演练",
+      "anchor_title": "ACT 4 综合推导训练",
+      "anchor_summary": "在进入多态类型系统前，通过课堂练习 ACT 4 综合运用已学单态规则构建完整类型推导树。",
+      "cards": [
+        {
+          "tag": "公理核查",
+          "title": "Var 与 Const 闭合叶子",
+          "desc": "每条分支顶端都须归结到环境查表 Γ(x) 或常量公理。"
+        },
+        {
+          "tag": "规则选用",
+          "title": "按最外层 AST 节点匹配规则",
+          "desc": "依次辨别 Bin、If、App、Fun、Let 与 Let Rec，严格遵循语法导向。"
+        },
+        {
+          "tag": "环境追踪",
+          "title": "细心维护 {x : τ} + Γ 更新",
+          "desc": "特别留意进入 fun、let 与 let rec 子树时环境的局部扩展与遮蔽。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "到这里单态类型规则已全部讲完，可以通过课堂练习 ACT 4 巩固按语法结构选规则、逐层更新环境并闭合完整推导树的基本功。",
+          "subtitle": "ACT 4 演练：综合运用 Var、Const、Bin、If、App、Fun 与 Let 规则"
+        }
+      ]
+    },
+    {
+      "page": 78,
+      "section": "Curry-Howard 同构",
+      "template": "dual_mapping",
+      "teacher_host": true,
+      "headline": "Curry-Howard 同构：类型系统与数理逻辑的对应",
+      "subhead": "PROPOSITIONS AS TYPES · PROOFS AS PROGRAMS",
+      "left_header": "类型系统与程序世界",
+      "right_header": "数理逻辑与证明世界",
+      "rows": [
+        {
+          "left_title": "类型系统（Type System）",
+          "left_desc": "规定合法类型与推导判断的规则体系",
+          "right_title": "形式逻辑系统（Logic）",
+          "right_desc": "类型系统即逻辑，逻辑亦可视为类型系统"
+        },
+        {
+          "left_title": "类型（Types）  /  程序项（Terms）",
+          "left_desc": "类型刻画接口，表达式项实现该类型",
+          "right_title": "命题（Propositions）  /  证明（Proofs）",
+          "right_desc": "构造出某类型的良类型程序，等价于给出对应命题的一个构造性证明"
+        },
+        {
+          "left_title": "函数箭头 (→)  与  函数应用 (e_1 e_2)",
+          "left_desc": "构造从参数类型到返回类型的函数并调用",
+          "right_title": "逻辑蕴涵 (⇒)  与  假言推理（Modus Ponens）",
+          "right_desc": "由蕴涵式与前件推出后件，结构完全同构"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "类型规则看似像逻辑证明并非巧合，这就是著名的 Curry Howard 同构：类型对应命题，程序项对应证明，函数箭头对应蕴涵，函数应用则对应假言推理。",
+          "subtitle": "Curry-Howard 同构：类型 ↔ 命题，程序项 ↔ 证明，(→) ↔ 蕴涵，应用 ↔ 假言推理"
+        }
+      ]
+    },
+    {
+      "page": 79,
+      "section": "假言推理同构对照",
+      "template": "comparison_matrix",
+      "headline": "Curry-Howard 实例：假言推理 vs 函数应用",
+      "subhead": "MODUS PONENS IN LOGIC ≅ APPLICATION RULE IN TYPE SYSTEMS",
+      "columns": [
+        {
+          "title": "逻辑：Modus Ponens",
+          "metric": "A ⇒ B ,  A  ⊢  B",
+          "items": [
+            "大前提：A ⇒ B（若 A 成立则 B 成立）",
+            "小前提：A（已知命题 A 成立）",
+            "推导结果：B（因此命题 B 必然成立）"
+          ]
+        },
+        {
+          "title": "类型：Application Rule",
+          "metric": "α → β ,  α  ⊢  β",
+          "items": [
+            "函数前提：Γ ⊢ e_1 : α → β",
+            "实参前提：Γ ⊢ e_2 : α",
+            "导出判断：Γ ⊢ (e_1 e_2) : β"
+          ]
+        }
+      ],
+      "takeaway": "擦去程序项 e_1、e_2 与环境 Γ，函数应用规则在形式上与经典逻辑的假言推理完全一致",
+      "beats": [
+        {
+          "narration": "把逻辑里的假言推理和类型系统里的函数应用并排摆在一起，去掉表达式名字后，A 蕴涵 B 配合 A 推出 B，与 alpha 到 beta 配合 alpha 推出 beta 完全一致。",
+          "subtitle": "形式同构：Modus Ponens (A ⇒ B, A / B) ≅ Application (α → β, α / β)"
+        }
+      ]
+    },
+    {
+      "page": 80,
+      "section": "单态系统的局限",
+      "template": "concept_cards",
+      "headline": "Mea Culpa：单态类型系统为何无法处理 OCaml 多态？",
+      "subhead": "LIMITATIONS OF MONOMORPHIC RULES · THREE MISSING INGREDIENTS",
+      "anchor_badge": "引出多态",
+      "anchor_title": "单态系统缺少三项关键机制",
+      "anchor_summary": "此前的类型语言中没有对象级类型变量（仅有逻辑层元变量），因此无法像 OCaml 那样让同一多态函数在不同类型下复用。",
+      "cards": [
+        {
+          "tag": "缺失 01",
+          "title": "对象级类型变量与全称量词",
+          "desc": "需要在类型语法本身引入 α, β 等类型变量以及 ∀ 量词绑定。"
+        },
+        {
+          "tag": "缺失 02",
+          "title": "引入多态的 let / let rec 规则",
+          "desc": "在 let 绑定处将单态类型泛化为多态类型方案，供后续多处复用。"
+        },
+        {
+          "tag": "缺失 03",
+          "title": "消除（实例化）多态的显式规则",
+          "desc": "在使用多态变量或常量时，将量词变量实例化为当前所需的具体单态类型。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "到这里需要指出一个重要局限：刚才的单态规则无法表达 OCaml 的参数多态，我们必须补充对象级类型变量与全称量化、多态 let 泛化规则和变量实例化规则。",
+          "subtitle": "单态系统升级路径：引入类型变量与 ∀ 量化 + let 泛化 + 变量实例化"
+        }
+      ]
+    },
+    {
+      "page": 81,
+      "section": "多态类型语法",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "多态类型语法支持（Monomorphic vs Polymorphic Types）",
+      "subhead": "DISTINGUISHING MONOTYPES τ FROM UNIVERSALLY QUANTIFIED POLYTYPES",
+      "anchor_badge": "类型分层",
+      "anchor_title": "单态类型 τ 与多态类型方案",
+      "anchor_summary": "Hindley-Milner 风格多态将类型分为两层：不带量词的单态类型 τ，以及最外层带全称量词 ∀ 的多态类型方案。",
+      "cards": [
+        {
+          "tag": "单态类型 τ",
+          "title": "基础类型、类型变量与复合类型",
+          "desc": "基础：int, bool, float, string, unit；类型变量：α, β, γ, δ, ε；复合：α → β, int * string, bool list。"
+        },
+        {
+          "tag": "多态类型",
+          "title": "全称量化单态类型 ∀α_1, …, α_n . τ",
+          "desc": "在单态类型 τ 最外层绑定一组全称量词变量 α_1, …, α_n。"
+        },
+        {
+          "tag": "退化统一",
+          "title": "单态类型 τ 视作零变量量化 ∀ . τ",
+          "desc": "当 n = 0 时多态类型自然退化为普通单态类型 τ，实现统一表示。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "为了支持多态，类型分为两层：单态类型 tau 涵盖基础类型、类型变量 alpha beta 等和复合类型；多态类型则是在 tau 外层加上全称量词，零个量词变量时就退化回单态 tau。",
+          "subtitle": "类型分层：单态类型 τ（含 α, β, γ, δ, ε）vs 多态类型 ∀α_1, …, α_n . τ"
+        }
+      ]
+    },
+    {
+      "page": 82,
+      "section": "FreeVars 计算实例",
+      "template": "formula_derivation",
+      "headline": "自由类型变量 FreeVars 计算示例",
+      "subhead": "EXAMPLE FREEVARS CALCULATIONS · TYPES, POLYTYPES & ENVIRONMENTS",
+      "legend_title": "三类集合运算",
+      "symbols": [
+        {
+          "label": "全部变量",
+          "expr": "Vars(τ) 收集所有出现变量"
+        },
+        {
+          "label": "量化剔除",
+          "expr": "FreeVars 减去 ∀ 绑定变量"
+        },
+        {
+          "label": "环境自由变量",
+          "expr": "所有绑定类型 FreeVars 之并"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "单态变量集",
+          "title": "收集单态类型中出现的所有类型变量",
+          "formula": "Vars('a → (int → 'b) → 'a) = { 'a, 'b }"
+        },
+        {
+          "badge": "量化剔除",
+          "title": "全称量词 ∀'b 约束了 'b，故只剩自由变量 'a",
+          "formula": "FreeVars(∀'b. 'a → (int → 'b) → 'a) = { 'a, 'b } − { 'b } = { 'a }"
+        },
+        {
+          "badge": "环境并集",
+          "title": "环境 {x : ∀'b.'a→(int→'b)→'a, id : ∀'c.'c→'c, y : ∀'c.'a→'b→'c} 的自由变量",
+          "formula": "FreeVars(Γ) = { 'a } ∪ ∅ ∪ { 'a, 'b } = { 'a, 'b }"
+        }
+      ],
+      "takeaway": "被 ∀ 绑定的变量不再自由；环境的 FreeVars 等于其中所有多态类型自由变量的并集",
+      "beats": [
+        {
+          "narration": "来看自由类型变量的计算例子：先找出单态类型中全部类型变量，再剔除被全称量词绑定的变量，而整个环境 Gamma 的自由变量就是其中每个绑定自由变量的并集。",
+          "subtitle": "FreeVars 计算：单态全部变量 → 减去 ∀ 绑定变量 → 环境取所有绑定并集"
+        }
+      ]
+    },
+    {
+      "page": 83,
+      "section": "FreeVars 形式定义",
+      "template": "dual_mapping",
+      "headline": "支持多态环境：FreeVars 的一般形式化定义",
+      "subhead": "SUPPORT FOR POLYMORPHIC TYPES · FORMAL FREEVARS DEFINITIONS",
+      "left_header": "作用对象",
+      "right_header": "自由类型变量定义",
+      "rows": [
+        {
+          "left_title": "多态类型环境 Γ",
+          "left_desc": "为每个变量提供多态类型方案（常见情形退化为单态）",
+          "right_title": "FreeVars(Γ)",
+          "right_desc": "环境 Γ 值域中所有类型方案的 FreeVars 之并集"
+        },
+        {
+          "left_title": "单态类型 τ",
+          "left_desc": "不含任何全称量词",
+          "right_title": "FreeVars(τ)",
+          "right_desc": "等于 τ 中出现的所有类型变量集合"
+        },
+        {
+          "left_title": "多态类型 ∀α_1, …, α_n . τ",
+          "left_desc": "α_1, …, α_n 受最外层全称量词约束",
+          "right_title": "FreeVars(τ) − { α_1, …, α_n }",
+          "right_desc": "从单态体 τ 的变量集中移除全部已被量化的变量"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "总结成形式定义：多态环境 Gamma 存储多态类型，单态类型 tau 的自由变量就是它包含的全部类型变量，多态类型则减去被量化的变量，环境取各项之并。",
+          "subtitle": "FreeVars(∀α_1,…,α_n . τ) = FreeVars(τ) − {α_1,…,α_n}；FreeVars(Γ) 为值域并集"
+        }
+      ]
+    },
+    {
+      "page": 84,
+      "section": "泛化算子 Gen",
+      "template": "formula_derivation",
+      "headline": "从单态到多态：类型泛化算子 Gen(τ, Γ)",
+      "subhead": "MONOMORPHIC TO POLYMORPHIC · GENERALIZING UNSHARED TYPE VARIABLES",
+      "legend_title": "泛化条件解析",
+      "symbols": [
+        {
+          "label": "输入环境",
+          "expr": "类型环境 Γ"
+        },
+        {
+          "label": "输入类型",
+          "expr": "单态类型 τ"
+        },
+        {
+          "label": "受保护变量",
+          "expr": "freeVars(Γ) 禁止量化"
+        },
+        {
+          "label": "可量化变量",
+          "expr": "freeVars(τ) − freeVars(Γ)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "设计目标",
+          "title": "为 τ 生成尽可能多态的类型方案，同时不破坏与 Γ 共享的类型变量约束",
+          "formula": "{ α_1, …, α_n } = freeVars(τ) − freeVars(Γ)"
+        },
+        {
+          "badge": "泛化公式",
+          "title": "仅对未在环境 Γ 中自由出现的类型变量施加全称量词 ∀",
+          "formula": "Gen(τ, Γ) = ∀ α_1, …, α_n . τ"
+        }
+      ],
+      "takeaway": "严禁量化 freeVars(Γ) 中的共享变量，否则会破坏外层上下文对该变量的类型一致约束",
+      "beats": [
+        {
+          "narration": "泛化算子 Gen 用于把单态类型 tau 提升为最一般的多态类型：只量化出现在 tau 里、却未在当前环境 Gamma 中自由出现的变量，避免破坏与外层的共享约束。",
+          "subtitle": "Gen(τ, Γ) = ∀α_1,…,α_n . τ，其中 {α_1,…,α_n} = freeVars(τ) − freeVars(Γ)"
+        }
+      ]
+    },
+    {
+      "page": 85,
+      "section": "多态规则总览",
+      "template": "concept_cards",
+      "headline": "多态类型推导规则总览（Polymorphic Typing Rules）",
+      "subhead": "JUDGMENTS STAY Γ ⊢ exp : τ WITH POLYMORPHIC Γ AND MONOMORPHIC τ",
+      "anchor_badge": "规则演进",
+      "anchor_title": "哪些规则不变，哪些规则更新？",
+      "anchor_summary": "判断式依然保持 Γ ⊢ exp : τ：环境 Γ 升级为存储多态类型方案，右侧推导出的 τ 依然是单态类型，绝大多数旧规则原样沿用。",
+      "cards": [
+        {
+          "tag": "变动 01",
+          "title": "变量与常量公理（消除多态）",
+          "desc": "查找多态变量或允许的多态常量时，将全称量词变量实例化为具体单态类型。"
+        },
+        {
+          "tag": "变动 02",
+          "title": "Let 与 Let Rec 规则（引入多态）",
+          "desc": "通过 Gen(τ_1, Γ) 将绑定表达式的类型泛化后写入后续环境。"
+        },
+        {
+          "tag": "保持不变",
+          "title": "算术、条件、应用与 Fun 规则",
+          "desc": "除使用更一般的环境 Γ 外，其余结构规则形式不变；尤其须再次留意 Fun 规则。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "升级为多态系统后，判断式依然写作 Gamma 推出 exp 冒号 tau，只是环境 Gamma 存多态类型而 tau 仍为单态；只需修改变量常量公理和 let、let rec 规则。",
+          "subtitle": "多态系统演进：Γ 存多态、τ 为单态；仅变量/常量与 let/let rec 规则更新"
+        }
+      ]
+    },
+    {
+      "page": 86,
+      "section": "多态 let 与 let rec",
+      "template": "comparison_matrix",
+      "headline": "多态 Let 与 Let Rec 规则（Polymorphic Let & Let Rec）",
+      "subhead": "INTRODUCING POLYMORPHISM VIA Gen(τ, Γ) IN LET-BODY ENVIRONMENT",
+      "columns": [
+        {
+          "title": "多态 let 规则",
+          "metric": "绑定体后泛化",
+          "items": [
+            "前提 1：Γ ⊢ e_1 : τ_1",
+            "前提 2：{ x : Gen(τ_1, Γ) } + Γ ⊢ e_2 : τ_2",
+            "导出判断：Γ ⊢ (let x = e_1 in e_2) : τ_2",
+            "x 在 e_2 中可按多态方案多次实例化为不同类型"
+          ]
+        },
+        {
+          "title": "多态 let rec 规则",
+          "metric": "体内单态 · 体外泛化",
+          "items": [
+            "前提 1：{ x : τ_1 } + Γ ⊢ e_1 : τ_1（递归体内单态）",
+            "前提 2：{ x : Gen(τ_1, Γ) } + Γ ⊢ e_2 : τ_2（体外泛化）",
+            "导出判断：Γ ⊢ (let rec x = e_1 in e_2) : τ_2",
+            "递归定义内部按同一 τ_1 推导，供外部 e_2 多态调用"
+          ]
+        }
+      ],
+      "takeaway": "多态仅在 let / let rec 将变量导入 e_2 的环境中通过 Gen(τ_1, Γ) 引入（即 let-多态）",
+      "beats": [
+        {
+          "narration": "来看多态 let 与 let rec 规则：推导完 e1 为 tau 1 后，用 Gen 泛化再把 x 加入 e2 的环境；注意 let rec 在递归定义体 e1 内部仍使用单态 tau 1。",
+          "subtitle": "多态 let / let rec：在 e_2 环境注入 {x : Gen(τ_1, Γ)}，let rec 的 e_1 保持单态"
+        }
+      ]
+    },
+    {
+      "page": 87,
+      "section": "多态变量公理",
+      "template": "formula_derivation",
+      "headline": "多态变量与常量公理（Polymorphic Variables）",
+      "subhead": "INSTANTIATING QUANTIFIED VARIABLES VIA MONOTYPE SUBSTITUTION φ",
+      "legend_title": "实例化替换 φ",
+      "symbols": [
+        {
+          "label": "环境查找",
+          "expr": "Γ(x) = ∀ α_1, …, α_n . τ"
+        },
+        {
+          "label": "替换映射 φ",
+          "expr": "α_i → 单态类型 τ_i"
+        },
+        {
+          "label": "单态特例",
+          "expr": "n = 0 时退化为 Γ ⊢ x : τ"
+        },
+        {
+          "label": "多态常量",
+          "expr": "如 [] : ∀α. α list 同理处理"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "多态公理",
+          "title": "若 Γ(x) = ∀α_1, …, α_n . τ，用替换 φ 将全部 α_i 替换为任意单态类型 τ_i",
+          "formula": "Γ ⊢ x : φ(τ)    if  Γ(x) = ∀ α_1, …, α_n . τ"
+        },
+        {
+          "badge": "退化特例",
+          "title": "当 Γ(x) 本身不含全称量词时，自动退化回原单态变量公理",
+          "formula": "Γ ⊢ x : τ    if  Γ(x) = τ"
+        }
+      ],
+      "takeaway": "变量公理通过替换 φ 消除全称量词，使同一多态标识符在不同调用点实例化为不同单态类型",
+      "beats": [
+        {
+          "narration": "多态变量公理负责消除多态：若环境查得 x 为全称量化类型，可通过替换 phi 将量词变量替换为任意单态类型，常量也按同样规则实例化。",
+          "subtitle": "多态变量公理：Γ ⊢ x : φ(τ)（若 Γ(x) = ∀α_1,…,α_n . τ）；多态常量同理"
+        }
+      ]
+    },
+    {
+      "page": 88,
+      "section": "Fun 规则与全讲总结",
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "headline": "Fun 规则保持不变与类型系统全讲总结",
+      "subhead": "FUN RULE STAYS THE SAME · PARAMETER & RETURN TYPES REMAIN MONOMORPHIC",
+      "legend_title": "核心要点回顾",
+      "symbols": [
+        {
+          "label": "参数限制",
+          "expr": "τ_1, τ_2 必须保持单态"
+        },
+        {
+          "label": "体内一致",
+          "expr": "形参 x 在体中仅用单一类型"
+        },
+        {
+          "label": "多态入口",
+          "expr": "仅由 let / let rec 的 Gen 引入"
+        },
+        {
+          "label": "课程主线",
+          "expr": "递归类型 → 可靠性 → 多态推导"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "Fun 规则",
+          "title": "多态系统中 Fun 规则形式丝毫不变，形参假设仍为单态 { x : τ_1 }",
+          "formula": "{ x : τ_1 } + Γ ⊢ e : τ_2    ⇒    Γ ⊢ fun x → e : τ_1 → τ_2"
+        },
+        {
+          "badge": "关键推论",
+          "title": "函数形参不能被直接赋予 ∀ 多态类型，在函数体 e 中须始终按同一类型使用",
+          "formula": "例如 fun f → (f 3, f true) 在 Hindley-Milner 规则下无法通过类型检查"
+        }
+      ],
+      "takeaway": "全讲总结：掌握递归代数类型、可靠性原则与 Hindley-Milner 多态推导，即打通现代函数式类型系统核心",
+      "beats": [
+        {
+          "narration": "最后强调一点：进入多态系统后，Fun 规则保持完全不变，参数 tau 1 与返回 tau 2 依然是单态的，形参在函数体内只能按同一类型使用。本讲到此结束，谢谢观看。",
+          "subtitle": "Fun 规则不变：τ_1、τ_2 仍须单态；全讲覆盖递归类型、可靠性与多态推导"
+        }
+      ]
+    }
+  ]
+}

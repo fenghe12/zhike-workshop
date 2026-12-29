@@ -1,0 +1,271 @@
+{
+  "pptx_path": "/Users/Apple/Documents/New project/SmartCourse-RealSlides-20261227/PPTX-8/06-astro-cmb.pptx",
+  "filename": "06-astro-cmb.pptx",
+  "total_orig_slides": 9,
+  "hidden_slides_filtered": [],
+  "visible_slide_count": 9,
+  "recommended_theme": "cosmos_indigo",
+  "recommended_theme_name": "深空星穹靛蓝（天文与宇宙学）",
+  "slides": [
+    {
+      "visible_page": 1,
+      "orig_page": 1,
+      "title": "Cosmic Background Explorer (COBE), 1992++",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s01_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.1,
+            0.2,
+            0.9,
+            0.7303
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/slide_pngs/page-1.png"
+    },
+    {
+      "visible_page": 2,
+      "orig_page": 2,
+      "title": "",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s02_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0147,
+            0.0,
+            0.8647,
+            0.8758
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/slide_pngs/page-2.png"
+    },
+    {
+      "visible_page": 3,
+      "orig_page": 3,
+      "title": "Qualitatively: Mean-squared temperature fluctuation on angular scale 200/l degrees.",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s03_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.025,
+            0.0889,
+            0.975,
+            0.8891
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s03_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.575,
+            0.2816,
+            0.9042,
+            0.489
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/slide_pngs/page-3.png"
+    },
+    {
+      "visible_page": 4,
+      "orig_page": 4,
+      "title": "Boomerang Balloon CMB Map, 2000",
+      "texts": [
+        "Hu, Sugiyama, & Silk 1997"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s04_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0154,
+            0.008,
+            0.5154,
+            0.5414
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s04_img2.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.0154,
+            0.6139,
+            0.4109,
+            0.9778
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s04_img3.png",
+          "ext": "png",
+          "norm_box": [
+            0.5557,
+            0.1,
+            0.9513,
+            0.8164
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/slide_pngs/page-4.png"
+    },
+    {
+      "visible_page": 5,
+      "orig_page": 5,
+      "title": "Wilkinson Microwave Anisotropy Probe (WMAP), 2001-2010",
+      "texts": [
+        "First results 2003, ”Final” results ~2009."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s05_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.1083,
+            0.2444,
+            0.9083,
+            0.7778
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/slide_pngs/page-5.png"
+    },
+    {
+      "visible_page": 6,
+      "orig_page": 6,
+      "title": "Planck CMB mission, 2009-2013  [“Final” results ~ 2018]",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s06_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0,
+            0.1634,
+            1.0,
+            0.8366
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/slide_pngs/page-6.png"
+    },
+    {
+      "visible_page": 7,
+      "orig_page": 7,
+      "title": "Qualitatively: Mean-squared temperature fluctuation on angular scale 200/l degrees.",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s07_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.025,
+            0.0889,
+            0.975,
+            0.8891
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s07_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.575,
+            0.2816,
+            0.9042,
+            0.489
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/slide_pngs/page-7.png"
+    },
+    {
+      "visible_page": 8,
+      "orig_page": 8,
+      "title": "Hu, Sugiyama, & Silk",
+      "texts": [
+        "Astro-ph/9504057",
+        "Nature, 386, 37, March 6 1997"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s08_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.019,
+            0.0474,
+            0.4773,
+            0.59
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s08_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.4919,
+            0.0501,
+            0.9917,
+            0.5807
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/slide_pngs/page-8.png"
+    },
+    {
+      "visible_page": 9,
+      "orig_page": 9,
+      "title": "Hu, Sugiyama, & Silk  Astro-ph/9504057",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/embedded_images/s09_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.019,
+            0.0474,
+            0.6833,
+            0.8339
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/slide_pngs/page-9.png"
+    }
+  ]
+}

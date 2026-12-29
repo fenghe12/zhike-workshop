@@ -1,0 +1,743 @@
+{
+  "course_slug": "07_texas_cosmos",
+  "theme_id": "cosmos_indigo",
+  "theme_name": "深空星穹靛蓝（天文与宇宙学）",
+  "use_vidu": true,
+  "with_bumpers": true,
+  "intro_dur_s": 3.2,
+  "outro_dur_s": 3.5,
+  "slides_dur_s": 496.59,
+  "total_dur_s": 503.29,
+  "host_slides": 6,
+  "slides": [
+    {
+      "page": 1,
+      "start_s": 0.0,
+      "end_s": 18.07,
+      "dur_s": 18.07,
+      "beat_times": [
+        [
+          0.3,
+          8.38
+        ],
+        [
+          8.66,
+          17.62
+        ]
+      ],
+      "beat_texts": [
+        "活动星系核（AGNs）与超大质量黑洞：探索星系中心的巨型引擎",
+        "M 87 星系核喷流：引出类星体供能与黑洞动力学实测之旅"
+      ]
+    },
+    {
+      "page": 2,
+      "start_s": 18.07,
+      "end_s": 28.98,
+      "dur_s": 10.91,
+      "beat_times": [
+        [
+          0.3,
+          10.46
+        ]
+      ],
+      "beat_texts": [
+        "武仙座 A（Hercules A）：星系核心驱动跨越百万光年的双侧射电喷流"
+      ]
+    },
+    {
+      "page": 3,
+      "start_s": 28.98,
+      "end_s": 40.61,
+      "dur_s": 11.63,
+      "beat_times": [
+        [
+          0.3,
+          11.18
+        ]
+      ],
+      "beat_texts": [
+        "Maarten Schmidt（1963）：3C 273 红移达 16% 光速，光度超越任何星系"
+      ]
+    },
+    {
+      "page": 4,
+      "start_s": 40.61,
+      "end_s": 52.24,
+      "dur_s": 11.63,
+      "beat_times": [
+        [
+          0.3,
+          11.18
+        ]
+      ],
+      "beat_texts": [
+        "类星体惊人的供能需求，催生了天体物理史上首个黑洞引擎论证"
+      ]
+    },
+    {
+      "page": 5,
+      "start_s": 52.24,
+      "end_s": 63.55,
+      "dur_s": 11.31,
+      "beat_times": [
+        [
+          0.3,
+          10.86
+        ]
+      ],
+      "beat_texts": [
+        "天鹅座 A（Cygnus A）：中心极细喷流持续向双侧射电辐射瓣供能"
+      ]
+    },
+    {
+      "page": 6,
+      "start_s": 63.55,
+      "end_s": 98.62,
+      "dur_s": 35.07,
+      "beat_times": [
+        [
+          0.3,
+          17.58
+        ],
+        [
+          17.86,
+          34.62
+        ]
+      ],
+      "beat_texts": [
+        "核聚变效率仅 ~0.7%–1%，供能 10^{54} J 将在太阳系尺度遗留 ~10^9 M_☉ 质量",
+        "Lynden-Bell（1969）：黑洞引力吸积效率达 10%–40%，主导类星体供能与双极喷流"
+      ]
+    },
+    {
+      "page": 7,
+      "start_s": 98.62,
+      "end_s": 111.45,
+      "dur_s": 12.83,
+      "beat_times": [
+        [
+          0.3,
+          12.38
+        ]
+      ],
+      "beat_texts": [
+        "喷流长期记忆固定方向，指向单个高速自转的黑洞陀螺仪"
+      ]
+    },
+    {
+      "page": 8,
+      "start_s": 111.45,
+      "end_s": 126.24,
+      "dur_s": 14.79,
+      "beat_times": [
+        [
+          0.3,
+          14.34
+        ]
+      ],
+      "beat_texts": [
+        "喷流节结逼近光速，要求中心引擎尺度与黑洞视界同样致密"
+      ]
+    },
+    {
+      "page": 9,
+      "start_s": 126.24,
+      "end_s": 148.51,
+      "dur_s": 22.27,
+      "beat_times": [
+        [
+          0.3,
+          11.46
+        ],
+        [
+          11.74,
+          21.82
+        ]
+      ],
+      "beat_texts": [
+        "Biretta 等（1999）：HST 四年监测测得 M 87 喷流视速度达 5.5c – 6.1c",
+        "相对论投影修正证实：喷流节结真实运动速度超过 98% 光速"
+      ]
+    },
+    {
+      "page": 10,
+      "start_s": 148.51,
+      "end_s": 163.22,
+      "dur_s": 14.71,
+      "beat_times": [
+        [
+          0.3,
+          14.26
+        ]
+      ],
+      "beat_texts": [
+        "黑洞质量、高温吸积盘与磁流体喷流共同构成类星体标准模型"
+      ]
+    },
+    {
+      "page": 11,
+      "start_s": 163.22,
+      "end_s": 179.85,
+      "dur_s": 16.63,
+      "beat_times": [
+        [
+          0.3,
+          16.18
+        ]
+      ],
+      "beat_texts": [
+        "缺乏直接实测依据与确认偏误风险，要求黑洞搜寻坚持极高验证标准"
+      ]
+    },
+    {
+      "page": 12,
+      "start_s": 179.85,
+      "end_s": 197.76,
+      "dur_s": 17.91,
+      "beat_times": [
+        [
+          0.3,
+          17.46
+        ]
+      ],
+      "beat_texts": [
+        "百亿年前类星体盛极一时，如今休眠黑洞应广泛隐藏于近邻大星系核区"
+      ]
+    },
+    {
+      "page": 13,
+      "start_s": 197.76,
+      "end_s": 215.15,
+      "dur_s": 17.39,
+      "beat_times": [
+        [
+          0.3,
+          16.94
+        ]
+      ],
+      "beat_texts": [
+        "吞噬气体与恒星时点亮为类星体；断粮休眠后需靠核区恒星运动称重"
+      ]
+    },
+    {
+      "page": 14,
+      "start_s": 215.15,
+      "end_s": 229.06,
+      "dur_s": 13.91,
+      "beat_times": [
+        [
+          0.3,
+          13.46
+        ]
+      ],
+      "beat_texts": [
+        "莫纳克亚山顶 CFHT 望远镜：依托顶级视宁度探测近邻星系核心光谱"
+      ]
+    },
+    {
+      "page": 15,
+      "start_s": 229.06,
+      "end_s": 243.65,
+      "dur_s": 14.59,
+      "beat_times": [
+        [
+          0.3,
+          14.14
+        ]
+      ],
+      "beat_texts": [
+        "CFHT 控制室实景：高海拔深夜观测面临设备调试与极高空间精度双重压力"
+      ]
+    },
+    {
+      "page": 16,
+      "start_s": 243.65,
+      "end_s": 257.24,
+      "dur_s": 13.59,
+      "beat_times": [
+        [
+          0.3,
+          13.14
+        ]
+      ],
+      "beat_texts": [
+        "CFHT 采集台：依托 CCD Center 实时导星与 HP 1000 锁定星系核心"
+      ]
+    },
+    {
+      "page": 17,
+      "start_s": 257.24,
+      "end_s": 272.51,
+      "dur_s": 15.27,
+      "beat_times": [
+        [
+          0.3,
+          14.82
+        ]
+      ],
+      "beat_texts": [
+        "仙女座星系 M 31 与满月角尺度对比：近邻优势提供最佳核区空间分辨"
+      ]
+    },
+    {
+      "page": 18,
+      "start_s": 272.51,
+      "end_s": 309.58,
+      "dur_s": 37.07,
+      "beat_times": [
+        [
+          0.3,
+          19.06
+        ],
+        [
+          19.34,
+          36.62
+        ]
+      ],
+      "beat_texts": [
+        "狭缝切过 M 31 核盘：远离红移与逼近蓝移在二维光谱中刻出尖锐锯齿",
+        "核心 1″ 内速度骤冲至 ±155 km/s，按开普勒动力学锁定 M_• ≈ 10^8 M_☉"
+      ]
+    },
+    {
+      "page": 19,
+      "start_s": 309.58,
+      "end_s": 325.85,
+      "dur_s": 16.27,
+      "beat_times": [
+        [
+          0.3,
+          15.82
+        ]
+      ],
+      "beat_texts": [
+        "Kormendy & Bender（1999）：σ 飙升至 250 km/s，精测定标 M_• = 1.4 × 10^8 M_☉"
+      ]
+    },
+    {
+      "page": 20,
+      "start_s": 325.85,
+      "end_s": 342.72,
+      "dur_s": 16.87,
+      "beat_times": [
+        [
+          0.3,
+          16.42
+        ]
+      ],
+      "beat_texts": [
+        "M 32 动力学建模四代升级：1984 各向同性解析 → 1998+ 三积分史瓦西模型"
+      ]
+    },
+    {
+      "page": 21,
+      "start_s": 342.72,
+      "end_s": 358.27,
+      "dur_s": 15.55,
+      "beat_times": [
+        [
+          0.3,
+          15.1
+        ]
+      ],
+      "beat_texts": [
+        "分辨率与模型大幅升级后 M 32 黑洞质量仍稳定在 ~3–4 × 10^6 M_☉"
+      ]
+    },
+    {
+      "page": 22,
+      "start_s": 358.27,
+      "end_s": 374.26,
+      "dur_s": 15.99,
+      "beat_times": [
+        [
+          0.3,
+          15.54
+        ]
+      ],
+      "beat_texts": [
+        "Nuker 国际合作团队依托哈勃空间望远镜，系统普查近邻星系核黑洞"
+      ]
+    },
+    {
+      "page": 23,
+      "start_s": 374.26,
+      "end_s": 390.93,
+      "dur_s": 16.67,
+      "beat_times": [
+        [
+          0.3,
+          16.22
+        ]
+      ],
+      "beat_texts": [
+        "Schwarzschild（1979）轨道叠加法：引力势 → 计算轨道库 → 线性叠加拟合观测"
+      ]
+    },
+    {
+      "page": 24,
+      "start_s": 390.93,
+      "end_s": 404.76,
+      "dur_s": 13.83,
+      "beat_times": [
+        [
+          0.3,
+          13.38
+        ]
+      ],
+      "beat_texts": [
+        "无经典核球的纯盘星系 M 33，不含超大质量黑洞"
+      ]
+    },
+    {
+      "page": 25,
+      "start_s": 404.76,
+      "end_s": 421.19,
+      "dur_s": 16.43,
+      "beat_times": [
+        [
+          0.3,
+          15.98
+        ]
+      ],
+      "beat_texts": [
+        "M 33 核星团实测 σ = 20 ± 1 km/s，确立严格上限 M_• < 1500 M_☉"
+      ]
+    },
+    {
+      "page": 26,
+      "start_s": 421.19,
+      "end_s": 433.62,
+      "dur_s": 12.43,
+      "beat_times": [
+        [
+          0.3,
+          11.98
+        ]
+      ],
+      "beat_texts": [
+        "核心结论：近邻星系实测黑洞质量分布，精准匹配类星体历史总能量输出"
+      ]
+    },
+    {
+      "page": 27,
+      "start_s": 433.62,
+      "end_s": 463.65,
+      "dur_s": 30.03,
+      "beat_times": [
+        [
+          0.3,
+          15.94
+        ],
+        [
+          16.22,
+          29.58
+        ]
+      ],
+      "beat_texts": [
+        "Gültekin 等（2009）：跨星系类型确立紧凑的 M_• – σ（∝ σ^{4.24}）标度律",
+        "M_• – σ 与 M_• – L_V 共同表明：黑洞成长与宿主星系核球紧密耦合"
+      ]
+    },
+    {
+      "page": 28,
+      "start_s": 463.65,
+      "end_s": 474.16,
+      "dur_s": 10.51,
+      "beat_times": [
+        [
+          0.3,
+          10.06
+        ]
+      ],
+      "beat_texts": [
+        "核心结论：星系核球形成与类星体时期的黑洞成长同步发生"
+      ]
+    },
+    {
+      "page": 29,
+      "start_s": 474.16,
+      "end_s": 496.59,
+      "dur_s": 22.43,
+      "beat_times": [
+        [
+          0.3,
+          10.86
+        ],
+        [
+          11.14,
+          21.98
+        ]
+      ],
+      "beat_texts": [
+        "宏大统一：将类星体物理与星系形成两大河外研究领域合二为一",
+        "哈勃深空场（Hubble Deep Field）：星系形成与黑洞成长的共同宇宙史诗"
+      ]
+    }
+  ],
+  "verify_report": [
+    {
+      "page": 1,
+      "template": "hero_cover",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s01_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s01_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s01_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 12.89,
+      "vidu_frames": 443
+    },
+    {
+      "page": 2,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s02_b00_6.9s.png"
+      ]
+    },
+    {
+      "page": 3,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s03_b00_7.4s.png"
+      ]
+    },
+    {
+      "page": 4,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s04_b00_7.4s.png"
+      ]
+    },
+    {
+      "page": 5,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s05_b00_7.2s.png"
+      ]
+    },
+    {
+      "page": 6,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/bh07_p06_quasar_engine.py",
+      "motion_diff_12": 4.325,
+      "motion_diff_23": 1.813,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s06_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s06_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s06_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 7,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s07_b00_8.2s.png"
+      ]
+    },
+    {
+      "page": 8,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s08_b00_9.4s.png"
+      ]
+    },
+    {
+      "page": 9,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s09_b00_7.6s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s09_b01_18.3s.png"
+      ]
+    },
+    {
+      "page": 10,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s10_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s10_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s10_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 11.97,
+      "vidu_frames": 360
+    },
+    {
+      "page": 11,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s11_b00_10.6s.png"
+      ]
+    },
+    {
+      "page": 12,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s12_b00_11.5s.png"
+      ]
+    },
+    {
+      "page": 13,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s13_b00_11.1s.png"
+      ]
+    },
+    {
+      "page": 14,
+      "template": "figure_focus",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s14_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s14_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s14_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 12.21,
+      "vidu_frames": 336
+    },
+    {
+      "page": 15,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s15_b00_9.3s.png"
+      ]
+    },
+    {
+      "page": 16,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s16_b00_8.6s.png"
+      ]
+    },
+    {
+      "page": 17,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s17_b00_9.7s.png"
+      ]
+    },
+    {
+      "page": 18,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/bh07_p18_m31_doppler.py",
+      "motion_diff_12": 3.438,
+      "motion_diff_23": 0.915,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s18_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s18_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s18_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 19,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s19_b00_10.4s.png"
+      ]
+    },
+    {
+      "page": 20,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s20_b00_10.8s.png"
+      ]
+    },
+    {
+      "page": 21,
+      "template": "figure_focus",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s21_b00_9.9s.png"
+      ],
+      "vidu_motion_mean": 11.66,
+      "vidu_frames": 384
+    },
+    {
+      "page": 22,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s22_b00_10.2s.png"
+      ]
+    },
+    {
+      "page": 23,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s23_b00_10.6s.png"
+      ]
+    },
+    {
+      "page": 24,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s24_b00_8.8s.png"
+      ]
+    },
+    {
+      "page": 25,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s25_b00_10.5s.png"
+      ]
+    },
+    {
+      "page": 26,
+      "template": "figure_focus",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s26_b00_7.9s.png"
+      ],
+      "vidu_motion_mean": 12.96,
+      "vidu_frames": 300
+    },
+    {
+      "page": 27,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s27_b00_10.5s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s27_b01_24.9s.png"
+      ]
+    },
+    {
+      "page": 28,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s28_b00_6.6s.png"
+      ]
+    },
+    {
+      "page": 29,
+      "template": "hero_cover",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s29_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s29_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/out_vidu/verify_frames/s29_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 8.77,
+      "vidu_frames": 539
+    }
+  ]
+}

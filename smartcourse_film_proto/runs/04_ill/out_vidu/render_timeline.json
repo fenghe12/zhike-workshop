@@ -1,0 +1,2097 @@
+{
+  "course_slug": "04_ill_violet",
+  "theme_id": "violet_logic",
+  "theme_name": "紫晶形式逻辑（类型系统与理论计算）",
+  "use_vidu": true,
+  "with_bumpers": true,
+  "intro_dur_s": 3.2,
+  "outro_dur_s": 3.5,
+  "slides_dur_s": 1092.72,
+  "total_dur_s": 1099.42,
+  "host_slides": 13,
+  "slides": [
+    {
+      "page": 1,
+      "start_s": 0.0,
+      "end_s": 17.91,
+      "dur_s": 17.91,
+      "beat_times": [
+        [
+          0.3,
+          9.34
+        ],
+        [
+          9.62,
+          17.46
+        ]
+      ],
+      "beat_texts": [
+        "UIUC CS 421：递归数据类型、类型系统可靠性与多态类型规则",
+        "核心主线：递归代数类型 → 类型可靠性与检查 → Γ ⊢ e : τ 推导树与 let 多态"
+      ]
+    },
+    {
+      "page": 2,
+      "start_s": 17.91,
+      "end_s": 27.98,
+      "dur_s": 10.07,
+      "beat_times": [
+        [
+          0.3,
+          9.62
+        ]
+      ],
+      "beat_texts": [
+        "递归类型（Recursive Types）：正在定义的类型 ty 可直接作为自身组成部分"
+      ]
+    },
+    {
+      "page": 3,
+      "start_s": 27.98,
+      "end_s": 38.01,
+      "dur_s": 10.03,
+      "beat_times": [
+        [
+          0.3,
+          9.58
+        ]
+      ],
+      "beat_texts": [
+        "type int_Bin_Tree = Leaf of int | Node of (int_Bin_Tree * int_Bin_Tree);;"
+      ]
+    },
+    {
+      "page": 4,
+      "start_s": 38.01,
+      "end_s": 57.88,
+      "dur_s": 19.87,
+      "beat_times": [
+        [
+          0.3,
+          9.5
+        ],
+        [
+          9.78,
+          19.42
+        ]
+      ],
+      "beat_texts": [
+        "阶段 1：嵌套调用 Leaf 与 Node 自底向上构造 bin_tree : int_Bin_Tree",
+        "阶段 2：模式匹配展开调用栈帧，归约 (3 + 6) + (-7) = 2 : int"
+      ]
+    },
+    {
+      "page": 5,
+      "start_s": 57.88,
+      "end_s": 70.07,
+      "dur_s": 12.19,
+      "beat_times": [
+        [
+          0.3,
+          11.74
+        ]
+      ],
+      "beat_texts": [
+        "bin_tree 树形结构：根 Node → 左子树 Node(Leaf 3, Leaf 6) 与右叶 Leaf (-7)"
+      ]
+    },
+    {
+      "page": 6,
+      "start_s": 70.07,
+      "end_s": 81.14,
+      "dur_s": 11.07,
+      "beat_times": [
+        [
+          0.3,
+          10.62
+        ]
+      ],
+      "beat_texts": [
+        "first_leaf_value : int_Bin_Tree → int，沿左子树递归求得 left = 3"
+      ]
+    },
+    {
+      "page": 7,
+      "start_s": 81.14,
+      "end_s": 93.41,
+      "dur_s": 12.27,
+      "beat_times": [
+        [
+          0.3,
+          11.82
+        ]
+      ],
+      "beat_texts": [
+        "type exp：7 类构造器刻画完整编程语言表达式 AST"
+      ]
+    },
+    {
+      "page": 8,
+      "start_s": 93.41,
+      "end_s": 105.64,
+      "dur_s": 12.23,
+      "beat_times": [
+        [
+          0.3,
+          11.78
+        ]
+      ],
+      "beat_texts": [
+        "思考题：如何用 const 与 exp 的构造器将整数 6 表示为 exp 值？"
+      ]
+    },
+    {
+      "page": 9,
+      "start_s": 105.64,
+      "end_s": 117.75,
+      "dur_s": 12.11,
+      "beat_times": [
+        [
+          0.3,
+          11.66
+        ]
+      ],
+      "beat_texts": [
+        "解答：6 : int → IntConst 6 : const → ConstExp (IntConst 6) : exp"
+      ]
+    },
+    {
+      "page": 10,
+      "start_s": 117.75,
+      "end_s": 132.02,
+      "dur_s": 14.27,
+      "beat_times": [
+        [
+          0.3,
+          13.82
+        ]
+      ],
+      "beat_texts": [
+        "思考题：如何借助 CommaOp 与 BinOpAppExp 编码二元组 (6, 3)？"
+      ]
+    },
+    {
+      "page": 11,
+      "start_s": 132.02,
+      "end_s": 141.77,
+      "dur_s": 9.75,
+      "beat_times": [
+        [
+          0.3,
+          9.3
+        ]
+      ],
+      "beat_texts": [
+        "解答：BinOpAppExp (CommaOp, ConstExp (IntConst 6), ConstExp (IntConst 3))"
+      ]
+    },
+    {
+      "page": 12,
+      "start_s": 141.77,
+      "end_s": 153.32,
+      "dur_s": 11.55,
+      "beat_times": [
+        [
+          0.3,
+          11.1
+        ]
+      ],
+      "beat_texts": [
+        "[(6, 3)] ≡ (6, 3) :: [] → BinOpAppExp (ConsOp, PairAST, ConstExp NilConst)"
+      ]
+    },
+    {
+      "page": 13,
+      "start_s": 153.32,
+      "end_s": 163.87,
+      "dur_s": 10.55,
+      "beat_times": [
+        [
+          0.3,
+          10.1
+        ]
+      ],
+      "beat_texts": [
+        "练习：实现 sum_tree : int_Bin_Tree → int，对树中全部整数求和"
+      ]
+    },
+    {
+      "page": 14,
+      "start_s": 163.87,
+      "end_s": 175.66,
+      "dur_s": 11.79,
+      "beat_times": [
+        [
+          0.3,
+          11.34
+        ]
+      ],
+      "beat_texts": [
+        "let rec sum_tree t = match t with Leaf n → n | Node(t_1, t_2) → sum_tree t_1 + sum_tree t_2"
+      ]
+    },
+    {
+      "page": 15,
+      "start_s": 175.66,
+      "end_s": 186.81,
+      "dur_s": 11.15,
+      "beat_times": [
+        [
+          0.3,
+          10.7
+        ]
+      ],
+      "beat_texts": [
+        "结构递归通用法：按 exp 的每个构造器分支分别统计变量数"
+      ]
+    },
+    {
+      "page": 16,
+      "start_s": 186.81,
+      "end_s": 197.36,
+      "dur_s": 10.55,
+      "beat_times": [
+        [
+          0.3,
+          10.1
+        ]
+      ],
+      "beat_texts": [
+        "varCnt 骨架：穷举 exp 全部 5 个构造器模式，确保匹配完备"
+      ]
+    },
+    {
+      "page": 17,
+      "start_s": 197.36,
+      "end_s": 209.59,
+      "dur_s": 12.23,
+      "beat_times": [
+        [
+          0.3,
+          11.78
+        ]
+      ],
+      "beat_texts": [
+        "varCnt 完整版：Var→1, Const→0, Fun→1+varCnt e, BinOp/App→双子树之和"
+      ]
+    },
+    {
+      "page": 18,
+      "start_s": 209.59,
+      "end_s": 219.02,
+      "dur_s": 9.43,
+      "beat_times": [
+        [
+          0.3,
+          8.98
+        ]
+      ],
+      "beat_texts": [
+        "课内实践：运用代数类型与模式匹配模板完成 MP5 Problem 3"
+      ]
+    },
+    {
+      "page": 19,
+      "start_s": 219.02,
+      "end_s": 229.65,
+      "dur_s": 10.63,
+      "beat_times": [
+        [
+          0.3,
+          10.18
+        ]
+      ],
+      "beat_texts": [
+        "ibtreeMap : (int → int) → int_Bin_Tree → int_Bin_Tree，保形映射叶值"
+      ]
+    },
+    {
+      "page": 20,
+      "start_s": 229.65,
+      "end_s": 239.72,
+      "dur_s": 10.07,
+      "beat_times": [
+        [
+          0.3,
+          9.62
+        ]
+      ],
+      "beat_texts": [
+        "ibtreeMap ((+) 2) bin_tree → Node (Node (Leaf 5, Leaf 8), Leaf (-5))"
+      ]
+    },
+    {
+      "page": 21,
+      "start_s": 239.72,
+      "end_s": 251.27,
+      "dur_s": 11.55,
+      "beat_times": [
+        [
+          0.3,
+          11.1
+        ]
+      ],
+      "beat_texts": [
+        "ibtreeFoldRight：用 leafFun 替换 Leaf，用 nodeFun 替换 Node 完成广义归约"
+      ]
+    },
+    {
+      "page": 22,
+      "start_s": 251.27,
+      "end_s": 260.82,
+      "dur_s": 9.55,
+      "beat_times": [
+        [
+          0.3,
+          9.1
+        ]
+      ],
+      "beat_texts": [
+        "let tree_sum = ibtreeFoldRight (fun x → x) (+);; ⇒ tree_sum bin_tree = 2"
+      ]
+    },
+    {
+      "page": 23,
+      "start_s": 260.82,
+      "end_s": 273.01,
+      "dur_s": 12.19,
+      "beat_times": [
+        [
+          0.3,
+          11.74
+        ]
+      ],
+      "beat_texts": [
+        "互递归声明：type 'a tree = ... and 'a treeList = ... 表达任意分支多叉树"
+      ]
+    },
+    {
+      "page": 24,
+      "start_s": 273.01,
+      "end_s": 282.88,
+      "dur_s": 9.87,
+      "beat_times": [
+        [
+          0.3,
+          9.42
+        ]
+      ],
+      "beat_texts": [
+        "tree : int tree 由 TreeNode、More、Last 与 TreeLeaf 交替嵌套构造"
+      ]
+    },
+    {
+      "page": 25,
+      "start_s": 282.88,
+      "end_s": 292.43,
+      "dur_s": 9.55,
+      "beat_times": [
+        [
+          0.3,
+          9.1
+        ]
+      ],
+      "beat_texts": [
+        "顶层输出：val tree : int tree（自动实例化 'a = int）"
+      ]
+    },
+    {
+      "page": 26,
+      "start_s": 292.43,
+      "end_s": 303.18,
+      "dur_s": 10.75,
+      "beat_times": [
+        [
+          0.3,
+          10.3
+        ]
+      ],
+      "beat_texts": [
+        "底层构造图：TreeNode 指向 More → More → Last 兄弟链表"
+      ]
+    },
+    {
+      "page": 27,
+      "start_s": 303.18,
+      "end_s": 313.77,
+      "dur_s": 10.59,
+      "beat_times": [
+        [
+          0.3,
+          10.14
+        ]
+      ],
+      "beat_texts": [
+        "直观多叉树：根 → [5, 子树(3, 2), 7]，叶序列为 [5; 3; 2; 7]"
+      ]
+    },
+    {
+      "page": 28,
+      "start_s": 313.77,
+      "end_s": 325.92,
+      "dur_s": 12.15,
+      "beat_times": [
+        [
+          0.3,
+          11.7
+        ]
+      ],
+      "beat_texts": [
+        "let rec fringe ... and list_fringe ...：按互递归结构成对遍历"
+      ]
+    },
+    {
+      "page": 29,
+      "start_s": 325.92,
+      "end_s": 338.83,
+      "dur_s": 12.91,
+      "beat_times": [
+        [
+          0.3,
+          12.46
+        ]
+      ],
+      "beat_texts": [
+        "# fringe tree;; ⇒ - : int list = [5; 3; 2; 7]"
+      ]
+    },
+    {
+      "page": 30,
+      "start_s": 338.83,
+      "end_s": 347.7,
+      "dur_s": 8.87,
+      "beat_times": [
+        [
+          0.3,
+          8.42
+        ]
+      ],
+      "beat_texts": [
+        "分步练习：基于 'a tree 与 'a treeList 构造叶计数函数 tree_size"
+      ]
+    },
+    {
+      "page": 31,
+      "start_s": 347.7,
+      "end_s": 356.97,
+      "dur_s": 9.27,
+      "beat_times": [
+        [
+          0.3,
+          8.82
+        ]
+      ],
+      "beat_texts": [
+        "Step 1：match t with TreeLeaf _ → … | TreeNode ts → …"
+      ]
+    },
+    {
+      "page": 32,
+      "start_s": 356.97,
+      "end_s": 370.36,
+      "dur_s": 13.39,
+      "beat_times": [
+        [
+          0.3,
+          12.94
+        ]
+      ],
+      "beat_texts": [
+        "Step 2：TreeLeaf _ → 1，TreeNode ts → treeList_size ts"
+      ]
+    },
+    {
+      "page": 33,
+      "start_s": 370.36,
+      "end_s": 379.39,
+      "dur_s": 9.03,
+      "beat_times": [
+        [
+          0.3,
+          8.58
+        ]
+      ],
+      "beat_texts": [
+        "Step 3：使用 and treeList_size ts = 建立双函数互递归绑定"
+      ]
+    },
+    {
+      "page": 34,
+      "start_s": 379.39,
+      "end_s": 390.22,
+      "dur_s": 10.83,
+      "beat_times": [
+        [
+          0.3,
+          10.38
+        ]
+      ],
+      "beat_texts": [
+        "Step 4：match ts with Last t → … | More (t, ts′) → …"
+      ]
+    },
+    {
+      "page": 35,
+      "start_s": 390.22,
+      "end_s": 402.57,
+      "dur_s": 12.35,
+      "beat_times": [
+        [
+          0.3,
+          11.9
+        ]
+      ],
+      "beat_texts": [
+        "Step 5 完整版：Last t → tree_size t | More (t, ts′) → tree_size t + treeList_size ts′"
+      ]
+    },
+    {
+      "page": 36,
+      "start_s": 402.57,
+      "end_s": 413.36,
+      "dur_s": 10.79,
+      "beat_times": [
+        [
+          0.3,
+          10.34
+        ]
+      ],
+      "beat_texts": [
+        "互递归设计规律：类型构造器与函数模式分支保持严格一一对称"
+      ]
+    },
+    {
+      "page": 37,
+      "start_s": 413.36,
+      "end_s": 423.99,
+      "dur_s": 10.63,
+      "beat_times": [
+        [
+          0.3,
+          10.18
+        ]
+      ],
+      "beat_texts": [
+        "type 'a labeled_tree = TreeNode of ('a * 'a labeled_tree list);;"
+      ]
+    },
+    {
+      "page": 38,
+      "start_s": 423.99,
+      "end_s": 435.66,
+      "dur_s": 11.67,
+      "beat_times": [
+        [
+          0.3,
+          11.22
+        ]
+      ],
+      "beat_texts": [
+        "ltree：以 [] 表示叶节点，用方括号列表直接组织任意数量子树"
+      ]
+    },
+    {
+      "page": 39,
+      "start_s": 435.66,
+      "end_s": 447.69,
+      "dur_s": 12.03,
+      "beat_times": [
+        [
+          0.3,
+          11.58
+        ]
+      ],
+      "beat_texts": [
+        "顶层输出：val ltree : int labeled_tree"
+      ]
+    },
+    {
+      "page": 40,
+      "start_s": 447.69,
+      "end_s": 459.88,
+      "dur_s": 12.19,
+      "beat_times": [
+        [
+          0.3,
+          11.74
+        ]
+      ],
+      "beat_texts": [
+        "ltree 底层结构：TreeNode 指向 :: → :: → :: → [] 列表链"
+      ]
+    },
+    {
+      "page": 41,
+      "start_s": 459.88,
+      "end_s": 471.75,
+      "dur_s": 11.87,
+      "beat_times": [
+        [
+          0.3,
+          11.42
+        ]
+      ],
+      "beat_texts": [
+        "ltree 直观树形：5 → (3, 2 → (1, 7), 5)"
+      ]
+    },
+    {
+      "page": 42,
+      "start_s": 471.75,
+      "end_s": 483.1,
+      "dur_s": 11.35,
+      "beat_times": [
+        [
+          0.3,
+          10.9
+        ]
+      ],
+      "beat_texts": [
+        "add_node 与 add_nodes：嵌套递归类型仍自然配对互递归求和函数"
+      ]
+    },
+    {
+      "page": 43,
+      "start_s": 483.1,
+      "end_s": 493.33,
+      "dur_s": 10.23,
+      "beat_times": [
+        [
+          0.3,
+          9.78
+        ]
+      ],
+      "beat_texts": [
+        "flatten_tree 与 flatten_tree_list：前序展平 'a labeled_tree 为 'a list"
+      ]
+    },
+    {
+      "page": 44,
+      "start_s": 493.33,
+      "end_s": 505.32,
+      "dur_s": 11.99,
+      "beat_times": [
+        [
+          0.3,
+          11.54
+        ]
+      ],
+      "beat_texts": [
+        "flatten_tree ltree ⇒ [5; 3; 2; 1; 7; 5]；嵌套递归类型引出互递归函数"
+      ]
+    },
+    {
+      "page": 45,
+      "start_s": 505.32,
+      "end_s": 517.75,
+      "dur_s": 12.43,
+      "beat_times": [
+        [
+          0.3,
+          11.98
+        ]
+      ],
+      "beat_texts": [
+        "Why Data Types：数据抽象、类型检查、编译期代码生成与内存布局决定"
+      ]
+    },
+    {
+      "page": 46,
+      "start_s": 517.75,
+      "end_s": 531.82,
+      "dur_s": 14.07,
+      "beat_times": [
+        [
+          0.3,
+          13.62
+        ]
+      ],
+      "beat_texts": [
+        "类型 t = 合法数据值集合；类型系统 = 可表达类型规则 + 表达式赋型规则"
+      ]
+    },
+    {
+      "page": 47,
+      "start_s": 531.82,
+      "end_s": 544.77,
+      "dur_s": 12.95,
+      "beat_times": [
+        [
+          0.3,
+          12.5
+        ]
+      ],
+      "beat_texts": [
+        "Types as Specifications：描述读写性、权限、数据来源、异常及数据布局"
+      ]
+    },
+    {
+      "page": 48,
+      "start_s": 544.77,
+      "end_s": 558.12,
+      "dur_s": 13.35,
+      "beat_times": [
+        [
+          0.3,
+          12.9
+        ]
+      ],
+      "beat_texts": [
+        "可靠类型系统：若 e : t 且 e ⇓ v，则必有 v ∈ ValueSet(t)"
+      ]
+    },
+    {
+      "page": 49,
+      "start_s": 558.12,
+      "end_s": 572.75,
+      "dur_s": 14.63,
+      "beat_times": [
+        [
+          0.3,
+          14.18
+        ]
+      ],
+      "beat_texts": [
+        "强类型语言：拒绝非法算符参数组合（如 1 + 2.3;;），杜绝未检运行时类型错误"
+      ]
+    },
+    {
+      "page": 50,
+      "start_s": 572.75,
+      "end_s": 586.74,
+      "dur_s": 13.99,
+      "beat_times": [
+        [
+          0.3,
+          13.54
+        ]
+      ],
+      "beat_texts": [
+        "C++ 存在 union/强转/越界漏洞；SML/OCaml 仍需动态数组越界与运行期校验"
+      ]
+    },
+    {
+      "page": 51,
+      "start_s": 586.74,
+      "end_s": 598.21,
+      "dur_s": 11.47,
+      "beat_times": [
+        [
+          0.3,
+          11.02
+        ]
+      ],
+      "beat_texts": [
+        "静态类型（编译期绑定表达式）vs 动态类型（运行期绑定存储位置）"
+      ]
+    },
+    {
+      "page": 52,
+      "start_s": 598.21,
+      "end_s": 608.96,
+      "dur_s": 10.75,
+      "beat_times": [
+        [
+          0.3,
+          10.3
+        ]
+      ],
+      "beat_texts": [
+        "Type Checking：核验参数个数与类型、处理隐式转换并消解重载"
+      ]
+    },
+    {
+      "page": 53,
+      "start_s": 608.96,
+      "end_s": 621.83,
+      "dur_s": 12.87,
+      "beat_times": [
+        [
+          0.3,
+          12.42
+        ]
+      ],
+      "beat_texts": [
+        "动态语言（LISP/Prolog）仅做动态检查；静态语言编译期完成主要校验"
+      ]
+    },
+    {
+      "page": 54,
+      "start_s": 621.83,
+      "end_s": 633.26,
+      "dur_s": 11.43,
+      "beat_times": [
+        [
+          0.3,
+          10.98
+        ]
+      ],
+      "beat_texts": [
+        "动态类型检查：运算前实时校验、类型推迟确定、同变量可持多种类型"
+      ]
+    },
+    {
+      "page": 55,
+      "start_s": 633.26,
+      "end_s": 644.29,
+      "dur_s": 11.03,
+      "beat_times": [
+        [
+          0.3,
+          10.58
+        ]
+      ],
+      "beat_texts": [
+        "动态检查代价：对象须带类型标签，违规直到分支实际执行才暴露"
+      ]
+    },
+    {
+      "page": 56,
+      "start_s": 644.29,
+      "end_s": 654.32,
+      "dur_s": 10.03,
+      "beat_times": [
+        [
+          0.3,
+          9.58
+        ]
+      ],
+      "beat_texts": [
+        "编译流水线：Parsing → Static Type Checking → Code Generation"
+      ]
+    },
+    {
+      "page": 57,
+      "start_s": 654.32,
+      "end_s": 666.63,
+      "dur_s": 12.31,
+      "beat_times": [
+        [
+          0.3,
+          11.86
+        ]
+      ],
+      "beat_texts": [
+        "静态检查：免类型标签、早捕错；但无法静态判定数组越界等动态值约束"
+      ]
+    },
+    {
+      "page": 58,
+      "start_s": 666.63,
+      "end_s": 679.58,
+      "dur_s": 12.95,
+      "beat_times": [
+        [
+          0.3,
+          12.5
+        ]
+      ],
+      "beat_texts": [
+        "静态强类型常见约束：GC、引用、强制初始化、单变量单类型"
+      ]
+    },
+    {
+      "page": 59,
+      "start_s": 679.58,
+      "end_s": 693.25,
+      "dur_s": 13.67,
+      "beat_times": [
+        [
+          0.3,
+          13.22
+        ]
+      ],
+      "beat_texts": [
+        "类型声明：强类型语言须校验声明，但静态强类型未必需要处处显式标注"
+      ]
+    },
+    {
+      "page": 60,
+      "start_s": 693.25,
+      "end_s": 708.52,
+      "dur_s": 15.27,
+      "beat_times": [
+        [
+          0.3,
+          14.82
+        ]
+      ],
+      "beat_texts": [
+        "Type Inference：Robin Milner 于 ML 首创，OCaml / SML / Haskell 核心基石"
+      ]
+    },
+    {
+      "page": 61,
+      "start_s": 708.52,
+      "end_s": 721.43,
+      "dur_s": 12.91,
+      "beat_times": [
+        [
+          0.3,
+          12.46
+        ]
+      ],
+      "beat_texts": [
+        "类型判断格式：Γ ⊢ exp : τ（在环境 Γ 下推导出 exp 具有类型 τ）"
+      ]
+    },
+    {
+      "page": 62,
+      "start_s": 721.43,
+      "end_s": 733.86,
+      "dur_s": 12.43,
+      "beat_times": [
+        [
+          0.3,
+          11.98
+        ]
+      ],
+      "beat_texts": [
+        "常量公理：Γ ⊢ n : int；Γ ⊢ true : bool；Γ ⊢ false : bool"
+      ]
+    },
+    {
+      "page": 63,
+      "start_s": 733.86,
+      "end_s": 748.69,
+      "dur_s": 14.83,
+      "beat_times": [
+        [
+          0.3,
+          14.38
+        ]
+      ],
+      "beat_texts": [
+        "变量公理：Γ ⊢ x : σ（当且仅当 Γ(x) = σ）"
+      ]
+    },
+    {
+      "page": 64,
+      "start_s": 748.69,
+      "end_s": 762.6,
+      "dur_s": 13.91,
+      "beat_times": [
+        [
+          0.3,
+          13.46
+        ]
+      ],
+      "beat_texts": [
+        "二元算术规则：Γ ⊢ e_1 ⊕ e_2 : τ_3；关系特例：Γ ⊢ e_1 ~ e_2 : bool"
+      ]
+    },
+    {
+      "page": 65,
+      "start_s": 762.6,
+      "end_s": 772.91,
+      "dur_s": 10.31,
+      "beat_times": [
+        [
+          0.3,
+          9.86
+        ]
+      ],
+      "beat_texts": [
+        "Step 1：从底部目标 {x:int} ⊢ x + 2 = 3 : bool 识别最外层关系算符 ="
+      ]
+    },
+    {
+      "page": 66,
+      "start_s": 772.91,
+      "end_s": 785.82,
+      "dur_s": 12.91,
+      "beat_times": [
+        [
+          0.3,
+          12.46
+        ]
+      ],
+      "beat_texts": [
+        "Step 2：外层 Bin 拆出 {x:int} ⊢ x + 2 : int 与 {x:int} ⊢ 3 : int"
+      ]
+    },
+    {
+      "page": 67,
+      "start_s": 785.82,
+      "end_s": 798.33,
+      "dur_s": 12.51,
+      "beat_times": [
+        [
+          0.3,
+          12.06
+        ]
+      ],
+      "beat_texts": [
+        "Step 3：内层 Bin 拆出原子叶子 x、2 与 3，准备用 Var / Const 公理闭合"
+      ]
+    },
+    {
+      "page": 68,
+      "start_s": 798.33,
+      "end_s": 826.28,
+      "dur_s": 27.95,
+      "beat_times": [
+        [
+          0.3,
+          13.58
+        ],
+        [
+          13.86,
+          27.5
+        ]
+      ],
+      "beat_texts": [
+        "阶段 1：{x:int} ⊢ x + 2 = 3 : bool 完整推导树（Var / Const / Bin）",
+        "阶段 2：推广至 Fun、Gen 泛化、多态实例化 App 与 Let-Poly 完整推导"
+      ]
+    },
+    {
+      "page": 69,
+      "start_s": 826.28,
+      "end_s": 837.23,
+      "dur_s": 10.95,
+      "beat_times": [
+        [
+          0.3,
+          10.5
+        ]
+      ],
+      "beat_texts": [
+        "布尔规则：Γ ⊢ e_1 : bool, Γ ⊢ e_2 : bool ⇒ Γ ⊢ e_1 && e_2 / e_1 || e_2 : bool"
+      ]
+    },
+    {
+      "page": 70,
+      "start_s": 837.23,
+      "end_s": 850.38,
+      "dur_s": 13.15,
+      "beat_times": [
+        [
+          0.3,
+          12.7
+        ]
+      ],
+      "beat_texts": [
+        "if-then-else 规则：e_1 : bool，e_2 : τ，e_3 : τ ⇒ 整式 : τ"
+      ]
+    },
+    {
+      "page": 71,
+      "start_s": 850.38,
+      "end_s": 863.85,
+      "dur_s": 13.47,
+      "beat_times": [
+        [
+          0.3,
+          13.02
+        ]
+      ],
+      "beat_texts": [
+        "示例推导：条件 : bool，两分支同为 int ⇒ 整个 if-then-else : int"
+      ]
+    },
+    {
+      "page": 72,
+      "start_s": 863.85,
+      "end_s": 876.36,
+      "dur_s": 12.51,
+      "beat_times": [
+        [
+          0.3,
+          12.06
+        ]
+      ],
+      "beat_texts": [
+        "函数应用规则：Γ ⊢ e_1 : τ_1 → τ_2 且 Γ ⊢ e_2 : τ_1 ⇒ Γ ⊢ (e_1 e_2) : τ_2"
+      ]
+    },
+    {
+      "page": 73,
+      "start_s": 876.36,
+      "end_s": 887.91,
+      "dur_s": 11.55,
+      "beat_times": [
+        [
+          0.3,
+          11.1
+        ]
+      ],
+      "beat_texts": [
+        "示例：(fun y → y > 3) : int → bool 应用于 x : int ⇒ 结果 : bool"
+      ]
+    },
+    {
+      "page": 74,
+      "start_s": 887.91,
+      "end_s": 901.62,
+      "dur_s": 13.71,
+      "beat_times": [
+        [
+          0.3,
+          13.26
+        ]
+      ],
+      "beat_texts": [
+        "Fun 规则：{x : τ_1} + Γ ⊢ e : τ_2 ⇒ Γ ⊢ fun x → e : τ_1 → τ_2"
+      ]
+    },
+    {
+      "page": 75,
+      "start_s": 901.62,
+      "end_s": 914.89,
+      "dur_s": 13.27,
+      "beat_times": [
+        [
+          0.3,
+          12.82
+        ]
+      ],
+      "beat_texts": [
+        "Fun 示例：int → int 与高阶函数 (int → bool) → bool list"
+      ]
+    },
+    {
+      "page": 76,
+      "start_s": 914.89,
+      "end_s": 930.44,
+      "dur_s": 15.55,
+      "beat_times": [
+        [
+          0.3,
+          15.1
+        ]
+      ],
+      "beat_texts": [
+        "单态 let vs let rec：差异在于推导 e_1 时环境是否包含 {x : τ_1}"
+      ]
+    },
+    {
+      "page": 77,
+      "start_s": 930.44,
+      "end_s": 941.03,
+      "dur_s": 10.59,
+      "beat_times": [
+        [
+          0.3,
+          10.14
+        ]
+      ],
+      "beat_texts": [
+        "ACT 4 演练：综合运用 Var、Const、Bin、If、App、Fun 与 Let 规则"
+      ]
+    },
+    {
+      "page": 78,
+      "start_s": 941.03,
+      "end_s": 955.94,
+      "dur_s": 14.91,
+      "beat_times": [
+        [
+          0.3,
+          14.46
+        ]
+      ],
+      "beat_texts": [
+        "Curry-Howard 同构：类型 ↔ 命题，程序项 ↔ 证明，(→) ↔ 蕴涵，应用 ↔ 假言推理"
+      ]
+    },
+    {
+      "page": 79,
+      "start_s": 955.94,
+      "end_s": 969.25,
+      "dur_s": 13.31,
+      "beat_times": [
+        [
+          0.3,
+          12.86
+        ]
+      ],
+      "beat_texts": [
+        "形式同构：Modus Ponens (A ⇒ B, A / B) ≅ Application (α → β, α / β)"
+      ]
+    },
+    {
+      "page": 80,
+      "start_s": 969.25,
+      "end_s": 982.84,
+      "dur_s": 13.59,
+      "beat_times": [
+        [
+          0.3,
+          13.14
+        ]
+      ],
+      "beat_texts": [
+        "单态系统升级路径：引入类型变量与 ∀ 量化 + let 泛化 + 变量实例化"
+      ]
+    },
+    {
+      "page": 81,
+      "start_s": 982.84,
+      "end_s": 997.31,
+      "dur_s": 14.47,
+      "beat_times": [
+        [
+          0.3,
+          14.02
+        ]
+      ],
+      "beat_texts": [
+        "类型分层：单态类型 τ（含 α, β, γ, δ, ε）vs 多态类型 ∀α_1, …, α_n . τ"
+      ]
+    },
+    {
+      "page": 82,
+      "start_s": 997.31,
+      "end_s": 1011.74,
+      "dur_s": 14.43,
+      "beat_times": [
+        [
+          0.3,
+          13.98
+        ]
+      ],
+      "beat_texts": [
+        "FreeVars 计算：单态全部变量 → 减去 ∀ 绑定变量 → 环境取所有绑定并集"
+      ]
+    },
+    {
+      "page": 83,
+      "start_s": 1011.74,
+      "end_s": 1025.61,
+      "dur_s": 13.87,
+      "beat_times": [
+        [
+          0.3,
+          13.42
+        ]
+      ],
+      "beat_texts": [
+        "FreeVars(∀α_1,…,α_n . τ) = FreeVars(τ) − {α_1,…,α_n}；FreeVars(Γ) 为值域并集"
+      ]
+    },
+    {
+      "page": 84,
+      "start_s": 1025.61,
+      "end_s": 1037.6,
+      "dur_s": 11.99,
+      "beat_times": [
+        [
+          0.3,
+          11.54
+        ]
+      ],
+      "beat_texts": [
+        "Gen(τ, Γ) = ∀α_1,…,α_n . τ，其中 {α_1,…,α_n} = freeVars(τ) − freeVars(Γ)"
+      ]
+    },
+    {
+      "page": 85,
+      "start_s": 1037.6,
+      "end_s": 1051.95,
+      "dur_s": 14.35,
+      "beat_times": [
+        [
+          0.3,
+          13.9
+        ]
+      ],
+      "beat_texts": [
+        "多态系统演进：Γ 存多态、τ 为单态；仅变量/常量与 let/let rec 规则更新"
+      ]
+    },
+    {
+      "page": 86,
+      "start_s": 1051.95,
+      "end_s": 1066.02,
+      "dur_s": 14.07,
+      "beat_times": [
+        [
+          0.3,
+          13.62
+        ]
+      ],
+      "beat_texts": [
+        "多态 let / let rec：在 e_2 环境注入 {x : Gen(τ_1, Γ)}，let rec 的 e_1 保持单态"
+      ]
+    },
+    {
+      "page": 87,
+      "start_s": 1066.02,
+      "end_s": 1078.57,
+      "dur_s": 12.55,
+      "beat_times": [
+        [
+          0.3,
+          12.1
+        ]
+      ],
+      "beat_texts": [
+        "多态变量公理：Γ ⊢ x : φ(τ)（若 Γ(x) = ∀α_1,…,α_n . τ）；多态常量同理"
+      ]
+    },
+    {
+      "page": 88,
+      "start_s": 1078.57,
+      "end_s": 1092.72,
+      "dur_s": 14.15,
+      "beat_times": [
+        [
+          0.3,
+          13.7
+        ]
+      ],
+      "beat_texts": [
+        "Fun 规则不变：τ_1、τ_2 仍须单态；全讲覆盖递归类型、可靠性与多态推导"
+      ]
+    }
+  ],
+  "verify_report": [
+    {
+      "page": 1,
+      "template": "hero_cover",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s01_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s01_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s01_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 12.66,
+      "vidu_frames": 432
+    },
+    {
+      "page": 2,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s02_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s02_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s02_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 12.3,
+      "vidu_frames": 252
+    },
+    {
+      "page": 3,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s03_b00_6.3s.png"
+      ]
+    },
+    {
+      "page": 4,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/ill04_p04_recursive_tree.py",
+      "motion_diff_12": 8.884,
+      "motion_diff_23": 3.44,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s04_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s04_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s04_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 5,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s05_b00_7.7s.png"
+      ]
+    },
+    {
+      "page": 6,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s06_b00_7.0s.png"
+      ]
+    },
+    {
+      "page": 7,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s07_b00_7.8s.png"
+      ]
+    },
+    {
+      "page": 8,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s08_b00_7.8s.png"
+      ]
+    },
+    {
+      "page": 9,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s09_b00_7.7s.png"
+      ]
+    },
+    {
+      "page": 10,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s10_b00_9.1s.png"
+      ]
+    },
+    {
+      "page": 11,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s11_b00_6.2s.png"
+      ]
+    },
+    {
+      "page": 12,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s12_b00_7.3s.png"
+      ]
+    },
+    {
+      "page": 13,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s13_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 14,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s14_b00_7.5s.png"
+      ]
+    },
+    {
+      "page": 15,
+      "template": "flow_pipeline",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s15_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s15_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s15_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 11.5,
+      "vidu_frames": 276
+    },
+    {
+      "page": 16,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s16_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 17,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s17_b00_7.8s.png"
+      ]
+    },
+    {
+      "page": 18,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s18_b00_5.9s.png"
+      ]
+    },
+    {
+      "page": 19,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s19_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 20,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s20_b00_6.4s.png"
+      ]
+    },
+    {
+      "page": 21,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s21_b00_7.3s.png"
+      ]
+    },
+    {
+      "page": 22,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s22_b00_6.0s.png"
+      ]
+    },
+    {
+      "page": 23,
+      "template": "dual_mapping",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s23_b00_7.7s.png"
+      ],
+      "vidu_motion_mean": 11.69,
+      "vidu_frames": 300
+    },
+    {
+      "page": 24,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s24_b00_6.2s.png"
+      ]
+    },
+    {
+      "page": 25,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s25_b00_6.0s.png"
+      ]
+    },
+    {
+      "page": 26,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s26_b00_6.8s.png"
+      ]
+    },
+    {
+      "page": 27,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s27_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 28,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s28_b00_7.7s.png"
+      ]
+    },
+    {
+      "page": 29,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s29_b00_8.2s.png"
+      ]
+    },
+    {
+      "page": 30,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s30_b00_5.6s.png"
+      ]
+    },
+    {
+      "page": 31,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s31_b00_5.8s.png"
+      ]
+    },
+    {
+      "page": 32,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s32_b00_8.5s.png"
+      ]
+    },
+    {
+      "page": 33,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s33_b00_5.7s.png"
+      ]
+    },
+    {
+      "page": 34,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s34_b00_6.9s.png"
+      ]
+    },
+    {
+      "page": 35,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s35_b00_7.8s.png"
+      ]
+    },
+    {
+      "page": 36,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s36_b00_6.8s.png"
+      ]
+    },
+    {
+      "page": 37,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s37_b00_6.7s.png"
+      ],
+      "vidu_motion_mean": 12.21,
+      "vidu_frames": 264
+    },
+    {
+      "page": 38,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s38_b00_7.4s.png"
+      ]
+    },
+    {
+      "page": 39,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s39_b00_7.6s.png"
+      ]
+    },
+    {
+      "page": 40,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s40_b00_7.7s.png"
+      ]
+    },
+    {
+      "page": 41,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s41_b00_7.5s.png"
+      ]
+    },
+    {
+      "page": 42,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s42_b00_7.2s.png"
+      ]
+    },
+    {
+      "page": 43,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s43_b00_6.5s.png"
+      ]
+    },
+    {
+      "page": 44,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s44_b00_7.6s.png"
+      ]
+    },
+    {
+      "page": 45,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s45_b00_7.9s.png"
+      ],
+      "vidu_motion_mean": 11.14,
+      "vidu_frames": 300
+    },
+    {
+      "page": 46,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s46_b00_9.0s.png"
+      ]
+    },
+    {
+      "page": 47,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s47_b00_8.2s.png"
+      ]
+    },
+    {
+      "page": 48,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s48_b00_8.5s.png"
+      ],
+      "vidu_motion_mean": 10.88,
+      "vidu_frames": 324
+    },
+    {
+      "page": 49,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s49_b00_9.3s.png"
+      ]
+    },
+    {
+      "page": 50,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s50_b00_8.9s.png"
+      ]
+    },
+    {
+      "page": 51,
+      "template": "comparison_matrix",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s51_b00_7.3s.png"
+      ],
+      "vidu_motion_mean": 11.65,
+      "vidu_frames": 276
+    },
+    {
+      "page": 52,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s52_b00_6.8s.png"
+      ]
+    },
+    {
+      "page": 53,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s53_b00_8.2s.png"
+      ]
+    },
+    {
+      "page": 54,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s54_b00_7.2s.png"
+      ]
+    },
+    {
+      "page": 55,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s55_b00_7.0s.png"
+      ]
+    },
+    {
+      "page": 56,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s56_b00_6.3s.png"
+      ]
+    },
+    {
+      "page": 57,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s57_b00_7.8s.png"
+      ]
+    },
+    {
+      "page": 58,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s58_b00_8.2s.png"
+      ]
+    },
+    {
+      "page": 59,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s59_b00_8.7s.png"
+      ]
+    },
+    {
+      "page": 60,
+      "template": "flow_pipeline",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s60_b00_9.7s.png"
+      ],
+      "vidu_motion_mean": 12.55,
+      "vidu_frames": 372
+    },
+    {
+      "page": 61,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s61_b00_8.2s.png"
+      ]
+    },
+    {
+      "page": 62,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s62_b00_7.9s.png"
+      ]
+    },
+    {
+      "page": 63,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s63_b00_9.5s.png"
+      ]
+    },
+    {
+      "page": 64,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s64_b00_8.9s.png"
+      ]
+    },
+    {
+      "page": 65,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s65_b00_6.5s.png"
+      ]
+    },
+    {
+      "page": 66,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s66_b00_8.2s.png"
+      ]
+    },
+    {
+      "page": 67,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s67_b00_7.9s.png"
+      ]
+    },
+    {
+      "page": 68,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/ill04_p62_type_derivation.py",
+      "motion_diff_12": 7.126,
+      "motion_diff_23": 6.799,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s68_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s68_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s68_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 69,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s69_b00_6.9s.png"
+      ]
+    },
+    {
+      "page": 70,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s70_b00_8.4s.png"
+      ]
+    },
+    {
+      "page": 71,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s71_b00_8.6s.png"
+      ]
+    },
+    {
+      "page": 72,
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s72_b00_7.9s.png"
+      ],
+      "vidu_motion_mean": 13.49,
+      "vidu_frames": 312
+    },
+    {
+      "page": 73,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s73_b00_7.3s.png"
+      ]
+    },
+    {
+      "page": 74,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s74_b00_8.7s.png"
+      ]
+    },
+    {
+      "page": 75,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s75_b00_8.4s.png"
+      ]
+    },
+    {
+      "page": 76,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s76_b00_9.9s.png"
+      ]
+    },
+    {
+      "page": 77,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s77_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 78,
+      "template": "dual_mapping",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s78_b00_9.5s.png"
+      ],
+      "vidu_motion_mean": 10.95,
+      "vidu_frames": 360
+    },
+    {
+      "page": 79,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s79_b00_8.5s.png"
+      ]
+    },
+    {
+      "page": 80,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s80_b00_8.6s.png"
+      ]
+    },
+    {
+      "page": 81,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s81_b00_9.2s.png"
+      ],
+      "vidu_motion_mean": 10.77,
+      "vidu_frames": 348
+    },
+    {
+      "page": 82,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s82_b00_9.2s.png"
+      ]
+    },
+    {
+      "page": 83,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s83_b00_8.8s.png"
+      ]
+    },
+    {
+      "page": 84,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s84_b00_7.6s.png"
+      ]
+    },
+    {
+      "page": 85,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s85_b00_9.1s.png"
+      ]
+    },
+    {
+      "page": 86,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s86_b00_9.0s.png"
+      ]
+    },
+    {
+      "page": 87,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s87_b00_8.0s.png"
+      ]
+    },
+    {
+      "page": 88,
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s88_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s88_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/out_vidu/verify_frames/s88_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 8.78,
+      "vidu_frames": 348
+    }
+  ]
+}

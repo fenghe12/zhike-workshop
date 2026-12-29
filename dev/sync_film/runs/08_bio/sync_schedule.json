@@ -1,0 +1,229 @@
+{
+  "slug": "08_bio",
+  "course_slug": "08_bio_emerald",
+  "total_slides": 3,
+  "total_sync_items": 3,
+  "vidu_clips_reused": 1,
+  "slides": [
+    {
+      "page": 1,
+      "dur_s": 14.11,
+      "release_start_s": 13.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "欢迎学习景观生态学专题，",
+          "start_s": 0.3,
+          "end_s": 2.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "本节聚焦环境粒度",
+          "start_s": 2.275,
+          "end_s": 3.612,
+          "beat_idx": 0
+        },
+        {
+          "text": "与物种生活史策略。",
+          "start_s": 3.612,
+          "end_s": 5.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们将依次拆解不同物种如何按自身空间尺度感知景观斑块，",
+          "start_s": 5.38,
+          "end_s": 10.48,
+          "beat_idx": 1
+        },
+        {
+          "text": "并比较机会型与平衡型两类繁殖策略。",
+          "start_s": 10.48,
+          "end_s": 13.66,
+          "beat_idx": 1
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.24,
+          "reveal_end_s": 5.58,
+          "has_cue": true,
+          "cue_start_s": 5.7,
+          "cue_end_s": 10.43,
+          "matched_clause": "我们将依次拆解不同物种如何按自身空间尺度感知景观斑块，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 10.34,
+          "reveal_end_s": 10.68,
+          "has_cue": true,
+          "cue_start_s": 10.8,
+          "cue_end_s": 13.44,
+          "matched_clause": "并比较机会型与平衡型两类繁殖策略。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 2,
+      "dur_s": 21.11,
+      "release_start_s": 20.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "先看上方红尾鹰的宏观尺度：",
+          "start_s": 0.3,
+          "end_s": 3.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "它的活动范围横跨约八千米，",
+          "start_s": 3.0,
+          "end_s": 5.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "以大片区域、",
+          "start_s": 5.725,
+          "end_s": 7.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "家域和广域生境斑块为单位利用环境。",
+          "start_s": 7.125,
+          "end_s": 10.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "把红尾鹰视野里的一小块区域放大四十倍，",
+          "start_s": 10.78,
+          "end_s": 14.005,
+          "beat_idx": 1
+        },
+        {
+          "text": "就是卡罗来纳鹪鹩零点二千米的细粒度世界，",
+          "start_s": 14.005,
+          "end_s": 17.205,
+          "beat_idx": 1
+        },
+        {
+          "text": "单株灌木和庭院都构成独立的觅食与生境斑块。",
+          "start_s": 17.205,
+          "end_s": 20.66,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    },
+    {
+      "page": 3,
+      "dur_s": 29.31,
+      "release_start_s": 28.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "r 策略属于机会型物种，",
+          "start_s": 0.3,
+          "end_s": 2.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "例如杂草和蚂蚁。",
+          "start_s": 2.625,
+          "end_s": 4.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "它们后代多而小、",
+          "start_s": 4.375,
+          "end_s": 6.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "发育快、",
+          "start_s": 6.1,
+          "end_s": 6.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "寿命短、",
+          "start_s": 6.925,
+          "end_s": 7.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "扩散能力强，",
+          "start_s": 7.825,
+          "end_s": 9.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "但竞争较弱且亲代照料很少，",
+          "start_s": 9.125,
+          "end_s": 11.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "种群在资源充足时迅速爆发。",
+          "start_s": 11.95,
+          "end_s": 14.78,
+          "beat_idx": 0
+        },
+        {
+          "text": "K 策略属于平衡型物种，",
+          "start_s": 15.06,
+          "end_s": 16.96,
+          "beat_idx": 1
+        },
+        {
+          "text": "例如树木和熊。",
+          "start_s": 16.96,
+          "end_s": 18.785,
+          "beat_idx": 1
+        },
+        {
+          "text": "它们后代较少、",
+          "start_s": 18.785,
+          "end_s": 20.26,
+          "beat_idx": 1
+        },
+        {
+          "text": "发育缓慢、",
+          "start_s": 20.26,
+          "end_s": 21.26,
+          "beat_idx": 1
+        },
+        {
+          "text": "寿命长、",
+          "start_s": 21.26,
+          "end_s": 22.11,
+          "beat_idx": 1
+        },
+        {
+          "text": "竞争力强且亲代投入高，",
+          "start_s": 22.11,
+          "end_s": 24.51,
+          "beat_idx": 1
+        },
+        {
+          "text": "种群数量平滑逼近并稳定在环境承载力 K 附近。",
+          "start_s": 24.51,
+          "end_s": 28.86,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    }
+  ]
+}

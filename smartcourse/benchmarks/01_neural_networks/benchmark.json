@@ -1,0 +1,617 @@
+{
+  "chapter_id": "01_neural_networks",
+  "domain": "neural_networks",
+  "title_zh": "神经网络基础：M-P 神经元阈值与权重参数干预实验",
+  "source_pptx": "/Users/Apple/Downloads/ch4-神经网络基础-前10页-中文翻译版.pptx",
+  "source_slide_index": 5,
+  "reference_slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/01_neural_networks/reference_slide.png",
+  "style_spec_path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/01_neural_networks/style_spec.json",
+  "initial_theta": {
+    "weights": [
+      0.6,
+      0.5,
+      0.4
+    ],
+    "input_a": [
+      1,
+      1,
+      0
+    ],
+    "input_b": [
+      0,
+      1,
+      0
+    ],
+    "threshold": 1.0
+  },
+  "params_schema": {
+    "weights": {
+      "type": "list[float]",
+      "length": 3,
+      "range": [
+        -2.0,
+        2.0
+      ]
+    },
+    "threshold": {
+      "type": "float",
+      "range": [
+        -1.0,
+        3.0
+      ]
+    },
+    "input_a": {
+      "type": "list[int]",
+      "values": [
+        0,
+        1
+      ]
+    },
+    "input_b": {
+      "type": "list[int]",
+      "values": [
+        0,
+        1
+      ]
+    }
+  },
+  "predicates": [
+    "a_fires",
+    "b_fires",
+    "both_same",
+    "degenerate_zero_weights",
+    "has_inhibitory_weight"
+  ],
+  "turns": [
+    {
+      "turn_idx": 1,
+      "question": "把阈值 θ 从 1.0 降低到 0.4，样本 A 和 B 的加权和与激活输出分别怎么变？",
+      "delta_theta": {
+        "threshold": 0.4
+      },
+      "expected_action": "modify_parameter",
+      "expected_focus_cell": "left_mid",
+      "expected_delta_d_keys": [
+        "margin_a",
+        "margin_b",
+        "threshold",
+        "y_b"
+      ],
+      "expected_delta_r_keys": [
+        "b_fires",
+        "both_same"
+      ],
+      "visual_element_bindings": {
+        "neuron_graph": [
+          "w0",
+          "w1",
+          "w2",
+          "z_a",
+          "z_b"
+        ],
+        "step_plot": [
+          "threshold",
+          "z_a",
+          "z_b",
+          "y_a",
+          "y_b",
+          "margin_b"
+        ],
+        "summary_table": [
+          "y_a",
+          "y_b",
+          "margin_a",
+          "margin_b"
+        ]
+      },
+      "key_numeric_keys": [
+        "threshold",
+        "z_a",
+        "z_b",
+        "y_a",
+        "y_b"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "当前阈值 θ=0.4，样本 B 的加权和 z_B=0.5，其输出 y_B 为多少？",
+          "options": [
+            "0",
+            "1",
+            "0.5",
+            "0.4"
+          ],
+          "ground_truth_answer": "1",
+          "target_misconception": "把加权和直接当作二元输出，或忽略阈值符号",
+          "numeric_refs": [
+            0.4,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "若保持权重与输入不变，把阈值从 0.4 改为 0.4，样本 B 输出 y_B 会变成多少？",
+          "options": [
+            "1",
+            "0",
+            "0.5",
+            "无法计算"
+          ],
+          "ground_truth_answer": "1",
+          "target_misconception": "误认为阈值降低会导致输出减小",
+          "numeric_refs": [
+            0.4,
+            0.4,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "对于新输入 C=[1,0,1]，在当前权重与阈值 θ=0.4 下，加权和 z_C 与输出 y_C 分别为多少？",
+          "options": [
+            "z_C=1.0, y_C=1",
+            "z_C=1.1, y_C=1",
+            "z_C=1.4, y_C=0",
+            "z_C=1.0, y_C=0"
+          ],
+          "ground_truth_answer": "z_C=1.0, y_C=1",
+          "target_misconception": "漏乘某个分量或混淆 >= 与 > 的阶跃判定",
+          "numeric_refs": [
+            1.0,
+            1.0,
+            0.4
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "threshold": 0.4,
+        "z_a": 1.1,
+        "z_b": 0.5,
+        "y_a": 1.0,
+        "y_b": 1.0
+      },
+      "verified_preview_r": {
+        "a_fires": true,
+        "b_fires": true,
+        "both_same": true,
+        "degenerate_zero_weights": false,
+        "has_inhibitory_weight": false
+      }
+    },
+    {
+      "turn_idx": 2,
+      "question": "如果把第 2 个权重 w₂ 改成 -0.6（抑制性突触），现在 B 还能触发激活吗？",
+      "delta_theta": {
+        "weights": [
+          0.6,
+          -0.6,
+          0.4
+        ]
+      },
+      "expected_action": "show_counterexample",
+      "expected_focus_cell": "left_top",
+      "expected_delta_d_keys": [
+        "margin_a",
+        "margin_b",
+        "sum_weights",
+        "w1",
+        "y_a",
+        "y_b",
+        "z_a",
+        "z_b"
+      ],
+      "expected_delta_r_keys": [
+        "a_fires",
+        "b_fires",
+        "has_inhibitory_weight"
+      ],
+      "visual_element_bindings": {
+        "neuron_graph": [
+          "w0",
+          "w1",
+          "w2",
+          "z_a",
+          "z_b"
+        ],
+        "step_plot": [
+          "threshold",
+          "z_a",
+          "z_b",
+          "y_a",
+          "y_b",
+          "margin_b"
+        ],
+        "summary_table": [
+          "y_a",
+          "y_b",
+          "margin_a",
+          "margin_b"
+        ]
+      },
+      "key_numeric_keys": [
+        "w1",
+        "threshold",
+        "z_a",
+        "z_b",
+        "y_a",
+        "y_b"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "当前阈值 θ=0.4，样本 B 的加权和 z_B=-0.6，其输出 y_B 为多少？",
+          "options": [
+            "0",
+            "1",
+            "-0.6",
+            "0.4"
+          ],
+          "ground_truth_answer": "0",
+          "target_misconception": "把加权和直接当作二元输出，或忽略阈值符号",
+          "numeric_refs": [
+            0.4,
+            -0.6,
+            0.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "若保持权重与输入不变，把阈值从 0.4 改为 -0.7，样本 B 输出 y_B 会变成多少？",
+          "options": [
+            "1",
+            "0",
+            "0.5",
+            "无法计算"
+          ],
+          "ground_truth_answer": "1",
+          "target_misconception": "误认为阈值降低会导致输出减小",
+          "numeric_refs": [
+            0.4,
+            -0.7,
+            -0.6,
+            1.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "对于新输入 C=[1,0,1]，在当前权重与阈值 θ=0.4 下，加权和 z_C 与输出 y_C 分别为多少？",
+          "options": [
+            "z_C=1.0, y_C=1",
+            "z_C=0.0, y_C=0",
+            "z_C=1.4, y_C=0",
+            "z_C=1.0, y_C=0"
+          ],
+          "ground_truth_answer": "z_C=1.0, y_C=1",
+          "target_misconception": "漏乘某个分量或混淆 >= 与 > 的阶跃判定",
+          "numeric_refs": [
+            1.0,
+            1.0,
+            0.4
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "w1": -0.6,
+        "threshold": 0.4,
+        "z_a": 0.0,
+        "z_b": -0.6,
+        "y_a": 0.0,
+        "y_b": 0.0
+      },
+      "verified_preview_r": {
+        "a_fires": false,
+        "b_fires": false,
+        "both_same": true,
+        "degenerate_zero_weights": false,
+        "has_inhibitory_weight": true
+      }
+    },
+    {
+      "turn_idx": 3,
+      "question": "当所有权重都设为 0 且阈值改成 0.5 时，两个不同输入的结果为什么退化相同？",
+      "delta_theta": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "threshold": 0.5
+      },
+      "expected_action": "compare_results",
+      "expected_focus_cell": "left_bottom",
+      "expected_delta_d_keys": [
+        "margin_a",
+        "margin_b",
+        "sum_weights",
+        "threshold",
+        "w0",
+        "w1",
+        "w2",
+        "z_b"
+      ],
+      "expected_delta_r_keys": [
+        "degenerate_zero_weights",
+        "has_inhibitory_weight"
+      ],
+      "visual_element_bindings": {
+        "neuron_graph": [
+          "w0",
+          "w1",
+          "w2",
+          "z_a",
+          "z_b"
+        ],
+        "step_plot": [
+          "threshold",
+          "z_a",
+          "z_b",
+          "y_a",
+          "y_b",
+          "margin_b"
+        ],
+        "summary_table": [
+          "y_a",
+          "y_b",
+          "margin_a",
+          "margin_b"
+        ]
+      },
+      "key_numeric_keys": [
+        "threshold",
+        "z_a",
+        "z_b",
+        "y_a",
+        "y_b"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "当前阈值 θ=0.5，样本 B 的加权和 z_B=0.0，其输出 y_B 为多少？",
+          "options": [
+            "0",
+            "1",
+            "0.0",
+            "0.5"
+          ],
+          "ground_truth_answer": "0",
+          "target_misconception": "把加权和直接当作二元输出，或忽略阈值符号",
+          "numeric_refs": [
+            0.5,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "若保持权重与输入不变，把阈值从 0.5 改为 -0.1，样本 B 输出 y_B 会变成多少？",
+          "options": [
+            "1",
+            "0",
+            "0.5",
+            "无法计算"
+          ],
+          "ground_truth_answer": "1",
+          "target_misconception": "误认为阈值降低会导致输出减小",
+          "numeric_refs": [
+            0.5,
+            -0.1,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "对于新输入 C=[1,0,1]，在当前权重与阈值 θ=0.5 下，加权和 z_C 与输出 y_C 分别为多少？",
+          "options": [
+            "z_C=0.0, y_C=0",
+            "z_C=0.5, y_C=1",
+            "z_C=0.0, y_C=1",
+            "z_C=0.5, y_C=0"
+          ],
+          "ground_truth_answer": "z_C=0.0, y_C=0",
+          "target_misconception": "漏乘某个分量或混淆 >= 与 > 的阶跃判定",
+          "numeric_refs": [
+            0.0,
+            0.0,
+            0.5
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "threshold": 0.5,
+        "z_a": 0.0,
+        "z_b": 0.0,
+        "y_a": 0.0,
+        "y_b": 0.0
+      },
+      "verified_preview_r": {
+        "a_fires": false,
+        "b_fires": false,
+        "both_same": true,
+        "degenerate_zero_weights": true,
+        "has_inhibitory_weight": false
+      }
+    },
+    {
+      "turn_idx": 4,
+      "question": "恢复为 w=[1.0, 1.0, 0.0]、θ=1.5 并把输入改为 A=[1,1,0]、B=[1,0,0]，这对应哪类逻辑门？",
+      "delta_theta": {
+        "weights": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "threshold": 1.5,
+        "input_b": [
+          1,
+          0,
+          0
+        ]
+      },
+      "expected_action": "check_understanding",
+      "expected_focus_cell": "center_camera",
+      "expected_delta_d_keys": [
+        "margin_a",
+        "sum_weights",
+        "threshold",
+        "w0",
+        "w1",
+        "y_a",
+        "z_a",
+        "z_b"
+      ],
+      "expected_delta_r_keys": [
+        "a_fires",
+        "both_same",
+        "degenerate_zero_weights"
+      ],
+      "visual_element_bindings": {
+        "neuron_graph": [
+          "w0",
+          "w1",
+          "w2",
+          "z_a",
+          "z_b"
+        ],
+        "step_plot": [
+          "threshold",
+          "z_a",
+          "z_b",
+          "y_a",
+          "y_b",
+          "margin_b"
+        ],
+        "summary_table": [
+          "y_a",
+          "y_b",
+          "margin_a",
+          "margin_b"
+        ]
+      },
+      "key_numeric_keys": [
+        "threshold",
+        "z_a",
+        "z_b",
+        "y_a",
+        "y_b"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "当前阈值 θ=1.5，样本 B 的加权和 z_B=1.0，其输出 y_B 为多少？",
+          "options": [
+            "0",
+            "1",
+            "1.0",
+            "1.5"
+          ],
+          "ground_truth_answer": "0",
+          "target_misconception": "把加权和直接当作二元输出，或忽略阈值符号",
+          "numeric_refs": [
+            1.5,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "若保持权重与输入不变，把阈值从 1.5 改为 0.9，样本 B 输出 y_B 会变成多少？",
+          "options": [
+            "1",
+            "0",
+            "0.5",
+            "无法计算"
+          ],
+          "ground_truth_answer": "1",
+          "target_misconception": "误认为阈值降低会导致输出减小",
+          "numeric_refs": [
+            1.5,
+            0.9,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "对于新输入 C=[1,0,1]，在当前权重与阈值 θ=1.5 下，加权和 z_C 与输出 y_C 分别为多少？",
+          "options": [
+            "z_C=1.0, y_C=0",
+            "z_C=2.0, y_C=1",
+            "z_C=2.5, y_C=1",
+            "z_C=1.0, y_C=1"
+          ],
+          "ground_truth_answer": "z_C=1.0, y_C=0",
+          "target_misconception": "漏乘某个分量或混淆 >= 与 > 的阶跃判定",
+          "numeric_refs": [
+            1.0,
+            0.0,
+            1.5
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "threshold": 1.5,
+        "z_a": 2.0,
+        "z_b": 1.0,
+        "y_a": 1.0,
+        "y_b": 0.0
+      },
+      "verified_preview_r": {
+        "a_fires": true,
+        "b_fires": false,
+        "both_same": false,
+        "degenerate_zero_weights": false,
+        "has_inhibitory_weight": false
+      }
+    }
+  ],
+  "student_profiles": [
+    {
+      "student_id": "nn_novice",
+      "math_level": "novice",
+      "label_zh": "入门学生",
+      "mastery": {
+        "weighted_sum": 0.35,
+        "step_threshold": 0.25,
+        "inhibitory_weight": 0.15
+      },
+      "misconceptions": [
+        "把加权和直接当输出",
+        "认为权重必须为正数"
+      ],
+      "question_style": "偏好分步代入与直观图示"
+    },
+    {
+      "student_id": "nn_intermediate",
+      "math_level": "intermediate",
+      "label_zh": "中等学生",
+      "mastery": {
+        "weighted_sum": 0.72,
+        "step_threshold": 0.6,
+        "inhibitory_weight": 0.45
+      },
+      "misconceptions": [
+        "混淆阈值增大与激活更容易"
+      ],
+      "question_style": "关注参数翻转时的对比变化"
+    },
+    {
+      "student_id": "nn_advanced",
+      "math_level": "advanced",
+      "label_zh": "进阶学生",
+      "mastery": {
+        "weighted_sum": 0.92,
+        "step_threshold": 0.88,
+        "inhibitory_weight": 0.8
+      },
+      "misconceptions": [
+        "忽略退化情形下的不可分性"
+      ],
+      "question_style": "追问退化条件与逻辑门等价表达"
+    }
+  ],
+  "verifier_id": "nn_mp_neuron",
+  "notes": "Read-only original PPTX reference"
+}

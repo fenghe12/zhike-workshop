@@ -35,7 +35,7 @@ from .advanced_experiments import (
 )
 from .config import Settings
 from .code_lessons import get_lesson_spec, list_lesson_specs
-from .full_pipeline import FullPipelineRunner, StageInputRequired, StageReviewRequired
+from .full_pipeline import FullPipelineRunner, StageInputRequired, StageReviewRequired, StageContentReady
 from .experiment_runner import ExperimentRunner
 from .experiment_analysis import analyze_learning_rows, build_experiment_protocol
 from .demo_course import build_demo_course_manifest, prepare_demo_package
@@ -84,7 +84,7 @@ class TaskCancelled(RuntimeError):
 
 
 class SmartCourseApplication:
-    def __init__(self, settings: Settings, pipeline_runner=None):
+    def __init__(self, settings: Settings, pipeline_runner=None, *, start_background_services=True):
         self.settings = settings
         self.settings.data_root.mkdir(parents=True, exist_ok=True)
         self.settings.artifact_root.mkdir(parents=True, exist_ok=True)
@@ -96,8 +96,9 @@ class SmartCourseApplication:
         self.account_security = AccountSecurity(self.settings.data_root / 'account-security.sqlite3')
         self.product_services = ProductServices(self)
         self.compute_control = ComputeControl(self)
-        from .task_recovery import recover_exited_workers
-        self.store.transact(recover_exited_workers)
+        if start_background_services:
+            from .task_recovery import recover_exited_workers
+            self.store.transact(recover_exited_workers)
         self.rag = CourseRAGService(
             Path(os.environ.get("SMARTCOURSE_RAG_ROOT", settings.artifact_root / "rag")),
             GroundedGenerator(
@@ -112,14 +113,17 @@ class SmartCourseApplication:
         )
         from .course_studio import CourseStudio
         self.studio = CourseStudio(self)
+        from .mooc_courses import MoocCourses
+        self.mooc = MoocCourses(self,recover_existing=start_background_services)
         self._execution_lock = threading.RLock()
         self._executions: dict[str, threading.Thread] = {}
         self.task_queue = PersistentTaskQueue(
             self.store, self._execute, os.environ.get("SMARTCOURSE_TASK_WORKERS", "3")
         )
-        self.task_queue.start()
-        from .feedback_repair import recover_repairs
-        recover_repairs(self)
+        if start_background_services:
+            self.task_queue.start()
+            from .feedback_repair import recover_repairs
+            recover_repairs(self)
 
     def task_template(self) -> dict[str, Any] | None:
         if not self.task_template_path.exists():
@@ -156,6 +160,11 @@ class SmartCourseApplication:
         task["createdBy"] = user_id
 
         def operation(data):
+            mooc_id=task.get('inputs',{}).get('moocCourseId')
+            if mooc_id:
+                linked=data.get('moocCourses',{}).get(mooc_id)
+                if linked is None or linked.get('createdBy')!=user_id:
+                    raise ApiError(HTTPStatus.FORBIDDEN,'当前账号无权读取该课程的材料索引。')
             saved_policy = data.get("translationPolicies", {}).get(user_id, data.get("translationPolicy"))
             task["translationPolicy"] = validate_policy(payload.get("translationPolicy", saved_policy))
             from .teaching_memory import task_memory
@@ -185,10 +194,36 @@ class SmartCourseApplication:
     def _progress_callback(self, task_id: str):
         def update(stage_index: int, status: str, progress: int, detail: dict[str, Any]):
             now = utc_now()
+            event_progress=min(progress,99)if status=='generated_pending_review'else progress
 
             def operation(task, _data):
                 if task.get("status") == "cancelled":
                     raise TaskCancelled("任务已取消")
+                if status == 'generated_pending_review':
+                    if stage_index != 5 or detail.get('actualNormalCandidateGeneration') is not True:
+                        raise ValueError('待审生成事件只接受真实普通候选S5。')
+                    owned=(self.settings.artifact_root/'tasks'/task['id']).resolve()
+                    if task.get('inputs',{}).get('qualifiedComponentRevisionChoices')is not None:
+                        from .mooc_qualified_revision_assets import qualified_component_revision_plan,_qpath
+                        qualified=qualified_component_revision_plan(self.pipeline_runner,task,owned)
+                        if qualified is None:raise ValueError('明确组件候选缺少本次实际来源计划。')
+                        record_path=_qpath(owned,qualified,Path('s5')/qualified['language']/'qualified-component-revision/actual-produced-qualified-business.json')
+                        record=json.loads(record_path.read_text())
+                        if(record['actualCurrentTaskId']!=task['id']or record['actualOperationId']!=qualified['actualOperationId']or
+                           record['actualBaseTaskId']!=task['baseTaskId']):
+                            raise ValueError('明确组件待审生成事件的当前任务或操作来源不符。')
+                        final=Path(record['actualFinalFile']['path']).resolve();stat=final.stat()
+                        if(not final.is_relative_to(owned)or record['actualFinalFile']!={'path':str(final),'bytes':stat.st_size,'modifiedNs':stat.st_mtime_ns}):
+                            raise ValueError('明确组件生成记录不属于本任务真实成片或其版本已改变。')
+                    else:
+                        from .mooc_incremental_media import normal_revision_plan
+                        if normal_revision_plan(task,owned) is None:
+                            raise ValueError('待审生成事件缺少本次实际编辑来源。')
+                    for output in detail.get('languages',{}).values():
+                        url=output.get('video','')
+                        path=(self.settings.artifact_root/url.removeprefix('/artifacts/')).resolve()
+                        if not url.startswith('/artifacts/')or not path.is_relative_to(owned)or not path.is_file():
+                            raise ValueError('待审生成事件没有本任务真实视频。')
                 stages = task.setdefault("stages", [])
                 stage = next(
                     (item for item in stages if int(item.get("index", 0)) == stage_index),
@@ -204,7 +239,7 @@ class SmartCourseApplication:
                     stage["startedAt"] = now
                     stage["startedAtEpoch"] = time.time()
                 stage["status"] = status
-                stage["progress"] = max(0, min(100, int(progress)))
+                stage["progress"] = max(0, min(100, int(event_progress)))
                 stage.pop("error", None)
                 stage["detail"] = copy.deepcopy(detail)
                 started = float(stage.get("startedAtEpoch", time.time()))
@@ -216,9 +251,11 @@ class SmartCourseApplication:
                     )
                 else:
                     stage["etaSeconds"] = 0
-                if status == "completed":
-                    stage["completedAt"] = now
+                if status == "completed" or status == 'generated_pending_review':
+                    if status == "completed":stage["completedAt"] = now
                     task.setdefault("outputs", {})[stage["key"]] = copy.deepcopy(detail)
+                    if stage_index==1 and task.get('inputs',{}).get('moocContext') and 'repairScope' in detail:
+                        task['inputs']['repairScope']=copy.deepcopy(detail['repairScope'])
                     for following in stages:
                         if following["index"] == stage_index + 1:
                             following["status"] = "waiting"
@@ -268,6 +305,12 @@ class SmartCourseApplication:
             self.mutate_task(task_id, complete)
         except TaskCancelled:
             return
+        except StageContentReady:
+            def content_ready(value, _data):
+                value.update(status='content_ready', currentStage=2, updatedAt=utc_now())
+                value.pop('error', None)
+                value['queue'] = {'state': 'content_ready'}
+            self.mutate_task(task_id, content_ready)
         except StageReviewRequired as exc:
             def await_review(value,_data):
                 value.update(status='waiting_review',currentStage=3,updatedAt=utc_now())
@@ -347,6 +390,9 @@ class SmartCourseApplication:
         self, task_id: str, start_stage: int = 1, asynchronous: bool = True
     ) -> dict[str, Any]:
         task = self.get_task(task_id)
+        from .mooc_execution_scope import assert_task_current_scope
+        try:assert_task_current_scope(task)
+        except ValueError as error:raise ApiError(HTTPStatus.CONFLICT,str(error))from error
         from .remote_media import media_service_status
         media_status = media_service_status()
         require_owned = bool(os.environ.get('SMARTCOURSE_COMPUTE_OWNER'))
@@ -610,6 +656,8 @@ def make_handler(application: SmartCourseApplication):
                     own_quiz_media=public_url in personal_remediation_artifacts(task,user_id,application.store.snapshot())
                     if public_url not in published_artifacts(task) and not own_quiz_media and not (role in {'reviewer','learner'} and public_url.startswith(image_folder) and path.suffix == '.png'):
                         raise ApiError(HTTPStatus.FORBIDDEN,'此文件不属于共享课程的可读结果。')
+            elif len(parts) > 1 and parts[0] == "mooc":
+                application.mooc.course(parts[1], user_id)
             elif len(parts) > 2 and parts[0] == "uploads":
                 asset = application.store.snapshot().get("uploads", {}).get(parts[2])
                 if not asset or asset.get("createdBy") != user_id:
@@ -669,6 +717,23 @@ def make_handler(application: SmartCourseApplication):
                 parsed = urlparse(self.path)
                 path = parsed.path.rstrip("/") or "/"
                 query = parse_qs(parsed.query)
+                from .course_api import pronunciation_route,risk_repair_route
+                if risk_repair_route(application,self,path,'GET'):return
+                from .course_api import dynamic_page_route
+                from .course_api import native_animation_route
+                if native_animation_route(application,self,path,'GET'):return
+                if dynamic_page_route(application,self,path,'GET'):return
+                if pronunciation_route(application,self,path,'GET'):
+                    return
+                if path.startswith('/v1/mooc/'):
+                    try:
+                        if application.mooc.get(self,path,query):
+                            return
+                    except AuthSecurityError:
+                        raise
+                    except ValueError as exc:
+                        self._json(HTTPStatus.BAD_REQUEST, {'message': str(exc)})
+                        return
                 if application.studio.get(self,path,query):
                     return
                 if application.admin.get(self, path, query):
@@ -952,6 +1017,16 @@ def make_handler(application: SmartCourseApplication):
             try:
                 path = urlparse(self.path).path.rstrip("/") or "/"
                 payload = self._body()
+                from .course_api import pronunciation_route,risk_repair_route
+                if risk_repair_route(application,self,path,'POST',payload):return
+                from .course_api import dynamic_page_route
+                from .course_api import native_animation_route
+                if native_animation_route(application,self,path,'POST',payload):return
+                if dynamic_page_route(application,self,path,'POST',payload):return
+                if pronunciation_route(application,self,path,'POST',payload):
+                    return
+                if application.mooc.post(self,path,payload):
+                    return
                 if application.studio.post(self,path,payload):
                     return
                 if application.compute_control.post(self, path, payload) or application.product_services.post(self, path, payload):
@@ -1522,6 +1597,11 @@ def make_handler(application: SmartCourseApplication):
                 if application.product_services.put(self, path):
                     return
                 payload = self._body()
+                from .course_api import pronunciation_route
+                from .course_api import dynamic_page_route
+                if dynamic_page_route(application,self,path,'PUT',payload):return
+                if pronunciation_route(application,self,path,'PUT',payload):
+                    return
                 if application.admin.put(self, path, payload):
                     return
                 if application.product_services.put(self, path, payload):

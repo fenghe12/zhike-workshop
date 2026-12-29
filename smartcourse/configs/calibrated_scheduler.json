@@ -1,0 +1,95 @@
+{
+  "version": "2.0-calibrated-verified-schema",
+  "fitted_at_utc": "2026-12-26T15:40:05+00:00",
+  "source_eval_run_id": "none_provided",
+  "source_execution_mode": "miyun_session_logs",
+  "source_model": "qwen4-35b-a3b-ultra",
+  "invalidated_legacy_calibrations": [
+    {
+      "legacy_version": "1.0-calibrated",
+      "legacy_fitted_at_utc": "2026-12-25T07:33:35+00:00",
+      "status": "INVALIDATED",
+      "reasons": [
+        "Read nonexistent key 'turn_records' instead of 'per_turn_scores', silently falling back to default 3.2s wall time.",
+        "Read nonexistent beat key 'duration_s' instead of 'audio_dur_s'/'end_s', silently falling back to 12.0s."
+      ]
+    }
+  ],
+  "calibration_measurement_inputs": {
+    "teachquiz_full": null,
+    "teachquiz_no_bkt": null,
+    "teachquiz_bkt_lift": null,
+    "vcaf_full": null,
+    "vcaf_no_stability": null,
+    "vcaf_re_layout_baseline": null,
+    "vcaf_stability_lift": null,
+    "mean_dual_graph_cmnc_lift": null,
+    "mean_llm_wall_time_s": null,
+    "per_turn_wall_samples": 0,
+    "empirical_session_turn_samples": 41,
+    "empirical_session_dirs": [
+      "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/.runtime/nankai_physics_24slides_repair_v26/nankai_physics_24slides_repair_v26",
+      "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/.runtime/su_ch4_9slides_unified_v6/su_ch4_9slides_unified_v6"
+    ],
+    "real_student_quiz_calibration_available": false
+  },
+  "empirical_gpu_rates": {
+    "M0": 0.0,
+    "M1": 0.064,
+    "M2": 0.39,
+    "M3": 0.52,
+    "M4": 1.55,
+    "M5": 1.95
+  },
+  "empirical_gpu_rate_provenance": {
+    "M0": "analytic_zero_server_render",
+    "M1": "real_run_data(n=26)",
+    "M3": "real_run_data(n=5)",
+    "M2": "derived_18_over_24_from_M3(real_run_data(n=5))",
+    "M5": "real_run_data(n=10)",
+    "M4": "excluded_unsupported_vidu_18fps_prior_scaled"
+  },
+  "parameter_provenance": {
+    "b_step": "manual_design_prior",
+    "b_max": "manual_design_prior",
+    "b_min": "manual_design_prior",
+    "l_step": "manual_design_prior",
+    "l_max_state": "manual_design_prior",
+    "l_soft_cap": "manual_design_prior",
+    "max_avatar_ratio": "manual_design_prior(upper_bound_0.35)",
+    "pauses_s": "manual_design_prior",
+    "delta_pause": "manual_design_prior",
+    "presence_reanchor_weight": "manual_design_prior",
+    "consec_avatar_penalty": "manual_design_prior",
+    "edu_utility_role_table": "manual_design_prior",
+    "mastery_gap_weight": "manual_design_prior(missing_eval_teachquiz)",
+    "beta_transition": "manual_design_prior(missing_eval_vcaf)",
+    "graph_complexity_weight": "manual_design_prior(missing_per_turn_wall_time)",
+    "alpha_gpu": "grid_search_on_empirical_rates",
+    "gamma_load": "grid_search_on_empirical_rates",
+    "l_decay": "grid_search_on_empirical_rates"
+  },
+  "scheduler": {
+    "b_step": 0.5,
+    "b_max": 12.0,
+    "b_min": 1.5,
+    "l_step": 0.5,
+    "l_max_state": 10.0,
+    "l_soft_cap": 6.0,
+    "l_decay": 0.5,
+    "max_avatar_ratio": 0.35,
+    "pauses_s": [
+      0.0,
+      0.6,
+      1.2
+    ],
+    "graph_complexity_weight": 0.35,
+    "mastery_gap_weight": 1.4,
+    "alpha_gpu": 0.1,
+    "beta_transition": 2.6,
+    "gamma_load": 4.0,
+    "delta_pause": 0.45,
+    "presence_reanchor_weight": 3.2,
+    "consec_avatar_penalty": 4.5
+  }
+}

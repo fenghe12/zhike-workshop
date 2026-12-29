@@ -1,0 +1,42 @@
+{
+  "theme_name": "slate_navy_gold",
+  "canvas_size": [
+    1920,
+    1080
+  ],
+  "font_family": "Noto Sans CJK SC",
+  "font_index_sc": 2,
+  "header_rect": [
+    0.0,
+    0.0,
+    1.0,
+    0.085
+  ],
+  "footer_rect": [
+    0.0,
+    0.93,
+    1.0,
+    0.07
+  ],
+  "safe_rect": [
+    0.04,
+    0.11,
+    0.92,
+    0.8
+  ],
+  "sampled_bg_hex": "#EEF2F6",
+  "sampled_header_hex": "#1E293B",
+  "sampled_footer_hex": "#1E293B",
+  "palette": {
+    "name": "slate_navy_gold",
+    "bg": "#EEF2F6",
+    "header_bg": "#1E293B",
+    "header_fg": "#F8FAFC",
+    "footer_bg": "#1E293B",
+    "footer_fg": "#E2E8F0",
+    "title": "#1E293B",
+    "accent": "#CA8A04",
+    "text": "#0F172A",
+    "card_bg": "#FFFFFF"
+  }
+}

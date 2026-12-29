@@ -1,0 +1,5284 @@
+{
+  "course_slug": "05_oregon_cg",
+  "course_tag": "计算机图形学",
+  "course_code": "CIS 441 / UOREGON",
+  "theme_id": "tech_cyan",
+  "slides": [
+    {
+      "page": 1,
+      "section": "课程导学",
+      "template": "hero_cover",
+      "teacher_host": true,
+      "kicker": "UNIVERSITY OF OREGON · CIS 441 / 541 · APRIL 20, 2021",
+      "headline": "Cameras & Matrices\n相机与三维变换管线",
+      "subhead": "Lecture 5 · Hank Childs · Project 1E 任意相机视角渲染实战",
+      "tagline": "从空间、基与标架出发，完整贯通世界空间到设备像素的四阶段矩阵变换",
+      "chips": [
+        {
+          "title": "线性代数基石",
+          "desc": "空间、基向量、标架与齐次坐标矩阵"
+        },
+        {
+          "title": "相机与视锥体",
+          "desc": "构造相机正交基 (u, v, w) 与透视投影"
+        },
+        {
+          "title": "Project 1E 实战",
+          "desc": "组合 M_C、M_V、M_D 渲染任意相机视角"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "欢迎学习俄勒冈大学 CIS 441 计算机图形学第五讲，主讲人 Hank Childs，主题是相机、矩阵与项目 1E。",
+          "subtitle": "俄勒冈大学 CIS 441/541（2021 年 4 月 20 日）：Lecture 5 相机、矩阵与 Project 1E"
+        },
+        {
+          "narration": "本讲从空间、基与标架讲起，完整贯通三维相机变换、透视投影与齐次除法，并落地到项目 1E 编程实战。",
+          "subtitle": "核心主线：数学基础 → 相机与视锥体 → 4×4 齐次矩阵变换 → Project 1E"
+        }
+      ],
+      "figure_asset": "img_1"
+    },
+    {
+      "page": 2,
+      "section": "期中课程反馈",
+      "template": "figure_focus",
+      "headline": "期中学习体验调查通知（Midway Experience）",
+      "subhead": "MIDWAY STUDENT EXPERIENCE SURVEY · APR 19 – APR 23, 2021 PDT",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "开放时间",
+          "title": "4 月 19 日至 4 月 23 日",
+          "desc": "调查于周一上午 8 点开放，周五下午 6 点截止，学生通过 Duckweb 填写。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "反馈价值",
+          "title": "帮助改进下半学期教学",
+          "desc": "教师可从 4 月 26 日中午起查看匿名建议，欢迎提出具体改进意见。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "首先是课程通知：期中学习体验调查于 4 月 19 日至 23 日在 Duckweb 开放，欢迎大家提交反馈。",
+          "subtitle": "期中体验调查：2021 年 4 月 19 日 8:00 至 4 月 23 日 18:00 PDT（Duckweb）"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "section": "测验方案提议",
+      "template": "figure_focus",
+      "headline": "教学大纲与测验重考机制调整提议",
+      "subhead": "PROPOSED CHANGE TO SYLLABUS / QUIZ STRUCTURE · WEEK 10 REDO",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "现行安排",
+          "title": "共 5 次测验，每次 5 分",
+          "desc": "原计划五次随堂测验各占 5 分，漏考或失误会影响总评成绩。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "提议新增",
+          "title": "第 10 周开放高难度补考",
+          "desc": "可选重考任意一次测验并取较高分，已拿满分的同学可免听该节课。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "大纲调整提议：五次测验各占 5 分，计划在第 10 周增设一次更高难度的补考，成绩取较高值。",
+          "subtitle": "大纲调整提议：5 次测验各 5 分，第 10 周增设一次更高难度的 Quiz Redo 取最高分"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "section": "周四课程安排",
+      "template": "concept_cards",
+      "headline": "周四课程说明：异步录播与集中答疑",
+      "subhead": "THURSDAY'S LECTURE — ASYNCHRONOUS VIDEOS + 9 AM DISCUSSION",
+      "anchor_badge": "重要提醒",
+      "anchor_title": "截止日期勘误",
+      "anchor_summary": "往期 1E 概览视频中出现的旧日期已过时，本学期 Project 1E 正确截止日期为 2021 年 4 月 27 日。",
+      "cards": [
+        {
+          "tag": "视频资源",
+          "title": "课程网页已发布 YouTube 录播",
+          "desc": "沿用上届课程视频，老师已重看确认内容完全适用于本学期。"
+        },
+        {
+          "tag": "日期勘误",
+          "title": "1E 截止日期：2021 年 4 月 27 日",
+          "desc": "注意视频中显示的 2019 年 2 月 6 日为旧日期，请以 4 月 27 日为准。"
+        },
+        {
+          "tag": "互动讨论",
+          "title": "周四上午 9 点准时集中答疑",
+          "desc": "请提前看完录播内容，周四上午九点上线参与相机专题分组讨论。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "周四课程采用录播加答疑。特别提醒：1E 正确截止日期是 2021 年 4 月 27 日，周四上午 9 点线上讨论。",
+          "subtitle": "周四安排：提前看录播，上午 9 点小组讨论；1E 正确截止日为 2021 年 4 月 27 日"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "section": "周四学习流程",
+      "template": "flow_pipeline",
+      "headline": "周四课堂三步执行流程",
+      "subhead": "SO WHAT DO WE DO ON THURSDAY? · THREE-STEP WORKFLOW",
+      "steps": [
+        {
+          "node": "课前看视频",
+          "sub": "YouTube",
+          "caption": "周四上课前看完相机专题录播视频"
+        },
+        {
+          "node": "准时上线",
+          "sub": "9:00 AM",
+          "caption": "周四上午 9 点准时进入在线会议"
+        },
+        {
+          "node": "专题讨论",
+          "sub": "Q & A",
+          "caption": "围绕相机参数与矩阵变换集中答疑"
+        }
+      ],
+      "takeaway": "先通过录播理解核心推导，再把课堂时间留给相机坐标与项目问题讨论",
+      "beats": [
+        {
+          "narration": "周四安排很清晰：课前看完指定视频，上午九点准时连线，围绕相机相关问题展开小组讨论。",
+          "subtitle": "周四三步走：课前看录播 → 上午 9 点连线 → 相机专题小组答疑"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "section": "课程进度预告",
+      "template": "dual_mapping",
+      "headline": "课程后续项目节奏与难度特点",
+      "subhead": "CLASS PLAN · PROJECT 1E / 1F & UPCOMING PROJECT 2 (OPENGL)",
+      "left_header": "项目准备与节奏",
+      "right_header": "学习重点提示",
+      "rows": [
+        {
+          "left_title": "Project 2（OpenGL）正在筹备",
+          "left_desc": "助教 Abhishek 与老师正全力准备 OpenGL 实验环境",
+          "right_title": "留足期末大作业时间",
+          "right_desc": "近期项目发布节奏会加快，为期末作品腾出开发周期"
+        },
+        {
+          "left_title": "Project 1E 与 1F 的核心特点",
+          "left_desc": "编程代码量相对简洁，无需编写庞大框架",
+          "right_title": "概念理解难度显著提升",
+          "right_desc": "重点在于透彻掌握三维相机、矩阵变换与着色数学原理"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "课程进度方面，老师与助教正在筹备 OpenGL 项目 2。1E 与 1F 编码相对简洁，难点在数学概念。",
+          "subtitle": "课程进度：筹备 Project 2（OpenGL）；Project 1E/1F 代码更简练但概念更深入"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "section": "第 4–7 周日历",
+      "template": "figure_focus",
+      "headline": "当前教学计划表（1/2）：第 4 至第 7 周",
+      "subhead": "CURRENT PLAN (1/2) · WEEKS 4–7 LECTURES, PROJECTS & QUIZ 3",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "第 4–5 周节点",
+          "title": "1D、1E 与 1F 衔接",
+          "desc": "第 4 周周三交 1D、周二发 1E；第 5 周周二交 1E 并发 1F，周四讲 GL 发 2A。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "第 6–7 周节点",
+          "title": "OpenGL 与光线追踪",
+          "desc": "第 6 周周一交 1F、周四测验 3、周六交 2A；第 7 周讲光线追踪、周五交 2B。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "第 4 至 7 周进度表：第 4 周交 1D，第 5 周交 1E，第 6 周交 1F 与 2A 并测验三，第 7 周讲光线追踪。",
+          "subtitle": "进度表（1/2）：W4 交 1D → W5 交 1E → W6 交 1F/Quiz 3/交 2A → W7 光线追踪/交 2B"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "section": "第 8–10 周计划",
+      "template": "comparison_matrix",
+      "headline": "当前教学计划（2/2）：期末项目与三次测验",
+      "subhead": "CURRENT PLAN (2/2) · WEEKS 8–10 FINAL PROJECTS & QUIZZES 3–5",
+      "columns": [
+        {
+          "title": "第 8–10 周安排",
+          "metric": "期末大作业",
+          "items": [
+            "第 8 至 10 周 → 专注完成期末项目",
+            "课堂讲授图形学拓展专题",
+            "专题内容围绕期末项目需求展开"
+          ]
+        },
+        {
+          "title": "测验 3 与测验 4",
+          "metric": "第 6 周 / 第 8 周",
+          "items": [
+            "Quiz 3（第 6 周）：重点考查矩阵与变换",
+            "Quiz 4（第 8 周）：重点考查 OpenGL",
+            "与对应阶段编程项目紧密衔接"
+          ]
+        },
+        {
+          "title": "测验 5 安排",
+          "metric": "第 10 周",
+          "items": [
+            "Quiz 5（第 10 周）：考查最后几周专题",
+            "检验期末拓展主题的掌握程度",
+            "配合项目答辩完成课程总结"
+          ]
+        }
+      ],
+      "takeaway": "第 8 至第 10 周以期末大作业为核心，三次测验依次覆盖矩阵、OpenGL 与高阶专题",
+      "beats": [
+        {
+          "narration": "第 8 至 10 周专注期末项目并讲授拓展专题。三次测验依次考查矩阵、OpenGL 与期末专题内容。",
+          "subtitle": "进度表（2/2）：W8–10 期末项目；Quiz 3（矩阵）、Quiz 4（GL）、Quiz 5（拓展专题）"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "section": "答疑时间表",
+      "template": "figure_focus",
+      "headline": "第 4 周答疑时间安排（Week 4 Office Hours）",
+      "subhead": "WEEK 4 OFFICE HOURS · HANK CHILDS & ABHISHEK",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "助教 Abhishek",
+          "title": "周一、周二与周四",
+          "desc": "周一 10:00–11:00，周二与周四均为上午 9:45–10:45，入口见课程线上说明。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "主讲 Hank",
+          "title": "周三下午 2:30–3:30",
+          "desc": "通过 Canvas 内的 Zoom Meetings 页面直接进入，欢迎讨论相机与项目问题。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "第 4 周答疑时间：助教 Abhishek 负责周一、周二和周四上午，Hank 老师在周三下午两点半答疑。",
+          "subtitle": "第 4 周答疑：Abhishek（周一 10:00、周二/四 9:45）；Hank（周三 14:30 Canvas Zoom）"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "section": "相机与矩阵导引",
+      "template": "concept_cards",
+      "headline": "专题启动：相机与矩阵（Cameras and Matrices）",
+      "subhead": "CAMERAS AND MATRICES · CORE MATHEMATICAL FOUNDATION",
+      "anchor_badge": "专题导引",
+      "anchor_title": "Cameras & Matrices",
+      "anchor_summary": "本专题是三维计算机图形学的核心数学支柱，下周还将针对关键环节进行复习强化。",
+      "cards": [
+        {
+          "tag": "学习目标",
+          "title": "理解五大坐标空间流转",
+          "desc": "把世界坐标中的三维三角形一步步映射到二维屏幕像素网格。"
+        },
+        {
+          "tag": "核心工具",
+          "title": "标架转换与 4×4 齐次矩阵",
+          "desc": "用统一的矩阵乘法完成相机定位、透视投影与视口缩放。"
+        },
+        {
+          "tag": "课程衔接",
+          "title": "衔接后续周次深度复习",
+          "desc": "老师说明本周部分核心推导将在下周回顾，帮助大家扎实掌握。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "现在正式进入本讲核心专题：相机与矩阵。这部分数学非常关键，下周还会对重点做回顾强化。",
+          "subtitle": "正式进入核心专题：Cameras & Matrices（相机与矩阵变换体系）"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 11,
+      "section": "五大坐标空间",
+      "template": "flow_pipeline",
+      "headline": "总体目标：从世界空间到设备空间的五级转换",
+      "subhead": "OUR GOAL · WORLD → CAMERA → IMAGE → SCREEN → DEVICE SPACE",
+      "steps": [
+        {
+          "node": "World 世界",
+          "sub": "原生笛卡尔",
+          "caption": "三角形与任意位置相机处于同一坐标系"
+        },
+        {
+          "node": "Camera 相机",
+          "sub": "原点看 -Z",
+          "caption": "相机移至原点并朝向 -Z，顶点转为相对坐标"
+        },
+        {
+          "node": "Image 图像",
+          "sub": "[-1, +1]³",
+          "caption": "所有可见物体归一化压缩进单位立方体"
+        },
+        {
+          "node": "Screen 屏幕",
+          "sub": "[-1, +1]²",
+          "caption": "沿平行投影压平至 z=0 二维规范平面"
+        },
+        {
+          "node": "Device 设备",
+          "sub": "[0..W, 0..H]",
+          "caption": "映射到屏幕物理像素宽高坐标系"
+        }
+      ],
+      "takeaway": "图形学渲染管线的核心任务，就是通过矩阵依次把三维几何体送过这五个坐标空间",
+      "beats": [
+        {
+          "narration": "我们的总体目标：把三维三角形从世界空间依次送过相机、图像、屏幕空间，最终抵达设备像素。",
+          "subtitle": "核心目标：World → Camera → Image [-1,1]³ → Screen [-1,1]² → Device [0..W, 0..H]"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "section": "数学知识地图",
+      "template": "flow_pipeline",
+      "headline": "必备数学路线图：五大核心概念（MATH!）",
+      "subhead": "MATH! · SPACES → BASIS → COORDINATES → FRAMES → MATRICES",
+      "steps": [
+        {
+          "node": "Spaces",
+          "sub": "空间",
+          "caption": "定义点的集合及其几何范围"
+        },
+        {
+          "node": "Basis",
+          "sub": "基向量",
+          "caption": "定义一组线性无关的移动方向"
+        },
+        {
+          "node": "Coordinates",
+          "sub": "坐标",
+          "caption": "用沿各基向量的步数唯一标记位置"
+        },
+        {
+          "node": "Frames",
+          "sub": "标架",
+          "caption": "将基向量与具体原点绑定到空间中"
+        },
+        {
+          "node": "Matrices",
+          "sub": "矩阵",
+          "caption": "实现不同标架间的高效批量坐标转换"
+        }
+      ],
+      "takeaway": "五大概念环环相扣：从点集出发，最终落脚到驱动整个三维管线的矩阵乘法",
+      "beats": [
+        {
+          "narration": "先看即将登场的五个数学概念：空间、基、坐标、标架和矩阵，它们将层层搭起三维变换大厦。",
+          "subtitle": "数学路线图：Spaces（空间）→ Basis（基）→ Coordinates（坐标）→ Frames（标架）→ Matrices（矩阵）"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "section": "数学概念：空间",
+      "template": "concept_cards",
+      "headline": "数学路线图（1/5）：聚焦空间（Spaces）",
+      "subhead": "MATH! · HIGHLIGHTING SPACES",
+      "anchor_badge": "第一站",
+      "anchor_title": "Spaces 空间",
+      "anchor_summary": "在五个基础概念中，我们先从最底层的几何舞台——“空间”讲起。",
+      "cards": [
+        {
+          "tag": "当前聚焦",
+          "title": "Spaces（空间）",
+          "desc": "明确我们讨论的所有点与几何体存在于怎样的点集之中。"
+        },
+        {
+          "tag": "后续预告",
+          "title": "Basis 与 Coordinates",
+          "desc": "建立空间之后，再引入方向基与坐标来描述位置。"
+        },
+        {
+          "tag": "最终归宿",
+          "title": "Frames 与 Matrices",
+          "desc": "最终用标架和矩阵把不同空间串接起来。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "点亮数学清单第一项：空间（Spaces）。我们先用直观几何图理解什么是空间。",
+          "subtitle": "数学清单第 1 项：聚焦 Spaces（空间）"
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "section": "空间的定义",
+      "template": "concept_cards",
+      "headline": "什么是空间（Space）？",
+      "subhead": "SPACE · A SET OF POINTS WITH GEOMETRIC STRUCTURE",
+      "anchor_badge": "基础定义",
+      "anchor_title": "Space（空间）",
+      "anchor_summary": "用最通俗的话讲，空间就是“点的集合”，不同维度与规则可以构成多种不同类型的空间。",
+      "cards": [
+        {
+          "tag": "核心本质",
+          "title": "点的集合（A set of points）",
+          "desc": "无论是平面、三维场景还是屏幕像素，本质上都是一群点的集合。"
+        },
+        {
+          "tag": "丰富形态",
+          "title": "存在多种类型的空间",
+          "desc": "欧几里得空间、向量空间、图像空间与设备空间各有不同属性。"
+        },
+        {
+          "tag": "图形意义",
+          "title": "定位物体的基础舞台",
+          "desc": "只有先明确点所在的集合，后续的原点、方向与坐标才有意义。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "什么是空间？简单说，空间就是一个点的集合。数学与图形学里存在多种不同类型的空间。",
+          "subtitle": "空间（Space）：点的集合（A set of points），存在多种几何类型"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 15,
+      "section": "空间 S 示例",
+      "template": "figure_focus",
+      "headline": "直观示例：蓝色图形内的所有点构成空间 S",
+      "subhead": "HERE IS A SPACE 'S' · THE POINTS IN THE BLUE SHAPE",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "几何直观",
+          "title": "蓝色区域即空间 S",
+          "desc": "图中不规则的蓝色多边形内部所有点共同组成一个二维空间 S。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "尚未定标",
+          "title": "此时还没有原点与坐标",
+          "desc": "目前我们只能看到一片点集，还无法用数字准确指明某个点的位置。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "来看直观例子：把图中这片蓝色不规则图形内部的所有点，整体定义为一个二维空间 S。",
+          "subtitle": "示例空间 S：蓝色图形内部包含的全部点集"
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "section": "选定原点 O",
+      "template": "figure_focus",
+      "headline": "在空间 S 中任选一点作为原点 O",
+      "subhead": "PICK AN ARBITRARY POINT IN S AS OUR 'ORIGIN' (O)",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "选定基准",
+          "title": "标记原点 O",
+          "desc": "在蓝色空间 S 内部任意挑选一个参考点，称作原点（Origin）并记为 O。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "参考意义",
+          "title": "所有位移从 O 出发",
+          "desc": "有了原点作为出发点，接下来就能描述空间里其他点的相对位置。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "接下来，我们在空间 S 中任意挑选一个参考基准点，称作原点，并记为字母 O。",
+          "subtitle": "在空间 S 中任选参考基准点，记为原点 O（Origin）"
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "section": "引入方向向量",
+      "template": "figure_focus",
+      "headline": "指定两个基本移动方向：D1 与 D2",
+      "subhead": "CONSIDER TWO DIRECTIONS, D1 AND D2",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "方向基元",
+          "title": "向量 D1 与 D2",
+          "desc": "右侧给出两个既不平行也不共线的箭头，代表两种允许的移动方向与步长。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "组合潜力",
+          "title": "用有限方向探索全空间",
+          "desc": "只要组合沿 D1 和 D2 的移动，就能从原点 O 出发去往空间中的任意位置。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "有了原点 O，再引入两个不共线的方向向量 D1 和 D2，规定每一步的方向和步长。",
+          "subtitle": "引入两个方向向量 D1 与 D2，定义空间中的基本移动步幅"
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "section": "寻路挑战：到 X",
+      "template": "figure_focus",
+      "headline": "规则设定：从原点 O 只沿 D1 或 D2 走到 X",
+      "subhead": "IMAGINE YOU LIVE AT 'O' AND WANT TO GET TO 'X'",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "象棋类比",
+          "title": "像棋子按固定规则走步",
+          "desc": "如同象只能走斜线、车只能走直线，在这个空间里只能沿 D1 或 D2 移动。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "目标位置",
+          "title": "寻找通往 X 的路径",
+          "desc": "假设你住在原点 O，需要遵守规则只用 D1 和 D2 两类步子到达目标点 X。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "类似象棋棋子按规则走步，现在你住在原点 O，只能沿 D1 或 D2 方向走，能走到 X 吗？",
+          "subtitle": "寻路规则：从 O 出发，仅允许沿 D1 或 D2 方向移动以抵达 X"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "section": "路径一：D1→D2",
+      "template": "figure_focus",
+      "headline": "到达 X 的走法一：先走 1 步 D1，再走 1 步 D2",
+      "subhead": "PATH 1 TO X · 1 STEP ALONG D1 THEN 1 STEP ALONG D2",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "第一步",
+          "title": "沿 D1 前进 1 步",
+          "desc": "从原点 O 出发先沿较陡的 D1 箭头走满一步到达中间位置。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "第二步",
+          "title": "再沿 D2 前进 1 步",
+          "desc": "从中间点接上一步 D2，正好精准抵达目标点 X。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "完全可以！从原点 O 先沿 D1 走一步，再沿 D2 走一步，正好精准落在目标点 X 上。",
+          "subtitle": "路径一：O → 先走 1 步 D1 → 再走 1 步 D2 → 精准到达 X"
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "section": "路径二：D2→D1",
+      "template": "figure_focus",
+      "headline": "到达 X 的走法二：先走 D2 再走 D1（交换律）",
+      "subhead": "PATH 2 TO X · 1 STEP ALONG D2 THEN 1 STEP ALONG D1",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "交换顺序",
+          "title": "先走 D2 再走 D1",
+          "desc": "改变两步的先后顺序，先沿 D2 走一步，再沿 D1 走一步。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "净步数相同",
+          "title": "D1 与 D2 各走 1 步",
+          "desc": "虽然路线折角不同，但沿 D1 和 D2 的总步数依然分别是 1 和 1。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "反过来先沿 D2 走一步、再沿 D1 走一步，同样能到 X，说明关键是各方向的总步数。",
+          "subtitle": "路径二：O → 先走 1 步 D2 → 再走 1 步 D1 → 同样抵达 X（向量加法交换律）"
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "section": "步数总结：X",
+      "template": "figure_focus",
+      "headline": "位置描述：目标点 X 对应确定的方向组合",
+      "subhead": "REACHING X · UNIQUE STEP COMBINATION ALONG D1 AND D2",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "本质提炼",
+          "title": "只关心各方向净步数",
+          "desc": "无论先走哪一步，从 O 到 X 始终需要 1 倍 D1 加 1 倍 D2。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "坐标雏形",
+          "title": "步数组合标识空间点",
+          "desc": "这组唯一的步数对 (1, 1) 正是后面“坐标”概念的几何起源。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "回到空图看点 X：无论走步顺序怎么换，从 O 到 X 所需两个方向的净步数都是唯一确定的。",
+          "subtitle": "从 O 到 X 的 D1、D2 净步数唯一确定，构成坐标表示的几何直觉"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "section": "寻路挑战：到 X2",
+      "template": "figure_focus",
+      "headline": "新目标 X2：位于原点与一步 D2 之间",
+      "subhead": "GETTING TO 'X2' · WHAT ABOUT NON-INTEGER DISTANCES?",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "位置观察",
+          "title": "X2 在 D2 方向中途",
+          "desc": "点 X2 正好落在从原点 O 沿 D2 方向延伸的射线上，但不到完整一步。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "思考问题",
+          "title": "允许走小数步吗？",
+          "desc": "如果只能走整数步就会跨过 X2，因此需要允许实数倍缩放步长。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "换一个目标点 X2：它落在 D2 方向的射线上，但距离原点不到完整一步，该怎么到达？",
+          "subtitle": "新挑战 X2：位于 D2 方向上，但距离不足 1 个完整步长"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "section": "小数步长：X2",
+      "template": "figure_focus",
+      "headline": "到达 X2：沿 D2 走小数倍步长（约 0.7 步）",
+      "subhead": "REACHING X2 · FRACTIONAL SCALING ALONG D2",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "实数缩放",
+          "title": "允许走分数/小数步",
+          "desc": "不必走满整个 D2 箭头，只沿 D2 前进约 0.7 倍长度即可停在 X2。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "连续覆盖",
+          "title": "实数系数覆盖整条射线",
+          "desc": "允许任意实数倍步长后，沿 D2 方向上的每一个点都能精确到达。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "答案是允许走小数步：沿 D2 方向前进大约 0.7 步，沿 D1 走 0 步，就能正好停在 X2 上。",
+          "subtitle": "解法：步数可取实数小数（沿 D2 走约 0.7 步，沿 D1 走 0 步）"
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "section": "负数步长：X3",
+      "template": "figure_focus",
+      "headline": "到达 X3：沿 D2 反方向走负数步长",
+      "subhead": "REACHING 'X3' · NEGATIVE SCALING MOVES BACKWARD ALONG D2",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "反向移动",
+          "title": "红色箭头指向 D2 反方向",
+          "desc": "X3 位于原点 O 的左下方，正好处于 D2 箭头的反向延长线上。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "负系数含义",
+          "title": "负步数表示沿反方向走",
+          "desc": "取负数系数（如约 -0.3 步 D2），就能向箭头相反方向移动抵达 X3。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "再看原点左下方的 X3：沿 D2 反方向退回一小步，也就是取负数步长，就能抵达 X3。",
+          "subtitle": "解法：系数可取负数（沿 D2 反方向走负步长即可到达 X3）"
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "section": "组合挑战：到 X4",
+      "template": "figure_focus",
+      "headline": "挑战 X4：需要多步组合与正负方向配合",
+      "subhead": "GETTING TO 'X4' · COMBINING MULTIPLE POSITIVE & NEGATIVE STEPS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "目标位置",
+          "title": "X4 位于右上方区域",
+          "desc": "X4 既不在 D1 线上，也不在 D2 线上，需要综合两个方向的步数。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "规划思路",
+          "title": "先沿一个方向多走几步",
+          "desc": "可以通过先沿 D2 向前跨出多步，再沿 D1 反向回退来校准位置。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "最后一个挑战是右上角的 X4：它偏离两根方向线，需要把 D1 和 D2 多步组合起来。",
+          "subtitle": "挑战 X4：需要同时组合沿 D1 与 D2 的多步正负位移"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "section": "组合解法：X4",
+      "template": "figure_focus",
+      "headline": "到达 X4：先沿 D2 走 3 步，再沿 D1 倒退 2 步",
+      "subhead": "REACHING X4 · +3 STEPS ALONG D2 AND -2 STEPS ALONG D1",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "正向跨步",
+          "title": "沿 D2 连续前进 3 步",
+          "desc": "先顺着 D2 方向连走三步，抵达蓝色区域顶部尖角附近。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "反向校准",
+          "title": "沿 D1 反方向走 2 步",
+          "desc": "随后沿 D1 的反方向退回两步，正好落入目标点 X4。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "看图中折线：先沿 D2 向前走 3 步，再沿 D1 反向退 2 步，正好抵达 X4。",
+          "subtitle": "X4 路径：+3 步 D2 与 -2 步 D1 组合抵达（对应坐标 (-2, 3)）"
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "section": "坐标约定",
+      "template": "formula_derivation",
+      "headline": "建立坐标约定（Conventions!）：用数对 (a, b) 表示位置",
+      "subhead": "CONVENTIONS! · COORDINATE PAIR (a, b) AS STEPS ALONG (D1, D2)",
+      "legend_title": "数对含义定义",
+      "symbols": [
+        {
+          "label": "第一个数 a",
+          "expr": "沿 D1 方向的步数"
+        },
+        {
+          "label": "第二个数 b",
+          "expr": "沿 D2 方向的步数"
+        },
+        {
+          "label": "符号规则",
+          "expr": "正数正向，负数反向"
+        },
+        {
+          "label": "数域范围",
+          "expr": "支持任意实数（含小数）"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "位置约定",
+          "title": "把沿 D1 与 D2 的步数打包为有序数对",
+          "formula": "点坐标 = (a, b)"
+        },
+        {
+          "badge": "几何展开",
+          "title": "从原点 O 出发按步数合成目标点位置",
+          "formula": "P = O + a · D_1 + b · D_2"
+        }
+      ],
+      "takeaway": "只要约定好原点 O 与有序方向 (D1, D2)，一对数字 (a, b) 就能精确定位空间中的点",
+      "beats": [
+        {
+          "narration": "现在定下坐标约定：用数对 a、b 表示沿 D1 走 a 步、沿 D2 走 b 步，正负小数皆可。",
+          "subtitle": "坐标约定：(a, b) 表示沿 D1 走 a 步、沿 D2 走 b 步（P = O + a·D1 + b·D2）"
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "section": "坐标练习",
+      "template": "figure_focus",
+      "headline": "随堂练习：点 (-3, 2) 在哪里？",
+      "subhead": "WHERE IS (-3, 2)? · -3 STEPS ALONG D1, +2 STEPS ALONG D2",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "第一步 a = -3",
+          "title": "沿 D1 反向走 3 步",
+          "desc": "从原点 O 出发，顺着 D1 箭头的反方向向下连续退三步。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "第二步 b = +2",
+          "title": "沿 D2 正向走 2 步",
+          "desc": "再沿 D2 箭头正方向斜向上前进两步，即抵达 (-3, 2) 所在黑点。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "随堂练习：负 3、2 在哪里？从原点 O 先沿 D1 反向走 3 步，再沿 D2 正向走 2 步即到达。",
+          "subtitle": "坐标练习：(-3, 2) = 沿 D1 反向 3 步 + 沿 D2 正向 2 步"
+        }
+      ]
+    },
+    {
+      "page": 29,
+      "section": "数学概念：基与坐标",
+      "template": "concept_cards",
+      "headline": "数学路线图（2–3/5）：聚焦基（Basis）与坐标（Coordinates）",
+      "subhead": "MATH! · HIGHLIGHTING BASIS & COORDINATES",
+      "anchor_badge": "第二、三站",
+      "anchor_title": "Basis & Coordinates",
+      "anchor_summary": "刚才的走步游戏已经建立直观理解，现在用严谨的线性代数语言给出“基”与“坐标”的定义。",
+      "cards": [
+        {
+          "tag": "已完成",
+          "title": "Spaces（空间）",
+          "desc": "理解空间是点的集合，如蓝色区域 S。"
+        },
+        {
+          "tag": "当前聚焦",
+          "title": "Basis（基）与 Coordinates（坐标）",
+          "desc": "明确什么样的方向集合才具备资格充当坐标系骨架。"
+        },
+        {
+          "tag": "下一阶段",
+          "title": "Frames（标架）与 Matrices（矩阵）",
+          "desc": "把基与原点结合，并用矩阵完成不同坐标系转换。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "回到数学清单，接下来点亮第二和第三项：基（Basis）与坐标（Coordinates）。",
+          "subtitle": "数学清单第 2、3 项：聚焦 Basis（基）与 Coordinates（坐标）"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 30,
+      "section": "基的正式定义",
+      "template": "concept_cards",
+      "headline": "什么是基（A Basis）？唯一线性组合",
+      "subhead": "A BASIS · UNIQUE LINEAR COMBINATION FOR EVERY ELEMENT OF S",
+      "anchor_badge": "核心定义",
+      "anchor_title": "Basis（基）",
+      "anchor_summary": "设 B = {D1, D2} 是方向向量集合，若空间 S 中每个元素都能唯一写成 B 中向量的线性组合，则 B 是 S 的一组基。",
+      "cards": [
+        {
+          "tag": "基向量",
+          "title": "Basis Vectors",
+          "desc": "集合 B 中的每一个方向向量（如 D1、D2）都称为基向量。"
+        },
+        {
+          "tag": "唯一表示",
+          "title": "Unique Linear Combination",
+          "desc": "空间里的任意一点，用这组基表达时系数必须存在且唯一。"
+        },
+        {
+          "tag": "坐标/分量",
+          "title": "Components / Coordinates",
+          "desc": "线性组合前面乘的那些实数系数，就叫做该向量在基 B 下的坐标。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "严格定义：若空间中每点都能唯一写成集合 B 的线性组合，B 就是一组基，系数即坐标。",
+          "subtitle": "基（Basis）：使空间中每点都拥有唯一线性组合表示的向量集合，系数即坐标"
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "section": "为什么必须唯一",
+      "template": "figure_focus",
+      "headline": "为什么强调“唯一性”？多余方向 D3 导致的歧义",
+      "subhead": "WHY UNIQUE? · REDUNDANT VECTOR D3 BREAKS UNIQUENESS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "引入多余向量",
+          "title": "二维平面放进 D1, D2, D3",
+          "desc": "如果在一个二维平面里同时规定三个方向 (a, b, c)，就会出现方向冗余。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "坐标不再唯一",
+          "title": "(a1,b1,c1) = (a2,b2,c2) = X",
+          "desc": "到达同一点 X 会冒出多套不同步数方案，坐标系也就失去确定性。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "为何强调唯一？若二维平面塞进 D1、D2、D3 三个方向，同一点会出现多组坐标产生歧义。",
+          "subtitle": "唯一性的必要性：冗余向量 D3 会导致同一点 X 存在多组不同坐标 (a1,b1,c1) = (a2,b2,c2)"
+        }
+      ]
+    },
+    {
+      "page": 32,
+      "section": "构成基的含义",
+      "template": "formula_derivation",
+      "headline": "构成一组基（Basis）在向量与点表示中的含义",
+      "subhead": "WHAT DOES IT MEAN TO FORM A BASIS? · VECTOR TO POINT REPRESENTATION",
+      "legend_title": "核心符号说明",
+      "symbols": [
+        {
+          "label": "基向量",
+          "expr": "v_1, v_2, ..., v_n"
+        },
+        {
+          "label": "唯一坐标",
+          "expr": "(c_1, c_2, ..., c_n)"
+        },
+        {
+          "label": "参考原点",
+          "expr": "O（空间基准点）"
+        },
+        {
+          "label": "目标点",
+          "expr": "P = O + v"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "向量展开",
+          "title": "任意向量 v 可由基向量以唯一系数线性表出",
+          "formula": "v = c_1 · v_1 + c_2 · v_2 + ... + c_n · v_n"
+        },
+        {
+          "badge": "点坐标表示",
+          "title": "由原点 O 加上向量 v 得到点 P，因此 P 也可用同组系数唯一标识",
+          "formula": "P = O + v  →  P ≡ (c_1, c_2, ..., c_n)"
+        }
+      ],
+      "takeaway": "只要选定原点 O 与一组基，空间中每个点都能通过唯一向量 v 映射到唯一的实数坐标元组",
+      "beats": [
+        {
+          "narration": "构成基意味着每个向量都能唯一展开为基向量线性组合，原点加上该向量就唯一标定了点 P。",
+          "subtitle": "基的意义：v = c1·v1 + ... + cn·vn，由 P = O + v 将任意点映射为唯一坐标 (c1,...,cn)"
+        }
+      ]
+    },
+    {
+      "page": 33,
+      "section": "基概念复盘",
+      "template": "dual_mapping",
+      "headline": "核心术语对照：基、基向量与坐标",
+      "subhead": "A BASIS RECAP · CONNECTING TERMINOLOGY TO GEOMETRY",
+      "left_header": "标准数学术语",
+      "right_header": "几何直观含义",
+      "rows": [
+        {
+          "left_title": "基（Basis）B = {D1, D2}",
+          "left_desc": "满足唯一线性表出条件的向量集合",
+          "right_title": "合法的“方向规则集”",
+          "right_desc": "既能走遍整个空间，又不会出现多余冗余方向"
+        },
+        {
+          "left_title": "基向量（Basis Vectors）",
+          "left_desc": "构成集合 B 的单个元素 D1, D2",
+          "right_title": "基本步幅箭头",
+          "right_desc": "定义每走 1 单位步长时的方向与长度"
+        },
+        {
+          "left_title": "坐标 / 分量（Coordinates）",
+          "left_desc": "线性组合中的唯一标量系数",
+          "right_title": "各方向的精确步数",
+          "right_desc": "如 (-3, 2) 表示沿 D1 走 -3 步、沿 D2 走 2 步"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "复盘三个术语：方向集合叫基，单个箭头叫基向量，各方向走的步数系数就叫坐标。",
+          "subtitle": "术语复盘：方向集合 = 基（Basis），单个向量 = 基向量，步数系数 = 坐标"
+        }
+      ]
+    },
+    {
+      "page": 34,
+      "section": "标准笛卡尔基",
+      "template": "formula_derivation",
+      "headline": "最常见的基：三维标准笛卡尔坐标轴",
+      "subhead": "MOST COMMON BASIS · STANDARD 3D CARTESIAN AXES (X, Y, Z)",
+      "legend_title": "标准基向量",
+      "symbols": [
+        {
+          "label": "D1（X 轴）",
+          "expr": "(1, 0, 0) - (0, 0, 0)"
+        },
+        {
+          "label": "D2（Y 轴）",
+          "expr": "(0, 1, 0) - (0, 0, 0)"
+        },
+        {
+          "label": "D3（Z 轴）",
+          "expr": "(0, 0, 1) - (0, 0, 0)"
+        },
+        {
+          "label": "示例坐标",
+          "expr": "(2, -3, 5)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "单位正交基",
+          "title": "三个彼此垂直、长度均为 1 的标准坐标轴方向",
+          "formula": "D_1 = <1,0,0>,  D_2 = <0,1,0>,  D_3 = <0,0,1>"
+        },
+        {
+          "badge": "坐标拆解",
+          "title": "日常坐标 (2, -3, 5) 的实质就是沿三轴的步数组合",
+          "formula": "(2, -3, 5) = 2·X - 3·Y + 5·Z"
+        }
+      ],
+      "takeaway": "我们最熟悉的直角坐标系，只是把 X、Y、Z 三个单位轴当作基向量 D1、D2、D3 的特例",
+      "beats": [
+        {
+          "narration": "最常见的基就是 X、Y、Z 三根标准轴。坐标 2、负 3、5 就表示沿三轴分别走对应步数。",
+          "subtitle": "最常见标准基：D1=X 轴、D2=Y 轴、D3=Z 轴；(2, -3, 5) 即三轴步数组合"
+        }
+      ]
+    },
+    {
+      "page": 35,
+      "section": "切换不同基",
+      "template": "comparison_matrix",
+      "headline": "同一空间可以选取不同的基（B1 与 B2 对比）",
+      "subhead": "WE COULD HAVE OTHER BASES · SAME POINT, DIFFERENT COORDINATES",
+      "columns": [
+        {
+          "title": "基 1（B1：标准顺序）",
+          "metric": "(a, b, c)",
+          "items": [
+            "D1 = X 轴 <1, 0, 0>",
+            "D2 = Y 轴 <0, 1, 0>",
+            "D3 = Z 轴 <0, 0, 1>"
+          ]
+        },
+        {
+          "title": "基 2（B2：交换 X 与 Y）",
+          "metric": "(b, a, c)",
+          "items": [
+            "D1 = Y 轴 <0, 1, 0>",
+            "D2 = X 轴 <1, 0, 0>",
+            "D3 = Z 轴 <0, 0, 1>"
+          ]
+        },
+        {
+          "title": "核心启示",
+          "metric": "坐标依赖所选基",
+          "items": [
+            "空间中同一个几何点位置不变",
+            "在 B1 下写作 (a, b, c)",
+            "在 B2 下等价写作 (b, a, c)"
+          ]
+        }
+      ],
+      "takeaway": "坐标值不是点本身固有的绝对数字，更换一组基，同一个点就会换上一套新坐标",
+      "beats": [
+        {
+          "narration": "同一空间也可换基。若把基 1 的 X 和 Y 轴对调得到基 2，原坐标 a、b、c 会变成 b、a、c。",
+          "subtitle": "换基示例：交换 X/Y 轴顺序后，B1 下的 (a, b, c) 与 B2 下的 (b, a, c) 指向同一点"
+        }
+      ]
+    },
+    {
+      "page": 36,
+      "section": "数学概念：标架",
+      "template": "concept_cards",
+      "headline": "数学路线图（4/5）：聚焦标架（Frames）",
+      "subhead": "MATH! · HIGHLIGHTING FRAMES",
+      "anchor_badge": "第四站",
+      "anchor_title": "Frames 标架",
+      "anchor_summary": "基向量只规定了方向，还没说明坐标零点钉在空间哪里——这就是“标架”要解决的问题。",
+      "cards": [
+        {
+          "tag": "已掌握",
+          "title": "Spaces、Basis、Coordinates",
+          "desc": "知道了点集、唯一方向基与实数步数坐标。"
+        },
+        {
+          "tag": "当前聚焦",
+          "title": "Frames（标架）",
+          "desc": "将一组基向量与具体原点 O 绑定，落地到空间中的特定位置。"
+        },
+        {
+          "tag": "图形学关联",
+          "title": "世界标架与相机标架",
+          "desc": "渲染管线中的每个坐标空间，本质上都是一个具体的标架。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "接下来点亮数学清单第四项：标架（Frames），它把方向基与具体原点绑定到空间里。",
+          "subtitle": "数学清单第 4 项：聚焦 Frames（标架）"
+        }
+      ]
+    },
+    {
+      "page": 37,
+      "section": "标架的定义",
+      "template": "concept_cards",
+      "headline": "什么是标架（Frames）？基 + 参考原点",
+      "subhead": "FRAMES · BASIS + REFERENCE ORIGIN PLACED IN SPACE",
+      "anchor_badge": "核心定义",
+      "anchor_title": "Frame = (Basis, O)",
+      "anchor_summary": "标架是把一套坐标系安放到空间特定位置的方法，由“一组基向量”加上“一个参考原点”共同构成。",
+      "cards": [
+        {
+          "tag": "标架组成",
+          "title": "基向量 + 原点（Basis + Origin）",
+          "desc": "仅有方向基无法定位点，必须附带参考原点 O 才能算位移。"
+        },
+        {
+          "tag": "隐含默认",
+          "title": "笛卡尔示例 (3, 4, 6)",
+          "desc": "平时直接写坐标 (3, 4, 6)，其实默认了原点位于 (0, 0, 0)。"
+        },
+        {
+          "tag": "通用表达",
+          "title": "任意原点与任意朝向",
+          "desc": "三维相机可以放在房间任意位置、朝向任意角度，正好对应一个相机标架。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "标架由一组基向量加一个参考原点组成。平时说坐标 3、4、6，其实默认原点在零点。",
+          "subtitle": "标架（Frame）= 基向量 + 参考原点 O（例：默认以 (0,0,0) 为原点的笛卡尔坐标）"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 38,
+      "section": "标架计算例题",
+      "template": "formula_derivation",
+      "headline": "标架例题：求点 (6, 6) 在标架 F 下的坐标",
+      "subhead": "EXAMPLE OF FRAMES · COMPUTING COORDINATES IN FRAME F = (v1, v2, O)",
+      "legend_title": "已知标架参数",
+      "symbols": [
+        {
+          "label": "基向量 v1",
+          "expr": "(0, -1)（向下）"
+        },
+        {
+          "label": "基向量 v2",
+          "expr": "(1, 0)（向右）"
+        },
+        {
+          "label": "标架原点 O",
+          "expr": "(3, 4)"
+        },
+        {
+          "label": "目标世界点",
+          "expr": "P = (6, 6)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "标架设定",
+          "title": "标架 F 由旋转后的基向量与偏移原点 O 共同定义",
+          "formula": "F = ( v_1 = (0, -1),  v_2 = (1, 0),  O = (3, 4) )"
+        },
+        {
+          "badge": "待求方程",
+          "title": "寻找步数 (c1, c2)，使从原点 O 出发恰好到达点 (6, 6)",
+          "formula": "(3, 4) + c_1 · (0, -1) + c_2 · (1, 0) = (6, 6)"
+        }
+      ],
+      "takeaway": "先算出点 P 相对新原点 O 的位移向量 P - O，再分解到新基向量 v1、v2 上",
+      "beats": [
+        {
+          "narration": "做一道标架题：标架 F 原点在 3、4，基向量为 0、负 1 与 1、0，求点 6、6 在 F 下的坐标。",
+          "subtitle": "标架例题：F = (v1=(0,-1), v2=(1,0), O=(3,4))，求点 (6, 6) 在 F 下的坐标"
+        }
+      ]
+    },
+    {
+      "page": 39,
+      "section": "标架例题解答",
+      "template": "formula_derivation",
+      "headline": "标架例题解答：点 (6, 6) 在 F 下坐标为 (-2, 3)",
+      "subhead": "EXAMPLE OF FRAMES SOLUTION · ANSWER: (-2, 3)",
+      "legend_title": "分步校验",
+      "symbols": [
+        {
+          "label": "位移 P - O",
+          "expr": "(6-3, 6-4) = (3, 2)"
+        },
+        {
+          "label": "沿 v1=(0,-1)",
+          "expr": "c_1 = -2 → (0, +2)"
+        },
+        {
+          "label": "沿 v2=(1,0)",
+          "expr": "c_2 = +3 → (+3, 0)"
+        },
+        {
+          "label": "最终答案",
+          "expr": "(-2, 3)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "求相对位移",
+          "title": "从新原点 O = (3, 4) 到目标点 (6, 6) 需向右 3 步、向上 2 步",
+          "formula": "P - O = (6, 6) - (3, 4) = (3, 2)"
+        },
+        {
+          "badge": "代入验证",
+          "title": "沿向下向量 v1 走 -2 步得向上 2 步，沿向右向量 v2 走 3 步得向右 3 步",
+          "formula": "(3, 4) + (-2)·(0, -1) + 3·(1, 0) = (6, 6) → Answer: (-2, 3)"
+        }
+      ],
+      "takeaway": "答案是 (-2, 3)：相对位移 (3, 2) 需沿 v1=(0,-1) 走 -2 步，沿 v2=(1,0) 走 3 步",
+      "beats": [
+        {
+          "narration": "答案是负 2、3。点到原点差值为 3、2，因 v1 朝下需走负 2 步，再沿朝右的 v2 走 3 步。",
+          "subtitle": "解答：P - O = (3, 2) = (-2)·(0,-1) + 3·(1,0) → 标架 F 下的坐标为 (-2, 3)"
+        }
+      ]
+    },
+    {
+      "page": 40,
+      "section": "标架串联管线",
+      "template": "flow_pipeline",
+      "headline": "每个方框都是一个标架，每个箭头都是一次标架转换",
+      "subhead": "EACH BOX IS A FRAME · EACH ARROW CONVERTS TO THE NEXT FRAME",
+      "steps": [
+        {
+          "node": "World Frame",
+          "sub": "世界标架",
+          "caption": "模型原始笛卡尔坐标，相机任意摆放"
+        },
+        {
+          "node": "Camera Frame",
+          "sub": "相机标架",
+          "caption": "原点迁至相机，视线统一对准 -Z"
+        },
+        {
+          "node": "Image Frame",
+          "sub": "图像标架",
+          "caption": "视锥体规范化为 [-1, +1]³ 立方体"
+        },
+        {
+          "node": "Screen Frame",
+          "sub": "屏幕标架",
+          "caption": "平行投影至 z=0 的 [-1, +1]² 平面"
+        },
+        {
+          "node": "Device Frame",
+          "sub": "设备标架",
+          "caption": "缩放平移到 [0..width, 0..height] 像素"
+        }
+      ],
+      "takeaway": "图形渲染管线的本质，就是一连串“从一个标架转换到下一个标架”的坐标换算",
+      "beats": [
+        {
+          "narration": "回看五大空间流程图：其实每个方框都是一个标架，方框间每个箭头都是一次标架转换。",
+          "subtitle": "管线本质：五大空间即五个标架（Frame），箭头即标架间坐标转换"
+        }
+      ]
+    },
+    {
+      "page": 41,
+      "section": "矩阵转换背景",
+      "template": "dual_mapping",
+      "headline": "工程语境：用矩阵乘法完成世界标架到设备标架的转换",
+      "subhead": "CONTEXT · CONVERTING WORLD SPACE FRAME TO DEVICE SPACE FRAME VIA MATRICES",
+      "left_header": "当前工程起点与目标",
+      "right_header": "核心实现手段",
+      "rows": [
+        {
+          "left_title": "三维模型存储于“世界空间标架”",
+          "left_desc": "选定场景原点，把所有三角形顶点相对原点保存",
+          "right_title": "矩阵乘法统一驱动转换",
+          "right_desc": "用顶点坐标乘以变换矩阵，即可从旧标架换算到新标架"
+        },
+        {
+          "left_title": "此前光栅化在“设备空间标架”运行",
+          "left_desc": "前期项目 1A–1D 直接在屏幕像素坐标下绘制三角形",
+          "right_title": "贯通全链路",
+          "right_desc": "项目 1E 的任务就是用矩阵把任意世界坐标自动送到设备空间"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "结合项目背景：模型存在世界标架，光栅化在设备标架运行，我们将用矩阵乘法打通转换。",
+          "subtitle": "工程背景：世界空间（模型）→ 矩阵乘法逐级转换 → 设备空间（光栅化）"
+        }
+      ]
+    },
+    {
+      "page": 42,
+      "section": "顶点矩阵乘法",
+      "template": "formula_derivation",
+      "headline": "三角形变换：逐顶点右乘变换矩阵",
+      "subhead": "TRANSFORMING TRIANGLES · MULTIPLY EACH VERTEX BY MATRIX",
+      "legend_title": "三角形顶点映射",
+      "symbols": [
+        {
+          "label": "顶点 1",
+          "expr": "(x1, y1, z1) → P1"
+        },
+        {
+          "label": "顶点 2",
+          "expr": "(x2, y2, z2) → P2"
+        },
+        {
+          "label": "顶点 3",
+          "expr": "(x3, y3, z3) → P3"
+        },
+        {
+          "label": "平移增量",
+          "expr": "dx, dy"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "逐顶点变换",
+          "title": "要变换整个三角形，只需分别变换它的三个顶点",
+          "formula": "(x_1, y_1, z_1) → P_1,  (x_2, y_2, z_2) → P_2,  (x_3, y_3, z_3) → P_3"
+        },
+        {
+          "badge": "矩阵预览",
+          "title": "用行向量乘以变换矩阵得到新坐标（平移示例预览）",
+          "formula": "(x_1, y_1, 1) × [[1,0,0], [0,1,0], [dx,dy,1]] = (x_1+dx, y_1+dy, 1)"
+        }
+      ],
+      "takeaway": "三角形由三个顶点唯一决定，因此变换整个三维网格只需对每个顶点执行同样的矩阵乘法",
+      "beats": [
+        {
+          "narration": "要变换整个三角形，只需把它的三个顶点分别乘以变换矩阵，即可得到新标架里的三个顶点。",
+          "subtitle": "三角形变换：三个顶点分别乘以变换矩阵，映射到新标架中的 P1、P2、P3"
+        }
+      ]
+    },
+    {
+      "page": 43,
+      "section": "走进矩阵世界",
+      "template": "figure_focus",
+      "headline": "不止标架转换：全面掌握矩阵（Matrices）",
+      "subhead": "BUT WAIT! THERE'S MORE... · MATRICES BEYOND FRAME CONVERSION",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "广泛用途",
+          "title": "几何变换与动画建模",
+          "desc": "矩阵除了在标架之间换算坐标，还能直接对物体执行缩放、旋转与平移。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "衔接预告",
+          "title": "熟悉矩阵运算规则",
+          "desc": "接下来系统梳理矩阵的定义、乘法、常见二维变换与齐次坐标技巧。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "矩阵的威力远不止标架换算，缩放、旋转、平移都靠它。下面我们全面熟悉矩阵运算。",
+          "subtitle": "矩阵不止用于标架转换，更是所有几何变换的统一计算工具"
+        }
+      ]
+    },
+    {
+      "page": 44,
+      "section": "矩阵章节启幕",
+      "template": "concept_cards",
+      "headline": "课程节点衔接：进入矩阵代数核心章节",
+      "subhead": "THIS IS WHERE WE STOPPED LAST TIME · STARTING MATRIX ALGEBRA",
+      "anchor_badge": "章节衔接",
+      "anchor_title": "进入矩阵章节",
+      "anchor_summary": "原课堂在此处承接上一讲进度，接下来从零梳理矩阵定义、二维变换、齐次坐标与 GPU 硬件演进。",
+      "cards": [
+        {
+          "tag": "基础运算",
+          "title": "矩阵定义与 2×2 乘法",
+          "desc": "明确行列索引规则与点乘矩阵的几何效果。"
+        },
+        {
+          "tag": "二维变换",
+          "title": "缩放、旋转、复合与平移",
+          "desc": "理解乘法顺序为何不可交换，以及齐次坐标如何容纳平移。"
+        },
+        {
+          "tag": "硬件视角",
+          "title": "从 SGI 到现代并行 GPU",
+          "desc": "看懂 4×4 矩阵乘法如何催生专用图形加速硬件。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "这里是原课节间衔接点，下面系统进入矩阵代数，梳理二维变换、齐次坐标与 GPU 加速。",
+          "subtitle": "章节衔接：进入矩阵代数、几何变换、齐次坐标与 GPU 硬件演进"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 45,
+      "section": "矩阵的定义",
+      "template": "formula_derivation",
+      "headline": "什么是矩阵（Matrix）？按行列排列的数字矩形阵列",
+      "subhead": "MATRIX · RECTANGULAR ARRAY OF NUMBERS IN ROWS AND COLUMNS",
+      "legend_title": "2×3 矩阵示例",
+      "symbols": [
+        {
+          "label": "行数（Rows）",
+          "expr": "2 行"
+        },
+        {
+          "label": "列数（Columns）",
+          "expr": "3 列"
+        },
+        {
+          "label": "规格读法",
+          "expr": "two by three (2×3)"
+        },
+        {
+          "label": "矩阵元素",
+          "expr": "实数 / 浮点数"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "第一行数据",
+          "title": "第 1 行的 3 个元素依次排布",
+          "formula": "Row 1 : [ 3,   4,   8 ]"
+        },
+        {
+          "badge": "第二行数据",
+          "title": "第 2 行的 3 个元素，构成 2×3 矩形数阵",
+          "formula": "Row 2 : [ -1,  9.2,  12 ]"
+        }
+      ],
+      "takeaway": "矩阵是由数字按行和列排成的矩形阵列，描述尺寸时固定先说行数、再说列数（m × n）",
+      "beats": [
+        {
+          "narration": "矩阵是按行列排列的数字矩形阵列。例如这个两行三列数阵，描述尺寸时先说行数再说列数。",
+          "subtitle": "矩阵定义：按行列排布的矩形数阵；示例为 2×3 矩阵 [[3, 4, 8], [-1, 9.2, 12]]"
+        }
+      ]
+    },
+    {
+      "page": 46,
+      "section": "矩阵行列下标",
+      "template": "figure_focus",
+      "headline": "m × n 矩阵标准下标图解（a_{i,j}）",
+      "subhead": "MATRIX WIKIPEDIA DIAGRAM · m ROWS (i CHANGES), n COLUMNS (j CHANGES)",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "行号下标 i",
+          "title": "纵向从上到下递增",
+          "desc": "m 行沿竖直方向排列，第一个下标 i 随行数增加而变化。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "列号下标 j",
+          "title": "横向从左到右递增",
+          "desc": "n 列沿水平方向排列，第二个下标 j 随列数增加而变化。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "用图解记住行列下标：m 行 n 列矩阵中，行号 i 纵向向下递增，列号 j 横向向右递增。",
+          "subtitle": "下标规范：m×n 矩阵中元素 a_{i,j} 对应第 i 行（纵向）、第 j 列（横向）"
+        }
+      ]
+    },
+    {
+      "page": 47,
+      "section": "矩阵常见运算",
+      "template": "concept_cards",
+      "headline": "矩阵能做什么？转置、求逆、加减与乘法",
+      "subhead": "WHAT DO YOU DO WITH MATRICES? · MULTIPLICATION IS KING",
+      "anchor_badge": "运算总览",
+      "anchor_title": "矩阵核心运算",
+      "anchor_summary": "矩阵支持转置、求逆、加减等多种代数操作，但在计算机图形学中，最核心且最频繁使用的是矩阵乘法。",
+      "cards": [
+        {
+          "tag": "基础变形",
+          "title": "转置（Transpose）与求逆（Invert）",
+          "desc": "转置互换行列，求逆用于撤销某个已执行的变换。"
+        },
+        {
+          "tag": "逐项运算",
+          "title": "矩阵加法与减法",
+          "desc": "同尺寸矩阵对应位置元素直接相加或相减。"
+        },
+        {
+          "tag": "绝对主角",
+          "title": "矩阵乘法（Multiply）",
+          "desc": "既能把变换作用到顶点坐标上，又能把多个变换合并成一个矩阵。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "矩阵支持转置、求逆、加减等运算，但在计算机图形学里，最核心且最常用的是矩阵乘法。",
+          "subtitle": "矩阵运算：转置、求逆、加减，而图形学中最核心的操作是矩阵乘法"
+        }
+      ]
+    },
+    {
+      "page": 48,
+      "section": "2×2 矩阵乘法",
+      "template": "formula_derivation",
+      "headline": "两个 2×2 矩阵的乘法公式",
+      "subhead": "MULTIPLYING TWO 2×2 MATRICES · ROW BY COLUMN DOT PRODUCTS",
+      "legend_title": "左矩阵 × 右矩阵",
+      "symbols": [
+        {
+          "label": "左矩阵第 1 行",
+          "expr": "(a, b)"
+        },
+        {
+          "label": "左矩阵第 2 行",
+          "expr": "(c, d)"
+        },
+        {
+          "label": "右矩阵第 1 列",
+          "expr": "(e, g)^T"
+        },
+        {
+          "label": "右矩阵第 2 列",
+          "expr": "(f, h)^T"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "结果第 1 行",
+          "title": "左矩阵第 1 行分别与右矩阵两列做点积",
+          "formula": "(a, b) × [[e, f], [g, h]] = ( a·e + b·g,  a·f + b·h )"
+        },
+        {
+          "badge": "结果第 2 行",
+          "title": "左矩阵第 2 行分别与右矩阵两列做点积",
+          "formula": "(c, d) × [[e, f], [g, h]] = ( c·e + d·g,  c·f + d·h )"
+        }
+      ],
+      "takeaway": "矩阵乘法遵循“左行乘右列、对应相乘再求和”的规则，结果每个元素都是一次行与列的点积",
+      "beats": [
+        {
+          "narration": "两个 2 乘 2 矩阵相乘时，左矩阵的每一行与右矩阵的每一列对应相乘再相加求点积。",
+          "subtitle": "2×2 矩阵乘法：左行乘右列求点积，得 [[ae+bg, af+bh], [ce+dg, cf+dh]]"
+        }
+      ]
+    },
+    {
+      "page": 49,
+      "section": "行向量点变换",
+      "template": "formula_derivation",
+      "headline": "用 2×2 矩阵变换二维点坐标 (a, b)",
+      "subhead": "POINT TRANSFORMATION · ROW VECTOR (a, b) × 2×2 MATRIX",
+      "legend_title": "点变换规则",
+      "symbols": [
+        {
+          "label": "输入点行向量",
+          "expr": "(a, b)"
+        },
+        {
+          "label": "2×2 变换矩阵",
+          "expr": "[[e, f], [g, h]]"
+        },
+        {
+          "label": "新横坐标 x'",
+          "expr": "a·e + b·g"
+        },
+        {
+          "label": "新纵坐标 y'",
+          "expr": "a·f + b·h"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "行向量左乘",
+          "title": "CIS 441 统一采用行向量放在左侧、乘以右侧变换矩阵的写法",
+          "formula": "(a, b) × [[e, f], [g, h]] = ( a·e + b·g,  a·f + b·h )"
+        },
+        {
+          "badge": "几何效果",
+          "title": "把原坐标 (a, b) 线性映射到平面上的新位置 (x', y')",
+          "formula": "(a, b) → (a·e + b·g, a·f + b·h)"
+        }
+      ],
+      "takeaway": "本课程始终采用“行向量左乘矩阵”写法，后面编写 Project 1E 代码时务必牢记这一乘法顺序",
+      "beats": [
+        {
+          "narration": "矩阵一大核心用途是变换点：本课程把点写成行向量放在左侧，乘以右侧变换矩阵得到新坐标。",
+          "subtitle": "点变换：(a, b) 行向量左乘 2×2 矩阵，映射至新坐标 (ae+bg, af+bh)"
+        }
+      ]
+    },
+    {
+      "page": 50,
+      "section": "单位矩阵",
+      "template": "formula_derivation",
+      "headline": "单位矩阵（Identity Matrix）：保持坐标原封不动",
+      "subhead": "IDENTITY MATRIX · MULTIPLICATIVE NEUTRAL ELEMENT",
+      "legend_title": "矩阵结构",
+      "symbols": [
+        {
+          "label": "主对角线",
+          "expr": "全为 1"
+        },
+        {
+          "label": "非对角线",
+          "expr": "全为 0"
+        },
+        {
+          "label": "输入点",
+          "expr": "(a, b)"
+        },
+        {
+          "label": "输出点",
+          "expr": "(a, b)（不变）"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "单位矩阵",
+          "title": "主对角线为 1、其余为 0 的矩阵相当于数字运算中的 1",
+          "formula": "(a, b) × [[1, 0], [0, 1]] = (a, b)"
+        }
+      ],
+      "takeaway": "任何点或矩阵乘以单位矩阵都不会发生变化，它是构造复合变换矩阵时的标准初始状态",
+      "beats": [
+        {
+          "narration": "先看单位矩阵：主对角线为 1，其余为 0。任何点乘上单位矩阵都保持原坐标不变。",
+          "subtitle": "单位矩阵（Identity）：[[1, 0], [0, 1]]，任何坐标乘以它保持不变"
+        }
+      ]
+    },
+    {
+      "page": 51,
+      "section": "单轴缩放矩阵",
+      "template": "formula_derivation",
+      "headline": "X 方向 2 倍缩放：仅拉宽横坐标，纵坐标不变",
+      "subhead": "SCALE IN X ONLY · (a, b) → (2a, b)",
+      "legend_title": "缩放参数",
+      "symbols": [
+        {
+          "label": "X 缩放因子",
+          "expr": "2（拉伸为 2 倍）"
+        },
+        {
+          "label": "Y 缩放因子",
+          "expr": "1（保持不变）"
+        },
+        {
+          "label": "输入坐标",
+          "expr": "(a, b)"
+        },
+        {
+          "label": "输出坐标",
+          "expr": "(2a, b)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "X 轴缩放",
+          "title": "只需把单位矩阵左上角元素从 1 改为 2",
+          "formula": "(a, b) × [[2, 0], [0, 1]] = (2a, b)"
+        }
+      ],
+      "takeaway": "修改对角线上第一个元素即可独立控制 X 轴缩放比例，Y 轴坐标不受影响",
+      "beats": [
+        {
+          "narration": "把单位矩阵左上角改为 2，坐标 a、b 乘完变为 2a、b，实现了只拉伸 X 轴的单轴缩放。",
+          "subtitle": "单轴缩放：[[2, 0], [0, 1]] 将 (a, b) 映射为 (2a, b)（仅缩放 X 轴）"
+        }
+      ]
+    },
+    {
+      "page": 52,
+      "section": "双轴缩放矩阵",
+      "template": "formula_derivation",
+      "headline": "通用双轴缩放矩阵：同时缩放 X 与 Y 维度",
+      "subhead": "SCALE IN BOTH DIMENSIONS · (a, b) → (sa, tb)",
+      "legend_title": "对角缩放因子",
+      "symbols": [
+        {
+          "label": "X 方向倍率",
+          "expr": "s"
+        },
+        {
+          "label": "Y 方向倍率",
+          "expr": "t"
+        },
+        {
+          "label": "非对角项",
+          "expr": "0"
+        },
+        {
+          "label": "输出坐标",
+          "expr": "(s·a, t·b)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "双轴缩放",
+          "title": "对角线分别填入 s 与 t，同时在两个维度上按比例放缩图形",
+          "formula": "(a, b) × [[s, 0], [0, t]] = (s·a, t·b)"
+        }
+      ],
+      "takeaway": "对角矩阵 [[s, 0], [0, t]] 可实现任意比例的非均匀缩放（s = t 时为等比例缩放）",
+      "beats": [
+        {
+          "narration": "把对角线元素设为 s 和 t，坐标变为 s 乘 a、t 乘 b，可以同时独立缩放两个维度。",
+          "subtitle": "双轴缩放：[[s, 0], [0, t]] 将 (a, b) 变换为 (sa, tb)"
+        }
+      ]
+    },
+    {
+      "page": 53,
+      "section": "顺时针旋转 90°",
+      "template": "formula_derivation",
+      "headline": "旋转矩阵示例：顺时针旋转 90 度",
+      "subhead": "ROTATE 90 DEGREES CLOCKWISE · (a, b) → (b, -a)",
+      "legend_title": "反对角结构",
+      "symbols": [
+        {
+          "label": "旋转方向",
+          "expr": "顺时针 90°（CW）"
+        },
+        {
+          "label": "变换矩阵",
+          "expr": "[[0, -1], [1, 0]]"
+        },
+        {
+          "label": "输入点",
+          "expr": "(a, b)"
+        },
+        {
+          "label": "输出点",
+          "expr": "(b, -a)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "顺转 90°",
+          "title": "主对角线归零，反对角线设为 -1 与 1",
+          "formula": "(a, b) × [[0, -1], [1, 0]] = (b, -a)"
+        }
+      ],
+      "takeaway": "点 (1, 0) 顺时针旋转 90° 会落到 (0, -1)，正好与行向量乘以 [[0, -1], [1, 0]] 的结果一致",
+      "beats": [
+        {
+          "narration": "将主对角线归零、反对角线设为负 1 和 1，相乘得到 b 和负 a，实现顺时针旋转 90 度。",
+          "subtitle": "顺时针旋转 90°：(a, b) × [[0, -1], [1, 0]] = (b, -a)"
+        }
+      ]
+    },
+    {
+      "page": 54,
+      "section": "逆时针旋转 90°",
+      "template": "formula_derivation",
+      "headline": "旋转矩阵示例：逆时针旋转 90 度",
+      "subhead": "ROTATE 90 DEGREES COUNTER-CLOCKWISE · (a, b) → (-b, a)",
+      "legend_title": "符号反转",
+      "symbols": [
+        {
+          "label": "旋转方向",
+          "expr": "逆时针 90°（CCW）"
+        },
+        {
+          "label": "变换矩阵",
+          "expr": "[[0, 1], [-1, 0]]"
+        },
+        {
+          "label": "输入点",
+          "expr": "(a, b)"
+        },
+        {
+          "label": "输出点",
+          "expr": "(-b, a)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "逆转 90°",
+          "title": "将顺时针矩阵中的两个反对角元素符号互换",
+          "formula": "(a, b) × [[0, 1], [-1, 0]] = (-b, a)"
+        }
+      ],
+      "takeaway": "逆时针 90° 矩阵恰好是顺时针 90° 矩阵的转置（也是它的逆矩阵），二者相乘还原为单位矩阵",
+      "beats": [
+        {
+          "narration": "把反对角线正负号互换，相乘得到负 b 和 a，正好实现绕原点逆时针旋转 90 度。",
+          "subtitle": "逆时针旋转 90°：(a, b) × [[0, 1], [-1, 0]] = (-b, a)"
+        }
+      ]
+    },
+    {
+      "page": 55,
+      "section": "任意角旋转",
+      "template": "formula_derivation",
+      "headline": "通用二维旋转矩阵：旋转任意角度 Ω",
+      "subhead": "GENERAL 2D ROTATION BY ANGLE Ω",
+      "legend_title": "三角函数项",
+      "symbols": [
+        {
+          "label": "旋转角度",
+          "expr": "Ω"
+        },
+        {
+          "label": "对角元素",
+          "expr": "cos(Ω)"
+        },
+        {
+          "label": "反对角元素",
+          "expr": "-sin(Ω) 与 sin(Ω)"
+        },
+        {
+          "label": "特例验证",
+          "expr": "Ω = 90° 退化为 0 与 ±1"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "通用旋转",
+          "title": "用 cos(Ω) 与 sin(Ω) 构造任意角度旋转矩阵",
+          "formula": "R(Ω) = [[ cos(Ω), -sin(Ω) ], [ sin(Ω), cos(Ω) ]]"
+        },
+        {
+          "badge": "坐标展开",
+          "title": "行向量 (a, b) 与 R(Ω) 相乘得到旋转后的坐标",
+          "formula": "(a, b) × R(Ω) = ( cos(Ω)·a + sin(Ω)·b, -sin(Ω)·a + cos(Ω)·b )"
+        }
+      ],
+      "takeaway": "三角函数矩阵能表示任意角度旋转，代入 Ω = 90° 即还原出前面的 90 度旋转矩阵",
+      "beats": [
+        {
+          "narration": "推广到任意角度，在矩阵中填入余弦和正负正弦项，就能将点绕原点旋转任意角度。",
+          "subtitle": "任意角旋转：(a, b) × [[cosΩ, -sinΩ], [sinΩ, cosΩ]] = (a·cosΩ+b·sinΩ, -a·sinΩ+b·cosΩ)"
+        }
+      ]
+    },
+    {
+      "page": 56,
+      "section": "复合变换合并",
+      "template": "formula_derivation",
+      "headline": "复合变换：先顺时针旋转 90°，再沿 X 缩放 2 倍",
+      "subhead": "COMBINING TRANSFORMATIONS · ROTATE 90° CW THEN SCALE X BY 2",
+      "legend_title": "高效合成思路",
+      "symbols": [
+        {
+          "label": "第一步矩阵 R",
+          "expr": "顺时针转 90° [[0,-1],[1,0]]"
+        },
+        {
+          "label": "第二步矩阵 S",
+          "expr": "X 缩放 2 倍 [[2,0],[0,1]]"
+        },
+        {
+          "label": "合成矩阵 M",
+          "expr": "R × S = [[0,-1],[2,0]]"
+        },
+        {
+          "label": "性能收益",
+          "expr": "百万顶点只需乘 1 次 M"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "分步 vs 合成",
+          "title": "不必对每个顶点连乘两次矩阵，可预先把两个矩阵乘在一起",
+          "formula": "R × S = [[0, -1], [1, 0]] × [[2, 0], [0, 1]] = [[0, -1], [2, 0]]"
+        },
+        {
+          "badge": "几何意义",
+          "title": "一次乘法同时完成“先旋转、后缩放”两个步骤",
+          "formula": "(a, b) × (R × S) = (2b, -a)"
+        }
+      ],
+      "takeaway": "矩阵乘法满足结合律，预先合并变换矩阵是 3D 图形管线实现极高渲染效率的关键",
+      "beats": [
+        {
+          "narration": "如何先顺时针转 90 度再把 X 拉伸两倍？提前把两个矩阵相乘合成为单个矩阵，效率极高。",
+          "subtitle": "复合变换：R × S = [[0,-1],[1,0]] × [[2,0],[0,1]] = [[0,-1],[2,0]]"
+        }
+      ]
+    },
+    {
+      "page": 57,
+      "section": "乘法顺序不可换",
+      "template": "comparison_matrix",
+      "headline": "顺序至关重要！（Order Matters!!）矩阵乘法不满足交换律",
+      "subhead": "COMBINING TRANSFORMATIONS · ORDER MATTERS!! (S × R ≠ R × S)",
+      "columns": [
+        {
+          "title": "先缩放 X 再旋转",
+          "metric": "S × R = [[0,-2],[1,0]]",
+          "items": [
+            "[[2,0],[0,1]] × [[0,-1],[1,0]]",
+            "结果矩阵为 [[0, -2], [1, 0]]",
+            "点 (a, b) 变为 (b, -2a)"
+          ]
+        },
+        {
+          "title": "先旋转再缩放 X",
+          "metric": "R × S = [[0,-1],[2,0]]",
+          "items": [
+            "[[0,-1],[1,0]] × [[2,0],[0,1]]",
+            "结果矩阵为 [[0, -1], [2, 0]]",
+            "点 (a, b) 变为 (2b, -a)"
+          ]
+        },
+        {
+          "title": "工程警示",
+          "metric": "S × R ≠ R × S",
+          "items": [
+            "矩阵乘法不满足交换律",
+            "不同先后顺序得到截然不同的图形",
+            "Project 1E 合成 M_C · M_V · M_D 必须严守顺序"
+          ]
+        }
+      ],
+      "takeaway": "矩阵乘法不满足交换律：调换“缩放”与“旋转”的乘法顺序，合成矩阵与几何结果完全不同",
+      "beats": [
+        {
+          "narration": "注意顺序至关重要！先缩放再旋转与先旋转再缩放得到的合成矩阵完全不同，乘法不可交换。",
+          "subtitle": "顺序不可换：先缩放后旋转得 [[0,-2],[1,0]]，先旋转后缩放得 [[0,-1],[2,0]]"
+        }
+      ]
+    },
+    {
+      "page": 58,
+      "section": "平移的难题",
+      "template": "concept_cards",
+      "headline": "平移（Translations）为何放不进 2×2 矩阵乘法？",
+      "subhead": "TRANSLATIONS · ADDITION DOES NOT FIT 2×2 MATRIX MULTIPLY",
+      "anchor_badge": "关键瓶颈",
+      "anchor_title": "平移是加法运算",
+      "anchor_summary": "点 (a, b) 平移 (c, d) 得到 (a+c, b+d)，这是向量加法，而任意 2×2 矩阵乘 (0, 0) 永远只能得到 (0, 0)。",
+      "cards": [
+        {
+          "tag": "平移公式",
+          "title": "(a, b) + (c, d) = (a+c, b+d)",
+          "desc": "缩放与旋转都是线性乘法，平移却需要在坐标上加上常数偏移。"
+        },
+        {
+          "tag": "线性局限",
+          "title": "2×2 矩阵无法移动原点",
+          "desc": "任何 2×2 矩阵作用于原点 (0, 0) 仍为 (0, 0)，无法表达平移。"
+        },
+        {
+          "tag": "破局思路",
+          "title": "如何统一进矩阵乘法？",
+          "desc": "我们需要一种数学技巧，让平移也能变成矩阵乘法并与其他变换合并。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "缩放旋转都能放进 2 乘 2 矩阵乘法，但平移是坐标加法，无法直接用 2 乘 2 矩阵表达。",
+          "subtitle": "平移难题：(a, b) + (c, d) = (a+c, b+d) 无法直接写成 2×2 矩阵乘法"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 59,
+      "section": "齐次坐标引入",
+      "template": "formula_derivation",
+      "headline": "齐次坐标（Homogeneous Coordinates）：增加一个额外维度",
+      "subhead": "HOMOGENEOUS COORDINATES · ADD AN EXTRA DIMENSION (x, y, 1)",
+      "legend_title": "升维技巧",
+      "symbols": [
+        {
+          "label": "原二维点",
+          "expr": "(x, y)"
+        },
+        {
+          "label": "齐次三维点",
+          "expr": "(x, y, 1)（末尾补 1）"
+        },
+        {
+          "label": "单位矩阵",
+          "expr": "3×3 Identity"
+        },
+        {
+          "label": "设计定位",
+          "expr": "实用的线性代数技巧"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "升维写法",
+          "title": "在二维点末尾固定附加一个分量 1，配合 3×3 矩阵运算",
+          "formula": "(x, y, 1) × [[1, 0, 0], [0, 1, 0], [0, 0, 1]] = (x, y, 1)"
+        }
+      ],
+      "takeaway": "增加一个常数维度 1 是一种巧妙的数学升维技巧，为把“平移加法”装进矩阵乘法腾出了位置",
+      "beats": [
+        {
+          "narration": "破解之道叫做齐次坐标：在二维点末尾多加一个维度 1，改用 3 乘 3 矩阵进行统一运算。",
+          "subtitle": "齐次坐标技巧：二维点升维为 (x, y, 1)，配合 3×3 矩阵统一运算"
+        }
+      ]
+    },
+    {
+      "page": 60,
+      "section": "齐次平移矩阵",
+      "template": "formula_derivation",
+      "headline": "齐次坐标实现平移：把偏移 (dx, dy) 放进第三行",
+      "subhead": "HOMOGENEOUS TRANSLATION · FITTING TRANSLATION INTO MATRIX MULTIPLY",
+      "legend_title": "3×3 平移矩阵",
+      "symbols": [
+        {
+          "label": "第 1 行",
+          "expr": "(1, 0, 0)"
+        },
+        {
+          "label": "第 2 行",
+          "expr": "(0, 1, 0)"
+        },
+        {
+          "label": "第 3 行",
+          "expr": "(dx, dy, 1)"
+        },
+        {
+          "label": "乘积效果",
+          "expr": "(x+dx, y+dy, 1)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "齐次平移",
+          "title": "末位分量 1 乘以第三行 (dx, dy, 1)，自然把偏移量加到 x 和 y 上",
+          "formula": "(x, y, 1) × [[1, 0, 0], [0, 1, 0], [dx, dy, 1]] = (x+dx, y+dy, 1)"
+        }
+      ],
+      "takeaway": "借助齐次坐标，平移正式融入矩阵乘法体系，可以和旋转、缩放任意连乘合成单一矩阵",
+      "beats": [
+        {
+          "narration": "把平移量 dx、dy 填入 3 乘 3 矩阵第三行，行向量相乘正好得到 x 加 dx、y 加 dy！",
+          "subtitle": "齐次平移：(x, y, 1) × [[1,0,0],[0,1,0],[dx,dy,1]] = (x+dx, y+dy, 1)"
+        }
+      ]
+    },
+    {
+      "page": 61,
+      "section": "三维图形与 4×4 矩阵",
+      "template": "concept_cards",
+      "headline": "图形学两大核心操作：4×4 齐次矩阵的统一威力",
+      "subhead": "GRAPHICS · 4×4 HOMOGENEOUS MATRICES & COMPOSITION EFFICIENCY",
+      "anchor_badge": "图形学核心",
+      "anchor_title": "4×4 齐次矩阵",
+      "anchor_summary": "推广到三维场景后，顶点写作四维齐次坐标 (x, y, z, 1)，几乎所有三维图形变换都靠 4×4 矩阵完成。",
+      "cards": [
+        {
+          "tag": "标架转换",
+          "title": "Transform From One Frame to Another",
+          "desc": "把顶点从世界空间依次送入相机空间、图像空间与设备空间。"
+        },
+        {
+          "tag": "几何变换",
+          "title": "Rotate, Translate, Scale Geometry",
+          "desc": "对三维模型执行旋转、平移、缩放等任意刚体或仿射运动。"
+        },
+        {
+          "tag": "极致性能",
+          "title": "矩阵预合成（Composition）",
+          "desc": "多步变换先合成为单个 4×4 矩阵，对数百万顶点一次乘完。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "三维图形学中，标架转换与几何变换统一用 4 乘 4 齐次矩阵完成，且能预合成大幅提速。",
+          "subtitle": "3D 图形学核心：标架转换与几何变换统一用 4×4 齐次矩阵，支持预合成提速"
+        }
+      ]
+    },
+    {
+      "page": 62,
+      "section": "图形硬件先驱 SGI",
+      "template": "figure_focus",
+      "headline": "历史回顾：Silicon Graphics (SGI) 与 Onyx 图形工作站",
+      "subhead": "SILICON GRAPHICS, INC. (SGI) · FOUNDED 1981 · ONYX WORKSTATION",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "行业奠基者",
+          "title": "SGI（1981–2009）",
+          "desc": "由 Jim Clark、Kurt Akeley 等人创立，打造了最早的专用 3D 图形工作站与 OpenGL。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "硬核矩阵加速",
+          "title": "Onyx 与专用几何引擎",
+          "desc": "为了实时执行海量 4×4 矩阵乘法，SGI 开创了专用硬件图形流水线。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "回顾硬件历史：1981 年创立的 SGI 与 Onyx 工作站，最早为 4 乘 4 矩阵打造专用硬件。",
+          "subtitle": "图形硬件先驱：SGI（Silicon Graphics, 1981–2009）与 Onyx 专业图形工作站"
+        }
+      ]
+    },
+    {
+      "page": 63,
+      "section": "早期消费级显卡",
+      "template": "figure_focus",
+      "headline": "早期消费级 3D 加速卡：3dfx Voodoo",
+      "subhead": "3DFX VOODOO · EARLY CONSUMER 3D GRAPHICS ACCELERATOR",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "消费级里程碑",
+          "title": "3dfx Voodoo 显卡",
+          "desc": "20 世纪 90 年代末把实时三维硬件光栅化带入个人电脑。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "硬件专精",
+          "title": "为图形流水线定制电路",
+          "desc": "将原本压垮 CPU 的三角形光栅化与矩阵运算卸载到专用芯片上。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "随后消费级 3D 加速卡 3dfx Voodoo 登场，将硬件实时光栅化带进了普通个人电脑。",
+          "subtitle": "早期消费级 3D 加速卡代表：3dfx Voodoo（图片来源：Wikipedia）"
+        }
+      ]
+    },
+    {
+      "page": 64,
+      "section": "早期 GPU 架构",
+      "template": "dual_mapping",
+      "headline": "早期 GPU 的核心职责：海量并行 4×4 矩阵计算",
+      "subhead": "EARLY GPUS · SPECIALIZED HARDWARE FOR PARALLEL 4×4 MATRIX OPS",
+      "left_header": "早期 GPU 设计初衷",
+      "right_header": "性能突破来源",
+      "rows": [
+        {
+          "left_title": "专用 4×4 矩阵运算单元",
+          "left_desc": "直接在芯片电路中固化四维向量与 4×4 矩阵乘加逻辑",
+          "right_title": "极高吞吐量",
+          "right_desc": "不再依赖通用 CPU 逐条指令串行计算顶点变换"
+        },
+        {
+          "left_title": "大规模并行执行",
+          "left_desc": "同一时钟周期同时处理大量独立三角形顶点",
+          "right_title": "实时三维渲染",
+          "right_desc": "让每秒渲染数百万个三维三角形成为可能"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "早期 GPU 的核心使命非常明确：就是专门用于大规模并行执行 4 乘 4 矩阵运算的硬件。",
+          "subtitle": "早期 GPU 核心定位：专用于大规模并行执行 4×4 矩阵运算的硬件"
+        }
+      ]
+    },
+    {
+      "page": 65,
+      "section": "现代 GPU 架构",
+      "template": "comparison_matrix",
+      "headline": "现代 GPU 架构特点：海量轻量核心 vs 少数强力 CPU 核心",
+      "subhead": "GPUS NOW · THOUSANDS OF SIMPLER PARALLEL CORES",
+      "columns": [
+        {
+          "title": "典型 CPU",
+          "metric": "少而精",
+          "items": [
+            "核心数量相对较少",
+            "单个核心极其强大，擅长复杂分支与串行控制",
+            "适合操作系统与通用逻辑调度"
+          ]
+        },
+        {
+          "title": "现代 GPU",
+          "metric": "多而齐",
+          "items": [
+            "拥有成百上千甚至上万个计算核心",
+            "单个核心不如 CPU 核心复杂强大",
+            "极度擅长对海量顶点和像素同步执行相同运算"
+          ]
+        },
+        {
+          "title": "图形学契合度",
+          "metric": "天然并行",
+          "items": [
+            "每个顶点变换与每个像素着色彼此独立",
+            "4×4 矩阵乘法完美契合 GPU 吞吐优势",
+            "延伸支撑现代科学计算与深度学习"
+          ]
+        }
+      ],
+      "takeaway": "现代 GPU 凭借海量轻量级并行核心，以超高整体吞吐量胜任图形渲染与矩阵密集计算",
+      "beats": [
+        {
+          "narration": "现代 GPU 拥有海量计算核心，虽单核不如典型 CPU 强大，但极度擅长海量顶点与像素并行计算。",
+          "subtitle": "现代 GPU：海量核心并行计算，单核较轻量但整体矩阵与图形吞吐量极高"
+        }
+      ]
+    },
+    {
+      "page": 66,
+      "section": "下半场衔接",
+      "template": "concept_cards",
+      "headline": "课堂分段节点：进入相机空间与三维变换全推导",
+      "subhead": "STOP HERE — REST ON YOUTUBE · ENTERING 3D CAMERA PIPELINE",
+      "anchor_badge": "下半场启程",
+      "anchor_title": "相机与三维变换",
+      "anchor_summary": "矩阵代数基础已就绪，接下来正式进入原视频课程的后半部分：逐一攻克五大空间与三大变换矩阵。",
+      "cards": [
+        {
+          "tag": "空间深潜",
+          "title": "世界、相机、图像、屏幕与设备",
+          "desc": "逐一明确五个坐标空间的几何边界与物理含义。"
+        },
+        {
+          "tag": "数学补充",
+          "title": "向量模长、点积、叉积与 4D 投影",
+          "desc": "补齐构造相机正交基与执行 /w 透视除法所需工具。"
+        },
+        {
+          "tag": "三大矩阵",
+          "title": "M_C、M_V、M_D 完整公式",
+          "desc": "完成全部 4×4 矩阵推导并对接 Project 1E 编码实战。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "矩阵代数基础到此完结。下半场我们逐一深潜五大坐标空间、相机视锥体与三大核心矩阵。",
+          "subtitle": "下半场导引：五大空间深潜 → 向量与齐次投影 → 三大矩阵 M_C / M_V / M_D"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 67,
+      "section": "聚焦：世界空间",
+      "template": "flow_pipeline",
+      "headline": "管线导航（1/5）：聚焦世界空间（World Space）",
+      "subhead": "OUR GOAL · HIGHLIGHTING WORLD SPACE",
+      "steps": [
+        {
+          "node": "▶ World 世界",
+          "sub": "当前聚焦",
+          "caption": "三角形原生笛卡尔坐标，相机位置任意"
+        },
+        {
+          "node": "Camera 相机",
+          "sub": "下一站",
+          "caption": "相机迁至原点并朝向 -Z"
+        },
+        {
+          "node": "Image 图像",
+          "sub": "规范立方体",
+          "caption": "可见物体压缩至 [-1, +1]³"
+        },
+        {
+          "node": "Screen 屏幕",
+          "sub": "二维平面",
+          "caption": "平行投影至 [-1, +1]²"
+        },
+        {
+          "node": "Device 设备",
+          "sub": "像素网格",
+          "caption": "映射到 [0..W, 0..H] 像素"
+        }
+      ],
+      "takeaway": "从起点世界空间出发，先明确用户定义三维场景的坐标规则与范围",
+      "beats": [
+        {
+          "narration": "顺着五级管线逐站细讲，先红框锁定第一站：世界空间（World Space）。",
+          "subtitle": "管线第 1 站：聚焦 World Space（世界空间）"
+        }
+      ]
+    },
+    {
+      "page": 68,
+      "section": "世界空间定义",
+      "template": "concept_cards",
+      "headline": "世界空间（World Space）：用户定义的场景坐标系",
+      "subhead": "WORLD SPACE · USER'S COORDINATE SYSTEM & BOUNDS",
+      "anchor_badge": "第一空间",
+      "anchor_title": "World Space",
+      "anchor_summary": "世界空间由用户或建模软件自由定义，其中位于相机视野内的那部分场景会被相机变换送往后续管线。",
+      "cards": [
+        {
+          "tag": "用户自主定义",
+          "title": "任意单位与原点",
+          "desc": "建筑、山脉或科学模拟网格按各自自然单位存放在世界空间中。"
+        },
+        {
+          "tag": "边界概念",
+          "title": "空间边界（Bounds）",
+          "desc": "后续多数空间都有严格坐标范围限制，决定空间内哪些区域有效。"
+        },
+        {
+          "tag": "世界空间边界",
+          "title": "两种常见设置",
+          "desc": "世界空间既可以设为无边界（No bounds），也可由用户按需指定包围盒。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "世界空间是用户自定义的场景坐标系，可以不设边界，也可以由用户自行指定有效范围。",
+          "subtitle": "世界空间：用户自定义坐标系，可不设边界或由用户指定包围范围"
+        }
+      ]
+    },
+    {
+      "page": 69,
+      "section": "聚焦：相机变换",
+      "template": "flow_pipeline",
+      "headline": "管线导航：认识相机变换（Camera Transform）",
+      "subhead": "OUR GOAL · CAMERA TRANSFORM (WORLD SPACE → CAMERA SPACE)",
+      "steps": [
+        {
+          "node": "World 世界",
+          "sub": "相机任意位置",
+          "caption": "物体与相机都在世界笛卡尔坐标系"
+        },
+        {
+          "node": "▶ Camera Transform",
+          "sub": "当前聚焦",
+          "caption": "用 4×4 矩阵 M_C 将世界坐标换算到相机标架"
+        },
+        {
+          "node": "Camera 相机",
+          "sub": "原点看 -Z",
+          "caption": "相机固定在原点，朝向 -Z 轴方向"
+        }
+      ],
+      "takeaway": "相机变换（M_C）负责把任意姿态的相机“摆正”到原点并朝向 -Z，同步更新所有三角形顶点",
+      "beats": [
+        {
+          "narration": "从世界空间跨向相机空间的桥梁叫做相机变换，负责把顶点改写到相对相机的位置。",
+          "subtitle": "桥梁 1：Camera Transform（相机变换），连接世界空间与相机空间"
+        }
+      ]
+    },
+    {
+      "page": 70,
+      "section": "聚焦：相机空间",
+      "template": "concept_cards",
+      "headline": "管线导航（2/5）：聚焦相机空间（Camera Space）",
+      "subhead": "OUR GOAL · HIGHLIGHTING CAMERA SPACE",
+      "anchor_badge": "第二空间",
+      "anchor_title": "Camera Space",
+      "anchor_summary": "进入相机空间后，相机永远端坐在坐标原点 (0, 0, 0) 上，视线固定沿着 -Z 轴向前望去。",
+      "cards": [
+        {
+          "tag": "统一相机姿态",
+          "title": "原点 (0,0,0)，朝向 -Z",
+          "desc": "不管相机在世界里怎么飞转，进到相机空间都变成统一标准姿态。"
+        },
+        {
+          "tag": "顶点坐标重写",
+          "title": "相对相机标架的坐标",
+          "desc": "每个三角形顶点坐标都变成“在相机右/上/前方多远”的相对值。"
+        },
+        {
+          "tag": "前置问题",
+          "title": "如何精确描述一台相机？",
+          "desc": "要构造相机空间，先得弄清楚需要哪些参数才能完整定义一台相机。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "红框聚焦第二站：相机空间。在这里相机位于原点并朝向负 Z 方向，顶点全部使用相对坐标。",
+          "subtitle": "管线第 2 站：Camera Space（相机位于原点看 -Z，几何体使用相机相对坐标）"
+        }
+      ]
+    },
+    {
+      "page": 71,
+      "section": "相机与视锥体",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/cg05_p71_camera_frustum.py",
+      "headline": "如何定义一台相机？3D 视锥体（View Frustum）与实时投影",
+      "subhead": "HOW DO WE SPECIFY A CAMERA? · VIEWING PYRAMID, BASIS (u, v, w) & LIVE PROJECTION",
+      "beats": [
+        {
+          "narration": "如何定义一台相机？图形学用被近远平面截断的观察金字塔，即视锥体，由位置、注视点、向上方向、视角与近远面六个参数决定。",
+          "subtitle": "相机定义：class Camera 六大参数（position, focus, up, angle α, near, far）界定 3D 视锥体"
+        },
+        {
+          "narration": "看实时动画：左侧相机绕三维模型旋转时同步构造正交基 u、v、w 与视锥体，右侧用真实矩阵实时投影出相机看到的画面。",
+          "subtitle": "实时 3D 机制：正交基 (u, v, w) 与视锥体随相机旋转，同步投影至右侧相机视口"
+        }
+      ]
+    },
+    {
+      "page": 72,
+      "section": "向上向量 Up",
+      "template": "figure_focus",
+      "headline": "什么是相机的向上轴（Up Axis）？",
+      "subhead": "WHAT IS THE UP AXIS? · FROM BASE OF NOSE TO FOREHEAD",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "生活直觉",
+          "title": "从鼻梁底指向额头",
+          "desc": "仅知道相机站哪和看哪还不够，相机还可以绕视线歪头旋转。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "确定滚转角",
+          "title": "Up 向量固定画面正方向",
+          "desc": "图中沿老师鼻梁向上指向额头的黑色箭头，直观定义了相机的“正上方”。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "什么是相机的向上轴 Up？很形象，就是从鼻梁底部指向额头的方向，决定画面是否歪斜。",
+          "subtitle": "向上轴（Up Axis）：从鼻底指向额头的方向，用于确定相机画面的竖直朝向"
+        }
+      ]
+    },
+    {
+      "page": 73,
+      "section": "正立视角成像",
+      "template": "figure_focus",
+      "headline": "向上轴示例：头部竖直正立时的三维成像",
+      "subhead": "UP AXIS EXAMPLE · UPRIGHT CAMERA PRODUCES UPRIGHT IMAGE",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "标准正立姿态",
+          "title": "Up 箭头竖直朝上",
+          "desc": "当观察者头部端正、Up 向量垂直向上观察三维流体数据块时。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "正常成图",
+          "title": "输出画面端正不倾斜",
+          "desc": "屏幕上方与场景上方一致，得到最自然端正的三维渲染图像。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "来看直观对比：头部正立、Up 竖直朝上观察三维流体块，屏幕渲染出的画面端端正正。",
+          "subtitle": "正立观察：Up 竖直朝上 + 3D 场景 = 画面端正的渲染结果"
+        }
+      ]
+    },
+    {
+      "page": 74,
+      "section": "侧卧视角成像",
+      "template": "figure_focus",
+      "headline": "向上轴示例：躺着看电视时，画面会跟着横过来",
+      "subhead": "UP AXIS EXAMPLE · LYING SIDEWAYS ROTATES THE RENDERED IMAGE",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "旋转 Up 向量",
+          "title": "头部横放使 Up 指向左侧",
+          "desc": "相机位置和注视目标完全不变，只是把 Up 向量旋转了 90 度。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "成像旋转 90°",
+          "title": "如同侧躺着看电视",
+          "desc": "渲染输出的流体块随之横转 90 度，证明 Up 向量不可或缺。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "若位置和注视点不变，但像躺着看电视一样把头横过来，Up 转向左侧，渲染图也随之横转 90 度。",
+          "subtitle": "侧卧观察：Up 向量横转 90° 时，渲染画面随之旋转 90°"
+        }
+      ]
+    },
+    {
+      "page": 75,
+      "section": "视锥与向上轴",
+      "template": "figure_focus",
+      "headline": "视锥体与向上向量（Up）的几何配合",
+      "subhead": "IMAGE SPACE DIAGRAM · FRUSTUM ORIENTED BY CAMERA UP VECTOR",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "完整空间姿态",
+          "title": "Eye C、视角 α 与 Up 向量",
+          "desc": "红色 Up 箭头紧贴相机原点 C，配合视角 α、近远裁剪面完整界定可见区域。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "下一步映射",
+          "title": "把锥台压成规范立方体",
+          "desc": "截头金字塔斜边不便直接裁剪和光栅化，下一步将它规整进标准立方体。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "把红色 Up 向量标到视锥体上，相机姿态就全部齐备，下一步要把斜梯形视锥送进图像空间。",
+          "subtitle": "视锥体全貌：相机 C + 视角 α + 近/远裁剪面 + 红色 Up 向上方向"
+        }
+      ]
+    },
+    {
+      "page": 76,
+      "section": "聚焦：视图变换",
+      "template": "flow_pipeline",
+      "headline": "管线导航：认识视图变换（View Transform）",
+      "subhead": "OUR GOAL · VIEW TRANSFORM (CAMERA SPACE → IMAGE SPACE)",
+      "steps": [
+        {
+          "node": "Camera 相机",
+          "sub": "三维视锥体",
+          "caption": "相机在原点看 -Z，可见区为截头金字塔"
+        },
+        {
+          "node": "▶ View Transform",
+          "sub": "当前聚焦",
+          "caption": "用透视矩阵 M_V 与 /w 将视锥扭曲为立方体"
+        },
+        {
+          "node": "Image 图像",
+          "sub": "[-1, +1]³",
+          "caption": "所有可见物体整齐落入单位立方体中"
+        }
+      ],
+      "takeaway": "视图变换（M_V）把带有近大远小透视关系的截头金字塔，规范化映射为标准图像空间立方体",
+      "beats": [
+        {
+          "narration": "连接相机空间与图像空间的第二个箭头是视图变换，负责把截头金字塔规整为标准立方体。",
+          "subtitle": "桥梁 2：View Transform（视图变换），将相机视锥体映射为图像空间立方体"
+        }
+      ]
+    },
+    {
+      "page": 77,
+      "section": "聚焦：图像空间",
+      "template": "concept_cards",
+      "headline": "管线导航（3/5）：聚焦图像空间（Image Space）",
+      "subhead": "OUR GOAL · HIGHLIGHTING IMAGE SPACE [-1, +1]³",
+      "anchor_badge": "第三空间",
+      "anchor_title": "Image Space",
+      "anchor_summary": "进入图像空间后，视锥体内所有可见几何体全部规整地落在 -1 到 +1 的标准三维立方体内部。",
+      "cards": [
+        {
+          "tag": "统一边界",
+          "title": "-1 ≤ x, y, z ≤ +1",
+          "desc": "不再依赖具体相机的视角、近平面或远平面数值。"
+        },
+        {
+          "tag": "透视已内嵌",
+          "title": "近大远小变形完成",
+          "desc": "经过视图变换与透视除法后，远处的物体已经自然缩小。"
+        },
+        {
+          "tag": "裁剪友好",
+          "title": "极易剔除视野外图元",
+          "desc": "只要某个坐标超出 [-1, +1] 范围，就说明物体位于视野之外。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "红框聚焦第三站：图像空间。这里所有可见物体全部落入负 1 到正 1 的规范三维立方体。",
+          "subtitle": "管线第 3 站：Image Space（可见物体全部位于 -1 ≤ x, y, z ≤ +1 立方体内）"
+        }
+      ]
+    },
+    {
+      "page": 78,
+      "section": "图像空间定义",
+      "template": "formula_derivation",
+      "headline": "图像空间（Image Space）的数学边界定义",
+      "subhead": "IMAGE SPACE · CANONICAL 3D CUBE CONTAINING SCREEN SPACE",
+      "legend_title": "图像空间属性",
+      "symbols": [
+        {
+          "label": "维度",
+          "expr": "三维规范坐标系"
+        },
+        {
+          "label": "X / Y 范围",
+          "expr": "-1 ≤ x ≤ 1, -1 ≤ y ≤ 1"
+        },
+        {
+          "label": "Z 深度范围",
+          "expr": "-1 ≤ z ≤ 1（或 -1 ≤ z ≤ 0）"
+        },
+        {
+          "label": "上下游关系",
+          "expr": "承接视图变换，包含屏幕空间"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "标准立方体",
+          "title": "视图变换的输出全部落入这一对称三维立方体集合",
+          "formula": "{ (x, y, z) : -1 ≤ x ≤ 1,  -1 ≤ y ≤ 1,  -1 ≤ z ≤ 1 }"
+        },
+        {
+          "badge": "深度约定",
+          "title": "不同图形接口可能采用 [-1, 1]（OpenGL/本课程）或 [-1, 0] 深度区间",
+          "formula": "Z 保留前后深度序，供后续 Z-Buffer 遮挡判定"
+        }
+      ],
+      "takeaway": "图像空间是三维规范立方体，同时保存了画面横纵位置 (x, y) 与前后遮挡深度 z",
+      "beats": [
+        {
+          "narration": "严格定义图像空间：它是视图变换输出的三维立方体，三轴范围在负 1 到正 1 之间，并包含屏幕空间。",
+          "subtitle": "图像空间定义：{(x,y,z) : -1 ≤ x, y, z ≤ 1}（或 -1 ≤ z ≤ 0），内含屏幕空间"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 79,
+      "section": "图像空间边界图",
+      "template": "figure_focus",
+      "headline": "图像空间六大边界面与视锥体对应关系",
+      "subhead": "IMAGE SPACE DIAGRAM · MAPPING SIX FRUSTUM FACES TO ±1",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "左右与上下",
+          "title": "X = ±1，Y = ±1",
+          "desc": "视锥左右两侧面分别对应 X=-1 与 X=+1，顶面与底面对应 Y=+1 与 Y=-1。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "近远裁剪面",
+          "title": "Z = +1 与 Z = -1",
+          "desc": "近裁剪面映射至 Z = +1，远裁剪面映射至 Z = -1（与本课程视图矩阵约定一致）。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "图中标出了视锥六个面的去向：左右对应 X 正负 1，上下对应 Y 正负 1，近远面对应 Z 正负 1。",
+          "subtitle": "六面对应：左右 → X=±1，上下 → Y=±1，近平面 → Z=+1，远平面 → Z=-1"
+        }
+      ]
+    },
+    {
+      "page": 80,
+      "section": "聚焦：屏幕空间",
+      "template": "flow_pipeline",
+      "headline": "管线导航（4/5）：聚焦屏幕空间（Screen Space）",
+      "subhead": "OUR GOAL · HIGHLIGHTING SCREEN SPACE [-1, +1]²",
+      "steps": [
+        {
+          "node": "Image 图像",
+          "sub": "[-1, +1]³",
+          "caption": "保留三维深度 z 的规范立方体"
+        },
+        {
+          "node": "平行投影",
+          "sub": "压平至 z = 0",
+          "caption": "沿 Z 轴正交投影到 xy 平面"
+        },
+        {
+          "node": "▶ Screen 屏幕",
+          "sub": "当前聚焦",
+          "caption": "二维规范画面 -1 ≤ x, y ≤ +1"
+        },
+        {
+          "node": "Device 设备",
+          "sub": "下一步",
+          "caption": "缩放到实际像素宽高 [0..W, 0..H]"
+        }
+      ],
+      "takeaway": "屏幕空间把三维图像空间压平为 [-1, +1]² 二维规范画面，与最终显示器分辨率无关",
+      "beats": [
+        {
+          "narration": "红框推进到第四站：屏幕空间（Screen Space），即横纵坐标仍在负 1 到正 1 的二维规范平面。",
+          "subtitle": "管线第 4 站：Screen Space（二维规范画面 -1 ≤ x, y ≤ +1）"
+        }
+      ]
+    },
+    {
+      "page": 81,
+      "section": "屏幕空间定义",
+      "template": "dual_mapping",
+      "headline": "屏幕空间（Screen Space）：沿 z = 0 平面正交投影",
+      "subhead": "SCREEN SPACE · PARALLEL PROJECTION ONTO THE XY-PLANE (z = 0)",
+      "left_header": "屏幕空间几何定义",
+      "right_header": "投影示例与直觉",
+      "rows": [
+        {
+          "left_title": "xy 平面与图像空间的交集",
+          "left_desc": "把三维立方体中所有点沿平行投影直接落到 z = 0 平面",
+          "right_title": "中心点示例：(0, 0, z) → 屏幕正中心",
+          "right_desc": "无论深度 z 是多少，只要 x=0、y=0，就一定投影到屏幕正中央"
+        },
+        {
+          "left_title": "透视已提前完成",
+          "left_desc": "因为视图变换已经把视锥扭成了立方体",
+          "right_title": "无需再做透视投影",
+          "right_desc": "此时直接丢弃 z（仅留给深度缓冲），平行投影即呈现真实透视效果"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "屏幕空间是图像空间沿平行投影落到 z 等于 0 平面的结果，例如 0、0、z 恒落在屏幕正中央。",
+          "subtitle": "屏幕空间：图像空间平行投影到 z = 0 平面；点 (0, 0, z) 恒落在屏幕中心"
+        }
+      ]
+    },
+    {
+      "page": 82,
+      "section": "屏幕空间图示",
+      "template": "figure_focus",
+      "headline": "屏幕空间示意图：[-1, +1] × [-1, +1] 规范成像",
+      "subhead": "SCREEN SPACE DIAGRAM · NORMALIZED 2D RENDERED VIEWPORT",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "规范坐标范围",
+          "title": "X ∈ [-1, +1]，Y ∈ [-1, +1]",
+          "desc": "整幅三维流体渲染结果严丝合缝地填充在左下 (-1,-1) 到右上 (+1,+1) 区域内。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "分辨率无关",
+          "title": "尚未绑定具体像素数",
+          "desc": "不管最终输出 500×500 还是 4K 分辨率，在屏幕空间里坐标范围完全相同。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "这就是屏幕空间示意图：彩色球团铺满负 1 到正 1 的正方形区域，此时仍与具体分辨率无关。",
+          "subtitle": "屏幕空间图示：完整渲染内容位于 [-1, +1] × [-1, +1] 分辨率无关坐标内"
+        }
+      ]
+    },
+    {
+      "page": 83,
+      "section": "聚焦：设备空间",
+      "template": "flow_pipeline",
+      "headline": "管线导航（5/5）：聚焦设备空间（Device Space）",
+      "subhead": "OUR GOAL · HIGHLIGHTING DEVICE SPACE [0..W, 0..H]",
+      "steps": [
+        {
+          "node": "World 世界",
+          "sub": "原始模型",
+          "caption": "任意位置与尺度"
+        },
+        {
+          "node": "Camera 相机",
+          "sub": "原点看 -Z",
+          "caption": "相对相机标架"
+        },
+        {
+          "node": "Image 图像",
+          "sub": "[-1, +1]³",
+          "caption": "规范三维立方体"
+        },
+        {
+          "node": "Screen 屏幕",
+          "sub": "[-1, +1]²",
+          "caption": "规范二维画面"
+        },
+        {
+          "node": "▶ Device 设备",
+          "sub": "最终终点",
+          "caption": "0 ≤ x ≤ width，0 ≤ y ≤ height 像素"
+        }
+      ],
+      "takeaway": "到达设备空间后，顶点坐标正式成为屏幕像素行列号，可直接送入光栅化器着色",
+      "beats": [
+        {
+          "narration": "最后红框抵达终点站：设备空间（Device Space），坐标直接对应图像的像素宽高。",
+          "subtitle": "管线第 5 站（终点）：Device Space（0 ≤ x ≤ width，0 ≤ y ≤ height）"
+        }
+      ]
+    },
+    {
+      "page": 84,
+      "section": "设备空间定义",
+      "template": "concept_cards",
+      "headline": "设备空间（Device Space）：最贴近硬件的像素阵列",
+      "subhead": "DEVICE SPACE · n × m ARRAY OF PIXELS WITH LOWER-LEFT (0, 0)",
+      "anchor_badge": "第五空间",
+      "anchor_title": "Device Space",
+      "anchor_summary": "设备空间是整个变换管线最底层、最接近显示硬件的坐标系，通常由 n × m 个离散像素组成。",
+      "cards": [
+        {
+          "tag": "像素网格",
+          "title": "n × m 像素阵列",
+          "desc": "横向宽 n 像素、纵向高 m 像素，每个像素占据单位宽与单位高。"
+        },
+        {
+          "tag": "原点约定",
+          "title": "左下角定义为 (0, 0)",
+          "desc": "本课程将图像左下角设为像素原点 (0, 0)，X 向右递增、Y 向上递增。"
+        },
+        {
+          "tag": "工程衔接",
+          "title": "直接对接 1A–1D 光栅化",
+          "desc": "一旦把三角形顶点送到设备空间，就能直接复用之前写好的光栅化函数。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "设备空间最贴近硬件，是 n 乘 m 的像素阵列。本课程把左下角定为 0、0，每像素宽高为 1。",
+          "subtitle": "设备空间：n × m 像素阵列，左下角为 (0, 0)，每像素宽高为 1"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 85,
+      "section": "设备像素网格示例",
+      "template": "figure_focus",
+      "headline": "设备空间实例：16 × 16 像素网格定位",
+      "subhead": "DEVICE SPACE EXAMPLE · PIXELS (0,0), (3,7) AND (15,15)",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "左下角起点",
+          "title": "pixel (0, 0)",
+          "desc": "第 0 列、第 0 行的网格位于坐标轴交汇处的最左下角。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "内部与右上角",
+          "title": "pixel (3, 7) 与 (15, 15)",
+          "desc": "横向数 3 格、纵向数 7 格定位 (3, 7)，最右上角为 (15, 15)。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "看这张 16 乘 16 设备空间示例：左下角是像素 0、0，内部标出 3、7，右上角是 15、15。",
+          "subtitle": "设备空间实例：16×16 像素网格中的 (0, 0)、(3, 7) 与 (15, 15)"
+        }
+      ]
+    },
+    {
+      "page": 86,
+      "section": "带深度的设备空间",
+      "template": "formula_derivation",
+      "headline": "带深度信息的设备空间（Device Space With Depth）",
+      "subhead": "EXTENDING DEVICE SPACE TO 3D WITH Z-COORDINATE FOR Z-BUFFER",
+      "legend_title": "三维设备坐标",
+      "symbols": [
+        {
+          "label": "像素横坐标 x",
+          "expr": "0 ≤ x ≤ n"
+        },
+        {
+          "label": "像素纵坐标 y",
+          "expr": "0 ≤ y ≤ m"
+        },
+        {
+          "label": "保留深度 z",
+          "expr": "来自图像空间（-1 ≤ z ≤ +1）"
+        },
+        {
+          "label": "核心用途",
+          "expr": "支持 Z-Buffer 遮挡测试"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "三维扩展",
+          "title": "光栅化时不能丢掉 z，将图像空间的 z 直接携带进设备空间",
+          "formula": "(x, y, z) :  0 ≤ x ≤ n,  0 ≤ y ≤ m,  -1 ≤ z ≤ +1 (或 -1 ≤ z ≤ 0)"
+        }
+      ],
+      "takeaway": "保留 z 坐标让设备空间维持三维信息，光栅化插值深度后即可用 Z-Buffer 正确处理遮挡",
+      "beats": [
+        {
+          "narration": "为支持遮挡消隐，我们把图像空间的深度 z 保留进设备空间，供后续深度缓冲使用。",
+          "subtitle": "带深度设备空间：0 ≤ x ≤ n，0 ≤ y ≤ m，保留深度 z（通常 -1 ≤ z ≤ +1）供 Z-Buffer 使用"
+        }
+      ]
+    },
+    {
+      "page": 87,
+      "section": "变换总流程预览",
+      "template": "figure_focus",
+      "headline": "如何完成全流程变换？三大矩阵合成与逐顶点应用",
+      "subhead": "HOW DO WE TRANSFORM? · COMPOSE 3 MATRICES INTO 1 MATRIX (M)",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "三大矩阵合成",
+          "title": "M = M_C · M_V · M_D",
+          "desc": "先由相机 C 算相机标架，再依次构造相机、视图与设备矩阵并合成为 M。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "逐三角形渲染",
+          "title": "变换三顶点 A、B、C",
+          "desc": "对每个三角形的三个顶点 A、B、C 应用矩阵 M 后，再做光栅化与深度缓冲。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "全局怎么实施？由相机算出标架与三大矩阵并合成为总矩阵 M，再逐三角形变换顶点并光栅化。",
+          "subtitle": "全流程预览：算标架 → 算 M_C/M_V/M_D → 合成 M → 变换顶点 A/B/C → 光栅化/Z-Buffer"
+        }
+      ]
+    },
+    {
+      "page": 88,
+      "section": "最简单的变换",
+      "template": "flow_pipeline",
+      "headline": "先易后难：从最简单的“图像 → 设备变换”入手",
+      "subhead": "EASIEST TRANSFORM · IMAGE SPACE → SCREEN SPACE → DEVICE SPACE",
+      "steps": [
+        {
+          "node": "Image 图像",
+          "sub": "[-1, +1]³",
+          "caption": "输入规范坐标 (x, y, z)"
+        },
+        {
+          "node": "Screen 屏幕",
+          "sub": "[-1, +1]²",
+          "caption": "平面坐标范围不变"
+        },
+        {
+          "node": "▶ Device Transform",
+          "sub": "最易推导",
+          "caption": "仅需线性缩放与平移"
+        },
+        {
+          "node": "Device 设备",
+          "sub": "[0..n, 0..m]",
+          "caption": "输出像素坐标 (x', y', z')"
+        }
+      ],
+      "takeaway": "三大变换里，图像空间到设备空间只需简单的缩放加平移，我们优先把它推导出来",
+      "beats": [
+        {
+          "narration": "三大矩阵先易后难：红框标出的最后一步——图像空间到设备空间最简单，我们先来推导它。",
+          "subtitle": "先易后难：优先推导最简单的 Image Space → Device Space 变换矩阵"
+        }
+      ]
+    },
+    {
+      "page": 89,
+      "section": "设备变换矩阵 M_D",
+      "template": "formula_derivation",
+      "headline": "图像空间到设备空间公式与 4×4 设备变换矩阵 M_D",
+      "subhead": "IMAGE SPACE TO DEVICE SPACE · LINEAR SCALE & SHIFT MATRIX MD",
+      "legend_title": "n × m 图像参数",
+      "symbols": [
+        {
+          "label": "输入范围",
+          "expr": "x, y ∈ [-1, +1]"
+        },
+        {
+          "label": "横坐标映射",
+          "expr": "x' = n·(x+1)/2 = (n/2)x + n/2"
+        },
+        {
+          "label": "纵坐标映射",
+          "expr": "y' = m·(y+1)/2 = (m/2)y + m/2"
+        },
+        {
+          "label": "深度保持",
+          "expr": "z' = z"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "映射公式",
+          "title": "把 [-1, +1] 先加 1 移到 [0, 2]，再乘 n/2 缩放到 [0, n]",
+          "formula": "x' = (n/2)·x + n/2,  y' = (m/2)·y + m/2,  z' = z"
+        },
+        {
+          "badge": "设备矩阵",
+          "title": "写成行向量左乘 4×4 齐次矩阵形式（Project 1E 直接使用）",
+          "formula": "(x, y, z, 1) × [[n/2,0,0,0], [0,m/2,0,0], [0,0,1,0], [n/2,m/2,0,1]]"
+        }
+      ],
+      "takeaway": "当 x = -1 时 x' = 0，当 x = +1 时 x' = n；这就是完整精确的 4×4 设备变换矩阵 M_D",
+      "beats": [
+        {
+          "narration": "把负 1 到正 1 线性映射到 0 到 n，只需算 n 乘 x 加 1 再除以 2，写成 4 乘 4 矩阵就是设备矩阵。",
+          "subtitle": "设备变换矩阵 M_D：x'=(n/2)x+n/2，y'=(m/2)y+m/2，z'=z"
+        }
+      ]
+    },
+    {
+      "page": 90,
+      "section": "向量数学预备",
+      "template": "concept_cards",
+      "headline": "进阶数学预备（More Math Prep）与参考资料",
+      "subhead": "MORE MATH PREP · KEN JOY'S GRAPHICS NOTES & VECTOR TOOLKIT",
+      "anchor_badge": "数学预备",
+      "anchor_title": "向量与齐次投影",
+      "anchor_summary": "在推导相机变换 M_C 与视图变换 M_V 前，先快速补齐四个向量运算和齐次除法原理（推荐 Ken Joy 图形学讲义）。",
+      "cards": [
+        {
+          "tag": "长度与单位化",
+          "title": "向量模长（Norm）与归一化",
+          "desc": "保证相机基向量 u、v、w 长度严格等于 1，不扭曲模型尺度。"
+        },
+        {
+          "tag": "向量乘积",
+          "title": "点积（Dot）与叉积（Cross）",
+          "desc": "用叉积造出互相垂直的坐标轴，用点积投影计算平移项。"
+        },
+        {
+          "tag": "四维齐次投影",
+          "title": "除以 w 回到 w = 1 超平面",
+          "desc": "理解视图变换后为何必须执行 x/w、y/w、z/w 透视除法。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "推导另外两个矩阵前，先快速补齐四个向量工具与齐次投影，也可参考 Ken Joy 的图形学笔记。",
+          "subtitle": "进阶数学预备：向量模长、归一化、点积、叉积与 4D 齐次投影（参考 Ken Joy 讲义）"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 91,
+      "section": "向量模长 Norm",
+      "template": "formula_derivation",
+      "headline": "什么是向量的模长（Norm）？即向量的几何长度",
+      "subhead": "WHAT IS THE NORM OF A VECTOR? · EUCLIDEAN LENGTH ||A||",
+      "legend_title": "符号与维度",
+      "symbols": [
+        {
+          "label": "模长记号",
+          "expr": "|| A ||"
+        },
+        {
+          "label": "物理意义",
+          "expr": "原点到 (Ax, Ay) 的直线距离"
+        },
+        {
+          "label": "二维向量",
+          "expr": "A = (A.x, A.y)"
+        },
+        {
+          "label": "三维向量",
+          "expr": "A = (A.x, A.y, A.z)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "二维模长",
+          "title": "依据勾股定理求直角三角形斜边长度",
+          "formula": "||A|| = sqrt( A.x^2 + A.y^2 )"
+        },
+        {
+          "badge": "三维模长",
+          "title": "自然扩展至三维空间向量长度",
+          "formula": "||A|| = sqrt( A.x^2 + A.y^2 + A.z^2 )"
+        }
+      ],
+      "takeaway": "向量的模长 ||A|| 就是它的欧几里得几何长度，由各分量平方和开根号算得",
+      "beats": [
+        {
+          "narration": "第一个工具是向量模长，物理上就是向量的几何长度，等于各分量平方和再开根号。",
+          "subtitle": "向量模长：||A|| = sqrt(Ax² + Ay² + Az²)，表示向量的几何长度"
+        }
+      ]
+    },
+    {
+      "page": 92,
+      "section": "向量归一化",
+      "template": "formula_derivation",
+      "headline": "什么是归一化向量（Normalized / Unit Vector）？",
+      "subhead": "NORMALIZED VECTOR · UNIT LENGTH ||A|| = 1 VIA A / ||A||",
+      "legend_title": "示例演算",
+      "symbols": [
+        {
+          "label": "原始向量 A",
+          "expr": "(3, 4, 0)"
+        },
+        {
+          "label": "计算模长",
+          "expr": "||A|| = sqrt(9+16) = 5"
+        },
+        {
+          "label": "归一化结果",
+          "expr": "A / ||A|| = (0.6, 0.8, 0)"
+        },
+        {
+          "label": "工程提示",
+          "expr": "相机基向量必须归一化"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "单位向量",
+          "title": "模长严格等于 1 的向量称为归一化向量或单位向量",
+          "formula": "A 已归一化  ⇔  ||A|| = 1"
+        },
+        {
+          "badge": "归一化计算",
+          "title": "用向量各分量同除以自身模长，保留方向、长度归 1",
+          "formula": "Â = A / ||A||  例：(3, 4, 0) / 5 = (0.6, 0.8, 0)"
+        }
+      ],
+      "takeaway": "本讲大量相机矩阵公式都要求输入单位向量，忘记归一化会导致整个三维场景异常缩放",
+      "beats": [
+        {
+          "narration": "模长为 1 的向量叫归一化单位向量，求法是除以自身模长。例如 3、4、0 归一化得 0.6、0.8、0。",
+          "subtitle": "向量归一化：Â = A / ||A||（例：(3,4,0) → ||A||=5 → (0.6, 0.8, 0)）"
+        }
+      ]
+    },
+    {
+      "page": 93,
+      "section": "向量点积 Dot",
+      "template": "formula_derivation",
+      "headline": "什么是点积（Dot Product）？代数求和与夹角余弦",
+      "subhead": "WHAT IS A DOT PRODUCT? · A·B = cos(α) · ||A|| · ||B||",
+      "legend_title": "核心性质",
+      "symbols": [
+        {
+          "label": "二维点积",
+          "expr": "Ax·Bx + Ay·By"
+        },
+        {
+          "label": "三维点积",
+          "expr": "Ax·Bx + Ay·By + Az·Bz"
+        },
+        {
+          "label": "夹角关系",
+          "expr": "A·B = cos(α)·||A||·||B||"
+        },
+        {
+          "label": "垂直判据",
+          "expr": "A ⊥ B ⇔ A·B = 0"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "代数计算",
+          "title": "两向量对应分量相乘再求和，结果是一个标量",
+          "formula": "A · B = A.x·B.x + A.y·B.y + A.z·B.z"
+        },
+        {
+          "badge": "几何解释",
+          "title": "等于两向量模长乘积再乘以它们夹角 α 的余弦值",
+          "formula": "A · B = cos(α) · ( ||A|| · ||B|| )"
+        }
+      ],
+      "takeaway": "两向量垂直时夹角为 90°、cos(90°)=0，因此点积是否为零是检验正交基垂直性的直接标准",
+      "beats": [
+        {
+          "narration": "点积把两向量对应分量相乘求和，几何上等于模长乘积乘夹角余弦；两向量垂直时点积为 0。",
+          "subtitle": "点积：A·B = AxBx + AyBy + AzBz = cos(α)·||A||·||B||（垂直时为 0）"
+        }
+      ]
+    },
+    {
+      "page": 94,
+      "section": "向量叉积 Cross",
+      "template": "formula_derivation",
+      "headline": "什么是叉积（Cross Product）？构造公垂线向量",
+      "subhead": "WHAT IS THE CROSS PRODUCT? · PERPENDICULAR TO BOTH A AND B",
+      "legend_title": "物理与几何意义",
+      "symbols": [
+        {
+          "label": "输入向量",
+          "expr": "两个三维向量 A 与 B"
+        },
+        {
+          "label": "输出结果",
+          "expr": "新的三维向量 A × B"
+        },
+        {
+          "label": "垂直性质",
+          "expr": "(A×B) ⊥ A 且 (A×B) ⊥ B"
+        },
+        {
+          "label": "核心用途",
+          "expr": "用 Up 与 w 构造相机正交轴 u, v"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "叉积公式",
+          "title": "按分量交叉相乘求差，生成同时垂直于 A 和 B 的向量",
+          "formula": "A × B = ( A.y·B.z - A.z·B.y,  B.x·A.z - A.x·B.z,  A.x·B.y - A.y·B.x )"
+        }
+      ],
+      "takeaway": "叉积能自动找出同时垂直于任意两个不共线向量的第三方向，是构建三维正交相机标架的利器",
+      "beats": [
+        {
+          "narration": "叉积计算出一个同时垂直于两个输入向量的新向量，是接下来构造相机正交轴的核心利器。",
+          "subtitle": "叉积：A×B = (AyBz-AzBy, BxAz-AxBz, AxBy-AyBx)，垂直于 A 与 B"
+        }
+      ]
+    },
+    {
+      "page": 95,
+      "section": "齐次坐标再认识",
+      "template": "concept_cards",
+      "headline": "再谈齐次坐标（Homogeneous Coordinates）：射影几何视角",
+      "subhead": "HOMOGENEOUS COORDINATES · PROJECTIVE GEOMETRY & 4×4 MATRICES",
+      "anchor_badge": "理论背景",
+      "anchor_title": "射影几何坐标",
+      "anchor_summary": "齐次坐标在射影几何中的地位，就如同笛卡尔坐标在欧几里得几何中的地位一样基础。",
+      "cards": [
+        {
+          "tag": "核心用途一",
+          "title": "用 4×4 矩阵统一表达三维变换",
+          "desc": "同时涵盖旋转、缩放、平移与透视投影——这正是本课程关心的重点。"
+        },
+        {
+          "tag": "理论用途二",
+          "title": "有理多项式函数的简洁表示",
+          "desc": "在代数几何与曲线曲面（如 NURBS）中有重要应用。"
+        },
+        {
+          "tag": "课程聚焦",
+          "title": "专注 4×4 图形变换与 /w 投影",
+          "desc": "本讲聚焦第一用途：弄懂第四分量 w 不等于 1 时该如何投回三维空间。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "从射影几何看齐次坐标：它让我们能用统一的 4 乘 4 矩阵表达包含透视投影在内的全部三维变换。",
+          "subtitle": "齐次坐标：射影几何基础体系，核心用途是以 4×4 矩阵表达通用三维变换"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 96,
+      "section": "4D 齐次点含义",
+      "template": "dual_mapping",
+      "headline": "如何解释四维齐次点 (x, y, z, w)？",
+      "subhead": "INTERPRETATION OF HOMOGENEOUS COORDINATES · (x, y, z, w) vs (x, y, z, 1)",
+      "left_header": "四维齐次空间",
+      "right_header": "我们日常的三维标架",
+      "rows": [
+        {
+          "left_title": "一般 4D 齐次点：(x, y, z, w)",
+          "left_desc": "经过视图变换 M_V 后，第四个分量 w 通常不再等于 1",
+          "right_title": "典型三维点：(x, y, z, 1)",
+          "right_desc": "进入变换前，所有普通三维空间点都安静地躺在 w = 1 切片上"
+        },
+        {
+          "left_title": "待解问题",
+          "left_desc": "当 w ≠ 1 时，这个四维点对应三维里的哪一点？",
+          "right_title": "需要定义投影规则",
+          "right_desc": "必须把偏离 w = 1 的四维点按统一几何规则投回 w = 1"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "齐次坐标中的点是四维 x、y、z、w，普通三维点都位于 w 等于 1 的切片。那 w 不等于 1 时怎么办？",
+          "subtitle": "齐次点解释：普通三维点位于 w = 1，变换后若 w ≠ 1 需投影回 w = 1"
+        }
+      ]
+    },
+    {
+      "page": 97,
+      "section": "w = 1 超平面图示",
+      "template": "figure_focus",
+      "headline": "四维视角下的 w = 1 直线（超平面）",
+      "subhead": "INTERPRETATION OF HOMOGENEOUS COORDINATES · THE w = 1 LINE",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "常规三维世界",
+          "title": "水平线 w = 1",
+          "desc": "把横轴压缩代表 (x, y, z)，纵轴代表 w，日常三维点全落在水平线 w = 1 上。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "关键疑问",
+          "title": "不在 w = 1 线上怎么办？",
+          "desc": "透视视图矩阵会把点搬离 w = 1 线，我们需要一种自然投影方式把它拉回来。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "看这张四维示意图：日常所有三维点都排在 w 等于 1 的水平线上，我们需要规则处理偏离该线的点。",
+          "subtitle": "4D 几何直觉：所有普通三维点位于水平切片 w = 1 上"
+        }
+      ]
+    },
+    {
+      "page": 98,
+      "section": "投影回 w = 1 思路",
+      "template": "flow_pipeline",
+      "headline": "把四维点 P(x, y, z, w) 投影回 w = 1 线的思路",
+      "subhead": "PROJECTING BACK TO THE w = 1 LINE · RAY THROUGH ORIGIN",
+      "steps": [
+        {
+          "node": "四维点 P",
+          "sub": "(x, y, z, w)",
+          "caption": "位于 w ≠ 1 处（例如视图矩阵输出）"
+        },
+        {
+          "node": "连线到原点",
+          "sub": "射线 OP",
+          "caption": "从点 P 向四维坐标原点 (0,0,0,0) 画直线"
+        },
+        {
+          "node": "求交点 Q",
+          "sub": "Q.w == 1",
+          "caption": "找出射线与 w = 1 水平线的交点 Q"
+        },
+        {
+          "node": "获得投影 P'",
+          "sub": "(x', y', z', 1)",
+          "caption": "交点 Q 的前三维就是投影后的三维坐标"
+        }
+      ],
+      "takeaway": "从原点穿过点 P 引出一条射线，射线与 w = 1 切片的交点 Q 就是 P 在三维空间里的投影",
+      "beats": [
+        {
+          "narration": "投影思路非常巧妙：从四维点 P 向原点画一条直线，它与 w 等于 1 水平线的交点 Q 就是投影点。",
+          "subtitle": "投影思路：连接原点与 P(x,y,z,w)，该直线与 w = 1 切片的交点 Q 即投影点"
+        }
+      ]
+    },
+    {
+      "page": 99,
+      "section": "原点连线投影图",
+      "template": "figure_focus",
+      "headline": "几何图示：射线 OP 穿过 w = 1 线交于点 Q",
+      "subhead": "PROJECTING BACK TO w == 1 LINE · GEOMETRIC RAY INTERSECTION",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "构造射线",
+          "title": "连接 (x,y,z,w) 与原点",
+          "desc": "图中从高处黑点 P 向坐标原点引出一条斜线段。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "交点 Q",
+          "title": "恰好落在 w = 1 虚线上",
+          "desc": "线段穿过虚线 w = 1 处留下的交点 Q，高度正好是 1。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "图中画出这条连接点 P 与原点的斜线段，它穿过 w 等于 1 虚线的位置就是目标投影点 Q。",
+          "subtitle": "射线投影图解：点 P 与原点连线交于虚线 w = 1 处得到点 Q"
+        }
+      ]
+    },
+    {
+      "page": 100,
+      "section": "相似三角形推导 /w",
+      "template": "figure_focus",
+      "headline": "求交点 Q：相似三角形导出透视除法（/w）",
+      "subhead": "SO WHAT IS Q? · SIMILAR TRIANGLES ARGUMENT: x'=x/w, y'=y/w, z'=z/w",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "相似三角形",
+          "title": "高之比为 1 : w",
+          "desc": "交点 Q 高度为 1，点 P 高度为 w，两直角三角形严格相似，底边按相同比例缩小。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "透视除法公式",
+          "title": "x'=x/w，y'=y/w，z'=z/w",
+          "desc": "把前三个分量分别除以第四分量 w，就精确得到投影点 (x/w, y/w, z/w, 1)。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "用相似三角形立即可得：大三角形高为 w，小三角形高为 1，因此把 x、y、z 全部除以 w 就得到点 Q！",
+          "subtitle": "相似三角形推导：Q = (x/w, y/w, z/w, 1)，即图形学核心操作“透视除法 /w”"
+        }
+      ]
+    },
+    {
+      "page": 101,
+      "section": "攻克相机变换",
+      "template": "concept_cards",
+      "headline": "阶段目标：构造相机标架与世界 → 相机变换矩阵",
+      "subhead": "OUR GOAL · CONSTRUCT CAMERA FRAME & CARTESIAN-TO-CAMERA MATRIX",
+      "anchor_badge": "第二大矩阵",
+      "anchor_title": "Camera Transform",
+      "anchor_summary": "现在正式攻克三大矩阵中的第二座山峰：把世界坐标中的三角形顶点转换到相机空间。",
+      "cards": [
+        {
+          "tag": "步骤一",
+          "title": "构造相机标架（Camera Frame）",
+          "desc": "由相机参数 (position, focus, up) 算出正交基 (u, v, w) 与原点 O。"
+        },
+        {
+          "tag": "步骤二",
+          "title": "构造 4×4 相机变换矩阵 M_C",
+          "desc": "求出将笛卡尔标架坐标换算为相机标架坐标的精确矩阵。"
+        },
+        {
+          "tag": "步骤三",
+          "title": "逐顶点应用",
+          "desc": "用矩阵 M_C 分别变换每个三角形的三个顶点。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "现在正式攻克相机变换：先构造相机标架，再算出从笛卡尔标架转换到相机标架的 4 乘 4 矩阵。",
+          "subtitle": "相机变换两步走：① 构造相机标架 (u, v, w, O) → ② 推导 4×4 变换矩阵 M_C"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 102,
+      "section": "基与线性无关",
+      "template": "concept_cards",
+      "headline": "基的线性代数条件（Basis Pt 2）：张成空间与线性无关",
+      "subhead": "BASIS PT 2 · SPANS SPACE & LINEARLY INDEPENDENT",
+      "anchor_badge": "线性要求",
+      "anchor_title": "线性无关",
+      "anchor_summary": "相机标架使用的三根轴 (u, v, w) 必须构成三维空间的一组基，因此必须同时满足两条严格条件。",
+      "cards": [
+        {
+          "tag": "张成空间",
+          "title": "Spans Space",
+          "desc": "空间中任何一点都能通过这三个基向量的线性组合到达。"
+        },
+        {
+          "tag": "线性无关",
+          "title": "Linearly Independent",
+          "desc": "任意一个基向量都不能由另外两个基向量线性拼凑出来。"
+        },
+        {
+          "tag": "反例回顾",
+          "title": "线性相关会毁掉唯一性",
+          "desc": "下一页回顾前面加了多余向量 D3 的例子，直观感受线性相关的后果。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "相机三轴必须构成合法的基：既要张成整个三维空间，又要彼此线性无关，不存在多余轴。",
+          "subtitle": "合法相机基的两大条件：① 张成空间（Spans Space）；② 线性无关（Linearly Independent）"
+        }
+      ]
+    },
+    {
+      "page": 103,
+      "section": "线性相关复盘",
+      "template": "dual_mapping",
+      "headline": "复盘回顾：为何线性相关的 D1、D2、D3 无法作为基",
+      "subhead": "(REPEAT) WHY UNIQUE? · LINEARLY DEPENDENT VECTORS BREAK BASIS",
+      "left_header": "线性相关现象（二维放三向量）",
+      "right_header": "对相机标架的警示",
+      "rows": [
+        {
+          "left_title": "D3 可由 D1 与 D2 组合得到",
+          "left_desc": "三个二维方向向量彼此线性相关，存在冗余自由度",
+          "right_title": "坐标失去唯一性",
+          "right_desc": "同一点 X 出现 (a1,b1,c1) = (a2,b2,c2) 多解冲突"
+        },
+        {
+          "left_title": "相机三轴若共面则退化",
+          "left_desc": "如果 Up 与视线方向平行，叉积会退化为零向量",
+          "right_title": "务必保证三轴正交独立",
+          "right_desc": "下一节用两次叉积确保 u、v、w 彼此两两垂直、严格线性无关"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "复盘前面 D1、D2、D3 的例子，线性相关会破坏坐标唯一性，因此相机三轴必须彼此垂直独立。",
+          "subtitle": "反例复盘：线性相关向量导致多解歧义，相机标架必须选用互相正交的三轴"
+        }
+      ]
+    },
+    {
+      "page": 104,
+      "section": "构造原点 O 与 w 轴",
+      "template": "figure_focus",
+      "headline": "相机标架构造（1/3）：选定原点 O 与视线反方向 w",
+      "subhead": "CAMERA FRAME CONSTRUCTION · O = POSITION, w = O - focus",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "原点 O",
+          "title": "O = camera position",
+          "desc": "直接把相机所在的三维位置 position 作为相机标架的坐标原点 O。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "第三轴 w",
+          "title": "w = O - focus（不是 focus - O）",
+          "desc": "因为相机空间规定视线沿 -Z 看出去，所以正轴 +w 要指向视线反方向 O - focus。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "构造相机标架第一步：原点 O 取相机位置；第三轴 w 取 O 减 focus，这样视线正好指向负 Z。",
+          "subtitle": "相机标架第 1 步：O = position；w = O - focus（使视线方向恰好指向 -Z）"
+        }
+      ]
+    },
+    {
+      "page": 105,
+      "section": "构造 u 轴与初次尝试",
+      "template": "figure_focus",
+      "headline": "相机标架构造（2/3）：用叉积构造水平右轴 u",
+      "subhead": "CAMERA FRAME CONSTRUCTION · u = up × (O - focus)",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "构造水平轴 u",
+          "title": "u = up × (O - focus)",
+          "desc": "用向上向量 up 与 w 轴做叉积，自然得到同时垂直于两者、指向相机右侧的 u 轴。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "潜在隐患",
+          "title": "直接设 v = up 行吗？",
+          "desc": "用户传入的 up 向量未必与视线 w 严格垂直，直接拿 up 当 v 轴可能导致坐标系歪斜！",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "接着用 Up 叉乘 w 得到向右的 u 轴。但直接令 v 等于 Up 有隐患：用户给的 Up 未必垂直于视线。",
+          "subtitle": "相机标架第 2 步：u = up × (O - focus)；若直接令 v = up，当 up 不垂直于 w 时会偏斜"
+        }
+      ]
+    },
+    {
+      "page": 106,
+      "section": "双叉积正交修正",
+      "template": "formula_derivation",
+      "headline": "如果 dot(up, O - focus) ≠ 0 怎么办？两次叉积完美正交化",
+      "subhead": "WHAT IF dot(v2, v3) != 0? · TWO CROSS PRODUCTS GUARANTEE ORTHOGONALITY",
+      "legend_title": "正交修复原理",
+      "symbols": [
+        {
+          "label": "常见问题",
+          "expr": "用户输入 Up 与 w 夹角非 90°"
+        },
+        {
+          "label": "第一次叉积",
+          "expr": "u = Up × (O - focus)"
+        },
+        {
+          "label": "第二次叉积",
+          "expr": "v = (O - focus) × u"
+        },
+        {
+          "label": "几何保证",
+          "expr": "u ⊥ v ⊥ w 严格两两垂直"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "第一步求 u",
+          "title": "u 既垂直于参考 Up，也严格垂直于视线轴 w = O - focus",
+          "formula": "u = Up × (O - focus)"
+        },
+        {
+          "badge": "重算 v 轴",
+          "title": "放弃原始歪斜的 Up，用 w 叉乘 u 重新生成严格垂直于 u 和 w 的真竖轴 v",
+          "formula": "v = (O - focus) × u"
+        }
+      ],
+      "takeaway": "只要原始 Up 不与视线完全共线，两次叉积就能自动校正出完美正交的右手坐标系",
+      "beats": [
+        {
+          "narration": "解决办法是用两次叉积：先算 u 等于 Up 叉乘 w，再用 w 叉乘 u 重算严格垂直的 v 轴。",
+          "subtitle": "两次叉积正交化：u = Up × (O - focus)，v = (O - focus) × u，保证三轴严格垂直"
+        }
+      ]
+    },
+    {
+      "page": 107,
+      "section": "相机标架总结",
+      "template": "figure_focus",
+      "headline": "相机标架构造完整汇总（务必对 u, v, w 归一化！）",
+      "subhead": "CAMERA FRAME SUMMARIZED · NORMALIZE u, v, AND w!",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "四大要素",
+          "title": "O, u, v, w 完整公式",
+          "desc": "O = position；w = O - focus；u = Up × w；v = w × u。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "必做收尾",
+          "title": "u, v, w 全部归一化",
+          "desc": "算出三个方向后必须各自除以模长变成单位向量，否则后续相机变换会缩放失真。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "汇总相机标架公式：确定 O、w、u、v 四要素后，千万别忘记把 u、v、w 三个方向全部归一化！",
+          "subtitle": "相机标架总结：O、u=Up×w、v=w×u、w=O-focus（u, v, w 均须归一化为单位向量）"
+        }
+      ]
+    },
+    {
+      "page": 108,
+      "section": "相机标架完成",
+      "template": "flow_pipeline",
+      "headline": "里程碑达成：相机标架已完成，下一步推导 M_C 矩阵",
+      "subhead": "OUR GOAL · CAMERA FRAME COMPLETE ✔ → NEXT: CAMERA TRANSFORM MATRIX",
+      "steps": [
+        {
+          "node": "构造相机标架",
+          "sub": "已完成 ✔",
+          "caption": "已获得单位正交基 (u, v, w) 与原点 O"
+        },
+        {
+          "node": "▶ 推导矩阵 M_C",
+          "sub": "下一步聚焦",
+          "caption": "求把笛卡尔坐标转为相机坐标的 4×4 矩阵"
+        },
+        {
+          "node": "变换三角形",
+          "sub": "逐顶点乘法",
+          "caption": "对每个三角形三顶点乘以 M_C"
+        }
+      ],
+      "takeaway": "有了正交单位标架 (u, v, w, O)，接下来利用线性代数换基技巧一口气推导出相机变换矩阵 M_C",
+      "beats": [
+        {
+          "narration": "第一项任务——构造相机标架——已经打勾完成！下一步推导对应的 4 乘 4 相机变换矩阵。",
+          "subtitle": "里程碑：构造相机标架 ✔ 完成 → 进入 4×4 相机变换矩阵 M_C 推导"
+        }
+      ]
+    },
+    {
+      "page": 109,
+      "section": "坐标的矩阵表达",
+      "template": "formula_derivation",
+      "headline": "重要铺垫：把笛卡尔坐标 (x, y, z) 写成标架乘法形式",
+      "subhead": "THIS WILL COME UP LATER · EXPRESSING (x, y, z) IN FRAME MATRIX FORM",
+      "legend_title": "标架基向量列",
+      "symbols": [
+        {
+          "label": "X 基向量",
+          "expr": "<1, 0, 0>"
+        },
+        {
+          "label": "Y 基向量",
+          "expr": "<0, 1, 0>"
+        },
+        {
+          "label": "Z 基向量",
+          "expr": "<0, 0, 1>"
+        },
+        {
+          "label": "标架原点",
+          "expr": "(0, 0, 0)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "标架乘积",
+          "title": "任何点 (x, y, z) 都可以看作行向量 [x, y, z, 1] 乘以标架的四行定义",
+          "formula": "[ x, y, z, 1 ] × [ <1,0,0>; <0,1,0>; <0,0,1>; (0,0,0) ] = (x, y, z)"
+        }
+      ],
+      "takeaway": "把点写成“坐标行向量 × 标架基列”的形式，是后面几页秒解相机变换矩阵的关键伏笔",
+      "beats": [
+        {
+          "narration": "先埋一个巧妙伏笔：任何笛卡尔点都能写成行向量 x、y、z、1 乘以世界标准三轴与原点组成的列。",
+          "subtitle": "关键伏笔：[x, y, z, 1] × [<1,0,0>; <0,1,0>; <0,0,1>; (0,0,0)] = (x, y, z)"
+        }
+      ]
+    },
+    {
+      "page": 110,
+      "section": "相机变换双标架",
+      "template": "dual_mapping",
+      "headline": "相机变换涉及的两个标架：世界笛卡尔标架 vs 相机标架",
+      "subhead": "THE TWO FRAMES OF THE CAMERA TRANSFORM · CARTESIAN vs CAMERA",
+      "left_header": "世界笛卡尔标架（Cartesian）",
+      "right_header": "相机标架（Camera）",
+      "rows": [
+        {
+          "left_title": "三个正交基向量",
+          "left_desc": "<1, 0, 0>、<0, 1, 0>、<0, 0, 1>",
+          "right_title": "三个归一化正交基向量",
+          "right_desc": "u = Up×(O-focus)，v = (O-focus)×u，w = O-focus"
+        },
+        {
+          "left_title": "参考原点",
+          "left_desc": "世界原点 (0, 0, 0)",
+          "right_title": "参考原点",
+          "right_desc": "相机空间位置 O = camera position"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "把相机变换涉及的两个标架并排对照：左边是世界笛卡尔标架，右边是刚算好的相机正交标架。",
+          "subtitle": "双标架对照：世界笛卡尔标架 (<1,0,0>,<0,1,0>,<0,0,1>,0) vs 相机标架 (u, v, w, O)"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 111,
+      "section": "用相机基表示世界轴",
+      "template": "concept_cards",
+      "headline": "换基关键洞察：任何笛卡尔向量都能用 u, v, w 线性表出",
+      "subhead": "CAMERA FRAME IS A FRAME · EXPRESSING CARTESIAN BASIS IN (u, v, w)",
+      "anchor_badge": "换基原理",
+      "anchor_title": "基的表达能力",
+      "anchor_summary": "因为相机标架 (u, v, w, O) 本身是一套合法标架，所以世界标架的每一根坐标轴和原点都能改写成 u, v, w 的线性组合。",
+      "cards": [
+        {
+          "tag": "世界轴重表达",
+          "title": "<1,0,0>、<0,1,0>、<0,0,1>",
+          "desc": "每个世界坐标轴都可以用一组唯一系数在 (u, v, w) 下写出。"
+        },
+        {
+          "tag": "原点位移",
+          "title": "(0, 0, 0) - O",
+          "desc": "从相机原点 O 指向世界原点 (0,0,0) 的向量也能用 (u, v, w) 表出。"
+        },
+        {
+          "tag": "代换目标",
+          "title": "消去世界标架，留下相机标架",
+          "desc": "只要把这些展开式代回第 109 页的乘积公式，变换矩阵就会自动浮现。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "因为相机标架是完备标架，世界三根坐标轴与世界原点都可以唯一写成 u、v、w 的线性组合。",
+          "subtitle": "换基关键：相机标架可唯一表达任意笛卡尔基向量及世界原点"
+        }
+      ]
+    },
+    {
+      "page": 112,
+      "section": "四组换基方程",
+      "template": "formula_derivation",
+      "headline": "将笛卡尔三轴与原点改写为相机基 (u, v, w) 的线性组合",
+      "subhead": "CONVERTING FROM CARTESIAN FRAME TO CAMERA FRAME · FOUR EQUATIONS",
+      "legend_title": "待定系数 e_{i,j}",
+      "symbols": [
+        {
+          "label": "世界 X 轴",
+          "expr": "e_{1,1}u + e_{1,2}v + e_{1,3}w"
+        },
+        {
+          "label": "世界 Y 轴",
+          "expr": "e_{2,1}u + e_{2,2}v + e_{2,3}w"
+        },
+        {
+          "label": "世界 Z 轴",
+          "expr": "e_{3,1}u + e_{3,2}v + e_{3,3}w"
+        },
+        {
+          "label": "世界原点",
+          "expr": "e_{4,1}u + e_{4,2}v + e_{4,3}w + O"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "三轴展开",
+          "title": "用待定系数 e_{i,j} 表示世界三轴在相机基下的分量",
+          "formula": "<1,0,0>=e_{1,1}u+e_{1,2}v+e_{1,3}w （Y, Z 轴同理）"
+        },
+        {
+          "badge": "原点展开",
+          "title": "由 (0,0,0) - O = e_{4,1}u + e_{4,2}v + e_{4,3}w 移项整理",
+          "formula": "(0, 0, 0) = e_{4,1}·u + e_{4,2}·v + e_{4,3}·w + O"
+        }
+      ],
+      "takeaway": "四条线性组合方程一共引入 12 个待定系数 e_{i,j}，它们恰好构成 4×4 矩阵的核心内容",
+      "beats": [
+        {
+          "narration": "写出这四组线性组合方程，共引入 12 个待定系数 e，其中世界原点拆成组合再加上相机原点 O。",
+          "subtitle": "四组换基方程：用 12 个系数 e_{i,j} 在相机标架 (u, v, w, O) 下改写世界标架"
+        }
+      ]
+    },
+    {
+      "page": 113,
+      "section": "写成矩阵方程",
+      "template": "formula_derivation",
+      "headline": "将四组换基方程打包成 4×4 矩阵乘积形式",
+      "subhead": "PUTTING OUR EQUATIONS INTO MATRIX FORM",
+      "legend_title": "矩阵分块含义",
+      "symbols": [
+        {
+          "label": "左侧列",
+          "expr": "世界标架 4 行"
+        },
+        {
+          "label": "中间 4×4 矩阵",
+          "expr": "12 个未知数 e_{i,j} + [0,0,0,1]^T"
+        },
+        {
+          "label": "右侧列",
+          "expr": "相机标架 [u; v; w; O]"
+        },
+        {
+          "label": "末列固定值",
+          "expr": "向量末位 0，原点末位 1"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "矩阵打包",
+          "title": "把第 112 页的四条等式整齐收纳为一行矩阵乘法",
+          "formula": "[ <1,0,0>; <0,1,0>; <0,0,1>; (0,0,0) ] = E_{4×4} × [ u; v; w; O ]"
+        },
+        {
+          "badge": "矩阵 E 结构",
+          "title": "前三列放 e_{i,j}，第四列为 [0, 0, 0, 1]^T",
+          "formula": "E = [[e_{1,1},e_{1,2},e_{1,3},0], ..., [e_{4,1},e_{4,2},e_{4,3},1]]"
+        }
+      ],
+      "takeaway": "世界标架列等于系数矩阵 E 乘以相机标架列——向量行末位补 0，原点行末位补 1",
+      "beats": [
+        {
+          "narration": "把四条方程打包进 4 乘 4 矩阵：世界标架列等于系数矩阵 E 乘以相机标架列，末列为 0、0、0、1。",
+          "subtitle": "矩阵化：世界标架列 = 4×4 系数矩阵 E × 相机标架列 [u; v; w; O]"
+        }
+      ]
+    },
+    {
+      "page": 114,
+      "section": "代换技巧（上）",
+      "template": "formula_derivation",
+      "headline": "关键代换技巧（1/2）：联立两套等式",
+      "subhead": "HERE COMES THE TRICK (1/2) · COMBINING BOTH IDENTITIES",
+      "legend_title": "两条核心等式",
+      "symbols": [
+        {
+          "label": "等式 A（第 109 页）",
+          "expr": "[x,y,z,1] × 世界标架 = (x,y,z)"
+        },
+        {
+          "label": "等式 B（第 113 页）",
+          "expr": "世界标架 = E × 相机标架"
+        },
+        {
+          "label": "代入目标",
+          "expr": "把等式 B 整体塞进等式 A"
+        },
+        {
+          "label": "代数工具",
+          "expr": "矩阵乘法结合律"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "坐标定义",
+          "title": "同一个空间点 P 的世界坐标表示",
+          "formula": "P = [ x, y, z, 1 ] × [ <1,0,0>; <0,1,0>; <0,0,1>; (0,0,0) ]"
+        },
+        {
+          "badge": "准备代换",
+          "title": "将等式右端的世界标架替换为 E × 相机标架",
+          "formula": "[ <1,0,0>; <0,1,0>; <0,0,1>; (0,0,0) ] = E × [ u; v; w; O ]"
+        }
+      ],
+      "takeaway": "两条等式的公共桥梁正是“世界标架列”，直接代入就能瞬间改换坐标归属",
+      "beats": [
+        {
+          "narration": "关键代换技巧来了！把前面两条等式联立，只要把右边的世界标架整体替换为 E 乘相机标架即可。",
+          "subtitle": "换基技巧（上）：联立坐标展开式与标架矩阵等式，准备整体代换"
+        }
+      ]
+    },
+    {
+      "page": 115,
+      "section": "代换技巧（下）",
+      "template": "formula_derivation",
+      "headline": "关键代换技巧（2/2）：系数矩阵 E 正是相机变换矩阵！",
+      "subhead": "HERE COMES THE TRICK (2/2) · THIS MATRIX IS THE CAMERA TRANSFORM!",
+      "legend_title": "结合律揭示真相",
+      "symbols": [
+        {
+          "label": "等式左边",
+          "expr": "[x, y, z, 1] × 世界标架"
+        },
+        {
+          "label": "等式右边",
+          "expr": "([x, y, z, 1] × E) × 相机标架"
+        },
+        {
+          "label": "新坐标行向量",
+          "expr": "[x, y, z, 1] × E"
+        },
+        {
+          "label": "最终发现",
+          "expr": "E = Camera Transform M_C"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "代入结合",
+          "title": "利用结合律先算 [x, y, z, 1] × E，剩下的正是相机标架下的坐标",
+          "formula": "[ x, y, z, 1 ] × 世界标架 = ( [ x, y, z, 1 ] × E ) × [ u; v; w; O ]"
+        },
+        {
+          "badge": "核心发现",
+          "title": "括号里的 [x, y, z, 1] × E 就是点在相机标架里的坐标！",
+          "formula": "因此 4×4 矩阵 E 就是我们要找的相机变换矩阵 M_C"
+        }
+      ],
+      "takeaway": "无需死记硬背：把点行向量乘上系数矩阵 E，得到的正好是该点在相机标架 (u, v, w, O) 下的坐标",
+      "beats": [
+        {
+          "narration": "代入后利用结合律把点行向量与 E 括在一起，它正是点在相机标架里的坐标！因此 E 就是相机矩阵。",
+          "subtitle": "换基技巧（下）：([x,y,z,1] × E) × 相机标架 = 点 P → 矩阵 E 即相机变换矩阵 M_C"
+        }
+      ]
+    },
+    {
+      "page": 116,
+      "section": "克莱默法则求解",
+      "template": "figure_focus",
+      "headline": "求解矩阵元素：借助克莱默法则（Cramer's Rule）",
+      "subhead": "CRAMER'S RULE CAN SOLVE THIS · SOLVING FOR e11, e12, e13",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "混合积闭式解",
+          "title": "分子与分母为标量三重积",
+          "desc": "对于任意基 (u, v, w)，可用叉积点积组成的克莱默公式逐一算出 e_{i,j}。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "正交单位基化简",
+          "title": "分母 (u × v) · w = 1！",
+          "desc": "因为 u, v, w 是右手单位正交基，分母恒为 1，分子直接化简成简单分量 u.x, v.x, w.x！",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "利用克莱默法则可写出各系数的混合积通解。在单位正交基下分母等于 1，公式会极度化简。",
+          "subtitle": "克莱默法则求解 e_{i,j}：在单位正交基下分母 (u×v)·w = 1，公式极度化简"
+        }
+      ]
+    },
+    {
+      "page": 117,
+      "section": "相机变换矩阵 M_C",
+      "template": "formula_derivation",
+      "headline": "求解完毕！4×4 相机变换矩阵 M_C 的简洁最终公式",
+      "subhead": "SOLVING THE CAMERA TRANSFORM · FINAL 4×4 MATRIX MC",
+      "legend_title": "公式要素说明",
+      "symbols": [
+        {
+          "label": "平移向量 t",
+          "expr": "t = (0, 0, 0) - O = -O"
+        },
+        {
+          "label": "第 1 列",
+          "expr": "[ u.x, u.y, u.z, u·t ]^T"
+        },
+        {
+          "label": "第 2 列",
+          "expr": "[ v.x, v.y, v.z, v·t ]^T"
+        },
+        {
+          "label": "第 3 列",
+          "expr": "[ w.x, w.y, w.z, w·t ]^T"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "前三行旋转",
+          "title": "直接按列排入归一化基向量 u, v, w，第四列填 0",
+          "formula": "[ u.x v.x w.x 0 ] ;  [ u.y v.y w.y 0 ] ;  [ u.z v.z w.z 0 ]"
+        },
+        {
+          "badge": "底行平移",
+          "title": "令 t = -O，填入各基向量与 t 的点积，末位为 1",
+          "formula": "[ u·t,  v·t,  w·t,  1 ]  (where t = (0,0,0) - O)"
+        }
+      ],
+      "takeaway": "经单位正交化简后，M_C 无需任何求逆运算：前三列直接放 u, v, w，底行放 u·t, v·t, w·t, 1",
+      "beats": [
+        {
+          "narration": "化简后的相机变换矩阵极其简洁：前三列直接填 u、v、w，第四行填它们与负 O 的点积，右下角为 1。",
+          "subtitle": "最终相机变换矩阵 M_C：前三列为 u, v, w，底行为 [u·t, v·t, w·t, 1]（t = -O）"
+        }
+      ]
+    },
+    {
+      "page": 118,
+      "section": "攻克视图变换",
+      "template": "flow_pipeline",
+      "headline": "管线导航：正式攻克最后一座桥梁——视图变换（View Transform）",
+      "subhead": "OUR GOAL · HIGHLIGHTING VIEW TRANSFORM (CAMERA → IMAGE SPACE)",
+      "steps": [
+        {
+          "node": "World → Camera",
+          "sub": "已完成 ✔",
+          "caption": "相机变换矩阵 M_C 已推导完毕"
+        },
+        {
+          "node": "▶ Camera → Image",
+          "sub": "当前攻克",
+          "caption": "推导透视视图矩阵 M_V(α, n, f)"
+        },
+        {
+          "node": "Image → Device",
+          "sub": "已完成 ✔",
+          "caption": "设备变换矩阵 M_D 已推导完毕"
+        }
+      ],
+      "takeaway": "三大变换矩阵已拿下两座，现在只剩最核心的透视投影环节——视图变换矩阵 M_V",
+      "beats": [
+        {
+          "narration": "设备矩阵与相机矩阵均已攻克，现在红框锁定最后一座桥梁：相机空间到图像空间的视图变换。",
+          "subtitle": "最后一块拼图：聚焦 View Transform（相机空间 → 图像空间）"
+        }
+      ]
+    },
+    {
+      "page": 119,
+      "section": "视锥体剖面参数",
+      "template": "figure_focus",
+      "headline": "相机空间视锥体：三维视图与 (v, w) 侧面剖图",
+      "subhead": "CAMERA SPACE FRUSTUM · 3D VIEW & SIDE PROFILE (α, n, f)",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "左图：三维视锥",
+          "title": "原点为相机，轴为 (u, v, w)",
+          "desc": "相机已位于原点并沿 -w 望去，视锥被近平面与远平面截断。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "右图：侧面几何参数",
+          "title": "张角 α、近距 n、远距 f",
+          "desc": "在 v-w 剖面中清晰标出全张角 α，近平面距离 n 与远平面距离 f。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "看相机空间里的视锥体：左图展示原点处的 u、v、w 坐标轴，右图侧面清晰标出张角与近远距离。",
+          "subtitle": "相机空间视锥几何：由视角 α、近裁剪距 n、远裁剪距 f 完整刻画"
+        }
+      ]
+    },
+    {
+      "page": 120,
+      "section": "视图变换非仿射变形",
+      "template": "figure_focus",
+      "headline": "视图变换（View Transformation）：把梯形视锥扭成标准立方体",
+      "subhead": "VIEW TRANSFORMATION · WARPING FRUSTUM INTO UNIT CUBE [-1, +1]³",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "近大远小变形",
+          "title": "矩形变成梯形",
+          "desc": "左侧视锥中规整的蓝色矩形，映射到右侧 [-1,+1] 图像立方体后变得前宽后窄。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "超越仿射变换",
+          "title": "并非简单平移旋转缩放错切",
+          "desc": "正因为存在近大远小的透视扭曲，必须动用 4×4 齐次矩阵第四列与 /w 除法。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "视图变换把左侧视锥扭成右侧单位方块，蓝矩形变成前宽后窄的梯形，靠简单仿射变换是做不到的。",
+          "subtitle": "视图变换本质：非仿射透视扭曲，将近窄远宽的视锥规整映射为 [-1, +1]³ 立方体"
+        }
+      ]
+    },
+    {
+      "page": 121,
+      "section": "视图矩阵推导说明",
+      "template": "concept_cards",
+      "headline": "视图变换矩阵（M_V）的推导参考与课堂策略",
+      "subhead": "DERIVATION OF VIEWING TRANSFORMATION · KEN JOY'S GRAPHICS NOTES",
+      "anchor_badge": "学习策略",
+      "anchor_title": "先理解性质再用矩阵",
+      "anchor_summary": "课堂上跳过冗长代数推演，直接给出精确矩阵并通过具体数值案例深入理解它的透视行为。",
+      "cards": [
+        {
+          "tag": "完整推导来源",
+          "title": "Ken Joy 图形学讲义",
+          "desc": "感兴趣推导每一步的同学可查阅 UC Davis Ken Joy 的 Viewing-Transformation 在线讲义。"
+        },
+        {
+          "tag": "课堂重点",
+          "title": "代入数值检验变换行为",
+          "desc": "接下来直接给出由 (α, n, f) 决定的 4×4 矩阵，并手算 6 个三维点验证效果。"
+        },
+        {
+          "tag": "核心收获",
+          "title": "看清非线性的 Z 深度分布",
+          "desc": "通过实例直观理解为何透视除法会让深度 Z 呈现非线性压缩。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "视图矩阵的完整代数推导见 Ken Joy 讲义，课堂上我们直接给出精确矩阵并用数值实例验证。",
+          "subtitle": "课堂策略：给出精确视图变换矩阵，通过数值例题理解其透视与深度特性"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 122,
+      "section": "视图变换矩阵 M_V",
+      "template": "formula_derivation",
+      "headline": "4×4 视图变换矩阵公式：由 (α, n, f) 完整决定",
+      "subhead": "THE VIEW TRANSFORMATION · INPUT PARAMETERS (α, n, f)",
+      "legend_title": "参数与函数说明",
+      "symbols": [
+        {
+          "label": "输入参数",
+          "expr": "(α, n, f)（视角、近距、远距）"
+        },
+        {
+          "label": "余切函数",
+          "expr": "cot(α/2) = 1 / tan(α/2)"
+        },
+        {
+          "label": "视锥范围",
+          "expr": "z = -n 至 z = -f"
+        },
+        {
+          "label": "输出立方体",
+          "expr": "-1 ≤ u, v, w ≤ +1"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "视角缩放",
+          "title": "用 cot(α/2) 将 X 与 Y 方向按视场角缩放到 [-1, 1]",
+          "formula": "Row 1: [ cot(α/2), 0, 0, 0 ] ;  Row 2: [ 0, cot(α/2), 0, 0 ]"
+        },
+        {
+          "badge": "深度与 /w",
+          "title": "第 3 行末位的 -1 将 -z 送入齐次分量 w，为透视除法埋下引擎",
+          "formula": "Row 3: [ 0, 0, (f+n)/(f-n), -1 ] ;  Row 4: [ 0, 0, 2fn/(f-n), 0 ]"
+        }
+      ],
+      "takeaway": "第 3 行第 4 列的 -1 是透视投影的灵魂：它把深度 -z 拷贝到第四维 w，随后 /w 即产生近大远小",
+      "beats": [
+        {
+          "narration": "这就是 4 乘 4 视图矩阵：前两项为半角余切，第三行末位的负 1 把负 z 送进 w，触发透视除法。",
+          "subtitle": "视图变换矩阵 M_V：diag(cot(α/2), cot(α/2), (f+n)/(f-n), 0) 配 M[2][3]=-1, M[3][2]=2fn/(f-n)"
+        }
+      ]
+    },
+    {
+      "page": 123,
+      "section": "视图矩阵实例（1）",
+      "template": "figure_focus",
+      "headline": "数值实例：设定 (α, n, f) = (90°, 5, 10)",
+      "subhead": "LET'S DO AN EXAMPLE · INPUT PARAMETERS (α, n, f) = (90, 5, 10)",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "设定参数",
+          "title": "α = 90°，n = 5，f = 10",
+          "desc": "选取最便于心算的 90 度全视角，近裁剪面在 z = -5，远裁剪面在 z = -10。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "待代入公式",
+          "title": "计算 cot(45°) 与深度项",
+          "desc": "下一步把这三个数字直接代入 4×4 视图矩阵，看看矩阵长什么样。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "马上用一组直观参数实算：设视角为 90 度、近平面 n 等于 5、远平面 f 等于 10。",
+          "subtitle": "数值实例设定：α = 90°，n = 5，f = 10，代入 4×4 视图变换矩阵"
+        }
+      ]
+    },
+    {
+      "page": 124,
+      "section": "视图矩阵实例（2）",
+      "template": "figure_focus",
+      "headline": "代入数值后的 4×4 视图矩阵",
+      "subhead": "SUBSTITUTED VIEW MATRIX · cot(45°)=1, (f+n)/(f-n)=3, 2fn/(f-n)=20",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "前两项化简",
+          "title": "cot(90°/2) = cot(45°) = 1",
+          "desc": "矩阵左上两个缩放系数恰好都等于 1，大大简化手算过程。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "深度项化简",
+          "title": "(10+5)/(10-5)=3，2×10×5/5=20",
+          "desc": "第三行为 [0, 0, 3, -1]，第四行为 [0, 0, 20, 0]，干净利落。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "代入算出来全都是干净整数：半角余切等于 1，深度项分别等于 3 和 20，方便我们手算验证。",
+          "subtitle": "化简结果：[[1,0,0,0], [0,1,0,0], [0,0,3,-1], [0,0,20,0]]"
+        }
+      ]
+    },
+    {
+      "page": 125,
+      "section": "视图矩阵实例（3）",
+      "template": "figure_focus",
+      "headline": "挑选两个不同深度的测试点：(0, 7, -6, 1) 与 (0, 7, -8, 1)",
+      "subhead": "TESTING TWO POINTS AT DIFFERENT DEPTHS · z = -6 vs z = -8",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "相同高度",
+          "title": "两点 y 均为 7",
+          "desc": "两个点在相机空间中高度完全相同，都位于 y = 7 的水平线上。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "不同深度",
+          "title": "z = -6 较近，z = -8 较远",
+          "desc": "从左侧剖面红点可见，z=-6 落在视锥外上方，z=-8 落在视锥内部。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "挑两个同高度 y 等于 7 的点测试：z 等于负 6 在视锥外部，z 等于负 8 落在视锥内部。",
+          "subtitle": "测试两点：(0, 7, -6, 1)（视锥外）与 (0, 7, -8, 1)（视锥内）"
+        }
+      ]
+    },
+    {
+      "page": 126,
+      "section": "视图矩阵实例（4）",
+      "template": "figure_focus",
+      "headline": "矩阵乘法与 /w 除法结果：验证可见性判定！",
+      "subhead": "MULTIPLY & DIVIDE BY w · (0, 1.16, 0.33) vs (0, 0.88, -0.5)",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "点一：z = -6",
+          "title": "(0,7,2,6) → (0, 1.16, 0.33)",
+          "desc": "除以 w=6 后 y'=1.16 超出 [-1, +1]，精准判定该点在视锥外！",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "点二：z = -8",
+          "title": "(0,7,-4,8) → (0, 0.88, -0.5)",
+          "desc": "除以 w=8 后 y'=0.88、z'=-0.5 全部落入 [-1, +1] 内，判定可见！",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "乘完再除以 w：负 6 的点算得 y 等于 1.16 越界不可见，负 8 的点全部落在负 1 到正 1 内部！",
+          "subtitle": "验证结果：(0,7,-6,1) → (0, 1.16, 0.33)（越界）；(0,7,-8,1) → (0, 0.88, -0.5)（可见）"
+        }
+      ]
+    },
+    {
+      "page": 127,
+      "section": "视图矩阵实例（5）",
+      "template": "figure_focus",
+      "headline": "扩展测试 6 个等高点：贯穿近平面、视锥内部与远平面",
+      "subhead": "MORE POINTS · TESTING z = -4, -5, -6, -8, -10, -11",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "近平面边界",
+          "title": "z = -5 → z' = +1.0",
+          "desc": "当 z = -5 恰好落在近平面 n=5 上时，变换后深度精准等于 +1！",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "远平面边界",
+          "title": "z = -10 → z' = -1.0",
+          "desc": "当 z = -10 恰好落在远平面 f=10 上时，变换后深度精准等于 -1！",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "继续测试从负 4 到负 11 共六个深度点：近平面负 5 精准映射为正 1，远平面负 10 映射为负 1。",
+          "subtitle": "6 点验证：近平面 z=-5 → z'=+1；远平面 z=-10 → z'=-1；超出则 |z'|>1"
+        }
+      ]
+    },
+    {
+      "page": 128,
+      "section": "视图映射图复盘",
+      "template": "figure_focus",
+      "headline": "回到视图变换对照图：准备标出全部 6 个测试点",
+      "subhead": "VIEW TRANSFORMATION · PREPARING TO PLOT ALL 6 TRANSFORMED POINTS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "对照准备",
+          "title": "左视锥 vs 右单位方块",
+          "desc": "左侧展示原视锥中的实际几何位置，右侧展示 [-1, +1]² 的图像空间剖面。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "观察重点",
+          "title": "留意深度间距变化",
+          "desc": "下一页将把刚才算出的 6 个红点一一连线，揭露深度映射的关键特性。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "回到左右对照图，接下来把刚才算出的六个点逐一画在视锥与图像空间里，观察它们的规律。",
+          "subtitle": "对照视图：准备将 6 个测试点同步绘制到左侧视锥与右侧图像空间"
+        }
+      ]
+    },
+    {
+      "page": 129,
+      "section": "非线性深度特性",
+      "template": "figure_focus",
+      "headline": "关键发现：W（深度 Z）呈现显著非线性压缩！",
+      "subhead": "NON-LINEAR RELATIONSHIP IN W ('Z') · MORE PRECISION NEAR CAMERA",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "连线对照",
+          "title": "6 个红点精准落位",
+          "desc": "z=-5 落在左边界 w=+1，z=-10 落在右边界 w=-1，视锥外点全部落在蓝框之外。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "非线性分布",
+          "title": "近处跨度大，远处挤得密",
+          "desc": "同样前进 1 单位，z=-5 到 -6 深度跨过 0.67，而 z=-8 到 -10 仅跨过 0.50，近处深度精度远高于远处！",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "连线后发现关键特性：深度映射呈非线性分布！近处跨度宽、精度高，远处则被明显压缩。",
+          "subtitle": "关键发现：透视除法使深度 Z 呈非线性分布——近处分辨率高，远处被压缩"
+        }
+      ]
+    },
+    {
+      "page": 130,
+      "section": "全管线融会贯通",
+      "template": "concept_cards",
+      "headline": "融会贯通（Putting It All Together）：三大矩阵合流",
+      "subhead": "PUTTING IT ALL TOGETHER · UNIFYING MC, MV, /w AND MD",
+      "anchor_badge": "总装时刻",
+      "anchor_title": "三大矩阵合流",
+      "anchor_summary": "至此，相机变换 M_C、视图变换 M_V、透视除法 /w 与设备变换 M_D 的每一块零件均已推导完备。",
+      "cards": [
+        {
+          "tag": "相机变换 M_C",
+          "title": "世界空间 → 相机空间",
+          "desc": "用归一化正交基 (u, v, w) 与原点 O 把相机归位到原点看 -Z。"
+        },
+        {
+          "tag": "视图与 /w",
+          "title": "相机空间 → 图像空间",
+          "desc": "通过 cot(α/2) 与 /w 透视除法将视锥压进 [-1, +1]³ 立方体。"
+        },
+        {
+          "tag": "设备变换 M_D",
+          "title": "图像空间 → 设备像素",
+          "desc": "把 [-1, +1] 线性缩放到 [0..W, 0..H] 并保留 z 供光栅化使用。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "所有零件全部就绪！下面把相机变换、视图变换、透视除法与设备映射组装成完整三维渲染管线。",
+          "subtitle": "融会贯通：将 M_C、M_V、/w 透视除法与 M_D 组装为完整 3D 变换管线"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 131,
+      "section": "全管线实时演算",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/cg05_p120_transform_pipeline.py",
+      "headline": "如何完成完整变换？四阶段 3D 图形管线与实时像素光栅化",
+      "subhead": "HOW DO WE TRANSFORM? · COMPOSE M = MC · MV · MD + PERSPECTIVE DIVIDE /w",
+      "beats": [
+        {
+          "narration": "看四阶段实时管线演算：动态三角形先经相机矩阵进入相机空间，再经视图矩阵进入带真实深度分量 w 的四维裁剪空间。",
+          "subtitle": "前两阶段：世界坐标 ─M_C→ 相机空间 ─M_V→ 四维裁剪坐标 (x, y, z, w)"
+        },
+        {
+          "narration": "接着除以 w 投回规范图像立方体，再经设备矩阵映射到 16 乘 16 像素并实时点亮。编程时可先合成单一总矩阵 M，乘顶点后再除以 w。",
+          "subtitle": "后两阶段：透视除法 /w → 图像空间 ─M_D→ 设备像素实时光栅化（预合成 M = M_C · M_V · M_D）"
+        }
+      ]
+    },
+    {
+      "page": 132,
+      "section": "Project 1E 导引",
+      "template": "concept_cards",
+      "headline": "编程实战启幕：Project 1E 任意相机视角渲染",
+      "subhead": "PROJECT 1E · IMPLEMENTING ARBITRARY CAMERA POSITIONS IN C++",
+      "anchor_badge": "实战任务",
+      "anchor_title": "Project 1E",
+      "anchor_summary": "理论全部打通，最后十页带大家逐行梳理 Project 1E 的代码接口、测试基准值与常见易错点。",
+      "cards": [
+        {
+          "tag": "核心任务",
+          "title": "补全 Camera.cxx 三大矩阵函数",
+          "desc": "实现 CameraTransform、ViewTransform 与 DeviceTransform。"
+        },
+        {
+          "tag": "交付成果",
+          "title": "输出 4 张不同视角渲染图",
+          "desc": "调用 GetCamera 渲染第 0、250、500、750 帧共 4 个机位。"
+        },
+        {
+          "tag": "调试利器",
+          "title": "内置第 0 帧精确标准答案",
+          "desc": "对比讲义给出的基向量与矩阵数值，可快速定位任意符号或转置错误。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "理论推导全部完结，最后十页带大家落地编程实战 Project 1E，理清代码接口与避坑要点。",
+          "subtitle": "实战启幕：Project 1E 任意相机视角 3D 渲染实现指南"
+        }
+      ],
+      "teacher_host": true
+    },
+    {
+      "page": 133,
+      "section": "Project 1E 要求",
+      "template": "figure_focus",
+      "headline": "Project #1E（占总评 6%），截止时间：4 月 27 日周二",
+      "subhead": "PROJECT #1E (6%) · DUE TUES APRIL 27TH · 4 CAMERA VIEWS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "目标与文件",
+          "title": "基于 1D 扩展，新增三个文件",
+          "desc": "官网提供 9MB 几何数据 proj1e_geometry.vtk 与 reader1e.cxx，新增 Matrix.cxx 与 Camera.cxx。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "badge": "编译与效果",
+          "title": "无 CMake，直接编译 project1E.cxx",
+          "desc": "右侧四幅彩色球团效果图即项目 1E 在四个不同相机视角下的预期渲染输出。",
+          "zoom": 1.0,
+          "focus_xy": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "Project 1E 占总评 6%，4 月 27 日周二截止。基于 1D 接入 9 兆几何数据与矩阵相机文件，直接编译。",
+          "subtitle": "Project #1E（6%），4 月 27 日（周二）截止：接入 proj1e_geometry.vtk、Matrix.cxx 与 Camera.cxx"
+        }
+      ]
+    },
+    {
+      "page": 134,
+      "section": "Matrix.cxx 接口",
+      "template": "formula_derivation",
+      "headline": "Project #1E 代码详解：已提供完整的 Matrix.cxx",
+      "subhead": "PROJECT #1E EXPANDED · MATRIX.CXX COMPLETE CLASS INTERFACE",
+      "legend_title": "Matrix 类成员",
+      "symbols": [
+        {
+          "label": "内部数组",
+          "expr": "double A[4][4]"
+        },
+        {
+          "label": "顶点变换",
+          "expr": "TransformPoint(ptIn, ptOut)"
+        },
+        {
+          "label": "矩阵合成",
+          "expr": "ComposeMatrices(M1, M2)"
+        },
+        {
+          "label": "调试打印",
+          "expr": "Print(ostream &o)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "存储与变换",
+          "title": "A[4][4] 存 4×4 矩阵，TransformPoint 将输入 4D 顶点乘以矩阵写入输出",
+          "formula": "void TransformPoint(const double *ptIn, double *ptOut);"
+        },
+        {
+          "badge": "合成与打印",
+          "title": "用静态函数按顺序合成三大矩阵，并随时用 Print 核对元素排布",
+          "formula": "static Matrix ComposeMatrices(const Matrix &, const Matrix &);"
+        }
+      ],
+      "takeaway": "Matrix.cxx 已由课程完整写好，直接调用 ComposeMatrices 与 TransformPoint 即可",
+      "beats": [
+        {
+          "narration": "课程已提供完整的 Matrix.cxx，内置 4 乘 4 数组、点变换函数、矩阵合成函数以及打印调试接口。",
+          "subtitle": "Matrix.cxx（已完整提供）：A[4][4]、TransformPoint、ComposeMatrices 与 Print"
+        }
+      ]
+    },
+    {
+      "page": 135,
+      "section": "Camera.cxx 任务",
+      "template": "formula_derivation",
+      "headline": "Project #1E 核心任务：亲手实现 Camera.cxx",
+      "subhead": "PROJECT #1E EXPANDED · CAMERA.CXX STUDENT IMPLEMENTATION",
+      "legend_title": "Camera 成员变量",
+      "symbols": [
+        {
+          "label": "裁剪与视角",
+          "expr": "double near, far, angle"
+        },
+        {
+          "label": "空间位姿",
+          "expr": "position[3], focus[3], up[3]"
+        },
+        {
+          "label": "待实现矩阵",
+          "expr": "Camera / View / DeviceTransform"
+        },
+        {
+          "label": "辅助函数",
+          "expr": "GetCamera(int frame, int nFrames)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "三大矩阵",
+          "title": "在 Camera 类中依次补全三个返回 4×4 Matrix 的核心成员函数",
+          "formula": "Matrix CameraTransform();  Matrix ViewTransform();  Matrix DeviceTransform();"
+        },
+        {
+          "badge": "辅助建议",
+          "title": "建议单独编写计算并归一化相机标架 (u, v, w) 的辅助函数",
+          "formula": "配合 GetCamera(frame, 1000) 自动生成轨道相机参数"
+        }
+      ],
+      "takeaway": "你只需按本讲推导的三个精确 4×4 矩阵公式，分别填完 Camera.cxx 的三个成员函数即可",
+      "beats": [
+        {
+          "narration": "你要编写的核心是 Camera.cxx：依据六个相机参数，补全相机、视图和设备三个变换矩阵函数。",
+          "subtitle": "Camera.cxx 核心任务：实现 CameraTransform、ViewTransform 与 DeviceTransform"
+        }
+      ]
+    },
+    {
+      "page": 136,
+      "section": "Project 1E 交付物",
+      "template": "comparison_matrix",
+      "headline": "Project #1E 交付清单：四张不同轨道帧渲染图",
+      "subhead": "PROJECT #1E DELIVERABLES · 4 IMAGES AT FRAMES 0, 250, 500, 750",
+      "columns": [
+        {
+          "title": "必交四帧",
+          "metric": "共 4 张图片",
+          "items": [
+            "GetCamera(0, 1000) — 第 0 帧视角",
+            "GetCamera(250, 1000) — 第 250 帧视角",
+            "GetCamera(500, 1000) 与 GetCamera(750, 1000)"
+          ]
+        },
+        {
+          "title": "格式要求",
+          "metric": "与 1D 相同 × 4",
+          "items": [
+            "每帧均经过完整变换与 Z-Buffer 光栅化",
+            "输出四幅不同机位的清晰彩色结果图",
+            "每渲染一帧前务必重置屏幕与深度缓存"
+          ]
+        },
+        {
+          "title": "动画建议",
+          "metric": "留待 Project 1F",
+          "items": [
+            "想渲染全部 1000 帧合成视频也没问题",
+            "不过老师建议等到项目 1F 再制作动画",
+            "届时还会加入光照着色，视觉效果更震撼"
+          ]
+        }
+      ],
+      "takeaway": "Project 1E 提交对应第 0、250、500、750 帧的 4 张渲染图，完整 1000 帧电影留到 1F 制作",
+      "beats": [
+        {
+          "narration": "1E 需交付四张图，对应 GetCamera 的第 0、250、500、750 帧；千帧完整电影建议留到 1F 制作。",
+          "subtitle": "1E 交付物：GetCamera(0 / 250 / 500 / 750, 1000) 四张不同机位渲染图"
+        }
+      ]
+    },
+    {
+      "page": 137,
+      "section": "Project 1E 主循环",
+      "template": "flow_pipeline",
+      "headline": "Project #1E 总体编码蓝图（Game Plan）",
+      "subhead": "PROJECT #1E GAME PLAN · 4-FRAME RENDERING LOOP",
+      "steps": [
+        {
+          "node": "加载与分配",
+          "sub": "GetTriangles",
+          "caption": "读入三角形网格并调用 AllocateScreen()"
+        },
+        {
+          "node": "循环 4 帧",
+          "sub": "f = 250 * i",
+          "caption": "i 从 0 到 3，每次调用 InitializeScreen() 清屏"
+        },
+        {
+          "node": "获取与变换",
+          "sub": "GetCamera",
+          "caption": "构建总矩阵把顶点变换到设备空间（注意勿破坏原网格）"
+        },
+        {
+          "node": "光栅化存图",
+          "sub": "Render & Save",
+          "caption": "调用 RenderTriangles() 并 SaveImage() 保存结果"
+        }
+      ],
+      "takeaway": "若在循环中原地修改了三角形数组 t，每帧渲染完毕务必还原坐标或使用副本，避免下一帧累加错位",
+      "beats": [
+        {
+          "narration": "主循环蓝图：读网格并分配画布，循环 4 帧清屏、取相机、变换顶点、光栅化存图，注意保护原网格。",
+          "subtitle": "主循环蓝图：GetTriangles → 循环 4 帧（InitializeScreen → Transform → Render → Save）"
+        }
+      ]
+    },
+    {
+      "page": 138,
+      "section": "第 0 帧基准校验值",
+      "template": "formula_derivation",
+      "headline": "GetCamera(0, 1000) 官方精确校验基准数值",
+      "subhead": "CORRECT ANSWERS GIVEN FOR GetCamera(0, 1000) · EXACT BENCHMARK",
+      "legend_title": "第 0 帧相机标架",
+      "symbols": [
+        {
+          "label": "原点 O",
+          "expr": "(40, 40, 40)"
+        },
+        {
+          "label": "U 轴",
+          "expr": "(0, 0.707107, -0.707107)"
+        },
+        {
+          "label": "V 轴",
+          "expr": "(-0.816497, 0.408248, 0.408248)"
+        },
+        {
+          "label": "W 轴",
+          "expr": "(0.57735, 0.57735, 0.57735)"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "相机矩阵",
+          "title": "前 3 列为 U, V, W，底行 w·t = -69.2820323",
+          "formula": "Row 4 = ( 0, 0, -69.2820323, 1 )"
+        },
+        {
+          "badge": "视图矩阵",
+          "title": "cot(α/2) = 3.7320508，M[2][2]=1.0512821，M[3][2]=10.2564103",
+          "formula": "Row 3=(0,0,1.0512821,-1), Row 4=(0,0,10.2564103,0)"
+        },
+        {
+          "badge": "顶点校验",
+          "title": "近处点与远处点经 M_C · M_V 与 /w 后恰好落到规范深度 ±1",
+          "formula": "(37.1132,37.1132,37.1132,1)→(0,0,1); (-75.4701,...)→(0,0,-1)"
+        }
+      ],
+      "takeaway": "写完代码后第一时间打印 GetCamera(0, 1000) 与本页精确小数逐项比对，可迅速排除所有数值偏差",
+      "beats": [
+        {
+          "narration": "这里给出第 0 帧全套精确标准答案：含原点 40、40、40、三轴、两大矩阵及两点校验值，方便比对。",
+          "subtitle": "第 0 帧标准答案：O=(40,40,40)、U/V/W 正交基、M_C（底行 -69.282）、M_V（cot=3.732）与两点验证"
+        }
+      ]
+    },
+    {
+      "page": 139,
+      "section": "常见易错点（1/2）",
+      "template": "dual_mapping",
+      "headline": "Project #1E 两大高频易错点（1/2）：4D 数组与除以 w",
+      "subhead": "PROJECT #1E PITFALLS (1/2) · 4D ARRAYS & PERSPECTIVE DIVIDE BY w",
+      "left_header": "高频错误现象",
+      "right_header": "正确处理方式",
+      "rows": [
+        {
+          "left_title": "传入 3D 数组导致内存越界",
+          "left_desc": "只分配 3 个 double 传给 TransformPoint，会引发诡异崩溃或脏数据",
+          "right_title": "输入输出全部使用 4D 顶点",
+          "right_desc": "严格声明 double in[4]={x,y,z,1}, out[4] 再送入矩阵乘法"
+        },
+        {
+          "left_title": "忘记执行透视除法 /w",
+          "left_desc": "直接使用 out[0..2] 会导致画面严重畸变、比例全错",
+          "right_title": "务必用前三维除以 out[3]",
+          "right_desc": "执行 x'=out[0]/out[3]、y'=out[1]/out[3]、z'=out[2]/out[3]"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "前两个高频易错点：顶点输入输出必须都传 4 维数组避免内存错误，且矩阵乘完千万别漏掉除以 w。",
+          "subtitle": "避坑指南（1/2）：① 输入输出均用 4D 顶点数组；② 变换后务必执行 /w 透视除法"
+        }
+      ]
+    },
+    {
+      "page": 140,
+      "section": "常见易错点（2/2）",
+      "template": "concept_cards",
+      "headline": "Project #1E 常见易错点（2/2）：转置、左乘与多帧重置",
+      "subhead": "PROJECT #1E PITFALLS (2/2) · TRANSPOSE, LEFT-MULTIPLY & RE-INIT",
+      "anchor_badge": "避坑清单",
+      "anchor_title": "调试四检查",
+      "anchor_summary": "遇到黑屏或图形错乱时，优先对照下面三条高频编码失误逐项自查，绝大多数问题都能迅速定位。",
+      "cards": [
+        {
+          "tag": "防矩阵转置",
+          "title": "调用 Matrix::Print() 肉眼核对",
+          "desc": "很多人容易把行列写反导致矩阵变成转置，打印出来对照第 138 页一目了然。"
+        },
+        {
+          "tag": "行向量左乘",
+          "title": "点是行向量左乘（Left Multiplied）",
+          "desc": "顶点行向量放在矩阵左侧相乘，确认 ComposeMatrices 组合顺序正确。"
+        },
+        {
+          "tag": "多帧重置",
+          "title": "每帧清屏并还原原始网格",
+          "desc": "4 帧循环中每帧都要重新 InitializeScreen；若原地改了三角形坐标务必恢复。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "另外三个注意点：用打印函数防矩阵转置、牢记行向量左乘矩阵，以及多帧循环每帧清屏并还原顶点。",
+          "subtitle": "避坑指南（2/2）：Print 防转置、行向量左乘、多帧渲染务必清屏并还原顶点"
+        }
+      ]
+    },
+    {
+      "page": 141,
+      "section": "Project 1F 预告",
+      "template": "hero_cover",
+      "teacher_host": true,
+      "kicker": "CIS 441 / 541 · NEXT MILESTONE · PROJECT #1F",
+      "headline": "Project #1F（8%）：截止 5 月 3 日周一（May 3rd）",
+      "subhead": "Goal: Add Shading & Render a 1000-Frame 3D Movie · 下阶段加入光照着色与完整动画",
+      "tagline": "掌握本讲三大 4×4 变换矩阵后，下一步将于 5 月 3 日前加入着色光照并合成完整三维动画影片",
+      "chips": [
+        {
+          "title": "截止与分值",
+          "desc": "占总评 8% · 5 月 3 日周一（Monday May 3rd）截止"
+        },
+        {
+          "title": "核心进阶目标",
+          "desc": "在 1E 任意相机管线基础上加入真实光照着色（Shading）"
+        },
+        {
+          "title": "最终成片",
+          "desc": "批量渲染 1000 帧轨道视角，合成流畅三维科学可视化电影"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "最后预告 Project 1F，占总评 8%，5 月 3 日周一截止，目标是在相机管线中加入光照着色并合成三维电影。本讲到此结束！",
+          "subtitle": "Project #1F（8%），截止 5 月 3 日周一（Monday May 3rd）：加入 Shading 光照着色与三维电影渲染"
+        }
+      ],
+      "figure_asset": "slide_png"
+    }
+  ]
+}

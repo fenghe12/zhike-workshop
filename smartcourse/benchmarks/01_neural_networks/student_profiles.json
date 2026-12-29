@@ -1,0 +1,45 @@
+[
+  {
+    "student_id": "nn_novice",
+    "math_level": "novice",
+    "label_zh": "入门学生",
+    "mastery": {
+      "weighted_sum": 0.35,
+      "step_threshold": 0.25,
+      "inhibitory_weight": 0.15
+    },
+    "misconceptions": [
+      "把加权和直接当输出",
+      "认为权重必须为正数"
+    ],
+    "question_style": "偏好分步代入与直观图示"
+  },
+  {
+    "student_id": "nn_intermediate",
+    "math_level": "intermediate",
+    "label_zh": "中等学生",
+    "mastery": {
+      "weighted_sum": 0.72,
+      "step_threshold": 0.6,
+      "inhibitory_weight": 0.45
+    },
+    "misconceptions": [
+      "混淆阈值增大与激活更容易"
+    ],
+    "question_style": "关注参数翻转时的对比变化"
+  },
+  {
+    "student_id": "nn_advanced",
+    "math_level": "advanced",
+    "label_zh": "进阶学生",
+    "mastery": {
+      "weighted_sum": 0.92,
+      "step_threshold": 0.88,
+      "inhibitory_weight": 0.8
+    },
+    "misconceptions": [
+      "忽略退化情形下的不可分性"
+    ],
+    "question_style": "追问退化条件与逻辑门等价表达"
+  }
+]

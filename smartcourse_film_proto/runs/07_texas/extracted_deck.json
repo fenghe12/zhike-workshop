@@ -1,0 +1,1033 @@
+{
+  "pptx_path": "/Users/Apple/Documents/New project/SmartCourse-RealSlides-20261227/PPTX-8/07-texas-GL-BH-Intro-2013.pptx",
+  "filename": "07-texas-GL-BH-Intro-2013.pptx",
+  "total_orig_slides": 29,
+  "hidden_slides_filtered": [],
+  "visible_slide_count": 29,
+  "recommended_theme": "cosmos_indigo",
+  "recommended_theme_name": "深空星穹靛蓝（天文与宇宙学）",
+  "slides": [
+    {
+      "visible_page": 1,
+      "orig_page": 1,
+      "title": "Active Galactic Nuclei (AGNs) and Supermassive Black Holes",
+      "texts": [
+        "M87"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s01_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.1083,
+            0.0222,
+            0.8917,
+            1.0222
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-01.png"
+    },
+    {
+      "visible_page": 2,
+      "orig_page": 2,
+      "title": "Hercules A radio jets",
+      "texts": [
+        "Active Galactic Nuclei (AGNs) and Supermassive Black Holes"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s02_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0333,
+            0.1056,
+            0.975,
+            0.9968
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-02.png"
+    },
+    {
+      "visible_page": 3,
+      "orig_page": 3,
+      "title": "The Discovery of Quasars",
+      "texts": [
+        "The identification by Maarten Schmidt (1963, Nature, 197, 1040) of the radio source 3C 273 as a “star” with a redshift of 16 % of the speed of light came as a huge shock.  The Hubble law of the expansion of the Universe implied that 3C 273 was second-most-distant object known.   It must be enormously luminous — more luminous than any galaxy.",
+        "The energy requirements for powering quasars",
+        "were the first compelling argument for black hole engines.",
+        "3C 273"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s03_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0292,
+            0.5197,
+            0.4674,
+            0.9873
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s03_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.4783,
+            0.8942,
+            0.967,
+            1.1771
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s03_img3.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.595,
+            0.456,
+            0.8517,
+            0.8817
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-03.png"
+    },
+    {
+      "visible_page": 4,
+      "orig_page": 4,
+      "title": "The Discovery of Quasars",
+      "texts": [
+        "3C 273",
+        "The identification by Maarten Schmidt (1963, Nature, 197, 1040) of the radio source 3C 273 as a “star” with a redshift of 16 % of the speed of light came as a huge shock.  The Hubble law of the expansion of the Universe implied that 3C 273 was second-most-distant object known.   It must be enormously luminous — more luminous than any galaxy.",
+        "The energy requirements for powering quasars",
+        "were the first compelling argument for black hole engines."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s04_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0292,
+            0.5197,
+            0.4674,
+            0.9873
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s04_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.4783,
+            0.8942,
+            0.967,
+            1.1771
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s04_img3.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0004,
+            0.0003,
+            0.0005,
+            0.0006
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-04.png"
+    },
+    {
+      "visible_page": 5,
+      "orig_page": 5,
+      "title": "Many radio galaxies and quasars have jetsthat feed lobes of radio emission",
+      "texts": [
+        "Cygnus A"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s05_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0,
+            0.247,
+            1.0,
+            0.9384
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-05.png"
+    },
+    {
+      "visible_page": 6,
+      "orig_page": 6,
+      "title": "Supermassive Black Holes as Quasar Engines",
+      "texts": [
+        "Let’s try to explain quasars using nuclear reactions like those that power stars:",
+        "The total energy output from a quasar is at least the energy stored in its radio halo ≈ 1054 Joule.",
+        "Via E = mc2, this energy “weighs” 10 million Suns.",
+        "But nuclear reactions have an efficiency of only 1 %.",
+        "So the waste mass left behind in powering a quasar is 10 million Suns / 1 % ≈ 1 billion Suns.",
+        "Rapid brightness variations show that a typical quasar is no bigger than our Solar System.",
+        "But the gravitational energy of 1 billion Suns compressed inside the Solar System ≈ 1055 Joule.",
+        "“Evidently, although our aim was to produce a model based on nuclear fuel,",
+        "we have ended up with a model which has produced more than enough energy",
+        "by gravitational contraction.  The nuclear fuel is irrelevant.”",
+        "Donald Lynden-Bell (1969)",
+        "This argument convinced many people that quasar engines are",
+        "supermassive black holes that swallow surrounding gas and stars."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s06_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.8377,
+            0.6907,
+            0.9976,
+            0.8847
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s06_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.7535,
+            0.263,
+            0.8523,
+            0.4491
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-06.png"
+    },
+    {
+      "visible_page": 7,
+      "orig_page": 7,
+      "title": "Why Jets Imply Black Holes — 1",
+      "texts": [
+        "Jets remember ejection directions for a long time.This argues against energy sources based on many objects (supernovae).It suggests that the engines are rotating gyroscopes - rotating black holes.",
+        "HST"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s07_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0109,
+            0.2387,
+            0.4564,
+            0.835
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s07_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.5009,
+            0.2171,
+            1.0,
+            0.8544
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-07.png"
+    },
+    {
+      "visible_page": 8,
+      "orig_page": 8,
+      "title": "Why Jets Imply Black Holes — 2",
+      "texts": [
+        "Jet knots move at almost the speed of light.This implies that their engines are as small as black holes.This is the cleanest evidence that quasar engines are black holes.",
+        "HST"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s08_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0109,
+            0.2387,
+            0.4564,
+            0.835
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s08_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.5009,
+            0.2171,
+            1.0,
+            0.8544
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-08.png"
+    },
+    {
+      "visible_page": 9,
+      "orig_page": 9,
+      "title": "Why Jets Imply Black Holes — 2",
+      "texts": [
+        "Jet knots in M 87 look like they are moving at 6 times the speed of light(24 light years in 4 years).This means that they really move at more than 98 % of the speed of light.",
+        "HST",
+        "Biretta et al. 1999"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s09_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0061,
+            0.1278,
+            0.5024,
+            0.9919
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-09.png"
+    },
+    {
+      "visible_page": 10,
+      "orig_page": 10,
+      "title": "Supermassive Black Holes as Quasar Engines",
+      "texts": [
+        "The huge luminosities and tiny sizes of quasars can be understood if they are powered by black holes with masses of a million to a few billion Suns.",
+        "Gas near the black hole settles into a hot disk, releasing gravitational energy as it spirals into the hole.",
+        "Magnetic fields eject jets along the black hole rotation axis."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-10.png"
+    },
+    {
+      "visible_page": 11,
+      "orig_page": 11,
+      "title": "PROBLEM",
+      "texts": [
+        "People believe the black hole picture.",
+        "They have done an enormous amount of work based on it.",
+        "But for many years there was no direct evidence that          supermassive black holes exist.",
+        "So the search for supermassive black holes became a            very hot subject.",
+        "Danger: It is easy to believe that we have proved what we expect to find.  So the standard of proof is very high."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-11.png"
+    },
+    {
+      "visible_page": 12,
+      "orig_page": 12,
+      "title": "The Quasar Era Was More Than 10 Billion Years Ago",
+      "texts": [
+        "Schmidt, Schneider & Gunn 1991, in The Space Distribution of Quasars (ASP), 109",
+        "Quasars were once so numerous that most big galaxies had one.  Since almost all quasars have now switched off, dead quasar engines should be hiding in many nearby galaxies.",
+        "Now"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s12_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.1094,
+            0.1914,
+            0.8905,
+            0.9245
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-12.png"
+    },
+    {
+      "visible_page": 13,
+      "orig_page": 13,
+      "title": "A black hole lights up as a quasarwhen it is fed gas and stars.",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-13.png"
+    },
+    {
+      "visible_page": 14,
+      "orig_page": 14,
+      "title": "Canada-France-Hawaii-Telescope",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s14_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            -0.0238,
+            -0.0021,
+            1.045,
+            1.0
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-14.png"
+    },
+    {
+      "visible_page": 15,
+      "orig_page": 15,
+      "title": "",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s15_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.1002,
+            0.1398,
+            0.9021,
+            0.8907
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-15.png"
+    },
+    {
+      "visible_page": 16,
+      "orig_page": 16,
+      "title": "",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s16_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0,
+            0.0485,
+            1.0,
+            0.9485
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-16.png"
+    },
+    {
+      "visible_page": 17,
+      "orig_page": 17,
+      "title": "The Search For Supermassive Black Holes",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s17_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.1543,
+            0.0854,
+            0.8476,
+            1.0097
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-17.png"
+    },
+    {
+      "visible_page": 18,
+      "orig_page": 18,
+      "title": "M 31: Black Hole Mass = 100 Million Suns",
+      "texts": [
+        "M 31 on spectrograph slitSpectrum of M 31  The brightness variation of the galaxy has been divided out.                      The zigzag in the lines is the signature of the   rapidly rotating nucleus and central black hole.",
+        "Red                      Blue",
+        "Position along slit"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s18_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.1078,
+            0.1181,
+            0.3425,
+            0.4326
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s18_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.4637,
+            0.1067,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-18.png"
+    },
+    {
+      "visible_page": 19,
+      "orig_page": 19,
+      "title": "Kormendy & Bender 1999, ApJ, 522, 772",
+      "texts": [
+        "distance from center   (arcseconds)",
+        "rotation speed   (km/s)",
+        "random speed   (km/s)",
+        "M 31:  M = 1.4 x 108 M"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s19_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            -0.0231,
+            0.0218,
+            1.0259,
+            1.1025
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s19_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.1328,
+            0.388,
+            0.4245,
+            0.6993
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s19_img3.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.1083,
+            0.7919,
+            0.5417,
+            0.8556
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-19.png"
+    },
+    {
+      "visible_page": 20,
+      "orig_page": 20,
+      "title": "1984 - 1994: analytic V(r), (r);                        isotropy assumed1988 - 1994: spherical                     maximum entropy                     Schwarzschild                     models + flattening                     corrections1994 - 1998: f(E,Lz) models1998 - present: 3-integral                          Schwarzschild                          modelsMeanwhile: resolution improved;  analysis of LOSVD was added;  two-dimensional kinematic data.",
+      "texts": [
+        "M  (106 M)",
+        "M  (106 M)",
+        "rcusp / ,eff",
+        "M 32 BH Mass: Publication Date",
+        "History of the stellar-dynamical BH search as seen through work on M32:"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s20_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0,
+            0.0049,
+            0.625,
+            1.0049
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-20.png"
+    },
+    {
+      "visible_page": 21,
+      "orig_page": 21,
+      "title": "Galaxies do not usetheir freedom toindulge in perverseorbit structure.",
+      "texts": [
+        "M  (106 M)",
+        "M  (106 M)",
+        "rcusp / ,eff",
+        "M 32 BH Mass: Publication Date",
+        "Derived BH masses have remained remarkably stable despite dramatic improvements in spatial resolution,data analysis, and modeling techniques."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s21_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0,
+            0.0049,
+            0.625,
+            1.0049
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-21.png"
+    },
+    {
+      "visible_page": 22,
+      "orig_page": 22,
+      "title": "The Nuker Team",
+      "texts": [
+        "Additional Nukers:",
+        "Gary Bower",
+        "Carl Grillmair",
+        "Luis Ho",
+        "John Magorrian",
+        "Jason Pinkney",
+        "Christos Siopis",
+        "Kayhan Gultekin",
+        "Doug Richstone",
+        "Karl Gebhardt",
+        "Tod Lauer",
+        "Ralf Bender",
+        "Sandra Faber",
+        "Scott Tremaine",
+        "Alex Filippenko",
+        "John Kormendy",
+        "Richard Green",
+        "Alan Dressler"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s22_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0,
+            0.0001,
+            0.0001,
+            0.0003
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s22_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0002,
+            0.0002,
+            0.0003,
+            0.0003
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s22_img3.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0002,
+            0.0004,
+            0.0003,
+            0.0005
+          ]
+        },
+        {
+          "asset_key": "img_4",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s22_img4.png",
+          "ext": "png",
+          "norm_box": [
+            0.0003,
+            0.0003,
+            0.0004,
+            0.0005
+          ]
+        },
+        {
+          "asset_key": "img_5",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s22_img5.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0001,
+            0.0001,
+            0.0002,
+            0.0002
+          ]
+        },
+        {
+          "asset_key": "img_6",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s22_img6.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0004,
+            0.0003,
+            0.0005,
+            0.0004
+          ]
+        },
+        {
+          "asset_key": "img_7",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s22_img7.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0,
+            0.0005,
+            0.0001,
+            0.0006
+          ]
+        },
+        {
+          "asset_key": "img_8",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s22_img8.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0004,
+            0.0001,
+            0.0004,
+            0.0002
+          ]
+        },
+        {
+          "asset_key": "img_9",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s22_img9.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0004,
+            0.0005,
+            0.0005,
+            0.0006
+          ]
+        },
+        {
+          "asset_key": "img_10",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s22_img10.png",
+          "ext": "png",
+          "norm_box": [
+            0.0892,
+            0.4653,
+            0.1917,
+            0.6655
+          ]
+        },
+        {
+          "asset_key": "img_11",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s22_img11.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.7333,
+            0.0,
+            1.0,
+            0.2359
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-22.png"
+    },
+    {
+      "visible_page": 23,
+      "orig_page": 23,
+      "title": "Martin Schwarzschild’s (1979, ApJ, 232, 236) Method: Orbit Superposition Models",
+      "texts": [
+        "1 -- Assume that volume brightness distrib.  stellar density  gravitational potential.",
+        "2 -- Calculate “all” relevant orbits in this potential and their time-averaged density distrib.",
+        "3 -- Make a linear combination of the orbits that fits surface brightnesses and velocities.",
+        "Doug Richstone",
+        "Karl Gebhardt",
+        "Scott Tremaine"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s23_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.275,
+            0.6,
+            0.4882,
+            0.8889
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s23_img2.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0,
+            0.0001,
+            0.0001,
+            0.0003
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s23_img3.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0002,
+            0.0002,
+            0.0003,
+            0.0003
+          ]
+        },
+        {
+          "asset_key": "img_4",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s23_img4.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0004,
+            0.0003,
+            0.0005,
+            0.0004
+          ]
+        },
+        {
+          "asset_key": "img_5",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s23_img5.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.2333,
+            0.1597,
+            0.775,
+            0.6081
+          ]
+        },
+        {
+          "asset_key": "img_6",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s23_img6.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.0255,
+            0.2,
+            0.2087,
+            0.5595
+          ]
+        },
+        {
+          "asset_key": "img_7",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s23_img7.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.525,
+            0.6333,
+            0.7255,
+            0.8475
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-23.png"
+    },
+    {
+      "visible_page": 24,
+      "orig_page": 24,
+      "title": "The bulgeless galaxy M 33 does not contain a black hole.",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s24_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.2257,
+            0.1019,
+            0.7738,
+            1.1373
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-24.png"
+    },
+    {
+      "visible_page": 25,
+      "orig_page": 25,
+      "title": "Typical stars in the nucleus of M 33 have  = 20 ± 1 km/s.Any black hole must be less massive than 1500 Suns.",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s25_img1.png",
+          "ext": "png",
+          "norm_box": [
+            -0.1425,
+            0.0,
+            1.0911,
+            1.0206
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-25.png"
+    },
+    {
+      "visible_page": 26,
+      "orig_page": 26,
+      "title": "Black Hole Conclusions",
+      "texts": [
+        "Black hole masses are just right to explain              the energy output of quasars."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s26_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.1964,
+            0.3755,
+            0.8052,
+            1.0097
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-26.png"
+    },
+    {
+      "visible_page": 27,
+      "orig_page": 27,
+      "title": "Gültekin & Nukers 2009",
+      "texts": [
+        "log MBH / M",
+        "log LV / L",
+        "σ / (km/s)",
+        "9.0            9.5          10.0          10.5           11.0",
+        "60       80    100                     200          300      400",
+        "9",
+        "8",
+        "7",
+        "6",
+        "log MBH / M",
+        "9",
+        "8",
+        "7",
+        "6",
+        "This state of the art effective Gültekin et nuk. (2009) is where I will start my",
+        "Exgal colloquium on Thursday.",
+        "Gültekin et nuk. 2009",
+        "Gültekin et nuk. 2009"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s27_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0,
+            0.0,
+            0.0003,
+            0.0005
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s27_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.0003,
+            0.0,
+            0.0006,
+            0.0005
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-27.png"
+    },
+    {
+      "visible_page": 28,
+      "orig_page": 28,
+      "title": "CONCLUSION",
+      "texts": [
+        "The formation of bulges",
+        "and",
+        "the growth of their black holes,",
+        "when they shone like quasars,",
+        "happened together."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-28.png"
+    },
+    {
+      "visible_page": 29,
+      "orig_page": 29,
+      "title": "This unifies",
+      "texts": [
+        "two major areas of",
+        "extragalactic research:",
+        "quasars",
+        "and",
+        "galaxy formation.",
+        "Hubble Deep Field"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/embedded_images/s29_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.1153,
+            0.0016,
+            0.8826,
+            1.0352
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/07_texas/slide_pngs/page-29.png"
+    }
+  ]
+}

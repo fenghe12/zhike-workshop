@@ -1,0 +1,42 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "02_prob__seg1_opening.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "42.0s clip covering opening title + Slides 01-03 (hero_cover with Vidu S3 host, concept_cards, dual_mapping). AV sync aligns within ~0.02-0.30s across Slide 01 topic cues (00:17.2, 00:19.8, 00:20.8), Slide 02 HW1/HW2 cues (00:28.62, 00:32.08), and Slide 03 column switches (00:36.92, 00:40.29); clip ends mid-clause at 00:42.00 as an excerpt boundary. All reveals finish cleanly before highlights sweep, all blue underlines clear English descenders (y in Probability/Bayes) by ~4-5px, and outer spotlight dimming stays clipped inside rounded cards with smooth full-bright releases (~0.45-0.60s before transitions at 00:26.0 and 00:35.54). Minor acceptable Vidu alpha-matting sliver (~4-6px pale gap between lower pant legs at 00:22.75-00:24.75 and faint dark fringe beneath shoes at 00:22.00-00:25.75); face, hands, blazer, gestures, and 3D curved screen with uncropped comic are crisp.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "02_prob__seg2_templates.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "40.0s clip covering Slides 10-14 (figure_focus on Slides 10, 11, 12, 14; concept_cards on Slide 13; clip ends mid-clause at 00:40.00). Zero cropping on all figure_focus panels, zero yellow corner brackets or laser dots, zero tofu glyphs, and ~4-6px vertical clearance between blue underlines and D_1/D_2 subscripts on Slides 10 and 13. Figure module spotlights accurately isolate the 6x6 grid (Slides 10 and 11) and bottom-left equation block (Slide 12, 00:19.29-00:26.12) with smooth feathered edges inside the white canvas; all reveals complete before cue sweeps and every slide releases cleanly to 100% full-bright ~0.45s before transitions (00:09.58, 00:18.25, 00:27.75, 00:37.25). Minor acceptable timing nuances (av_sync_drift=1): Slide 12 Card 2 reveals at 00:26.12 and highlights at 00:26.67 (~0.87s after '相除得 0' starts at 00:25.25, aligning with '与直觉完全一致' at 00:26.50), and Slide 13 Card 1 activates at 00:28.79 during '换个条件来求 P(A|C)' (~1.86s before '已知蓝骰点数为 3' at 00:30.65).",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 10
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 2,
+    "course_name": "02_prob (02_prob_math)",
+    "course_summary": "Both audited clips for 02_prob (02_prob_math) passed all six QA dimensions (all scores <= 1, zero score >= 2 defects). Progressive reveals, warm multiply highlighters, curved blue underlines (clear of descenders and D_1/D_2 subscripts), rounded card dimming, zero-cropped figure_focus panels with accurate module spotlights, full-bright pre-transition releases, and 3D curved screen compositing rendered cleanly across all 24fps frames. Two minor acceptable items were observed: a brief ~2s pale alpha-matting sliver between the Vidu host's lower pant legs on Slide 01 (00:22.75-00:24.75) and slight clause-lead/lag nuances on Slide 12 Card 2 (00:26.12) and Slide 13 Card 1 (00:28.79)."
+  }
+]

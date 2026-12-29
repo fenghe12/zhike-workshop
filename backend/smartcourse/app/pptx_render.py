@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unicodedata
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 
 def missing_glyphs(page):
@@ -35,12 +36,19 @@ def render_pptx(source, output_directory, width=None, pdf_name=None):
         ]
         font_file = next((Path(item) for item in font_candidates if item and Path(item).is_file()), None)
         office_env = os.environ.copy()
-        if font_file:
+        configured_fonts=office_env.get('FONTCONFIG_FILE','')
+        if configured_fonts and Path(configured_fonts).is_file():
+            from .runtime_fonts import configure_fonts
+            configure_fonts(office_env,output)
+            office_env['FONTCONFIG_PATH']=str(Path(office_env['FONTCONFIG_FILE']).parent)
+        elif font_file:
+            font_cache=output/'fontconfig-cache';font_cache.mkdir(exist_ok=True)
             font_config = folder / 'fonts.conf'
             font_config.write_text(
                 '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd">'
-                '<fontconfig><dir>' + str(font_file.parent) + '</dir>'
+                '<fontconfig><dir>' + escape(str(font_file.parent)) + '</dir>'
                 '<dir>/usr/share/fonts</dir><dir>/usr/local/share/fonts</dir>'
+                '<cachedir>' + escape(str(font_cache)) + '</cachedir>'
                 '<config><rescan><int>30</int></rescan></config></fontconfig>',
                 encoding='utf-8',
             )
@@ -58,7 +66,15 @@ def render_pptx(source, output_directory, width=None, pdf_name=None):
                 if missing:
                     raise RuntimeError(f'第 {index} 页存在无法显示的文字，请检查字体：'+''.join(missing[:20]))
                 path=output/f'slide_{index:03d}.png'
-                page.get_pixmap(matrix=pymupdf.Matrix(width/page.rect.width,width/page.rect.width)).save(path)
+                target_height=round(width*page.rect.height/page.rect.width)
+                pixmap=page.get_pixmap(matrix=pymupdf.Matrix(width/page.rect.width,target_height/page.rect.height),alpha=False)
+                if (pixmap.width,pixmap.height)!=(width,target_height):
+                    # PDF coordinates are floating point; normalize the final
+                    # raster to the requested integer pixel dimensions.
+                    from PIL import Image
+                    image=Image.frombytes('RGB',(pixmap.width,pixmap.height),pixmap.samples)
+                    image.resize((width,target_height),Image.Resampling.LANCZOS).save(path)
+                else:pixmap.save(path)
                 paths.append(str(path))
         if pdf_name:
             if Path(pdf_name).name != pdf_name:

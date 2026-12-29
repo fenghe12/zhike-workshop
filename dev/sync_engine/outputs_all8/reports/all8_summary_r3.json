@@ -1,0 +1,137 @@
+{
+  "engine_version": "v4_5plus1_helium_r3",
+  "total_elapsed_s": 2807.5,
+  "phase_d_elapsed_s": 1553.3,
+  "render_summaries": [
+    {
+      "course": "01_stanford_interactive_graphics",
+      "slides": 13,
+      "counts": {
+        "passed": 10,
+        "passed_after_repair": 0,
+        "degraded_passed": 2,
+        "unresolved_failed": 1
+      },
+      "min_ssim": 1.0
+    },
+    {
+      "course": "02_uw_conditional_prob_ch1",
+      "slides": 15,
+      "counts": {
+        "passed": 11,
+        "passed_after_repair": 0,
+        "degraded_passed": 2,
+        "unresolved_failed": 2
+      },
+      "min_ssim": 1.0
+    },
+    {
+      "course": "03_wpi_present_data",
+      "slides": 15,
+      "counts": {
+        "passed": 9,
+        "passed_after_repair": 0,
+        "degraded_passed": 1,
+        "unresolved_failed": 5
+      },
+      "min_ssim": 0.99963
+    },
+    {
+      "course": "04_uiuc_type_systems",
+      "slides": 15,
+      "counts": {
+        "passed": 15,
+        "passed_after_repair": 0,
+        "degraded_passed": 0,
+        "unresolved_failed": 0
+      },
+      "min_ssim": 0.9994
+    },
+    {
+      "course": "05_oregon_cis441_graphics",
+      "slides": 15,
+      "counts": {
+        "passed": 15,
+        "passed_after_repair": 0,
+        "degraded_passed": 0,
+        "unresolved_failed": 0
+      },
+      "min_ssim": 1.0
+    },
+    {
+      "course": "06_berkeley_astro_cmb",
+      "slides": 9,
+      "counts": {
+        "passed": 9,
+        "passed_after_repair": 0,
+        "degraded_passed": 0,
+        "unresolved_failed": 0
+      },
+      "min_ssim": 1.0
+    },
+    {
+      "course": "07_texas_black_holes",
+      "slides": 15,
+      "counts": {
+        "passed": 10,
+        "passed_after_repair": 0,
+        "degraded_passed": 3,
+        "unresolved_failed": 2
+      },
+      "min_ssim": 1.0
+    },
+    {
+      "course": "08_bio_grain_rselected",
+      "slides": 3,
+      "counts": {
+        "passed": 3,
+        "passed_after_repair": 0,
+        "degraded_passed": 0,
+        "unresolved_failed": 0
+      },
+      "min_ssim": 1.0
+    }
+  ],
+  "masters": [
+    {
+      "course": "01_stanford_interactive_graphics",
+      "master_mp4": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/01_stanford_interactive_graphics_master.mp4",
+      "size_mb": 15.87
+    },
+    {
+      "course": "02_uw_conditional_prob_ch1",
+      "master_mp4": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_uw_conditional_prob_ch1/02_uw_conditional_prob_ch1_master.mp4",
+      "size_mb": 14.06
+    },
+    {
+      "course": "03_wpi_present_data",
+      "master_mp4": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/03_wpi_present_data/03_wpi_present_data_master.mp4",
+      "size_mb": 17.97
+    },
+    {
+      "course": "04_uiuc_type_systems",
+      "master_mp4": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uiuc_type_systems/04_uiuc_type_systems_master.mp4",
+      "size_mb": 11.87
+    },
+    {
+      "course": "05_oregon_cis441_graphics",
+      "master_mp4": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/05_oregon_cis441_graphics/05_oregon_cis441_graphics_master.mp4",
+      "size_mb": 12.49
+    },
+    {
+      "course": "06_berkeley_astro_cmb",
+      "master_mp4": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/06_berkeley_astro_cmb_master.mp4",
+      "size_mb": 15.7
+    },
+    {
+      "course": "07_texas_black_holes",
+      "master_mp4": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/07_texas_black_holes/07_texas_black_holes_master.mp4",
+      "size_mb": 23.26
+    },
+    {
+      "course": "08_bio_grain_rselected",
+      "master_mp4": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/08_bio_grain_rselected/08_bio_grain_rselected_master.mp4",
+      "size_mb": 3.42
+    }
+  ]
+}

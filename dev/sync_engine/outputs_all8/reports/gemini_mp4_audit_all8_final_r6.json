@@ -1,0 +1,336 @@
+{
+  "engine_version": "v4_5plus1_universal_r6_zero_hardcode",
+  "universal_11clip_audit": {
+    "clips_audited": 11,
+    "clips_passed": 11,
+    "fixed_clips_passed": "7/7",
+    "regression_clips_passed": "4/4",
+    "courses": [
+      {
+        "course_name": "01_stanford_interactive_graphics",
+        "clips_audited": 2,
+        "clips_passed": 2,
+        "clip_verdicts": [
+          {
+            "clip_file": "01_stanford_interactive_graphics__slide_07_fullscreen.mp4",
+            "defects": [],
+            "is_studio_vidu": false,
+            "note": "Clean pass across all 38.96s (6 spoken sentences). Sentence 1 (00:00-00:05.4) introduces DrawDots with no unwanted cues. Sentences 2-4 (00:05.8-00:25.6) hold a steady, flicker-free outer spotlight on Bullet 1 and the code box while yellow translucent highlighters accurately sweep across line 2 (let gw = GWindow(...), 00:07.0-00:12.8), lines 4-7 (GOval + dot.setFilled(true), 00:14.0-00:19.4), and line 10 (gw.addEventListener(...), 00:20.4-00:25.8). Progressive reveals for Bullet 2 (00:25.8-00:26.0) and Bullet 3 (00:31.75-00:31.83) complete right on speech onset and >1.0s before their respective yellow highlights appear (00:27.1 and 00:33.0), with smooth spotlight morphing/expansion and a clean fade-out at 00:38.6-00:38.8. All text and bottom subtitles remain crisp with clear separation and zero occlusion. Non-blocking audio/subtitle notes: minor TTS pronunciation quirks on 'gw' (~00:08) and 'GOval' (~00:17), and minor phrasing differences between spoken audio and subtitle text at ~00:22 and ~00:30, with no sync drift.",
+            "passed": true,
+            "scores": {
+              "av_sync_drift": 0,
+              "empty_or_premature_cue": 0,
+              "misaligned_cue": 0,
+              "text_or_subtitle_occlusion": 0,
+              "transition_or_flicker_glitch": 0,
+              "visual_quality_and_cropping": 0
+            },
+            "slide_num": 7
+          },
+          {
+            "clip_file": "01_stanford_interactive_graphics__slide_12_fullscreen.mp4",
+            "defects": [],
+            "is_studio_vidu": false,
+            "note": "Clean pass across all 45.1 seconds. All 7 progressive bullet reveals (00:05.9, 00:10.2, 00:13.5, 00:20.4, 00:26.4, 00:32.1, 00:39.1) and DrawLines canvas animations stay tightly synchronized with narration. All 4 yellow highlighters (Bullets 1, 2, 3, 7) and the left-to-right animated blue underline on Bullet 6 (00:32.7-00:39.0) appear after each bullet finishes revealing, align accurately, clear all descenders and neighboring lines, and leave ample margin above the DrawLines window and bottom subtitle pill.",
+            "passed": true,
+            "scores": {
+              "av_sync_drift": 0,
+              "empty_or_premature_cue": 0,
+              "misaligned_cue": 0,
+              "text_or_subtitle_occlusion": 0,
+              "transition_or_flicker_glitch": 0,
+              "visual_quality_and_cropping": 0
+            },
+            "slide_num": 12
+          }
+        ]
+      },
+      {
+        "course_name": "02_uw_conditional_prob_ch1",
+        "clips_audited": 1,
+        "clips_passed": 1,
+        "clip_verdicts": [
+          {
+            "clip_file": "02_uw_conditional_prob_ch1__slide_11_fullscreen.mp4",
+            "defects": [],
+            "is_studio_vidu": false,
+            "note": "Clean 31.17s full-screen clip across all 5 spoken sentences. S1 (00:00-00:06): outer spotlight and thin blue hairline frame fade in smoothly around the 6x6 table at 00:01.3-00:01.5 as the narration introduces the table and green boxes. S2 (00:06-00:12): outer spotlight holds steady without flicker while translucent yellow highlights cover (1,3), (2,2), and (3,1) starting at 00:07.4, staying strictly inside each cell's grid lines. S3 (00:12-00:18): the 3-line event block finishes wiping in by 00:12.7, the spotlight glides smoothly from the table to the text block at 00:12.9-00:13.2, and yellow highlights sweep across Line 1 (Event A) and Line 2 (Event B) at 00:13.8 while leaving unmentioned Line 3 (Event C) unhighlighted. S4 (00:18-00:24): P(A|B) completes its reveal by 00:18.8, the spotlight glides down at 00:19.0-00:19.3, and the yellow highlight appears cleanly on P(A|B) at 00:19.8. S5 (00:24-00:31): spotlight and highlights fade out smoothly at 00:24.5-00:24.7 to show the full slide cleanly during the wrap-up/next-slide transition sentence with no stray cues or flicker. Bottom subtitle band stays well below the table with zero text overlap.",
+            "passed": true,
+            "scores": {
+              "av_sync_drift": 0,
+              "empty_or_premature_cue": 0,
+              "misaligned_cue": 0,
+              "text_or_subtitle_occlusion": 0,
+              "transition_or_flicker_glitch": 0,
+              "visual_quality_and_cropping": 0
+            },
+            "slide_num": 11
+          }
+        ]
+      },
+      {
+        "course_name": "03_wpi_present_data",
+        "clips_audited": 1,
+        "clips_passed": 1,
+        "clip_verdicts": [
+          {
+            "clip_file": "03_wpi_present_data__slide_15_fullscreen.mp4",
+            "defects": [],
+            "is_studio_vidu": false,
+            "note": "Clean pass (41.92s, 1920x1080, 6 narration sentences). Progressive reveals align tightly with speech: title/URL and left column reveal at 00:00.00-00:00.62 (S1), right column reveals at 00:13.38-00:13.62 (S3), and bottom dashed takeaway box reveals at 00:28.22-00:28.47 (S5). All 4 pale-yellow highlighter pills target the exact right bullet bounding boxes after text finishes revealing: Bubble (00:01.25-00:06.25 in S1), Violin (00:12.25-00:13.33, tightly synced to spoken 小提琴图 in S2), Gantt (00:14.75-00:20.25 in S3), and Pert (00:21.75-00:28.22 in S4). Minor acceptable av_sync_drift=1: Bubble highlights ~2s before the word 气泡图 (~00:03.4), and Bubble/Gantt/Pert hold on the first anchor item while subsequent chart names in the same sentence (Waterfall; Candlestick/Kagi; Smith/Skyline/Vowel) are spoken, with Tree/Polar unhighlighted in S2. Zero misaligned cues, zero subtitle or cue occlusion (generous clearance between the dashed box and bottom subtitle bar), zero premature cues, zero flicker/transition glitches, and crisp layout throughout.",
+            "passed": true,
+            "scores": {
+              "av_sync_drift": 1,
+              "empty_or_premature_cue": 0,
+              "misaligned_cue": 0,
+              "text_or_subtitle_occlusion": 0,
+              "transition_or_flicker_glitch": 0,
+              "visual_quality_and_cropping": 0
+            },
+            "slide_num": 15
+          }
+        ]
+      },
+      {
+        "course_name": "04_uiuc_type_systems",
+        "clips_audited": 1,
+        "clips_passed": 1,
+        "clip_verdicts": [
+          {
+            "clip_file": "04_uiuc_type_systems__slide_02_fullscreen.mp4",
+            "defects": [],
+            "is_studio_vidu": false,
+            "note": "37.9s fullscreen clip (1920x1080, 24fps) covering Beamer overlays 4-9 of 'Recursive Types'. All 6 spoken sentences, subtitle switches (00:00, 00:06.4, 00:12.2, 00:18.7, 00:25.8, 00:31.3), progressive slide reveals, and visual cues stay well synced with zero premature cues, zero text/subtitle occlusion (45px clear margin above the bottom subtitle band), zero layout cropping, and smooth outer spotlight transitions (dim-in at 00:19.3-00:19.5, continuous horizontal glide from ty' to red ty at 00:26.2-00:26.5 with no dimming flicker, clean dim-out at 00:31.3-00:31.4 as the recursive blue arrow appears). Minor acceptable notes: (1) soft feathered spotlight cutouts at 00:19.5-00:25.7 (blue ty') and 00:26.5-00:31.2 (red ty) sit ~20-29px right of rounded-box center (and centered on upper ty' text above the blue arc), leaving the lower/left interior margin slightly shaded while extending ~13-15px past the right border, though the intended modules are unmistakably focused and the yellow text highlights align tightly to ty' and ty; (2) minor TTS pronunciation variation of 'ty' ('tai' at 00:17/00:20 vs 'T' at 00:29), while subtitles stay accurate.",
+            "passed": true,
+            "scores": {
+              "av_sync_drift": 0,
+              "empty_or_premature_cue": 0,
+              "misaligned_cue": 1,
+              "text_or_subtitle_occlusion": 0,
+              "transition_or_flicker_glitch": 0,
+              "visual_quality_and_cropping": 0
+            },
+            "slide_num": 2
+          }
+        ]
+      },
+      {
+        "course_name": "05_oregon_cis441_graphics",
+        "clips_audited": 1,
+        "clips_passed": 1,
+        "clip_verdicts": [
+          {
+            "clip_file": "05_oregon_cis441_graphics__slide_11_fullscreen.mp4",
+            "defects": [],
+            "is_studio_vidu": false,
+            "note": "Clean pass across the full 52.3s clip (1920x1080, 24fps). All 7 spoken sentences align tightly with subtitles, left-to-right progressive reveals (Camera space 00:08.5-00:08.8, Image space 00:22.4-00:22.8, Screen space 00:37.6-00:37.8, Device space 00:45.2-00:45.5), and visual cues (thin blue underline under World space 00:01.3-00:08.4, then smooth spotlight cross-fades across Camera space diagram 00:09.0, Camera space text 00:15.0, Image space 3D cube 00:23.0, Image space text 00:29.8, Screen space text 00:38.2, and Device space text 00:45.8). Every spotlight waits until the incoming reveal wipe finishes before activating (avoiding premature blank-air cues) and the outer dimming layer never flickers. Minor acceptable visual notes: (1) on bottom-row spotlight cards (Image/Screen/Device space, 00:30-00:52), the outer soft white glow feather stops cleanly at the 4:3 slide canvas bottom/right boundary, though all rounded blue hairline frames and text remain 100% intact and well above the subtitle pill; (2) during the ~0.4s Image space wipe (00:22.5-00:22.9), the outgoing Camera space text box remains lit while the incoming horizontal divider and diagonal arrow briefly pass through its lower padding before cross-fading to the cube.",
+            "passed": true,
+            "scores": {
+              "av_sync_drift": 0,
+              "empty_or_premature_cue": 0,
+              "misaligned_cue": 0,
+              "text_or_subtitle_occlusion": 0,
+              "transition_or_flicker_glitch": 0,
+              "visual_quality_and_cropping": 1
+            },
+            "slide_num": 11
+          }
+        ]
+      },
+      {
+        "course_name": "06_berkeley_astro_cmb",
+        "clips_audited": 1,
+        "clips_passed": 1,
+        "clip_verdicts": [
+          {
+            "clip_file": "06_berkeley_astro_cmb__slide_08_fullscreen.mp4",
+            "defects": [],
+            "is_studio_vidu": false,
+            "note": "Clean 53.38s fullscreen render (1920x1080, 24fps). All 7 narration sentences stay tightly synchronized with subtitles, progressive reveals, and visual cues: (1) 00:00-00:06 left figure fade-in followed by thin cyan hairline frame; (2) 00:06-00:14 left citation wipes in before translucent teal highlight pill sweeps across Hu, Sugiyama, & Silk / Astro-ph/9504057 (minor TTS clipping on 杉山 at ~00:07 does not impact A/V sync or visual QA); (3) 00:14-00:23 right figure fades in completely before feathered spotlight and hairline isolate the upper envelope/drag plot; (4) 00:23-00:31 smooth cross-fade spotlight onto the 4x4 parameter response matrix; (5) 00:31-00:38 smooth cross-fade spotlight onto the bottom-right 4-entry legend including line-style swatches; (6) 00:38-00:45 right citation wipes in cleanly before cyan underline draws ~2-3px below Nature, 386, 37, March 6 1997 with no comma overlap; (7) 00:45-00:53 dimming lifts cleanly to full-brightness synthesis view with no stray cues or flicker. Bottom subtitle band remains well below all slide elements with zero occlusion.",
+            "passed": true,
+            "scores": {
+              "av_sync_drift": 0,
+              "empty_or_premature_cue": 0,
+              "misaligned_cue": 0,
+              "text_or_subtitle_occlusion": 0,
+              "transition_or_flicker_glitch": 0,
+              "visual_quality_and_cropping": 0
+            },
+            "slide_num": 8
+          }
+        ]
+      },
+      {
+        "course_name": "07_texas_black_holes",
+        "clips_audited": 3,
+        "clips_passed": 3,
+        "clip_verdicts": [
+          {
+            "clip_file": "07_texas_black_holes__slide_06_fullscreen.mp4",
+            "defects": [],
+            "is_studio_vidu": false,
+            "note": "Clean pass across 50.1s. All 7 visual cues accurately target the spoken elements (radio halo bullet 00:01.2-00:06.5, E=mc^2 underline 00:08.0-00:14.0, waste mass bullet 00:15.5-00:21.2, gravitational energy bullet 00:22.5-00:28.7, bottom cyan conclusion spotlight+underline 00:30.0-00:37.0, Einstein portrait frame 00:38.0-00:42.5, Lynden-Bell portrait frame 00:42.5-00:49.7) with no premature cues and clear margin above the subtitle band. Minor acceptable notes: the empty dark maroon box sits visible during 00:00.0-00:06.5 before its text reveals, paired bullets/portraits reveal slightly ahead of their cue turns, and cyan underlines lightly graze descenders without reducing legibility.",
+            "passed": true,
+            "scores": {
+              "av_sync_drift": 1,
+              "empty_or_premature_cue": 0,
+              "misaligned_cue": 0,
+              "text_or_subtitle_occlusion": 1,
+              "transition_or_flicker_glitch": 0,
+              "visual_quality_and_cropping": 1
+            },
+            "slide_num": 6
+          },
+          {
+            "clip_file": "07_texas_black_holes__slide_09_fullscreen.mp4",
+            "defects": [],
+            "is_studio_vidu": false,
+            "note": "46.04s fullscreen clip audited end-to-end across all 6 narration segments. Every cue targets the exact spoken region cleanly: (1) 0.00-7.92s full-slide intro with no unwanted cues; (2) 8.33-15.46s upper M87 jet panel framed cleanly with a thin cyan hairline; (3) 15.46-24.04s 1994-1998 HST stack framed cleanly above the velocity labels; (4) 24.04-31.12s bottom velocity labels (6.0c, 5.5c, 6.1c, 6.0c) framed cleanly with ~25px black clearance above the subtitle pill; (5) 31.12-38.00s right text module spotlighted with a high-contrast translucent teal highlighter covering all 3 lines of paragraph 1; (6) 39.29-45.67s smooth left-to-right cyan underline cleanly below the descenders of 'more than 98 % of the speed of light.' while keeping the outer spotlight rock-steady across segments 5-6 before smoothly lifting at 45.54-46.00s. Two minor acceptable observations (score 1 each): the segment 4 bottom velocity frame lingers ~0.7s into segment 5's lead-in phrase (30.40-31.12s) before shifting cleanly ahead of the target clause at 32.10s, and the feathered left edge of the right-column spotlight casts a faint white glow along the blank right margin of the dimmed left figure card during 31.12-45.54s without affecting legibility or layout.",
+            "passed": true,
+            "scores": {
+              "av_sync_drift": 1,
+              "empty_or_premature_cue": 0,
+              "misaligned_cue": 0,
+              "text_or_subtitle_occlusion": 0,
+              "transition_or_flicker_glitch": 0,
+              "visual_quality_and_cropping": 1
+            },
+            "slide_num": 9
+          },
+          {
+            "clip_file": "07_texas_black_holes__slide_12_fullscreen.mp4",
+            "defects": [],
+            "is_studio_vidu": false,
+            "note": "Clean pass across 48.2s. All 6 cues track the spoken narrative accurately with smooth spotlight transitions and zero text/subtitle occlusion: Y-axis Space Density (00:00.5-00:08.2), yellow peak (00:08.5-00:17.2), bottom Cosmic Time axis (00:17.5-00:24.5), upper red text block highlight (00:25.5-00:31.7 after reveal at 00:24.1), lower red text block highlight (00:33.0-00:39.0), and 'Now' with red downward arrow (00:39.5-00:47.7 after reveal at 00:39.1). Minor acceptable note: soft yellow text highlighters onset ~1.2-1.5s after sentence start following introductory clauses, and both red paragraphs reveal together at 00:24.1.",
+            "passed": true,
+            "scores": {
+              "av_sync_drift": 1,
+              "empty_or_premature_cue": 0,
+              "misaligned_cue": 0,
+              "text_or_subtitle_occlusion": 0,
+              "transition_or_flicker_glitch": 0,
+              "visual_quality_and_cropping": 0
+            },
+            "slide_num": 12
+          }
+        ]
+      },
+      {
+        "course_name": "08_bio_grain_rselected",
+        "clips_audited": 1,
+        "clips_passed": 1,
+        "clip_verdicts": [
+          {
+            "clip_file": "08_bio_grain_rselected__slide_02_fullscreen.mp4",
+            "defects": [],
+            "is_studio_vidu": false,
+            "note": "38.0s fullscreen slide (1920x1080, 24fps) audited across all 5 spoken sentences. Progressive reveals, outer spotlights, delicate pale-blue hairline frames, and translucent yellow highlighters stay well-aligned with no premature cues on blank air, no occlusion by cues or bottom subtitles, and no flicker across transitions: (1) 00:00.0-00:06.1 intro on clean white slide; (2) 00:06.4-00:14.5 'Red-tailed Hawk' reveals at 00:06.4-00:06.5 followed by smooth spotlight+hairline on the upper 8 km hawk module at 00:06.8-00:07.1; (3) 00:14.8-00:22.1 'Carolina Wren' reveals at 00:14.8-00:15.0 followed by smooth crossfade to the lower 0.2 km wren module at 00:15.2-00:15.6; (4) 00:22.4-00:29.9 'Hostetler and Holling 2000' (00:22.4-00:22.6) and the 2-line bottom caption (00:22.8-00:23.0) finish revealing before the spotlight crossfades down at 00:23.2-00:23.5 (~0.75s acceptable hold on the prior wren spotlight while bottom text finishes revealing, scored 1) and soft yellow highlighter fades cleanly onto both the citation and 2-line caption at 00:23.7-00:23.9; (5) 00:30.0-00:38.0 cues smoothly fade out at 00:30.0-00:30.25 back to full white slide for the concluding sentence. Non-visual audio note: TTS mispronounces the rare character 鵟 in 红尾鵟 inconsistently at ~00:07, ~00:17, and ~00:27 while subtitles spell 红尾鵟 accurately.",
+            "passed": true,
+            "scores": {
+              "av_sync_drift": 1,
+              "empty_or_premature_cue": 0,
+              "misaligned_cue": 0,
+              "text_or_subtitle_occlusion": 0,
+              "transition_or_flicker_glitch": 0,
+              "visual_quality_and_cropping": 0
+            },
+            "slide_num": 2
+          }
+        ]
+      }
+    ]
+  },
+  "cumulative_all8_audit_summary": {
+    "total_clips_audited": 34,
+    "total_clips_passed": 34,
+    "studio_vidu_slide1_passed": "8/8",
+    "fullscreen_clips_passed": "26/26"
+  },
+  "masters_splice_verification": [
+    {
+      "course": "01_stanford_interactive_graphics",
+      "master_mp4": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_engine/outputs_all8/masters/01_stanford_interactive_graphics_master.mp4",
+      "slides_replaced": [
+        7,
+        12
+      ],
+      "old_dur_s": 476.42,
+      "new_dur_s": 476.45,
+      "size_mb": 16.26,
+      "decode_ok": true
+    },
+    {
+      "course": "02_uw_conditional_prob_ch1",
+      "master_mp4": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_engine/outputs_all8/masters/02_uw_conditional_prob_ch1_master.mp4",
+      "slides_replaced": [
+        11
+      ],
+      "old_dur_s": 522.74,
+      "new_dur_s": 522.77,
+      "size_mb": 14.37,
+      "decode_ok": true
+    },
+    {
+      "course": "05_oregon_cis441_graphics",
+      "master_mp4": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_engine/outputs_all8/masters/05_oregon_cis441_graphics_master.mp4",
+      "slides_replaced": [
+        11
+      ],
+      "old_dur_s": 472.25,
+      "new_dur_s": 472.27,
+      "size_mb": 12.78,
+      "decode_ok": true
+    },
+    {
+      "course": "07_texas_black_holes",
+      "master_mp4": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_engine/outputs_all8/masters/07_texas_black_holes_master.mp4",
+      "slides_replaced": [
+        6,
+        9,
+        12
+      ],
+      "old_dur_s": 519.82,
+      "new_dur_s": 519.83,
+      "size_mb": 23.92,
+      "decode_ok": true
+    },
+    {
+      "course": "08_bio_grain_rselected",
+      "master_mp4": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_engine/outputs_all8/masters/08_bio_grain_rselected_master.mp4",
+      "slides_replaced": [
+        2
+      ],
+      "old_dur_s": 117.16,
+      "new_dur_s": 117.18,
+      "size_mb": 3.55,
+      "decode_ok": true
+    },
+    {
+      "course": "03_wpi_present_data",
+      "master_mp4": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_engine/outputs_all8/masters/03_wpi_present_data_master.mp4",
+      "slides_replaced": [],
+      "old_dur_s": 679.51,
+      "new_dur_s": 679.51,
+      "size_mb": 18.84,
+      "decode_ok": true
+    },
+    {
+      "course": "04_uiuc_type_systems",
+      "master_mp4": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_engine/outputs_all8/masters/04_uiuc_type_systems_master.mp4",
+      "slides_replaced": [],
+      "old_dur_s": 500.06,
+      "new_dur_s": 500.06,
+      "size_mb": 12.45,
+      "decode_ok": true
+    },
+    {
+      "course": "06_berkeley_astro_cmb",
+      "master_mp4": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_engine/outputs_all8/masters/06_berkeley_astro_cmb_master.mp4",
+      "slides_replaced": [],
+      "old_dur_s": 380.27,
+      "new_dur_s": 380.27,
+      "size_mb": 16.46,
+      "decode_ok": true
+    }
+  ]
+}

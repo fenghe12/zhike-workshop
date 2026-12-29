@@ -1,0 +1,27 @@
+{
+  "slug": "06_astro",
+  "course_slug": "06_astro_cosmos",
+  "slides": 9,
+  "sync_items": 18,
+  "vidu_clips_reused": 3,
+  "mp4_path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/06_astro_cosmos_synced_vidu_1080p24.mp4",
+  "dur_s": 181.61,
+  "size_mb": 23.16,
+  "elapsed_s": 419.9,
+  "verify_frames": [
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s01_hero_cover_it0.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s01_hero_cover_it2.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s02_custom_mechanism_mid.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s03_custom_mechanism_mid.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s04_figure_focus_it0.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s04_figure_focus_it1.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s05_figure_focus_it0.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s05_figure_focus_it1.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s07_formula_derivation_it0.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s07_formula_derivation_it2.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s08_dual_mapping_it0.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/06_astro/verify_frames/s08_dual_mapping_it3.png"
+  ],
+  "final_mp4": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/videos_synced/06_astro_cosmos_synced_vidu_1080p24.mp4",
+  "wall_s": 434.0
+}

@@ -1,0 +1,1475 @@
+{
+  "course_slug": "02_prob_math",
+  "theme_id": "math_obsidian",
+  "theme_name": "曜石金箔（数学与形式逻辑）",
+  "use_vidu": true,
+  "with_bumpers": true,
+  "intro_dur_s": 3.2,
+  "outro_dur_s": 3.5,
+  "slides_dur_s": 666.27,
+  "total_dur_s": 672.97,
+  "host_slides": 10,
+  "slides": [
+    {
+      "page": 1,
+      "start_s": 0.0,
+      "end_s": 23.15,
+      "dur_s": 23.15,
+      "beat_times": [
+        [
+          0.3,
+          13.18
+        ],
+        [
+          13.46,
+          22.7
+        ]
+      ],
+      "beat_texts": [
+        "UW CSE 312 Lecture 5：从雷击漫画看“新信息如何彻底改写概率”",
+        "本讲主线：条件概率定义 → 贝叶斯定理 → 全概率公式 → 严谨技术性质"
+      ]
+    },
+    {
+      "page": 2,
+      "start_s": 23.15,
+      "end_s": 32.74,
+      "dur_s": 9.59,
+      "beat_times": [
+        [
+          0.3,
+          9.14
+        ]
+      ],
+      "beat_texts": [
+        "HW1 今晚 11:59pm 截止；HW2 今日稍晚发布"
+      ]
+    },
+    {
+      "page": 3,
+      "start_s": 32.74,
+      "end_s": 42.37,
+      "dur_s": 9.63,
+      "beat_times": [
+        [
+          0.3,
+          9.18
+        ]
+      ],
+      "beat_texts": [
+        "承上启下：由无条件概率基础迈向条件概率、贝叶斯定理与全概率公式"
+      ]
+    },
+    {
+      "page": 4,
+      "start_s": 42.37,
+      "end_s": 52.64,
+      "dur_s": 10.27,
+      "beat_times": [
+        [
+          0.3,
+          9.82
+        ]
+      ],
+      "beat_texts": [
+        "复习：(Ω, P) 满足 P(ω) ≥ 0 与 Σ P(ω) = 1；均匀空间 P(E) = |E| / |Ω|"
+      ]
+    },
+    {
+      "page": 5,
+      "start_s": 52.64,
+      "end_s": 61.79,
+      "dur_s": 9.15,
+      "beat_times": [
+        [
+          0.3,
+          8.7
+        ]
+      ],
+      "beat_texts": [
+        "开启第一章：探讨获得部分观测线索后的条件概率计算方法"
+      ]
+    },
+    {
+      "page": 6,
+      "start_s": 61.79,
+      "end_s": 82.78,
+      "dur_s": 20.99,
+      "beat_times": [
+        [
+          0.3,
+          9.62
+        ],
+        [
+          9.9,
+          20.54
+        ]
+      ],
+      "beat_texts": [
+        "掷红蓝两骰（共 36 种结果）：已知事件 B（点数之和为 4），求红骰为 5 的概率",
+        "样本空间收缩至 B = {(1,3), (2,2), (3,1)}，按 P(A | B) = P(A ∩ B) / P(B) 得 0"
+      ]
+    },
+    {
+      "page": 7,
+      "start_s": 82.78,
+      "end_s": 93.49,
+      "dur_s": 10.71,
+      "beat_times": [
+        [
+          0.3,
+          10.26
+        ]
+      ],
+      "beat_texts": [
+        "对比结果：无条件 P(红=5) = 1/6，已知“和为 4”后条件概率降为 0"
+      ]
+    },
+    {
+      "page": 8,
+      "start_s": 93.49,
+      "end_s": 104.52,
+      "dur_s": 11.03,
+      "beat_times": [
+        [
+          0.3,
+          10.58
+        ]
+      ],
+      "beat_texts": [
+        "限制样本空间至 {(1,3), (2,2), (3,1)}：外部概率归零，内部按比例重归一化"
+      ]
+    },
+    {
+      "page": 9,
+      "start_s": 104.52,
+      "end_s": 114.51,
+      "dur_s": 9.99,
+      "beat_times": [
+        [
+          0.3,
+          9.54
+        ]
+      ],
+      "beat_texts": [
+        "正式定义：若 P(B) > 0，则 P(A | B) = P(A ∩ B) / P(B)；P(B) = 0 时无定义"
+      ]
+    },
+    {
+      "page": 10,
+      "start_s": 114.51,
+      "end_s": 124.54,
+      "dur_s": 10.03,
+      "beat_times": [
+        [
+          0.3,
+          9.58
+        ]
+      ],
+      "beat_texts": [
+        "设定事件：A（红骰=5）、B（和=4）、C（蓝骰=3），依托 6×6 网格计算"
+      ]
+    },
+    {
+      "page": 11,
+      "start_s": 124.54,
+      "end_s": 133.21,
+      "dur_s": 8.67,
+      "beat_times": [
+        [
+          0.3,
+          8.22
+        ]
+      ],
+      "beat_texts": [
+        "第一步：在 6×6 网格绿框标出条件事件 B = {(1,3), (2,2), (3,1)}"
+      ]
+    },
+    {
+      "page": 12,
+      "start_s": 133.21,
+      "end_s": 142.68,
+      "dur_s": 9.47,
+      "beat_times": [
+        [
+          0.3,
+          9.02
+        ]
+      ],
+      "beat_texts": [
+        "验证：P(A ∩ B) = P(∅) = 0，P(B) = 3/36，故 P(A | B) = 0"
+      ]
+    },
+    {
+      "page": 13,
+      "start_s": 142.68,
+      "end_s": 152.15,
+      "dur_s": 9.47,
+      "beat_times": [
+        [
+          0.3,
+          9.02
+        ]
+      ],
+      "beat_texts": [
+        "新问题：已知 C（蓝骰=3），利用公式求解 A（红骰=5）的条件概率 P(A | C)"
+      ]
+    },
+    {
+      "page": 14,
+      "start_s": 152.15,
+      "end_s": 162.34,
+      "dur_s": 10.19,
+      "beat_times": [
+        [
+          0.3,
+          9.74
+        ]
+      ],
+      "beat_texts": [
+        "行列交点仅 (5,3)：P(A | C) = (1/36) / (6/36) = 1/6 = P(A)"
+      ]
+    },
+    {
+      "page": 15,
+      "start_s": 162.34,
+      "end_s": 174.37,
+      "dur_s": 12.03,
+      "beat_times": [
+        [
+          0.3,
+          11.58
+        ]
+      ],
+      "beat_texts": [
+        "课堂练习：A(红=6)、B(和=7)、C(和=9)，求 P(A|B)、P(A|C)、P(B|A)"
+      ]
+    },
+    {
+      "page": 16,
+      "start_s": 174.37,
+      "end_s": 186.04,
+      "dur_s": 11.67,
+      "beat_times": [
+        [
+          0.3,
+          11.22
+        ]
+      ],
+      "beat_texts": [
+        "练习一解：P(A | B) = P(A ∩ B) / P(B) = (1/36) / (6/36) = 1/6"
+      ]
+    },
+    {
+      "page": 17,
+      "start_s": 186.04,
+      "end_s": 198.39,
+      "dur_s": 12.35,
+      "beat_times": [
+        [
+          0.3,
+          11.9
+        ]
+      ],
+      "beat_texts": [
+        "练习二解：P(A | C) = (1/36) / (4/36) = 1/4"
+      ]
+    },
+    {
+      "page": 18,
+      "start_s": 198.39,
+      "end_s": 208.82,
+      "dur_s": 10.43,
+      "beat_times": [
+        [
+          0.3,
+          9.98
+        ]
+      ],
+      "beat_texts": [
+        "练习三解：P(B | A) = P(B ∩ A) / P(A) = (1/36) / (6/36) = 1/6"
+      ]
+    },
+    {
+      "page": 19,
+      "start_s": 208.82,
+      "end_s": 219.77,
+      "dur_s": 10.95,
+      "beat_times": [
+        [
+          0.3,
+          10.5
+        ]
+      ],
+      "beat_texts": [
+        "三题汇总：1/6、1/4、1/6 —— 引出思考：P(A | B) 与 P(B | A) 总是相等吗？"
+      ]
+    },
+    {
+      "page": 20,
+      "start_s": 219.77,
+      "end_s": 229.52,
+      "dur_s": 9.75,
+      "beat_times": [
+        [
+          0.3,
+          9.3
+        ]
+      ],
+      "beat_texts": [
+        "核心提问：P(A | B) 与 P(B | A) 分子相同但分母不同，两者是否相等？"
+      ]
+    },
+    {
+      "page": 21,
+      "start_s": 229.52,
+      "end_s": 240.91,
+      "dur_s": 11.39,
+      "beat_times": [
+        [
+          0.3,
+          10.94
+        ]
+      ],
+      "beat_texts": [
+        "方向至关重要：P(堵车 | 下雪) ≈ 1，但 P(下雪 | 堵车) 远小于 1"
+      ]
+    },
+    {
+      "page": 22,
+      "start_s": 240.91,
+      "end_s": 250.26,
+      "dur_s": 9.35,
+      "beat_times": [
+        [
+          0.3,
+          8.9
+        ]
+      ],
+      "beat_texts": [
+        "经典实战：旺卡巧克力金券检测（与医学筛查同构的条件概率建模）"
+      ]
+    },
+    {
+      "page": 23,
+      "start_s": 250.26,
+      "end_s": 262.05,
+      "dur_s": 11.79,
+      "beat_times": [
+        [
+          0.3,
+          11.34
+        ]
+      ],
+      "beat_texts": [
+        "已知：金券率 0.1%，有券报警 99.9%，无券误报 1%；求报警后真有金券的概率"
+      ]
+    },
+    {
+      "page": 24,
+      "start_s": 262.05,
+      "end_s": 272.76,
+      "dur_s": 10.71,
+      "beat_times": [
+        [
+          0.3,
+          10.26
+        ]
+      ],
+      "beat_texts": [
+        "直觉投票：0.1%、10%、50%、99%、99.9% —— 先记下直觉，随后严谨求解"
+      ]
+    },
+    {
+      "page": 25,
+      "start_s": 272.76,
+      "end_s": 283.11,
+      "dur_s": 10.35,
+      "beat_times": [
+        [
+          0.3,
+          9.9
+        ]
+      ],
+      "beat_texts": [
+        "符号建模：A = 电子秤报警，B = 含有金券，目标待求为 P(B | A)"
+      ]
+    },
+    {
+      "page": 26,
+      "start_s": 283.11,
+      "end_s": 293.82,
+      "dur_s": 10.71,
+      "beat_times": [
+        [
+          0.3,
+          10.26
+        ]
+      ],
+      "beat_texts": [
+        "逐句识别：先验关于 B，两项检测准确率分别以 B 和 B^c 为条件"
+      ]
+    },
+    {
+      "page": 27,
+      "start_s": 293.82,
+      "end_s": 305.25,
+      "dur_s": 11.43,
+      "beat_times": [
+        [
+          0.3,
+          10.98
+        ]
+      ],
+      "beat_texts": [
+        "三项已知量：P(B) = 0.001，P(A | B) = 0.999，P(A | B^c) = 0.01"
+      ]
+    },
+    {
+      "page": 28,
+      "start_s": 305.25,
+      "end_s": 314.52,
+      "dur_s": 9.27,
+      "beat_times": [
+        [
+          0.3,
+          8.82
+        ]
+      ],
+      "beat_texts": [
+        "问题汇总：已知 P(B)、P(A | B)、P(A | B^c)，需要求解反向的 P(B | A)"
+      ]
+    },
+    {
+      "page": 29,
+      "start_s": 314.52,
+      "end_s": 324.75,
+      "dur_s": 10.23,
+      "beat_times": [
+        [
+          0.3,
+          9.78
+        ]
+      ],
+      "beat_texts": [
+        "反转条件方向：已知 P(A | B) 与 P(A | B^c)，如何定量反推 P(B | A)？"
+      ]
+    },
+    {
+      "page": 30,
+      "start_s": 324.75,
+      "end_s": 350.02,
+      "dur_s": 25.27,
+      "beat_times": [
+        [
+          0.3,
+          11.1
+        ],
+        [
+          11.38,
+          24.82
+        ]
+      ],
+      "beat_texts": [
+        "概率树正向流动：先验 P(B) × 检测 P(A | B) 生成真阳性与假阳性联合概率",
+        "贝叶斯定理：P(B | A) = P(A | B)P(B) / P(A) = 0.000999 / 0.010989 ≈ 9.09%"
+      ]
+    },
+    {
+      "page": 31,
+      "start_s": 350.02,
+      "end_s": 360.69,
+      "dur_s": 10.67,
+      "beat_times": [
+        [
+          0.3,
+          10.22
+        ]
+      ],
+      "beat_texts": [
+        "代入贝叶斯公式：0.999 = P(B | A) · P(A) / 0.001"
+      ]
+    },
+    {
+      "page": 32,
+      "start_s": 360.69,
+      "end_s": 369.88,
+      "dur_s": 9.19,
+      "beat_times": [
+        [
+          0.3,
+          8.74
+        ]
+      ],
+      "beat_texts": [
+        "当前唯一缺口：先求无条件报警概率 P(A)，即可直接解出 P(B | A)"
+      ]
+    },
+    {
+      "page": 33,
+      "start_s": 369.88,
+      "end_s": 378.35,
+      "dur_s": 8.47,
+      "beat_times": [
+        [
+          0.3,
+          8.02
+        ]
+      ],
+      "beat_texts": [
+        "已知 P(A | B) 与 P(A | B^c)，借助“全概率公式”汇总求无条件概率 P(A)"
+      ]
+    },
+    {
+      "page": 34,
+      "start_s": 378.35,
+      "end_s": 389.58,
+      "dur_s": 11.23,
+      "beat_times": [
+        [
+          0.3,
+          10.78
+        ]
+      ],
+      "beat_texts": [
+        "全概率试算：P(A) = 0.999×0.001 + 0.01×0.999 = 0.010989"
+      ]
+    },
+    {
+      "page": 35,
+      "start_s": 389.58,
+      "end_s": 397.81,
+      "dur_s": 8.23,
+      "beat_times": [
+        [
+          0.3,
+          7.78
+        ]
+      ],
+      "beat_texts": [
+        "专题绕道：系统学习样本空间划分与全概率公式的严格推导"
+      ]
+    },
+    {
+      "page": 36,
+      "start_s": 397.81,
+      "end_s": 410.12,
+      "dur_s": 12.31,
+      "beat_times": [
+        [
+          0.3,
+          11.86
+        ]
+      ],
+      "beat_texts": [
+        "划分定义：两两互斥（E_i ∩ E_j = ∅）且完备覆盖（∪ E_i = Ω）；A 与 A^c 构成二元划分"
+      ]
+    },
+    {
+      "page": 37,
+      "start_s": 410.12,
+      "end_s": 420.07,
+      "dur_s": 9.95,
+      "beat_times": [
+        [
+          0.3,
+          9.5
+        ]
+      ],
+      "beat_texts": [
+        "推导起点：已知 E_1, E_2, E_3, E_4 构成样本空间 Ω 的一个完整划分"
+      ]
+    },
+    {
+      "page": 38,
+      "start_s": 420.07,
+      "end_s": 429.78,
+      "dur_s": 9.71,
+      "beat_times": [
+        [
+          0.3,
+          9.26
+        ]
+      ],
+      "beat_texts": [
+        "图解第二步：引入目标事件 A，它被分区界线自然切割为四个不重叠片段"
+      ]
+    },
+    {
+      "page": 39,
+      "start_s": 429.78,
+      "end_s": 439.45,
+      "dur_s": 9.67,
+      "beat_times": [
+        [
+          0.3,
+          9.22
+        ]
+      ],
+      "beat_texts": [
+        "可加性分解：P(A) = P(A ∩ E_1) + P(A ∩ E_2) + P(A ∩ E_3) + P(A ∩ E_4)"
+      ]
+    },
+    {
+      "page": 40,
+      "start_s": 439.45,
+      "end_s": 448.32,
+      "dur_s": 8.87,
+      "beat_times": [
+        [
+          0.3,
+          8.42
+        ]
+      ],
+      "beat_texts": [
+        "乘法规则变形：由 P(A | B) = P(A ∩ B) / P(B) 得 P(A ∩ B) = P(A | B) · P(B)"
+      ]
+    },
+    {
+      "page": 41,
+      "start_s": 448.32,
+      "end_s": 457.31,
+      "dur_s": 8.99,
+      "beat_times": [
+        [
+          0.3,
+          8.54
+        ]
+      ],
+      "beat_texts": [
+        "完成展开：P(A) = P(A|E_1)P(E_1) + P(A|E_2)P(E_2) + P(A|E_3)P(E_3) + P(A|E_4)P(E_4)"
+      ]
+    },
+    {
+      "page": 42,
+      "start_s": 457.31,
+      "end_s": 468.62,
+      "dur_s": 11.31,
+      "beat_times": [
+        [
+          0.3,
+          10.86
+        ]
+      ],
+      "beat_texts": [
+        "五步严密证明：A ∩ Ω → 划分替换 → 分配律 → 互斥可加性 → 乘法展开"
+      ]
+    },
+    {
+      "page": 43,
+      "start_s": 468.62,
+      "end_s": 478.45,
+      "dur_s": 9.83,
+      "beat_times": [
+        [
+          0.3,
+          9.38
+        ]
+      ],
+      "beat_texts": [
+        "全概率公式：若 E_1..E_k 划分 Ω，则 P(A) = Σ P(A ∩ E_i) = Σ P(A | E_i)P(E_i)"
+      ]
+    },
+    {
+      "page": 44,
+      "start_s": 478.45,
+      "end_s": 486.92,
+      "dur_s": 8.47,
+      "beat_times": [
+        [
+          0.3,
+          8.02
+        ]
+      ],
+      "beat_texts": [
+        "重返旺卡案例：联手全概率公式与贝叶斯定理揭晓最终答案"
+      ]
+    },
+    {
+      "page": 45,
+      "start_s": 486.92,
+      "end_s": 494.71,
+      "dur_s": 7.79,
+      "beat_times": [
+        [
+          0.3,
+          7.34
+        ]
+      ],
+      "beat_texts": [
+        "条件复盘：金券率 0.1%，真阳性 99.9%，假阳性 1%，求报警后含券概率"
+      ]
+    },
+    {
+      "page": 46,
+      "start_s": 494.71,
+      "end_s": 503.22,
+      "dur_s": 8.51,
+      "beat_times": [
+        [
+          0.3,
+          8.06
+        ]
+      ],
+      "beat_texts": [
+        "符号核对：P(B)=0.001，P(A|B)=0.999，P(A|B^c)=0.01，待求 P(B|A)"
+      ]
+    },
+    {
+      "page": 47,
+      "start_s": 503.22,
+      "end_s": 516.17,
+      "dur_s": 12.95,
+      "beat_times": [
+        [
+          0.3,
+          12.5
+        ]
+      ],
+      "beat_texts": [
+        "贝叶斯方程就绪：0.999 = P(B | A) · P(A) / 0.001，待填入 P(A)"
+      ]
+    },
+    {
+      "page": 48,
+      "start_s": 516.17,
+      "end_s": 526.28,
+      "dur_s": 10.11,
+      "beat_times": [
+        [
+          0.3,
+          9.66
+        ]
+      ],
+      "beat_texts": [
+        "由二元划分 {B, B^c} 应用 LoTP：P(A) = 0.999×0.001 + 0.01×0.999 = 0.010989"
+      ]
+    },
+    {
+      "page": 49,
+      "start_s": 526.28,
+      "end_s": 536.39,
+      "dur_s": 10.11,
+      "beat_times": [
+        [
+          0.3,
+          9.66
+        ]
+      ],
+      "beat_texts": [
+        "揭晓结果：P(B | A) = 1/11 ≈ 0.0909，报警后含金券机会仅约 10%！"
+      ]
+    },
+    {
+      "page": 50,
+      "start_s": 536.39,
+      "end_s": 546.94,
+      "dur_s": 10.55,
+      "beat_times": [
+        [
+          0.3,
+          10.1
+        ]
+      ],
+      "beat_texts": [
+        "自然频率解惑：1000 块中约 1 块真报警 + 10 块误报警 → 真金券仅占 1 / 11"
+      ]
+    },
+    {
+      "page": 51,
+      "start_s": 546.94,
+      "end_s": 559.33,
+      "dur_s": 12.39,
+      "beat_times": [
+        [
+          0.3,
+          11.94
+        ]
+      ],
+      "beat_texts": [
+        "千格全景：1 金（TP）、10 红（FP）、989 紫（TN），海量阴性基数放大了假阳性数量"
+      ]
+    },
+    {
+      "page": 52,
+      "start_s": 559.33,
+      "end_s": 568.04,
+      "dur_s": 8.71,
+      "beat_times": [
+        [
+          0.3,
+          8.26
+        ]
+      ],
+      "beat_texts": [
+        "直觉更新一：报警使中奖率从 1/1000 跃升至 1/11，信息增益高达近百倍"
+      ]
+    },
+    {
+      "page": 53,
+      "start_s": 568.04,
+      "end_s": 577.79,
+      "dur_s": 9.75,
+      "beat_times": [
+        [
+          0.3,
+          9.3
+        ]
+      ],
+      "beat_texts": [
+        "直觉更新二：99% 与 99.9% 相差一个数量级，极易与庞大阴性基数相互抵消"
+      ]
+    },
+    {
+      "page": 54,
+      "start_s": 577.79,
+      "end_s": 588.42,
+      "dur_s": 10.63,
+      "beat_times": [
+        [
+          0.3,
+          10.18
+        ]
+      ],
+      "beat_texts": [
+        "直觉更新三：贝叶斯推理将先验信念 P(B) 更新为后验信念 P(B | A)"
+      ]
+    },
+    {
+      "page": 55,
+      "start_s": 588.42,
+      "end_s": 596.77,
+      "dur_s": 8.35,
+      "beat_times": [
+        [
+          0.3,
+          7.9
+        ]
+      ],
+      "beat_texts": [
+        "第三章：贝叶斯定理证明、条件概率空间公理与规范记号辨析"
+      ]
+    },
+    {
+      "page": 56,
+      "start_s": 596.77,
+      "end_s": 605.16,
+      "dur_s": 8.39,
+      "beat_times": [
+        [
+          0.3,
+          7.94
+        ]
+      ],
+      "beat_texts": [
+        "三步证毕：条件概率定义 + 交集交换律 P(A ∩ B) = P(B ∩ A) → 贝叶斯定理"
+      ]
+    },
+    {
+      "page": 57,
+      "start_s": 605.16,
+      "end_s": 614.71,
+      "dur_s": 9.55,
+      "beat_times": [
+        [
+          0.3,
+          9.1
+        ]
+      ],
+      "beat_texts": [
+        "条件空间 (A, P(· | A)) 合法；警示：P(E | A^c) ≠ 1 - P(E | A)"
+      ]
+    },
+    {
+      "page": 58,
+      "start_s": 614.71,
+      "end_s": 625.06,
+      "dur_s": 10.35,
+      "beat_times": [
+        [
+          0.3,
+          9.9
+        ]
+      ],
+      "beat_texts": [
+        "公理对照：P(E^c | A) = 1 - P(E | A) 成立，但 P(E | A^c) ≠ 1 - P(E | A)"
+      ]
+    },
+    {
+      "page": 59,
+      "start_s": 625.06,
+      "end_s": 634.69,
+      "dur_s": 9.63,
+      "beat_times": [
+        [
+          0.3,
+          9.18
+        ]
+      ],
+      "beat_texts": [
+        "带背景条件的贝叶斯定理：P(A | B ∩ S) = P(B | A ∩ S) · P(A | S) / P(B | S)"
+      ]
+    },
+    {
+      "page": 60,
+      "start_s": 634.69,
+      "end_s": 645.84,
+      "dur_s": 11.15,
+      "beat_times": [
+        [
+          0.3,
+          10.7
+        ]
+      ],
+      "beat_texts": [
+        "记号规范：A | B 不是事件，多条件统一写作交集 P(A | B ∩ C)"
+      ]
+    },
+    {
+      "page": 61,
+      "start_s": 645.84,
+      "end_s": 666.27,
+      "dur_s": 20.43,
+      "beat_times": [
+        [
+          0.3,
+          10.86
+        ],
+        [
+          11.14,
+          19.98
+        ]
+      ],
+      "beat_texts": [
+        "三大基石：条件概率定义、贝叶斯定理、全概率公式（E_1..E_n 划分 Ω）",
+        "实战建议：先定义事件符号 → 写清已知与待求 → 精准匹配定理串联求解"
+      ]
+    }
+  ],
+  "verify_report": [
+    {
+      "page": 1,
+      "template": "hero_cover",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s01_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s01_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s01_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 12.95,
+      "vidu_frames": 563
+    },
+    {
+      "page": 2,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s02_b00_6.0s.png"
+      ]
+    },
+    {
+      "page": 3,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s03_b00_6.1s.png"
+      ]
+    },
+    {
+      "page": 4,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s04_b00_6.5s.png"
+      ]
+    },
+    {
+      "page": 5,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s05_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s05_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s05_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 14.78,
+      "vidu_frames": 228
+    },
+    {
+      "page": 6,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/prob02_p06_conditioning_venn.py",
+      "motion_diff_12": 10.476,
+      "motion_diff_23": 2.228,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s06_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s06_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s06_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 7,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s07_b00_6.8s.png"
+      ]
+    },
+    {
+      "page": 8,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s08_b00_7.0s.png"
+      ]
+    },
+    {
+      "page": 9,
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s09_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s09_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s09_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 15.79,
+      "vidu_frames": 240
+    },
+    {
+      "page": 10,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s10_b00_6.3s.png"
+      ]
+    },
+    {
+      "page": 11,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s11_b00_5.4s.png"
+      ]
+    },
+    {
+      "page": 12,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s12_b00_6.0s.png"
+      ]
+    },
+    {
+      "page": 13,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s13_b00_6.0s.png"
+      ]
+    },
+    {
+      "page": 14,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s14_b00_6.4s.png"
+      ]
+    },
+    {
+      "page": 15,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s15_b00_7.6s.png"
+      ]
+    },
+    {
+      "page": 16,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s16_b00_7.4s.png"
+      ]
+    },
+    {
+      "page": 17,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s17_b00_7.8s.png"
+      ]
+    },
+    {
+      "page": 18,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s18_b00_6.6s.png"
+      ]
+    },
+    {
+      "page": 19,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s19_b00_6.9s.png"
+      ]
+    },
+    {
+      "page": 20,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s20_b00_6.2s.png"
+      ]
+    },
+    {
+      "page": 21,
+      "template": "dual_mapping",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s21_b00_7.2s.png"
+      ],
+      "vidu_motion_mean": 11.36,
+      "vidu_frames": 276
+    },
+    {
+      "page": 22,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s22_b00_5.9s.png"
+      ]
+    },
+    {
+      "page": 23,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s23_b00_7.5s.png"
+      ]
+    },
+    {
+      "page": 24,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s24_b00_6.8s.png"
+      ]
+    },
+    {
+      "page": 25,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s25_b00_6.5s.png"
+      ]
+    },
+    {
+      "page": 26,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s26_b00_6.8s.png"
+      ]
+    },
+    {
+      "page": 27,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s27_b00_7.2s.png"
+      ]
+    },
+    {
+      "page": 28,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s28_b00_5.8s.png"
+      ]
+    },
+    {
+      "page": 29,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s29_b00_6.5s.png"
+      ],
+      "vidu_motion_mean": 13.9,
+      "vidu_frames": 252
+    },
+    {
+      "page": 30,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/prob02_p30_bayes_tree.py",
+      "motion_diff_12": 5.09,
+      "motion_diff_23": 2.495,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s30_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s30_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s30_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 31,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s31_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 32,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s32_b00_5.8s.png"
+      ]
+    },
+    {
+      "page": 33,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s33_b00_5.3s.png"
+      ]
+    },
+    {
+      "page": 34,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s34_b00_7.1s.png"
+      ]
+    },
+    {
+      "page": 35,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s35_b00_5.2s.png"
+      ],
+      "vidu_motion_mean": 14.47,
+      "vidu_frames": 204
+    },
+    {
+      "page": 36,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s36_b00_7.8s.png"
+      ]
+    },
+    {
+      "page": 37,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s37_b00_6.3s.png"
+      ]
+    },
+    {
+      "page": 38,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s38_b00_6.1s.png"
+      ]
+    },
+    {
+      "page": 39,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s39_b00_6.1s.png"
+      ]
+    },
+    {
+      "page": 40,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s40_b00_5.6s.png"
+      ]
+    },
+    {
+      "page": 41,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s41_b00_5.7s.png"
+      ]
+    },
+    {
+      "page": 42,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s42_b00_7.2s.png"
+      ]
+    },
+    {
+      "page": 43,
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s43_b00_6.2s.png"
+      ],
+      "vidu_motion_mean": 14.86,
+      "vidu_frames": 240
+    },
+    {
+      "page": 44,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s44_b00_5.3s.png"
+      ]
+    },
+    {
+      "page": 45,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s45_b00_4.9s.png"
+      ]
+    },
+    {
+      "page": 46,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s46_b00_5.3s.png"
+      ]
+    },
+    {
+      "page": 47,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s47_b00_8.2s.png"
+      ]
+    },
+    {
+      "page": 48,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s48_b00_6.4s.png"
+      ]
+    },
+    {
+      "page": 49,
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s49_b00_6.4s.png"
+      ],
+      "vidu_motion_mean": 14.36,
+      "vidu_frames": 252
+    },
+    {
+      "page": 50,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s50_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 51,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s51_b00_7.9s.png"
+      ]
+    },
+    {
+      "page": 52,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s52_b00_5.5s.png"
+      ]
+    },
+    {
+      "page": 53,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s53_b00_6.2s.png"
+      ]
+    },
+    {
+      "page": 54,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s54_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 55,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s55_b00_5.2s.png"
+      ]
+    },
+    {
+      "page": 56,
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s56_b00_5.3s.png"
+      ],
+      "vidu_motion_mean": 15.8,
+      "vidu_frames": 204
+    },
+    {
+      "page": 57,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s57_b00_6.0s.png"
+      ]
+    },
+    {
+      "page": 58,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s58_b00_6.5s.png"
+      ]
+    },
+    {
+      "page": 59,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s59_b00_6.1s.png"
+      ]
+    },
+    {
+      "page": 60,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s60_b00_7.1s.png"
+      ]
+    },
+    {
+      "page": 61,
+      "template": "hero_cover",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s61_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s61_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/out_vidu/verify_frames/s61_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 10.04,
+      "vidu_frames": 491
+    }
+  ]
+}

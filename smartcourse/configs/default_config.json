@@ -1,0 +1,46 @@
+{
+  "runtime_dir": ".runtime",
+  "llm": {
+    "base_url": "http://127.0.0.1:17900/v1/chat/completions",
+    "model": "qwen4-35b-a3b-ultra",
+    "timeout_s": 180.0
+  },
+  "bkt": {
+    "p_init": 0.35,
+    "p_learn": 0.18,
+    "p_slip": 0.10,
+    "p_guess": 0.20
+  },
+  "scheduler": {
+    "b_step": 0.5,
+    "b_max": 12.0,
+    "b_min": 1.5,
+    "l_step": 0.5,
+    "l_max_state": 10.0,
+    "l_soft_cap": 6.0,
+    "l_decay": 0.55,
+    "max_avatar_ratio": 0.35,
+    "pauses_s": [0.0, 0.6, 1.2],
+    "graph_complexity_weight": 0.35,
+    "mastery_gap_weight": 1.4,
+    "alpha_gpu": 0.14,
+    "beta_transition": 2.6,
+    "gamma_load": 4.5,
+    "delta_pause": 0.45
+  },
+  "studio_geometry_1080p": {
+    "screen_inner_rect": [118, 183, 1029, 563],
+    "lecturer_side": "viewer_right",
+    "screen_side": "viewer_left"
+  },
+  "miyun": {
+    "base_dir": "/lpai/volumes/base-vla-lx-my/mayongjia/base-vla-lx-my/code/MindWolrd/repos/mindworld/fh/smartcourse-digital-human-20261221",
+    "cosyvoice_python": "/lpai/volumes/base-vla-lx-my/mayongjia/base-vla-lx-my/code/MindWolrd/repos/mindworld/fh/smartcourse-digital-human-20261221/scripts/cosyvoice_python_u22.sh",
+    "cosyvoice_model": "/lpai/volumes/base-vla-lx-my/mayongjia/base-vla-lx-my/code/MindWolrd/repos/mindworld/fh/smartcourse-digital-human-20261221/models/Fun-CosyVoice3-0.5B-2512",
+    "manim_python": "/lpai/volumes/base-vla-lx-my/mayongjia/base-vla-lx-my/code/MindWolrd/repos/mindworld/fh/smartcourse-digital-human-20261221/scripts/manim_python_u22.sh",
+    "vidu_worker": "/lpai/volumes/base-vla-lx-my/mayongjia/base-vla-lx-my/code/MindWolrd/repos/mindworld/fh/smartcourse-digital-human-20261221/build/build-sm90-u22/bin/vidu_generate_pipe_v4",
+    "teacher_prompt_wav": "/lpai/volumes/base-vla-lx-my/mayongjia/base-vla-lx-my/code/MindWolrd/repos/mindworld/fh/smartcourse-digital-human-20261221/assets/voices/FireRedTTS_prompt_1.wav",
+    "student_prompt_wav": "/lpai/volumes/base-vla-lx-my/mayongjia/base-vla-lx-my/code/MindWolrd/repos/mindworld/fh/smartcourse-digital-human-20261221/outputs/su_offline_suite_miyun/audio/male_wat_prompt_16k.wav",
+    "student_prompt_text": "今天我们学习水循环太阳其中的能量使间表水蒸发也。"
+  }
+}

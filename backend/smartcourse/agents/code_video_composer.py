@@ -36,18 +36,10 @@ class CodeVideoComposeAgent:
 
     @staticmethod
     def _video_encoder(ffmpeg: str) -> str:
-        try:
-            result = subprocess.run(
-                [ffmpeg, "-hide_banner", "-encoders"],
-                capture_output=True,
-                text=True,
-                timeout=15,
-            )
-            if "libx264" in result.stdout:
-                return "libx264"
-        except Exception:
-            pass
-        return "mpeg4"
+        result = subprocess.run([ffmpeg, "-hide_banner", "-encoders"],capture_output=True,text=True,timeout=15)
+        if result.returncode!=0:raise RuntimeError('FFmpeg encoder inspection failed: '+result.stderr)
+        if 'libx264' not in result.stdout:raise RuntimeError('Required actual libx264 encoder is unavailable; no alternate encoder is selected.')
+        return 'libx264'
 
     def _compose_scene(
         self,
@@ -56,6 +48,7 @@ class CodeVideoComposeAgent:
         audio: Path,
         duration: float,
         output: Path,
+        *, loop_inputs: bool = True, target_frames: int | None = None,
     ) -> None:
         output.parent.mkdir(parents=True, exist_ok=True)
         encoder = self._video_encoder(self.ffmpeg)
@@ -72,6 +65,41 @@ class CodeVideoComposeAgent:
             "color=#0D2530@0.97:t=fill,"
             "drawbox=x=40:y=916:w=1840:h=132:color=#24C7A3@0.58:t=2[v]"
         )
+        if target_frames is not None and (isinstance(target_frames,bool)or not isinstance(target_frames,int)or target_frames<=0):
+            raise RuntimeError('Explicit global frame allocation must be a positive actual integer frame count.')
+        video_seconds=duration if target_frames is None else target_frames/30
+        input_frame_records={}
+        if not loop_inputs:
+            import math,wave
+            from fractions import Fraction
+            with wave.open(str(audio))as pcm:
+                actual_audio_seconds=pcm.getnframes()/pcm.getframerate()
+            if abs(actual_audio_seconds-duration)>1e-6:raise RuntimeError('Requested clip length differs from actual selected PCM.')
+            def actual_frames(path):
+                command=[str(Path(self.ffmpeg).with_name('ffprobe')),'-v','error','-select_streams','v:0',
+                    '-count_frames','-show_entries','stream=avg_frame_rate,nb_read_frames,duration','-of','json',str(path)]
+                result=subprocess.run(command,capture_output=True,text=True,check=True)
+                streams=json.loads(result.stdout)['streams']
+                if len(streams)!=1:raise RuntimeError('Selected clip must contain one actual video stream.')
+                stream=streams[0];fps=float(Fraction(stream['avg_frame_rate']));frames=int(stream['nb_read_frames']);seconds=float(stream['duration'])
+                if fps!=30 or frames<=0 or not math.isfinite(seconds)or abs(frames/fps-seconds)>.00001:
+                    raise RuntimeError('Actual selected clip frame count/duration is inconsistent with30fps CFR.')
+                return {'path':str(path),'frames':frames,'fps':fps,'seconds':seconds,'frameCountMethod':'ffprobe actual decoded nb_read_frames'}
+            for name,path in(('background',background),('avatar',avatar)):
+                current=actual_frames(path);gap=actual_audio_seconds-current['seconds']
+                if abs(gap)>1/30+.01:
+                    raise RuntimeError('Actual selected '+name+' differs from actual PCM by more than the allowed1/30second+.01second CFR tolerance: '+str(gap))
+                target_gap=video_seconds-current['seconds']
+                if abs(target_gap)>1/30+.01 or abs(video_seconds-actual_audio_seconds)>1/30+.01:
+                    raise RuntimeError('Actual selected source cannot reach the absolute PCM page frame allocation within one CFR frame tolerance.')
+                current.update(actualAudioMinusVideoSeconds=gap,targetVideoMinusSourceSeconds=target_gap,
+                    permittedExtensionSeconds=max(0,target_gap),
+                    extensionPolicy='actual CFR quantization only; hold final frame; no loop or arbitrary duration filling')
+                input_frame_records[name]=current
+            background_extension=input_frame_records['background']['permittedExtensionSeconds']
+            avatar_extension=input_frame_records['avatar']['permittedExtensionSeconds']
+            filter_complex=filter_complex.replace('[0:v]scale=',f'[0:v]tpad=stop_mode=clone:stop_duration={background_extension:.9f},scale=',1)
+            filter_complex=filter_complex.replace('[1:v]scale=',f'[1:v]tpad=stop_mode=clone:stop_duration={avatar_extension:.9f},scale=',1)
         command = [
             self.ffmpeg,
             "-y",
@@ -92,7 +120,7 @@ class CodeVideoComposeAgent:
             "-map",
             "2:a:0",
             "-t",
-            f"{duration:.3f}",
+            f"{video_seconds:.9f}",
             "-r",
             "30",
             "-c:v",
@@ -110,9 +138,28 @@ class CodeVideoComposeAgent:
         if encoder == "libx264":
             position = command.index("-pix_fmt")
             command[position:position] = ["-preset", "medium", "-crf", "20"]
+        if not loop_inputs:
+            while '-stream_loop' in command:
+                index=command.index('-stream_loop');del command[index:index+2]
+        if target_frames is not None:command[-1:-1]=['-frames:v',str(target_frames)]
+        output.with_suffix('.ffmpeg-command.json').write_text(json.dumps({'command':command,
+            'inputPlayback':'legacy_loop' if loop_inputs else 'single_pass_hold_last_frame',
+            'actualTeachingRegion':[40,36,1500,844],'actualAvatarRegion':[1540,548,320,320],
+            'actualInputFrames':input_frame_records,
+            'finalMovieAcceptance':'pending'},ensure_ascii=False,indent=2))
         result = subprocess.run(command, capture_output=True, text=True, timeout=900)
         if result.returncode != 0:
             raise RuntimeError(f"代码动画场景合成失败：{result.stderr[-3000:]}")
+        if not loop_inputs:
+            actual_output=actual_frames(output)
+            if target_frames is not None and actual_output['frames']!=target_frames:raise RuntimeError('Actual encoded page frame count differs from its absolute PCM allocation.')
+            record=json.loads(output.with_suffix('.ffmpeg-command.json').read_text())
+            record['actualOutputFrames']=actual_output
+            record['actualRetainedFinalFrameCounts']={name:max(0,actual_output['frames']-row['frames']) for name,row in input_frame_records.items()}
+            record['actualFinalFrameDifferenceMethod']='actual output CFR frame count minus corresponding source CFR frame count; no replay'
+            record['finalMovieAcceptance']='pending_independent_actual_video_measurement'
+            output.with_suffix('.ffmpeg-command.json').write_text(json.dumps(record,ensure_ascii=False,indent=2))
+
 
     def _concat(self, videos: list[Path], output: Path) -> None:
         concat_path = output.with_suffix(".concat.txt")

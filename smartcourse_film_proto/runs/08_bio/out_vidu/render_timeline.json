@@ -1,0 +1,112 @@
+{
+  "course_slug": "08_bio_emerald",
+  "theme_id": "botanical_emerald",
+  "theme_name": "森境生态青绿（生物与生命科学）",
+  "use_vidu": true,
+  "with_bumpers": true,
+  "intro_dur_s": 3.2,
+  "outro_dur_s": 3.5,
+  "slides_dur_s": 64.53,
+  "total_dur_s": 71.23,
+  "host_slides": 1,
+  "slides": [
+    {
+      "page": 1,
+      "start_s": 0.0,
+      "end_s": 14.11,
+      "dur_s": 14.11,
+      "beat_times": [
+        [
+          0.3,
+          5.1
+        ],
+        [
+          5.38,
+          13.66
+        ]
+      ],
+      "beat_texts": [
+        "景观生态学专题：环境粒度（粗粒度与细粒度）",
+        "从空间尺度感知（8 km 与 0.2 km）过渡到 r 策略与 K 策略比较"
+      ]
+    },
+    {
+      "page": 2,
+      "start_s": 14.11,
+      "end_s": 35.22,
+      "dur_s": 21.11,
+      "beat_times": [
+        [
+          0.3,
+          10.5
+        ],
+        [
+          10.78,
+          20.66
+        ]
+      ],
+      "beat_texts": [
+        "红尾鹰（Red-tailed Hawk）：8 km 粗粒度景观视野",
+        "卡罗来纳鹪鹩（Carolina Wren）：0.2 km 细粒度微尺度斑块（40 倍缩放）"
+      ]
+    },
+    {
+      "page": 3,
+      "start_s": 35.22,
+      "end_s": 64.53,
+      "dur_s": 29.31,
+      "beat_times": [
+        [
+          0.3,
+          14.78
+        ],
+        [
+          15.06,
+          28.86
+        ]
+      ],
+      "beat_texts": [
+        "r-策略（机会型）：多后代、快发育、短寿命、强扩散（例：杂草、蚂蚁）",
+        "K-策略（平衡型）：少后代、慢发育、长寿命、高亲代投入（例：树木、熊）"
+      ]
+    }
+  ],
+  "verify_report": [
+    {
+      "page": 1,
+      "template": "hero_cover",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/out_vidu/verify_frames/s01_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/out_vidu/verify_frames/s01_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/out_vidu/verify_frames/s01_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 13.76,
+      "vidu_frames": 348
+    },
+    {
+      "page": 2,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/bio08_p02_grain_scale.py",
+      "motion_diff_12": 11.333,
+      "motion_diff_23": 2.087,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/out_vidu/verify_frames/s02_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/out_vidu/verify_frames/s02_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/out_vidu/verify_frames/s02_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 3,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/bio08_p03_rk_selection.py",
+      "motion_diff_12": 24.079,
+      "motion_diff_23": 1.156,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/out_vidu/verify_frames/s03_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/out_vidu/verify_frames/s03_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/out_vidu/verify_frames/s03_mech_85pct.png"
+      ]
+    }
+  ]
+}

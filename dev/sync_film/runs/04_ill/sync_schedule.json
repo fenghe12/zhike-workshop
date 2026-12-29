@@ -1,0 +1,5422 @@
+{
+  "slug": "04_ill",
+  "course_slug": "04_ill_violet",
+  "total_slides": 88,
+  "total_sync_items": 219,
+  "vidu_clips_reused": 13,
+  "slides": [
+    {
+      "page": 1,
+      "dur_s": 17.91,
+      "release_start_s": 17.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "欢迎学习伊利诺伊大学香槟分校 CS 421 编程语言与编译器，",
+          "start_s": 0.3,
+          "end_s": 5.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "本讲系统讲解递归数据类型",
+          "start_s": 5.45,
+          "end_s": 7.683,
+          "beat_idx": 0
+        },
+        {
+          "text": "与形式化类型系统。",
+          "start_s": 7.683,
+          "end_s": 9.34,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们将从 OCaml 代数递归树出发，",
+          "start_s": 9.62,
+          "end_s": 12.045,
+          "beat_idx": 1
+        },
+        {
+          "text": "过渡到静态类型检查与可靠性定义，",
+          "start_s": 12.045,
+          "end_s": 14.77,
+          "beat_idx": 1
+        },
+        {
+          "text": "最终掌握单态与多态类型推导规则。",
+          "start_s": 14.77,
+          "end_s": 17.46,
+          "beat_idx": 1
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 9.18,
+          "reveal_end_s": 9.52,
+          "has_cue": true,
+          "cue_start_s": 9.66,
+          "cue_end_s": 12.005,
+          "matched_clause": "我们将从 OCaml 代数递归树出发，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 11.605,
+          "reveal_end_s": 11.945,
+          "has_cue": true,
+          "cue_start_s": 12.085,
+          "cue_end_s": 14.73,
+          "matched_clause": "过渡到静态类型检查与可靠性定义，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 14.33,
+          "reveal_end_s": 14.67,
+          "has_cue": true,
+          "cue_start_s": 14.81,
+          "cue_end_s": 17.25,
+          "matched_clause": "最终掌握单态与多态类型推导规则。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 2,
+      "dur_s": 10.07,
+      "release_start_s": 9.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "递归类型的核心在于，",
+          "start_s": 0.3,
+          "end_s": 2.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "一个正在定义的类型可以将自身作为内部组件，",
+          "start_s": 2.075,
+          "end_s": 6.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "从而用简短定义刻画任意深度的树形数据。",
+          "start_s": 6.025,
+          "end_s": 9.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 5.985,
+          "matched_clause": "递归类型的核心在于，一个正在定义的类型可以将自身作为内部组件，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.54,
+          "reveal_end_s": 0.88,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.585,
+          "reveal_end_s": 5.925,
+          "has_cue": true,
+          "cue_start_s": 6.065,
+          "cue_end_s": 9.41,
+          "matched_clause": "从而用简短定义刻画任意深度的树形数据。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 3,
+      "dur_s": 10.03,
+      "release_start_s": 9.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "在 OCaml 中定义整型二叉树只需一行：",
+          "start_s": 0.3,
+          "end_s": 3.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "Leaf 携带整数作为递归起点，",
+          "start_s": 3.625,
+          "end_s": 6.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "Node 携带左右两棵子树构成递归分支。",
+          "start_s": 6.2,
+          "end_s": 9.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 6.16,
+          "matched_clause": "在 OCaml 中定义整型二叉树只需一行：Leaf 携带整数作为递归起点，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.76,
+          "reveal_end_s": 6.1,
+          "has_cue": true,
+          "cue_start_s": 6.24,
+          "cue_end_s": 9.37,
+          "matched_clause": "Node 携带左右两棵子树构成递归分支。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 4,
+      "dur_s": 19.87,
+      "release_start_s": 19.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "我们用构造器嵌套创建 bin tree：",
+          "start_s": 0.3,
+          "end_s": 3.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "先生成叶节点 3 和 6 组成左子树，",
+          "start_s": 3.05,
+          "end_s": 6.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "再与右叶负 7 组合成完整二叉树。",
+          "start_s": 6.425,
+          "end_s": 9.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "当递归函数 sum tree 遍历这棵树时，",
+          "start_s": 9.78,
+          "end_s": 13.13,
+          "beat_idx": 1
+        },
+        {
+          "text": "模式匹配逐层展开调用栈帧，",
+          "start_s": 13.13,
+          "end_s": 15.755,
+          "beat_idx": 1
+        },
+        {
+          "text": "依次取出 3、",
+          "start_s": 15.755,
+          "end_s": 16.83,
+          "beat_idx": 1
+        },
+        {
+          "text": "6 和负 7，",
+          "start_s": 16.83,
+          "end_s": 17.63,
+          "beat_idx": 1
+        },
+        {
+          "text": "最终归约出总和 2。",
+          "start_s": 17.63,
+          "end_s": 19.42,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    },
+    {
+      "page": 5,
+      "dur_s": 12.19,
+      "release_start_s": 11.57,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "将刚才的嵌套表达式画成树形图就非常直观：",
+          "start_s": 0.3,
+          "end_s": 4.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "根节点向下分出左侧内部节点",
+          "start_s": 4.525,
+          "end_s": 7.276,
+          "beat_idx": 0
+        },
+        {
+          "text": "和右侧叶节点负 7，",
+          "start_s": 7.276,
+          "end_s": 9.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "左子树再分出叶节点 3 和 6。",
+          "start_s": 9.1,
+          "end_s": 11.74,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 4.565,
+          "cue_end_s": 7.236,
+          "matched_clause": "根节点向下分出左侧内部节点"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.836,
+          "reveal_end_s": 7.176,
+          "has_cue": true,
+          "cue_start_s": 7.316,
+          "cue_end_s": 11.53,
+          "matched_clause": "和右侧叶节点负 7，左子树再分出叶节点 3 和 6。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 6,
+      "dur_s": 11.07,
+      "release_start_s": 10.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "编写递归函数 first leaf value 时，",
+          "start_s": 0.3,
+          "end_s": 3.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "用模式匹配区分叶节点与内部节点；",
+          "start_s": 3.425,
+          "end_s": 6.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "一路向左递归，",
+          "start_s": 6.55,
+          "end_s": 7.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "便从 bin tree 取出最左叶值 3。",
+          "start_s": 7.9,
+          "end_s": 10.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 7.86,
+          "matched_clause": "编写递归函数 first leaf value 时，用模式匹配区分叶节点与内部节点；一路向左递归，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.46,
+          "reveal_end_s": 7.8,
+          "has_cue": true,
+          "cue_start_s": 7.94,
+          "cue_end_s": 10.41,
+          "matched_clause": "便从 bin tree 取出最左叶值 3。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "page": 7,
+      "dur_s": 12.27,
+      "release_start_s": 11.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "递归数据类型在编译器中最典型的用途就是构建抽象语法树 exp，",
+          "start_s": 0.3,
+          "end_s": 5.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "用七个构造器统一描述变量、",
+          "start_s": 5.575,
+          "end_s": 7.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "常量、",
+          "start_s": 7.9,
+          "end_s": 8.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "运算、",
+          "start_s": 8.475,
+          "end_s": 9.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "条件分支与函数。",
+          "start_s": 9.0,
+          "end_s": 10.45,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 5.615,
+          "cue_end_s": 8.435,
+          "matched_clause": "用七个构造器统一描述变量、常量、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.035,
+          "reveal_end_s": 8.375,
+          "has_cue": true,
+          "cue_start_s": 8.515,
+          "cue_end_s": 9.135,
+          "matched_clause": "运算、"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 8.715,
+          "reveal_end_s": 9.055,
+          "has_cue": true,
+          "cue_start_s": 9.175,
+          "cue_end_s": 10.41,
+          "matched_clause": "条件分支与函数。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 8,
+      "dur_s": 12.23,
+      "release_start_s": 11.61,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "已知运算符 bin op、",
+          "start_s": 0.3,
+          "end_s": 2.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "常量 const ",
+          "start_s": 2.25,
+          "end_s": 3.377,
+          "beat_idx": 0
+        },
+        {
+          "text": "和表达式 exp 三个类型，",
+          "start_s": 3.377,
+          "end_s": 5.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "如果要把整数 6 编码成 exp 类型的值，",
+          "start_s": 5.825,
+          "end_s": 9.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "需要套用哪两层构造器？",
+          "start_s": 9.575,
+          "end_s": 11.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 2.21,
+          "matched_clause": "已知运算符 bin op、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 1.81,
+          "reveal_end_s": 2.15,
+          "has_cue": true,
+          "cue_start_s": 2.29,
+          "cue_end_s": 3.337,
+          "matched_clause": "常量 const "
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 2.937,
+          "reveal_end_s": 3.277,
+          "has_cue": true,
+          "cue_start_s": 3.417,
+          "cue_end_s": 11.57,
+          "matched_clause": "和表达式 exp 三个类型，如果要把整数 6 编码成 exp 类型的值，需要套用哪两层构造器？"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 9,
+      "dur_s": 12.11,
+      "release_start_s": 11.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "答案是 ConstExp 括号 IntConst 6：",
+          "start_s": 0.3,
+          "end_s": 3.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "先由 IntConst 把整数 6 封装为常量，",
+          "start_s": 3.675,
+          "end_s": 7.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "再由 ConstExp 封装为表达式，",
+          "start_s": 7.225,
+          "end_s": 10.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "括号不能省略。",
+          "start_s": 10.175,
+          "end_s": 11.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 7.185,
+          "matched_clause": "答案是 ConstExp 括号 IntConst 6：先由 IntConst 把整数 6 封装为常量，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.785,
+          "reveal_end_s": 7.125,
+          "has_cue": true,
+          "cue_start_s": 7.265,
+          "cue_end_s": 11.45,
+          "matched_clause": "再由 ConstExp 封装为表达式，括号不能省略。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 10,
+      "dur_s": 14.27,
+      "release_start_s": 13.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "进一步思考，",
+          "start_s": 0.3,
+          "end_s": 1.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "如何把二元组 6 逗号 3 表示成 exp？",
+          "start_s": 1.775,
+          "end_s": 5.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "关键在于把逗号视作二元算符 CommaOp，",
+          "start_s": 5.75,
+          "end_s": 10.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "再把 6 和 3 分别封装为子表达式。",
+          "start_s": 10.125,
+          "end_s": 13.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.815,
+          "cue_end_s": 10.085,
+          "matched_clause": "如何把二元组 6 逗号 3 表示成 exp？关键在于把逗号视作二元算符 CommaOp，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 9.685,
+          "reveal_end_s": 10.025,
+          "has_cue": true,
+          "cue_start_s": 10.165,
+          "cue_end_s": 13.61,
+          "matched_clause": "再把 6 和 3 分别封装为子表达式。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 11,
+      "dur_s": 9.75,
+      "release_start_s": 9.13,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把算符 CommaOp 与左右两个 ConstExp 子节点传入 BinOpAppExp，",
+          "start_s": 0.3,
+          "end_s": 4.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "就得到了二元组 6 逗号 3 对应的完整抽象语法树节点。",
+          "start_s": 4.9,
+          "end_s": 9.3,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 4.86,
+          "matched_clause": "把算符 CommaOp 与左右两个 ConstExp 子节点传入 BinOpAppExp，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.46,
+          "reveal_end_s": 4.8,
+          "has_cue": true,
+          "cue_start_s": 4.94,
+          "cue_end_s": 9.09,
+          "matched_clause": "就得到了二元组 6 逗号 3 对应的完整抽象语法树节点。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 12,
+      "dur_s": 11.55,
+      "release_start_s": 10.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "单元素列表方括号 6 逗号 3 等价于二元组连接到空表；",
+          "start_s": 0.3,
+          "end_s": 5.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "外层用 ConsOp 衔接刚才的二元组子树和常量 NilConst，",
+          "start_s": 5.05,
+          "end_s": 9.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "即得完整 AST。",
+          "start_s": 9.775,
+          "end_s": 11.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 5.01,
+          "matched_clause": "单元素列表方括号 6 逗号 3 等价于二元组连接到空表；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.61,
+          "reveal_end_s": 4.95,
+          "has_cue": true,
+          "cue_start_s": 5.09,
+          "cue_end_s": 10.89,
+          "matched_clause": "外层用 ConsOp 衔接刚才的二元组子树和常量 NilConst，即得完整 AST。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.06,
+          "reveal_end_s": 5.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 5.51,
+          "reveal_end_s": 5.85,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 13,
+      "dur_s": 10.55,
+      "release_start_s": 9.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "来看一道随堂练习：",
+          "start_s": 0.3,
+          "end_s": 1.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "在整型二叉树上编写递归函数 sum tree，",
+          "start_s": 1.875,
+          "end_s": 5.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "累加所有叶节点的整数；",
+          "start_s": 5.125,
+          "end_s": 7.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "思考叶节点与内部节点分支该如何写。",
+          "start_s": 7.075,
+          "end_s": 10.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.915,
+          "cue_end_s": 5.085,
+          "matched_clause": "在整型二叉树上编写递归函数 sum tree，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.685,
+          "reveal_end_s": 5.025,
+          "has_cue": true,
+          "cue_start_s": 5.165,
+          "cue_end_s": 9.89,
+          "matched_clause": "累加所有叶节点的整数；思考叶节点与内部节点分支该如何写。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.135,
+          "reveal_end_s": 5.475,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 14,
+      "dur_s": 11.79,
+      "release_start_s": 11.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "完整实现非常简洁：",
+          "start_s": 0.3,
+          "end_s": 2.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "匹配到 Leaf n 直接返回 n，",
+          "start_s": 2.075,
+          "end_s": 4.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "匹配到 Node t1 t2 则返回左子树之和加上右子树之和，",
+          "start_s": 4.5,
+          "end_s": 9.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "结构清晰且必然终止。",
+          "start_s": 9.325,
+          "end_s": 11.34,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 11.13,
+          "matched_clause": "完整实现非常简洁：匹配到 Leaf n 直接返回 n，匹配到 Node t1 t2 则返回左子树之和加上右子树之和，结构清晰且必然终止。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 15,
+      "dur_s": 11.15,
+      "release_start_s": 10.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "接下来把结构递归推广到更复杂的表达式类型 exp：",
+          "start_s": 0.3,
+          "end_s": 4.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们要统计一棵语法树中一共出现多少个变量，",
+          "start_s": 4.35,
+          "end_s": 8.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "只需按构造器逐一分类统计。",
+          "start_s": 8.325,
+          "end_s": 10.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 10.49,
+          "matched_clause": "接下来把结构递归推广到更复杂的表达式类型 exp：我们要统计一棵语法树中一共出现多少个变量，只需按构造器逐一分类统计。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.57,
+          "reveal_end_s": 0.91,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.02,
+          "reveal_end_s": 1.36,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 1.47,
+          "reveal_end_s": 1.81,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 16,
+      "dur_s": 10.55,
+      "release_start_s": 9.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "先写出 varCnt 的模式匹配骨架，",
+          "start_s": 0.3,
+          "end_s": 2.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "把 VarExp、",
+          "start_s": 2.975,
+          "end_s": 3.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "ConstExp、",
+          "start_s": 3.975,
+          "end_s": 4.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "BinOpAppExp、",
+          "start_s": 4.875,
+          "end_s": 6.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "FunExp 和 AppExp 五个分支全部列齐，",
+          "start_s": 6.1,
+          "end_s": 9.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "避免遗漏。",
+          "start_s": 9.2,
+          "end_s": 10.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.015,
+          "cue_end_s": 4.835,
+          "matched_clause": "把 VarExp、ConstExp、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.435,
+          "reveal_end_s": 4.775,
+          "has_cue": true,
+          "cue_start_s": 4.915,
+          "cue_end_s": 6.06,
+          "matched_clause": "BinOpAppExp、"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.66,
+          "reveal_end_s": 6.0,
+          "has_cue": true,
+          "cue_start_s": 6.14,
+          "cue_end_s": 9.89,
+          "matched_clause": "FunExp 和 AppExp 五个分支全部列齐，避免遗漏。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 17,
+      "dur_s": 12.23,
+      "release_start_s": 11.61,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "填完五个分支后，",
+          "start_s": 0.3,
+          "end_s": 2.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "变量返回 1、",
+          "start_s": 2.075,
+          "end_s": 3.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "常量返回 0，",
+          "start_s": 3.075,
+          "end_s": 4.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "二元运算和函数应用累加两棵子树，",
+          "start_s": 4.45,
+          "end_s": 7.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "函数抽象把形参计入 1 再加函数体计数。",
+          "start_s": 7.925,
+          "end_s": 11.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 4.41,
+          "matched_clause": "填完五个分支后，变量返回 1、常量返回 0，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.01,
+          "reveal_end_s": 4.35,
+          "has_cue": true,
+          "cue_start_s": 4.49,
+          "cue_end_s": 11.57,
+          "matched_clause": "二元运算和函数应用累加两棵子树，函数抽象把形参计入 1 再加函数体计数。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 18,
+      "dur_s": 9.43,
+      "release_start_s": 8.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "现在轮到大家动手练习，",
+          "start_s": 0.3,
+          "end_s": 2.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "可以打开课程作业 MP5 第 3 题，",
+          "start_s": 2.15,
+          "end_s": 4.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "用刚才的构造器分解",
+          "start_s": 4.625,
+          "end_s": 6.199,
+          "beat_idx": 0
+        },
+        {
+          "text": "与结构递归模板独立完成编码验证。",
+          "start_s": 6.199,
+          "end_s": 8.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 4.665,
+          "cue_end_s": 6.159,
+          "matched_clause": "用刚才的构造器分解"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.759,
+          "reveal_end_s": 6.099,
+          "has_cue": true,
+          "cue_start_s": 6.239,
+          "cue_end_s": 8.77,
+          "matched_clause": "与结构递归模板独立完成编码验证。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 19,
+      "dur_s": 10.63,
+      "release_start_s": 10.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "和列表映射一样，",
+          "start_s": 0.3,
+          "end_s": 1.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们也可以在二叉树上定义高阶函数 ibtreeMap：",
+          "start_s": 1.625,
+          "end_s": 5.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "把变换函数 f 施加到每个叶节点上，",
+          "start_s": 5.325,
+          "end_s": 8.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "同时保持树的拓扑结构不变。",
+          "start_s": 8.1,
+          "end_s": 10.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 1.185,
+          "reveal_end_s": 1.525,
+          "has_cue": true,
+          "cue_start_s": 1.665,
+          "cue_end_s": 9.97,
+          "matched_clause": "我们也可以在二叉树上定义高阶函数 ibtreeMap：把变换函数 f 施加到每个叶节点上，同时保持树的拓扑结构不变。"
+        }
+      ],
+      "symbol_links": [
+        [
+          2,
+          3
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "page": 20,
+      "dur_s": 10.07,
+      "release_start_s": 9.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把部分应用后的加法函数加 2 传给 ibtreeMap 处理 bin tree，",
+          "start_s": 0.3,
+          "end_s": 5.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "原来的叶值 3、",
+          "start_s": 5.45,
+          "end_s": 6.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "6 和负 7 就同步变成了 5、",
+          "start_s": 6.6,
+          "end_s": 8.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "8 和负 5。",
+          "start_s": 8.875,
+          "end_s": 9.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 5.41,
+          "matched_clause": "把部分应用后的加法函数加 2 传给 ibtreeMap 处理 bin tree，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.01,
+          "reveal_end_s": 5.35,
+          "has_cue": true,
+          "cue_start_s": 5.49,
+          "cue_end_s": 8.835,
+          "matched_clause": "原来的叶值 3、6 和负 7 就同步变成了 5、"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 8.435,
+          "reveal_end_s": 8.775,
+          "has_cue": true,
+          "cue_start_s": 8.915,
+          "cue_end_s": 9.45,
+          "matched_clause": "8 和负 5。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 21,
+      "dur_s": 11.55,
+      "release_start_s": 10.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "折叠函数 ibtreeFoldRight 更加通用：",
+          "start_s": 0.3,
+          "end_s": 3.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "它接收 leafFun ",
+          "start_s": 3.15,
+          "end_s": 4.404,
+          "beat_idx": 0
+        },
+        {
+          "text": "和 nodeFun 两个函数，",
+          "start_s": 4.404,
+          "end_s": 6.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "本质上就是把树里的 Leaf ",
+          "start_s": 6.175,
+          "end_s": 8.134,
+          "beat_idx": 0
+        },
+        {
+          "text": "和 Node 构造器分别替换成自定义计算。",
+          "start_s": 8.134,
+          "end_s": 11.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.19,
+          "cue_end_s": 8.094,
+          "matched_clause": "它接收 leafFun 和 nodeFun 两个函数，本质上就是把树里的 Leaf "
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.694,
+          "reveal_end_s": 8.034,
+          "has_cue": true,
+          "cue_start_s": 8.174,
+          "cue_end_s": 10.89,
+          "matched_clause": "和 Node 构造器分别替换成自定义计算。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 8.144,
+          "reveal_end_s": 8.484,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 22,
+      "dur_s": 9.55,
+      "release_start_s": 8.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "利用折叠，",
+          "start_s": 0.3,
+          "end_s": 1.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "只需把恒等函数和加法算符传给 ibtreeFoldRight，",
+          "start_s": 1.025,
+          "end_s": 5.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "一行就能定义 tree sum，",
+          "start_s": 5.075,
+          "end_s": 6.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "作用于 bin tree 立刻得出 2。",
+          "start_s": 6.9,
+          "end_s": 9.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.065,
+          "cue_end_s": 6.86,
+          "matched_clause": "只需把恒等函数和加法算符传给 ibtreeFoldRight，一行就能定义 tree sum，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.46,
+          "reveal_end_s": 6.8,
+          "has_cue": true,
+          "cue_start_s": 6.94,
+          "cue_end_s": 8.89,
+          "matched_clause": "作用于 bin tree 立刻得出 2。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "page": 23,
+      "dur_s": 12.19,
+      "release_start_s": 11.57,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "当两个类型需要互相引用时，",
+          "start_s": 0.3,
+          "end_s": 2.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "OCaml 用关键字 and 声明互递归类型：",
+          "start_s": 2.6,
+          "end_s": 5.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "例如多叉树 tree 的内部节点持有 treeList，",
+          "start_s": 5.65,
+          "end_s": 9.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "而 treeList 的元素又是 tree。",
+          "start_s": 9.35,
+          "end_s": 11.74,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 5.61,
+          "matched_clause": "当两个类型需要互相引用时，OCaml 用关键字 and 声明互递归类型："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.21,
+          "reveal_end_s": 5.55,
+          "has_cue": true,
+          "cue_start_s": 5.69,
+          "cue_end_s": 11.53,
+          "matched_clause": "例如多叉树 tree 的内部节点持有 treeList，而 treeList 的元素又是 tree。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.66,
+          "reveal_end_s": 6.0,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 24,
+      "dur_s": 9.87,
+      "release_start_s": 9.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "构造一个具体多叉树值时，",
+          "start_s": 0.3,
+          "end_s": 2.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "TreeNode 与 More、",
+          "start_s": 2.45,
+          "end_s": 3.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "Last 交替嵌套：",
+          "start_s": 3.975,
+          "end_s": 5.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "根下挂着叶 5、",
+          "start_s": 5.375,
+          "end_s": 6.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "含 3 和 2 的内部子树，",
+          "start_s": 6.55,
+          "end_s": 8.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "以及末尾叶 7。",
+          "start_s": 8.225,
+          "end_s": 9.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.49,
+          "cue_end_s": 6.51,
+          "matched_clause": "TreeNode 与 More、Last 交替嵌套：根下挂着叶 5、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.11,
+          "reveal_end_s": 6.45,
+          "has_cue": true,
+          "cue_start_s": 6.59,
+          "cue_end_s": 9.21,
+          "matched_clause": "含 3 和 2 的内部子树，以及末尾叶 7。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 25,
+      "dur_s": 9.55,
+      "release_start_s": 8.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "OCaml 顶层检验完所有分支后，",
+          "start_s": 0.3,
+          "end_s": 2.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "自动将多态参数实例化为 int，",
+          "start_s": 2.675,
+          "end_s": 5.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "确认 tree 的类型为 int tree 并回显完整构造表达式。",
+          "start_s": 5.025,
+          "end_s": 9.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.235,
+          "reveal_end_s": 2.575,
+          "has_cue": true,
+          "cue_start_s": 2.715,
+          "cue_end_s": 4.985,
+          "matched_clause": "自动将多态参数实例化为 int，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 2.655,
+          "reveal_end_s": 2.995,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 4.585,
+          "reveal_end_s": 4.925,
+          "has_cue": true,
+          "cue_start_s": 5.065,
+          "cue_end_s": 8.89,
+          "matched_clause": "确认 tree 的类型为 int tree 并回显完整构造表达式。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 26,
+      "dur_s": 10.75,
+      "release_start_s": 10.13,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把 tree 的底层构造器完整展开可以看到，",
+          "start_s": 0.3,
+          "end_s": 3.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "同一层的兄弟节点由 More 和 Last 横向串联成链表，",
+          "start_s": 3.325,
+          "end_s": 7.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "再向下指向各自的 TreeLeaf 或 TreeNode。",
+          "start_s": 7.175,
+          "end_s": 10.3,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.365,
+          "cue_end_s": 7.135,
+          "matched_clause": "同一层的兄弟节点由 More 和 Last 横向串联成链表，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.735,
+          "reveal_end_s": 7.075,
+          "has_cue": true,
+          "cue_start_s": 7.215,
+          "cue_end_s": 10.09,
+          "matched_clause": "再向下指向各自的 TreeLeaf 或 TreeNode。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 27,
+      "dur_s": 10.59,
+      "release_start_s": 9.97,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "如果把底层的 More 和 Last 包装隐藏掉，",
+          "start_s": 0.3,
+          "end_s": 3.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "它就是一棵非常直观的多叉树：",
+          "start_s": 3.8,
+          "end_s": 6.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "根下依次挂着 5、",
+          "start_s": 6.625,
+          "end_s": 8.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "含 3 和 2 的子树以及 7。",
+          "start_s": 8.15,
+          "end_s": 10.14,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 3.76,
+          "matched_clause": "如果把底层的 More 和 Last 包装隐藏掉，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.36,
+          "reveal_end_s": 3.7,
+          "has_cue": true,
+          "cue_start_s": 3.84,
+          "cue_end_s": 9.93,
+          "matched_clause": "它就是一棵非常直观的多叉树：根下依次挂着 5、含 3 和 2 的子树以及 7。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 28,
+      "dur_s": 12.15,
+      "release_start_s": 11.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "要在互递归多叉树上收集所有叶节点，",
+          "start_s": 0.3,
+          "end_s": 3.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "同样用 let rec 加 and 定义互递归函数 fringe 和 list fringe，",
+          "start_s": 3.475,
+          "end_s": 9.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "两者分别处理树和子树列表。",
+          "start_s": 9.15,
+          "end_s": 11.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 11.49,
+          "matched_clause": "要在互递归多叉树上收集所有叶节点，同样用 let rec 加 and 定义互递归函数 fringe 和 list fringe，两者分别处理树和子树列表。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.57,
+          "reveal_end_s": 0.91,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "page": 29,
+      "dur_s": 12.91,
+      "release_start_s": 12.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "对刚才的多叉树调用 fringe tree，",
+          "start_s": 0.3,
+          "end_s": 4.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "各分支依次返回列表 5、",
+          "start_s": 4.075,
+          "end_s": 6.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "3 2 和 7，",
+          "start_s": 6.45,
+          "end_s": 7.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "经拼接算符组合后得到完整的叶序列 5、3、2、7。",
+          "start_s": 7.25,
+          "end_s": 12.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 6.41,
+          "matched_clause": "对刚才的多叉树调用 fringe tree，各分支依次返回列表 5、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.54,
+          "reveal_end_s": 0.88,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.01,
+          "reveal_end_s": 6.35,
+          "has_cue": true,
+          "cue_start_s": 6.49,
+          "cue_end_s": 12.25,
+          "matched_clause": "3 2 和 7，经拼接算符组合后得到完整的叶序列 5、3、2、7。"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 6.46,
+          "reveal_end_s": 6.8,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 30,
+      "dur_s": 8.87,
+      "release_start_s": 8.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "下面我们分步练习编写多叉树叶节点计数函数 tree size，",
+          "start_s": 0.3,
+          "end_s": 4.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "体会如何顺着互递归类型定义一步步写出完整代码。",
+          "start_s": 4.575,
+          "end_s": 8.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 4.535,
+          "matched_clause": "下面我们分步练习编写多叉树叶节点计数函数 tree size，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.54,
+          "reveal_end_s": 0.88,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.135,
+          "reveal_end_s": 4.475,
+          "has_cue": true,
+          "cue_start_s": 4.615,
+          "cue_end_s": 8.21,
+          "matched_clause": "体会如何顺着互递归类型定义一步步写出完整代码。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 31,
+      "dur_s": 9.27,
+      "release_start_s": 8.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第一步先写出 tree size 的模式匹配骨架：",
+          "start_s": 0.3,
+          "end_s": 3.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "叶分支用下划线忽略具体数据值，",
+          "start_s": 3.4,
+          "end_s": 6.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "内部节点分支绑定子树列表 ts。",
+          "start_s": 6.3,
+          "end_s": 8.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 3.36,
+          "matched_clause": "第一步先写出 tree size 的模式匹配骨架："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.96,
+          "reveal_end_s": 3.3,
+          "has_cue": true,
+          "cue_start_s": 3.44,
+          "cue_end_s": 6.26,
+          "matched_clause": "叶分支用下划线忽略具体数据值，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.86,
+          "reveal_end_s": 6.2,
+          "has_cue": true,
+          "cue_start_s": 6.34,
+          "cue_end_s": 8.61,
+          "matched_clause": "内部节点分支绑定子树列表 ts。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 32,
+      "dur_s": 13.39,
+      "release_start_s": 12.77,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第二步填好两个分支：",
+          "start_s": 0.3,
+          "end_s": 2.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "匹配到叶节点直接返回 1，",
+          "start_s": 2.725,
+          "end_s": 5.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "匹配到内部节点则把子树列表 ts 交给辅助函数 treeList size 计算。",
+          "start_s": 5.55,
+          "end_s": 12.94,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 12.73,
+          "matched_clause": "第二步填好两个分支：匹配到叶节点直接返回 1，匹配到内部节点则把子树列表 ts 交给辅助函数 treeList size 计算。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "page": 33,
+      "dur_s": 9.03,
+      "release_start_s": 8.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第三步紧接着用关键字 and 声明 treeList size，",
+          "start_s": 0.3,
+          "end_s": 3.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "使 tree size ",
+          "start_s": 3.7,
+          "end_s": 4.622,
+          "beat_idx": 0
+        },
+        {
+          "text": "与 treeList size 处于同一递归作用域并可以相互调用。",
+          "start_s": 4.622,
+          "end_s": 8.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.74,
+          "cue_end_s": 4.582,
+          "matched_clause": "使 tree size "
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.182,
+          "reveal_end_s": 4.522,
+          "has_cue": true,
+          "cue_start_s": 4.662,
+          "cue_end_s": 8.37,
+          "matched_clause": "与 treeList size 处于同一递归作用域并可以相互调用。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.632,
+          "reveal_end_s": 4.972,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 34,
+      "dur_s": 10.83,
+      "release_start_s": 10.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第四步为 treeList size 列出两个分支：",
+          "start_s": 0.3,
+          "end_s": 4.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "Last t 表示最后一棵子树，",
+          "start_s": 4.125,
+          "end_s": 6.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "More 拆出首棵子树 t 和剩余列表 ts 撇。",
+          "start_s": 6.525,
+          "end_s": 10.225,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 4.165,
+          "cue_end_s": 6.485,
+          "matched_clause": "Last t 表示最后一棵子树，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.085,
+          "reveal_end_s": 6.425,
+          "has_cue": true,
+          "cue_start_s": 6.565,
+          "cue_end_s": 10.17,
+          "matched_clause": "More 拆出首棵子树 t 和剩余列表 ts 撇。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 35,
+      "dur_s": 12.35,
+      "release_start_s": 11.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第五步补全右端表达式：",
+          "start_s": 0.3,
+          "end_s": 2.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "Last t 调用 tree size t，",
+          "start_s": 2.6,
+          "end_s": 5.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "More 分支把首树大小和余表大小相加，",
+          "start_s": 5.025,
+          "end_s": 8.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "完整的互递归叶计数函数就写成了。",
+          "start_s": 8.625,
+          "end_s": 11.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.16,
+          "reveal_end_s": 2.5,
+          "has_cue": true,
+          "cue_start_s": 2.64,
+          "cue_end_s": 11.69,
+          "matched_clause": "Last t 调用 tree size t，More 分支把首树大小和余表大小相加，完整的互递归叶计数函数就写成了。"
+        }
+      ],
+      "symbol_links": [
+        [
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 36,
+      "dur_s": 10.79,
+      "release_start_s": 10.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "回顾整道题可以发现一个清晰规律：",
+          "start_s": 0.3,
+          "end_s": 3.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "几组互递归类型定义，",
+          "start_s": 3.3,
+          "end_s": 4.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "就成对写出几个互递归函数，",
+          "start_s": 4.925,
+          "end_s": 7.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "且每个构造器恰好对应一条模式分支。",
+          "start_s": 7.325,
+          "end_s": 10.34,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.34,
+          "cue_end_s": 4.885,
+          "matched_clause": "几组互递归类型定义，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.485,
+          "reveal_end_s": 4.825,
+          "has_cue": true,
+          "cue_start_s": 4.965,
+          "cue_end_s": 10.13,
+          "matched_clause": "就成对写出几个互递归函数，且每个构造器恰好对应一条模式分支。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 37,
+      "dur_s": 10.63,
+      "release_start_s": 10.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "其实不用每次都手写 treeList：",
+          "start_s": 0.3,
+          "end_s": 2.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "嵌套递归类型直接把内置的 list 嵌套进定义中，",
+          "start_s": 2.8,
+          "end_s": 6.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "让每个带标签的 TreeNode 持有一个子树列表。",
+          "start_s": 6.625,
+          "end_s": 10.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.84,
+          "cue_end_s": 9.97,
+          "matched_clause": "嵌套递归类型直接把内置的 list 嵌套进定义中，让每个带标签的 TreeNode 持有一个子树列表。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 38,
+      "dur_s": 11.67,
+      "release_start_s": 11.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "借助内置列表语法，",
+          "start_s": 0.3,
+          "end_s": 1.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "带标签多叉树 ltree 的构造简洁许多：",
+          "start_s": 1.95,
+          "end_s": 5.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "根节点 5 下方的方括号里列出 3、",
+          "start_s": 5.15,
+          "end_s": 8.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "含 1 和 7 的子树 2，",
+          "start_s": 8.125,
+          "end_s": 9.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "以及叶节点 5。",
+          "start_s": 9.925,
+          "end_s": 11.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 8.085,
+          "matched_clause": "借助内置列表语法，带标签多叉树 ltree 的构造简洁许多：根节点 5 下方的方括号里列出 3、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.685,
+          "reveal_end_s": 8.025,
+          "has_cue": true,
+          "cue_start_s": 8.165,
+          "cue_end_s": 11.01,
+          "matched_clause": "含 1 和 7 的子树 2，以及叶节点 5。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 39,
+      "dur_s": 12.03,
+      "release_start_s": 11.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "OCaml 顶层根据全部节点的整数标签将多态参数推导为 int，",
+          "start_s": 0.3,
+          "end_s": 5.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "空表也自动统一为子树列表类型，",
+          "start_s": 5.425,
+          "end_s": 8.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "输出 val ltree 为 int labeled tree。",
+          "start_s": 8.3,
+          "end_s": 11.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 5.385,
+          "matched_clause": "OCaml 顶层根据全部节点的整数标签将多态参数推导为 int，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.54,
+          "reveal_end_s": 0.88,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.985,
+          "reveal_end_s": 5.325,
+          "has_cue": true,
+          "cue_start_s": 5.465,
+          "cue_end_s": 8.26,
+          "matched_clause": "空表也自动统一为子树列表类型，"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 7.86,
+          "reveal_end_s": 8.2,
+          "has_cue": true,
+          "cue_start_s": 8.34,
+          "cue_end_s": 11.37,
+          "matched_clause": "输出 val ltree 为 int labeled tree。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 40,
+      "dur_s": 12.19,
+      "release_start_s": 11.57,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "在内存表示层，",
+          "start_s": 0.3,
+          "end_s": 1.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "每个节点的子树列表依然是由列表构造符双冒号与空表串成的链表，",
+          "start_s": 1.725,
+          "end_s": 7.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "只是语言内置语法替我们隐藏了繁琐细节。",
+          "start_s": 7.875,
+          "end_s": 11.74,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.765,
+          "cue_end_s": 11.53,
+          "matched_clause": "每个节点的子树列表依然是由列表构造符双冒号与空表串成的链表，只是语言内置语法替我们隐藏了繁琐细节。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 41,
+      "dur_s": 11.87,
+      "release_start_s": 11.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "省去列表链表符号后，",
+          "start_s": 0.3,
+          "end_s": 2.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "ltree 就是一棵清爽的三层带标签多叉树：",
+          "start_s": 2.575,
+          "end_s": 6.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "根 5 连着 3、2、5，",
+          "start_s": 6.65,
+          "end_s": 8.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "节点 2 下方再连着 1 和 7。",
+          "start_s": 8.775,
+          "end_s": 11.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.615,
+          "cue_end_s": 11.21,
+          "matched_clause": "ltree 就是一棵清爽的三层带标签多叉树：根 5 连着 3、2、5，节点 2 下方再连着 1 和 7。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 42,
+      "dur_s": 11.35,
+      "release_start_s": 10.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "对带标签多叉树所有节点求和时，",
+          "start_s": 0.3,
+          "end_s": 3.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "add node 取出当前标签 x 加上子列表之和，",
+          "start_s": 3.075,
+          "end_s": 6.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "再用 and 定义 add nodes 沿列表逐棵回调 add node。",
+          "start_s": 6.65,
+          "end_s": 10.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 6.61,
+          "matched_clause": "对带标签多叉树所有节点求和时，add node 取出当前标签 x 加上子列表之和，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.21,
+          "reveal_end_s": 6.55,
+          "has_cue": true,
+          "cue_start_s": 6.69,
+          "cue_end_s": 10.69,
+          "matched_clause": "再用 and 定义 add nodes 沿列表逐棵回调 add node。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "page": 43,
+      "dur_s": 10.23,
+      "release_start_s": 9.61,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "再看树展平函数 flatten tree：",
+          "start_s": 0.3,
+          "end_s": 2.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "先把节点标签 x 放到结果表头，",
+          "start_s": 2.9,
+          "end_s": 5.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "再调用 flatten tree list 依次展平并拼接所有子树。",
+          "start_s": 5.45,
+          "end_s": 9.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 0.82,
+          "reveal_end_s": 1.16,
+          "has_cue": true,
+          "cue_start_s": 1.28,
+          "cue_end_s": 9.57,
+          "matched_clause": "再看树展平函数 flatten tree：先把节点标签 x 放到结果表头，再调用 flatten tree list 依次展平并拼接所有子树。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 44,
+      "dur_s": 11.99,
+      "release_start_s": 11.37,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "调用 flatten tree ltree 得到前序列表 5、3、2、1、7、5；",
+          "start_s": 0.3,
+          "end_s": 5.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "这也揭示了重要规律：",
+          "start_s": 5.7,
+          "end_s": 7.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "嵌套递归类型往往自然导出互递归函数。",
+          "start_s": 7.8,
+          "end_s": 11.54,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 0.82,
+          "reveal_end_s": 1.16,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 1.16,
+          "reveal_end_s": 1.5,
+          "has_cue": true,
+          "cue_start_s": 1.62,
+          "cue_end_s": 11.33,
+          "matched_clause": "调用 flatten tree ltree 得到前序列表 5、3、2、1、7、5；这也揭示了重要规律：嵌套递归类型往往自然导出互递归函数。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 45,
+      "dur_s": 12.43,
+      "release_start_s": 11.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "接下来进入课程下半部分：",
+          "start_s": 0.3,
+          "end_s": 2.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "类型系统。",
+          "start_s": 2.75,
+          "end_s": 3.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "数据类型不仅支撑数据抽象",
+          "start_s": 3.775,
+          "end_s": 6.239,
+          "beat_idx": 0
+        },
+        {
+          "text": "和类型检查，",
+          "start_s": 6.239,
+          "end_s": 7.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "还直接指导编译器生成机器指令并决定内存布局。",
+          "start_s": 7.45,
+          "end_s": 11.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.815,
+          "cue_end_s": 6.199,
+          "matched_clause": "数据类型不仅支撑数据抽象"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.799,
+          "reveal_end_s": 6.139,
+          "has_cue": true,
+          "cue_start_s": 6.279,
+          "cue_end_s": 7.41,
+          "matched_clause": "和类型检查，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.219,
+          "reveal_end_s": 6.559,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 7.01,
+          "reveal_end_s": 7.35,
+          "has_cue": true,
+          "cue_start_s": 7.49,
+          "cue_end_s": 11.77,
+          "matched_clause": "还直接指导编译器生成机器指令并决定内存布局。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 46,
+      "dur_s": 14.07,
+      "release_start_s": 13.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "先明确两个基础概念：",
+          "start_s": 0.3,
+          "end_s": 2.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "类型 t 定义了合法数据值的集合，",
+          "start_s": 2.275,
+          "end_s": 5.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "例如 C 的 short 表示负 2 的 15 次方到 2 的 15 次方减 1；",
+          "start_s": 5.175,
+          "end_s": 10.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "类型系统则是刻画与分配类型的规则。",
+          "start_s": 10.2,
+          "end_s": 13.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.315,
+          "cue_end_s": 10.16,
+          "matched_clause": "类型 t 定义了合法数据值的集合，例如 C 的 short 表示负 2 的 15 次方到 2 的 15 次方减 1；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 9.76,
+          "reveal_end_s": 10.1,
+          "has_cue": true,
+          "cue_start_s": 10.24,
+          "cue_end_s": 13.41,
+          "matched_clause": "类型系统则是刻画与分配类型的规则。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 47,
+      "dur_s": 12.95,
+      "release_start_s": 12.33,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "从更广的视角看，",
+          "start_s": 0.3,
+          "end_s": 1.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "类型就是程序性质的规约：",
+          "start_s": 1.875,
+          "end_s": 4.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "除常见的数据布局与访问方式外，",
+          "start_s": 4.375,
+          "end_s": 7.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "不同类型系统还可描述只读性、",
+          "start_s": 7.3,
+          "end_s": 10.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "权限、",
+          "start_s": 10.05,
+          "end_s": 10.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "数据来源",
+          "start_s": 10.8,
+          "end_s": 11.661,
+          "beat_idx": 0
+        },
+        {
+          "text": "和异常。",
+          "start_s": 11.661,
+          "end_s": 12.5,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.84,
+          "reveal_end_s": 1.18,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.26,
+          "reveal_end_s": 1.6,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 3.935,
+          "reveal_end_s": 4.275,
+          "has_cue": true,
+          "cue_start_s": 4.415,
+          "cue_end_s": 12.29,
+          "matched_clause": "除常见的数据布局与访问方式外，不同类型系统还可描述只读性、权限、数据来源和异常。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 48,
+      "dur_s": 13.35,
+      "release_start_s": 12.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "什么叫可靠的类型系统？",
+          "start_s": 0.3,
+          "end_s": 2.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "如果一个表达式被赋予类型 t 且求值得到 v，",
+          "start_s": 2.425,
+          "end_s": 6.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "那么 v 必然属于 t 对应的值集合。",
+          "start_s": 6.225,
+          "end_s": 9.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "OCaml 和 Ada 可靠，",
+          "start_s": 9.1,
+          "end_s": 10.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "C 与 C++ 多数实现则不然。",
+          "start_s": 10.775,
+          "end_s": 12.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 10.735,
+          "matched_clause": "什么叫可靠的类型系统？如果一个表达式被赋予类型 t 且求值得到 v，那么 v 必然属于 t 对应的值集合。OCaml 和 Ada 可靠，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 10.335,
+          "reveal_end_s": 10.675,
+          "has_cue": true,
+          "cue_start_s": 10.815,
+          "cue_end_s": 12.69,
+          "matched_clause": "C 与 C++ 多数实现则不然。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 49,
+      "dur_s": 14.63,
+      "release_start_s": 14.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "如果一门语言中任何运算符作用于参数都不会引发运行时类型错误，",
+          "start_s": 0.3,
+          "end_s": 6.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "就称为强类型语言；",
+          "start_s": 6.425,
+          "end_s": 8.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "例如 OCaml 会直接拒绝 1 加 2 点 3，",
+          "start_s": 8.0,
+          "end_s": 11.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "但这取决于如何界定类型错误。",
+          "start_s": 11.35,
+          "end_s": 14.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 13.97,
+          "matched_clause": "如果一门语言中任何运算符作用于参数都不会引发运行时类型错误，就称为强类型语言；例如 OCaml 会直接拒绝 1 加 2 点 3，但这取决于如何界定类型错误。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.57,
+          "reveal_end_s": 0.91,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "page": 50,
+      "dur_s": 13.99,
+      "release_start_s": 13.37,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "C++ 常宣称强类型，",
+          "start_s": 0.3,
+          "end_s": 1.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "但联合体混用、",
+          "start_s": 1.775,
+          "end_s": 3.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "隐式强转和缺少数组越界检查都打破了这一承诺；",
+          "start_s": 3.3,
+          "end_s": 7.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "而 OCaml 在强静态检查之外，",
+          "start_s": 7.825,
+          "end_s": 10.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "仍配合运行期数组越界等必要检查。",
+          "start_s": 10.45,
+          "end_s": 13.54,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 7.785,
+          "matched_clause": "C++ 常宣称强类型，但联合体混用、隐式强转和缺少数组越界检查都打破了这一承诺；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.385,
+          "reveal_end_s": 7.725,
+          "has_cue": true,
+          "cue_start_s": 7.865,
+          "cue_end_s": 13.33,
+          "matched_clause": "而 OCaml 在强静态检查之外，仍配合运行期数组越界等必要检查。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 51,
+      "dur_s": 11.47,
+      "release_start_s": 10.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "静态类型是在编译期赋予表达式的类型，",
+          "start_s": 0.3,
+          "end_s": 3.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "静态类型语言要求编译期给每条表达式定型；",
+          "start_s": 3.625,
+          "end_s": 7.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "动态类型则是运行期赋予存储位置值的类型。",
+          "start_s": 7.325,
+          "end_s": 11.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 7.285,
+          "matched_clause": "静态类型是在编译期赋予表达式的类型，静态类型语言要求编译期给每条表达式定型；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.885,
+          "reveal_end_s": 7.225,
+          "has_cue": true,
+          "cue_start_s": 7.365,
+          "cue_end_s": 10.81,
+          "matched_clause": "动态类型则是运行期赋予存储位置值的类型。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 52,
+      "dur_s": 10.75,
+      "release_start_s": 10.13,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "类型检查要判断一次算符调用是否合法：",
+          "start_s": 0.3,
+          "end_s": 3.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "它校验参数个数与类型是否匹配、",
+          "start_s": 3.4,
+          "end_s": 5.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "决定是否应用预定义隐式转换，",
+          "start_s": 5.975,
+          "end_s": 8.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "并用于消解运算符重载。",
+          "start_s": 8.4,
+          "end_s": 10.3,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 5.935,
+          "matched_clause": "类型检查要判断一次算符调用是否合法：它校验参数个数与类型是否匹配、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.54,
+          "reveal_end_s": 0.88,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.535,
+          "reveal_end_s": 5.875,
+          "has_cue": true,
+          "cue_start_s": 6.015,
+          "cue_end_s": 8.36,
+          "matched_clause": "决定是否应用预定义隐式转换，"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 7.96,
+          "reveal_end_s": 8.3,
+          "has_cue": true,
+          "cue_start_s": 8.44,
+          "cue_end_s": 10.09,
+          "matched_clause": "并用于消解运算符重载。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 53,
+      "dur_s": 12.87,
+      "release_start_s": 12.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "类型检查既可在编译期静态完成，",
+          "start_s": 0.3,
+          "end_s": 3.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "也可在运行期动态执行：",
+          "start_s": 3.275,
+          "end_s": 5.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "LISP、",
+          "start_s": 5.55,
+          "end_s": 6.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "Prolog 等动态语言全靠动态检查，",
+          "start_s": 6.025,
+          "end_s": 9.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "而静态语言在编译期完成大部分校验。",
+          "start_s": 9.15,
+          "end_s": 12.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 5.985,
+          "matched_clause": "类型检查既可在编译期静态完成，也可在运行期动态执行：LISP、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.585,
+          "reveal_end_s": 5.925,
+          "has_cue": true,
+          "cue_start_s": 6.065,
+          "cue_end_s": 12.21,
+          "matched_clause": "Prolog 等动态语言全靠动态检查，而静态语言在编译期完成大部分校验。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 54,
+      "dur_s": 11.43,
+      "release_start_s": 10.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "动态类型检查在每次运算前实时执行：",
+          "start_s": 0.3,
+          "end_s": 3.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "变量和算符类型在运行前可以保持未定，",
+          "start_s": 3.475,
+          "end_s": 6.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "同一个变量也能在不同阶段存放不同类型的数据。",
+          "start_s": 6.85,
+          "end_s": 10.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 3.435,
+          "matched_clause": "动态类型检查在每次运算前实时执行："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.035,
+          "reveal_end_s": 3.375,
+          "has_cue": true,
+          "cue_start_s": 3.515,
+          "cue_end_s": 6.81,
+          "matched_clause": "变量和算符类型在运行前可以保持未定，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.41,
+          "reveal_end_s": 6.75,
+          "has_cue": true,
+          "cue_start_s": 6.89,
+          "cue_end_s": 10.77,
+          "matched_clause": "同一个变量也能在不同阶段存放不同类型的数据。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 55,
+      "dur_s": 11.03,
+      "release_start_s": 10.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "动态检查的代价在于数据对象必须携带类型标签，",
+          "start_s": 0.3,
+          "end_s": 4.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "而且类型违规只有真正执行到那条语句时才会被发现，",
+          "start_s": 4.35,
+          "end_s": 8.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "可能潜伏数年才爆发。",
+          "start_s": 8.825,
+          "end_s": 10.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.36,
+          "reveal_end_s": 0.7,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "dual_column_mode": {
+        "left_start_s": 0.72,
+        "left_end_s": 8.765,
+        "right_start_s": 8.905,
+        "right_end_s": 10.35
+      },
+      "symbol_links": []
+    },
+    {
+      "page": 56,
+      "dur_s": 10.03,
+      "release_start_s": 9.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "静态类型检查位于编译器流水线的语法分析之后、",
+          "start_s": 0.3,
+          "end_s": 4.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "代码生成之前，",
+          "start_s": 4.075,
+          "end_s": 5.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "它要求编译期就能明确每个变量的类型和每个算符的签名。",
+          "start_s": 5.2,
+          "end_s": 9.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 4.035,
+          "matched_clause": "静态类型检查位于编译器流水线的语法分析之后、"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 3.635,
+          "reveal_end_s": 3.975,
+          "has_cue": true,
+          "cue_start_s": 4.115,
+          "cue_end_s": 9.37,
+          "matched_clause": "代码生成之前，它要求编译期就能明确每个变量的类型和每个算符的签名。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 57,
+      "dur_s": 12.31,
+      "release_start_s": 11.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "静态检查既能省去对象里的类型标签、",
+          "start_s": 0.3,
+          "end_s": 3.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "在编译期尽早捕获错误，",
+          "start_s": 3.575,
+          "end_s": 5.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "也有清晰边界：",
+          "start_s": 5.5,
+          "end_s": 7.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "依赖运行期数值的条件，",
+          "start_s": 7.075,
+          "end_s": 9.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "比如数组越界，",
+          "start_s": 9.1,
+          "end_s": 10.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "无法纯静态检查。",
+          "start_s": 10.35,
+          "end_s": 11.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 7.035,
+          "matched_clause": "静态检查既能省去对象里的类型标签、在编译期尽早捕获错误，也有清晰边界："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.635,
+          "reveal_end_s": 6.975,
+          "has_cue": true,
+          "cue_start_s": 7.115,
+          "cue_end_s": 11.65,
+          "matched_clause": "依赖运行期数值的条件，比如数组越界，无法纯静态检查。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 58,
+      "dur_s": 12.95,
+      "release_start_s": 12.33,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "为了维持静态类型检查的可靠性，",
+          "start_s": 0.3,
+          "end_s": 2.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "语言通常配合垃圾回收、",
+          "start_s": 2.775,
+          "end_s": 5.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "用引用替代裸指针、",
+          "start_s": 5.175,
+          "end_s": 6.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "强制变量初始化且单变量单类型；",
+          "start_s": 6.65,
+          "end_s": 9.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "用联合体变通实质上会引回动态检查。",
+          "start_s": 9.4,
+          "end_s": 12.5,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 6.61,
+          "matched_clause": "为了维持静态类型检查的可靠性，语言通常配合垃圾回收、用引用替代裸指针、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.21,
+          "reveal_end_s": 6.55,
+          "has_cue": true,
+          "cue_start_s": 6.69,
+          "cue_end_s": 9.36,
+          "matched_clause": "强制变量初始化且单变量单类型；"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.63,
+          "reveal_end_s": 6.97,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 8.96,
+          "reveal_end_s": 9.3,
+          "has_cue": true,
+          "cue_start_s": 9.44,
+          "cue_end_s": 12.29,
+          "matched_clause": "用联合体变通实质上会引回动态检查。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 59,
+      "dur_s": 13.67,
+      "release_start_s": 13.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "类型声明是在代码里显式标注变量类型和函数签名；",
+          "start_s": 0.3,
+          "end_s": 4.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "强类型语言必须校验这些声明，",
+          "start_s": 4.875,
+          "end_s": 7.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "但静态和强类型本身并不强迫手写声明，",
+          "start_s": 7.65,
+          "end_s": 11.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "这就要引出类型推导。",
+          "start_s": 11.225,
+          "end_s": 13.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 7.61,
+          "matched_clause": "类型声明是在代码里显式标注变量类型和函数签名；强类型语言必须校验这些声明，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.21,
+          "reveal_end_s": 7.55,
+          "has_cue": true,
+          "cue_start_s": 7.69,
+          "cue_end_s": 13.01,
+          "matched_clause": "但静态和强类型本身并不强迫手写声明，这就要引出类型推导。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 60,
+      "dur_s": 15.27,
+      "release_start_s": 14.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "类型推导指依据程序上下文自动为表达式计算类型，",
+          "start_s": 0.3,
+          "end_s": 4.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "由 Robin Milner 在 ML 语言中首创，",
+          "start_s": 4.875,
+          "end_s": 7.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "如今被 OCaml、",
+          "start_s": 7.825,
+          "end_s": 9.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "SML 和 Haskell 广泛采用，",
+          "start_s": 9.2,
+          "end_s": 11.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "不过记录类型是推导中的经典难点。",
+          "start_s": 11.65,
+          "end_s": 14.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 4.835,
+          "matched_clause": "类型推导指依据程序上下文自动为表达式计算类型，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.54,
+          "reveal_end_s": 0.88,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.435,
+          "reveal_end_s": 4.775,
+          "has_cue": true,
+          "cue_start_s": 4.915,
+          "cue_end_s": 7.785,
+          "matched_clause": "由 Robin Milner 在 ML 语言中首创，"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 7.385,
+          "reveal_end_s": 7.725,
+          "has_cue": true,
+          "cue_start_s": 7.865,
+          "cue_end_s": 14.61,
+          "matched_clause": "如今被 OCaml、SML 和 Haskell 广泛采用，不过记录类型是推导中的经典难点。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 61,
+      "dur_s": 12.91,
+      "release_start_s": 12.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "形式化类型系统的基本语句叫做类型判断，",
+          "start_s": 0.3,
+          "end_s": 4.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "写作 Gamma 推出 exp 冒号 tau：",
+          "start_s": 4.075,
+          "end_s": 6.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "Gamma 是记录变量类型的环境集合，",
+          "start_s": 6.775,
+          "end_s": 9.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "每个变量至多对应唯一类型。",
+          "start_s": 9.9,
+          "end_s": 12.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 6.735,
+          "matched_clause": "形式化类型系统的基本语句叫做类型判断，写作 Gamma 推出 exp 冒号 tau："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.335,
+          "reveal_end_s": 6.675,
+          "has_cue": true,
+          "cue_start_s": 6.815,
+          "cue_end_s": 12.25,
+          "matched_clause": "Gamma 是记录变量类型的环境集合，每个变量至多对应唯一类型。"
+        }
+      ],
+      "symbol_links": [
+        [
+          2,
+          3
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "page": 62,
+      "dur_s": 12.43,
+      "release_start_s": 11.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第一类最简单的推导规则是常量公理：",
+          "start_s": 0.3,
+          "end_s": 3.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "在任意类型环境 Gamma 下，",
+          "start_s": 3.35,
+          "end_s": 5.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "整数常量 n 类型为 int，",
+          "start_s": 5.475,
+          "end_s": 7.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "布尔常量 true 和 false 类型为 bool，",
+          "start_s": 7.375,
+          "end_s": 10.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "无需任何前置条件。",
+          "start_s": 10.375,
+          "end_s": 11.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 7.335,
+          "matched_clause": "第一类最简单的推导规则是常量公理：在任意类型环境 Gamma 下，整数常量 n 类型为 int，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.935,
+          "reveal_end_s": 7.275,
+          "has_cue": true,
+          "cue_start_s": 7.415,
+          "cue_end_s": 11.77,
+          "matched_clause": "布尔常量 true 和 false 类型为 bool，无需任何前置条件。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "page": 63,
+      "dur_s": 14.83,
+      "release_start_s": 14.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第二类公理是变量规则：",
+          "start_s": 0.3,
+          "end_s": 2.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "如果变量 x 冒号 sigma 属于环境 Gamma，",
+          "start_s": 2.6,
+          "end_s": 6.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "就记作 Gamma x 等于 sigma；",
+          "start_s": 6.25,
+          "end_s": 8.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "变量公理允许直接由查表推出 Gamma 下 x 具有类型 sigma。",
+          "start_s": 8.975,
+          "end_s": 14.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 14.17,
+          "matched_clause": "第二类公理是变量规则：如果变量 x 冒号 sigma 属于环境 Gamma，就记作 Gamma x 等于 sigma；变量公理允许直接由查表推出 Gamma 下 x 具有类型 sigma。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 64,
+      "dur_s": 13.91,
+      "release_start_s": 13.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "对于二元算术运算，",
+          "start_s": 0.3,
+          "end_s": 2.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "只要左右子表达式分别匹配算符签名 tau 1 和 tau 2，",
+          "start_s": 2.125,
+          "end_s": 6.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "就能推出结果类型 tau 3；",
+          "start_s": 6.9,
+          "end_s": 9.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "关系比较作为特例，",
+          "start_s": 9.15,
+          "end_s": 10.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "要求两侧同型并返回 bool。",
+          "start_s": 10.975,
+          "end_s": 13.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 9.11,
+          "matched_clause": "对于二元算术运算，只要左右子表达式分别匹配算符签名 tau 1 和 tau 2，就能推出结果类型 tau 3；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.71,
+          "reveal_end_s": 9.05,
+          "has_cue": true,
+          "cue_start_s": 9.19,
+          "cue_end_s": 13.25,
+          "matched_clause": "关系比较作为特例，要求两侧同型并返回 bool。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 65,
+      "dur_s": 10.31,
+      "release_start_s": 9.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "来看一个完整推导例子：",
+          "start_s": 0.3,
+          "end_s": 2.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "在环境 x 为 int 下，",
+          "start_s": 2.075,
+          "end_s": 3.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "证明 x 加 2 等于 3 的类型为 bool；",
+          "start_s": 3.55,
+          "end_s": 6.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "自底向上分析，",
+          "start_s": 6.025,
+          "end_s": 7.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "第一步须先处理最外层的等号比较。",
+          "start_s": 7.225,
+          "end_s": 9.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.115,
+          "cue_end_s": 7.185,
+          "matched_clause": "在环境 x 为 int 下，证明 x 加 2 等于 3 的类型为 bool；自底向上分析，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.785,
+          "reveal_end_s": 7.125,
+          "has_cue": true,
+          "cue_start_s": 7.265,
+          "cue_end_s": 9.65,
+          "matched_clause": "第一步须先处理最外层的等号比较。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 66,
+      "dur_s": 12.91,
+      "release_start_s": 12.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "对最外层等号应用二元规则 Bin 后，",
+          "start_s": 0.3,
+          "end_s": 3.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "上方拆出两个子目标：",
+          "start_s": 3.55,
+          "end_s": 5.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "左侧是 x 加 2 为 int，",
+          "start_s": 5.8,
+          "end_s": 7.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "右侧是常量 3 为 int；",
+          "start_s": 7.85,
+          "end_s": 9.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "接着继续拆解左侧的加法。",
+          "start_s": 9.9,
+          "end_s": 12.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 9.86,
+          "matched_clause": "对最外层等号应用二元规则 Bin 后，上方拆出两个子目标：左侧是 x 加 2 为 int，右侧是常量 3 为 int；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 9.46,
+          "reveal_end_s": 9.8,
+          "has_cue": true,
+          "cue_start_s": 9.94,
+          "cue_end_s": 12.25,
+          "matched_clause": "接着继续拆解左侧的加法。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 67,
+      "dur_s": 12.51,
+      "release_start_s": 11.89,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "对 x 加 2 再次套用 Bin 规则，",
+          "start_s": 0.3,
+          "end_s": 2.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "拆出变量 x 和常量 2 两个子目标；",
+          "start_s": 2.775,
+          "end_s": 5.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "现在树顶全都是原子项，",
+          "start_s": 5.6,
+          "end_s": 7.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "只需用变量和常量公理就能彻底闭合整棵证明树。",
+          "start_s": 7.85,
+          "end_s": 12.06,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 7.81,
+          "matched_clause": "对 x 加 2 再次套用 Bin 规则，拆出变量 x 和常量 2 两个子目标；现在树顶全都是原子项，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.41,
+          "reveal_end_s": 7.75,
+          "has_cue": true,
+          "cue_start_s": 7.89,
+          "cue_end_s": 11.85,
+          "matched_clause": "只需用变量和常量公理就能彻底闭合整棵证明树。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 68,
+      "dur_s": 27.95,
+      "release_start_s": 27.33,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "现在完整演示类型推导树的构建过程：",
+          "start_s": 0.3,
+          "end_s": 3.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "先由环境 Gamma 查得 x 为 int，",
+          "start_s": 3.675,
+          "end_s": 6.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "再用常量公理闭合 2 与 3，",
+          "start_s": 6.775,
+          "end_s": 8.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "逐层亮起二元规则横线，",
+          "start_s": 8.675,
+          "end_s": 11.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "证得 x 加 2 等于 3 为 bool。",
+          "start_s": 11.025,
+          "end_s": 13.58,
+          "beat_idx": 0
+        },
+        {
+          "text": "同一套横线推导引擎也能扩展到高阶函数与 let 多态：",
+          "start_s": 13.86,
+          "end_s": 18.71,
+          "beat_idx": 1
+        },
+        {
+          "text": "先推出恒等函数 alpha 到 alpha 并泛化为全称多态类型，",
+          "start_s": 18.71,
+          "end_s": 23.81,
+          "beat_idx": 1
+        },
+        {
+          "text": "再分别实例化应用到整数 3 与布尔 true。",
+          "start_s": 23.81,
+          "end_s": 27.5,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    },
+    {
+      "page": 69,
+      "dur_s": 10.95,
+      "release_start_s": 10.33,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "布尔逻辑与",
+          "start_s": 0.3,
+          "end_s": 1.18,
+          "beat_idx": 0
+        },
+        {
+          "text": "和逻辑或的推导规则非常对称：",
+          "start_s": 1.18,
+          "end_s": 3.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "只要左右两个子表达式在环境 Gamma 下都是 bool 类型，",
+          "start_s": 3.625,
+          "end_s": 7.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "整条连接表达式的类型就是 bool。",
+          "start_s": 7.85,
+          "end_s": 10.5,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 1.2,
+          "matched_clause": "布尔逻辑与"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.78,
+          "reveal_end_s": 1.12,
+          "has_cue": true,
+          "cue_start_s": 1.24,
+          "cue_end_s": 10.29,
+          "matched_clause": "和逻辑或的推导规则非常对称：只要左右两个子表达式在环境 Gamma 下都是 bool 类型，整条连接表达式的类型就是 bool。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "page": 70,
+      "dur_s": 13.15,
+      "release_start_s": 12.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "在 if then else 规则中，",
+          "start_s": 0.3,
+          "end_s": 2.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "tau 是一个类型元变量，",
+          "start_s": 2.2,
+          "end_s": 3.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "可以代表任意类型；",
+          "start_s": 3.9,
+          "end_s": 5.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "但同一次规则应用里，",
+          "start_s": 5.8,
+          "end_s": 7.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "then 分支、",
+          "start_s": 7.65,
+          "end_s": 8.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "else 分支和整条表达式必须取完全相同的类型 tau。",
+          "start_s": 8.625,
+          "end_s": 12.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 12.49,
+          "matched_clause": "在 if then else 规则中，tau 是一个类型元变量，可以代表任意类型；但同一次规则应用里，then 分支、else 分支和整条表达式必须取完全相同的类型 tau。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 71,
+      "dur_s": 13.47,
+      "release_start_s": 12.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "看一个条件表达式推导实例：",
+          "start_s": 0.3,
+          "end_s": 2.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "在给定环境下，",
+          "start_s": 2.775,
+          "end_s": 3.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "函数调用条件推导出 bool，",
+          "start_s": 3.9,
+          "end_s": 6.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "then 分支 x 加 2 与 else 分支 int of float y 都是 int，",
+          "start_s": 6.325,
+          "end_s": 10.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "于是整条语句类型为 int。",
+          "start_s": 10.825,
+          "end_s": 13.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.815,
+          "cue_end_s": 3.86,
+          "matched_clause": "在给定环境下，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.46,
+          "reveal_end_s": 3.8,
+          "has_cue": true,
+          "cue_start_s": 3.94,
+          "cue_end_s": 12.81,
+          "matched_clause": "函数调用条件推导出 bool，then 分支 x 加 2 与 else 分支 int of float y 都是 int，于是整条语句类型为 int。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 72,
+      "dur_s": 12.51,
+      "release_start_s": 11.89,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "函数应用规则是函数式语言的核心：",
+          "start_s": 0.3,
+          "end_s": 3.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "如果表达式 e1 的类型是 tau 1 到 tau 2，",
+          "start_s": 3.175,
+          "end_s": 6.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "而实参 e2 的类型恰好是 tau 1，",
+          "start_s": 6.325,
+          "end_s": 8.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "那么应用表达式 e1 e2 的类型就是 tau 2。",
+          "start_s": 8.8,
+          "end_s": 12.06,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 11.85,
+          "matched_clause": "函数应用规则是函数式语言的核心：如果表达式 e1 的类型是 tau 1 到 tau 2，而实参 e2 的类型恰好是 tau 1，那么应用表达式 e1 e2 的类型就是 tau 2。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "page": 73,
+      "dur_s": 11.55,
+      "release_start_s": 10.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "将应用规则用在刚才的条件子式上：",
+          "start_s": 0.3,
+          "end_s": 3.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "匿名函数类型为 int 到 bool，",
+          "start_s": 3.275,
+          "end_s": 5.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "变量 x 在环境中查得 int，",
+          "start_s": 5.725,
+          "end_s": 7.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "两者完美匹配，",
+          "start_s": 7.9,
+          "end_s": 9.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "推出调用结果为 bool。",
+          "start_s": 9.125,
+          "end_s": 11.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.315,
+          "cue_end_s": 5.685,
+          "matched_clause": "匿名函数类型为 int 到 bool，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.285,
+          "reveal_end_s": 5.625,
+          "has_cue": true,
+          "cue_start_s": 5.765,
+          "cue_end_s": 9.085,
+          "matched_clause": "变量 x 在环境中查得 int，两者完美匹配，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 8.685,
+          "reveal_end_s": 9.025,
+          "has_cue": true,
+          "cue_start_s": 9.165,
+          "cue_end_s": 10.89,
+          "matched_clause": "推出调用结果为 bool。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 74,
+      "dur_s": 13.71,
+      "release_start_s": 13.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "类型规则不仅描述类型，",
+          "start_s": 0.3,
+          "end_s": 2.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "还规定类型环境如何变化：",
+          "start_s": 2.175,
+          "end_s": 4.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "Fun 规则把形参 x 冒号 tau 1 加入环境后去推导函数体 e 为 tau 2，",
+          "start_s": 4.425,
+          "end_s": 9.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "从而在原环境下推出函数类型 tau 1 到 tau 2。",
+          "start_s": 9.625,
+          "end_s": 13.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 13.05,
+          "matched_clause": "类型规则不仅描述类型，还规定类型环境如何变化：Fun 规则把形参 x 冒号 tau 1 加入环境后去推导函数体 e 为 tau 2，从而在原环境下推出函数类型 tau 1 到 tau 2。"
+        }
+      ],
+      "symbol_links": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "page": 75,
+      "dur_s": 13.27,
+      "release_start_s": 12.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "看两个 Fun 规则示例：",
+          "start_s": 0.3,
+          "end_s": 2.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "一阶函数把 y 绑定为 int 推出 int 到 int；",
+          "start_s": 2.175,
+          "end_s": 5.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "高阶函数把参数 f 绑定为 int 到 bool，",
+          "start_s": 5.725,
+          "end_s": 9.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "使 f 2 与 true 列表拼接，",
+          "start_s": 9.0,
+          "end_s": 11.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "推出高阶箭头类型。",
+          "start_s": 11.125,
+          "end_s": 12.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 5.685,
+          "matched_clause": "看两个 Fun 规则示例：一阶函数把 y 绑定为 int 推出 int 到 int；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.285,
+          "reveal_end_s": 5.625,
+          "has_cue": true,
+          "cue_start_s": 5.765,
+          "cue_end_s": 12.61,
+          "matched_clause": "高阶函数把参数 f 绑定为 int 到 bool，使 f 2 与 true 列表拼接，推出高阶箭头类型。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 76,
+      "dur_s": 15.55,
+      "release_start_s": 14.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "对比单态 let 与 let rec 规则：",
+          "start_s": 0.3,
+          "end_s": 3.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "let 在原环境推导 e1，",
+          "start_s": 3.175,
+          "end_s": 5.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "再把 x 绑定到环境推导 e2；",
+          "start_s": 5.325,
+          "end_s": 7.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "而 let rec 在推导 e1 时就预先加入 x 冒号 tau 1，",
+          "start_s": 7.825,
+          "end_s": 12.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "以允许函数体自身递归调用。",
+          "start_s": 12.375,
+          "end_s": 15.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 14.89,
+          "matched_clause": "对比单态 let 与 let rec 规则：let 在原环境推导 e1，再把 x 绑定到环境推导 e2；而 let rec 在推导 e1 时就预先加入 x 冒号 tau 1，以允许函数体自身递归调用。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 77,
+      "dur_s": 10.59,
+      "release_start_s": 9.97,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "到这里单态类型规则已全部讲完，",
+          "start_s": 0.3,
+          "end_s": 2.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "可以通过课堂练习 ACT 4 巩固按语法结构选规则、",
+          "start_s": 2.925,
+          "end_s": 6.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "逐层更新环境并闭合完整推导树的基本功。",
+          "start_s": 6.775,
+          "end_s": 10.14,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 6.735,
+          "matched_clause": "到这里单态类型规则已全部讲完，可以通过课堂练习 ACT 4 巩固按语法结构选规则、"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.335,
+          "reveal_end_s": 6.675,
+          "has_cue": true,
+          "cue_start_s": 6.815,
+          "cue_end_s": 9.93,
+          "matched_clause": "逐层更新环境并闭合完整推导树的基本功。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 78,
+      "dur_s": 14.91,
+      "release_start_s": 14.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "类型规则看似像逻辑证明并非巧合，",
+          "start_s": 0.3,
+          "end_s": 3.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "这就是著名的 Curry Howard 同构：",
+          "start_s": 3.675,
+          "end_s": 6.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "类型对应命题，",
+          "start_s": 6.85,
+          "end_s": 8.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "程序项对应证明，",
+          "start_s": 8.325,
+          "end_s": 9.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "函数箭头对应蕴涵，",
+          "start_s": 9.975,
+          "end_s": 11.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "函数应用则对应假言推理。",
+          "start_s": 11.925,
+          "end_s": 14.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 6.81,
+          "matched_clause": "类型规则看似像逻辑证明并非巧合，这就是著名的 Curry Howard 同构："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.41,
+          "reveal_end_s": 6.75,
+          "has_cue": true,
+          "cue_start_s": 6.89,
+          "cue_end_s": 9.935,
+          "matched_clause": "类型对应命题，程序项对应证明，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 9.535,
+          "reveal_end_s": 9.875,
+          "has_cue": true,
+          "cue_start_s": 10.015,
+          "cue_end_s": 14.25,
+          "matched_clause": "函数箭头对应蕴涵，函数应用则对应假言推理。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 79,
+      "dur_s": 13.31,
+      "release_start_s": 12.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把逻辑里的假言推理",
+          "start_s": 0.3,
+          "end_s": 1.923,
+          "beat_idx": 0
+        },
+        {
+          "text": "和类型系统里的函数应用并排摆在一起，",
+          "start_s": 1.923,
+          "end_s": 5.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "去掉表达式名字后，",
+          "start_s": 5.15,
+          "end_s": 6.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "A 蕴涵 B 配合 A 推出 B，",
+          "start_s": 6.75,
+          "end_s": 8.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "与 alpha 到 beta 配合 alpha 推出 beta 完全一致。",
+          "start_s": 8.825,
+          "end_s": 12.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 1.883,
+          "matched_clause": "把逻辑里的假言推理"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 1.483,
+          "reveal_end_s": 1.823,
+          "has_cue": true,
+          "cue_start_s": 1.963,
+          "cue_end_s": 12.65,
+          "matched_clause": "和类型系统里的函数应用并排摆在一起，去掉表达式名字后，A 蕴涵 B 配合 A 推出 B，与 alpha 到 beta 配合 alpha 推出 beta 完全一致。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 80,
+      "dur_s": 13.59,
+      "release_start_s": 12.97,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "到这里需要指出一个重要局限：",
+          "start_s": 0.3,
+          "end_s": 2.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "刚才的单态规则无法表达 OCaml 的参数多态，",
+          "start_s": 2.875,
+          "end_s": 6.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们必须补充对象级类型变量与全称量化、",
+          "start_s": 6.475,
+          "end_s": 10.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "多态 let 泛化规则",
+          "start_s": 10.0,
+          "end_s": 11.482,
+          "beat_idx": 0
+        },
+        {
+          "text": "和变量实例化规则。",
+          "start_s": 11.482,
+          "end_s": 13.14,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 6.515,
+          "cue_end_s": 9.96,
+          "matched_clause": "我们必须补充对象级类型变量与全称量化、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 9.56,
+          "reveal_end_s": 9.9,
+          "has_cue": true,
+          "cue_start_s": 10.04,
+          "cue_end_s": 11.442,
+          "matched_clause": "多态 let 泛化规则"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 11.042,
+          "reveal_end_s": 11.382,
+          "has_cue": true,
+          "cue_start_s": 11.522,
+          "cue_end_s": 12.93,
+          "matched_clause": "和变量实例化规则。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 81,
+      "dur_s": 14.47,
+      "release_start_s": 13.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "为了支持多态，",
+          "start_s": 0.3,
+          "end_s": 1.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "类型分为两层：",
+          "start_s": 1.5,
+          "end_s": 2.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "单态类型 tau 涵盖基础类型、",
+          "start_s": 2.775,
+          "end_s": 5.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "类型变量 alpha beta 等和复合类型；",
+          "start_s": 5.4,
+          "end_s": 8.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "多态类型则是在 tau 外层加上全称量词，",
+          "start_s": 8.0,
+          "end_s": 11.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "零个量词变量时就退化回单态 tau。",
+          "start_s": 11.3,
+          "end_s": 14.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.54,
+          "cue_end_s": 7.96,
+          "matched_clause": "类型分为两层：单态类型 tau 涵盖基础类型、类型变量 alpha beta 等和复合类型；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.56,
+          "reveal_end_s": 7.9,
+          "has_cue": true,
+          "cue_start_s": 8.04,
+          "cue_end_s": 13.81,
+          "matched_clause": "多态类型则是在 tau 外层加上全称量词，零个量词变量时就退化回单态 tau。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 8.01,
+          "reveal_end_s": 8.35,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 82,
+      "dur_s": 14.43,
+      "release_start_s": 13.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "来看自由类型变量的计算例子：",
+          "start_s": 0.3,
+          "end_s": 2.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "先找出单态类型中全部类型变量，",
+          "start_s": 2.925,
+          "end_s": 5.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "再剔除被全称量词绑定的变量，",
+          "start_s": 5.8,
+          "end_s": 8.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "而整个环境 Gamma 的自由变量就是其中每个绑定自由变量的并集。",
+          "start_s": 8.45,
+          "end_s": 13.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 5.76,
+          "matched_clause": "来看自由类型变量的计算例子：先找出单态类型中全部类型变量，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.36,
+          "reveal_end_s": 5.7,
+          "has_cue": true,
+          "cue_start_s": 5.84,
+          "cue_end_s": 8.41,
+          "matched_clause": "再剔除被全称量词绑定的变量，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 8.01,
+          "reveal_end_s": 8.35,
+          "has_cue": true,
+          "cue_start_s": 8.49,
+          "cue_end_s": 13.77,
+          "matched_clause": "而整个环境 Gamma 的自由变量就是其中每个绑定自由变量的并集。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "page": 83,
+      "dur_s": 13.87,
+      "release_start_s": 13.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "总结成形式定义：",
+          "start_s": 0.3,
+          "end_s": 1.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "多态环境 Gamma 存储多态类型，",
+          "start_s": 1.85,
+          "end_s": 4.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "单态类型 tau 的自由变量就是它包含的全部类型变量，",
+          "start_s": 4.55,
+          "end_s": 9.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "多态类型则减去被量化的变量，",
+          "start_s": 9.175,
+          "end_s": 11.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "环境取各项之并。",
+          "start_s": 11.875,
+          "end_s": 13.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.89,
+          "cue_end_s": 4.51,
+          "matched_clause": "多态环境 Gamma 存储多态类型，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.11,
+          "reveal_end_s": 4.45,
+          "has_cue": true,
+          "cue_start_s": 4.59,
+          "cue_end_s": 9.135,
+          "matched_clause": "单态类型 tau 的自由变量就是它包含的全部类型变量，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 8.735,
+          "reveal_end_s": 9.075,
+          "has_cue": true,
+          "cue_start_s": 9.215,
+          "cue_end_s": 13.21,
+          "matched_clause": "多态类型则减去被量化的变量，环境取各项之并。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 84,
+      "dur_s": 11.99,
+      "release_start_s": 11.37,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "泛化算子 Gen 用于把单态类型 tau 提升为最一般的多态类型：",
+          "start_s": 0.3,
+          "end_s": 4.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "只量化出现在 tau 里、",
+          "start_s": 4.7,
+          "end_s": 6.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "却未在当前环境 Gamma 中自由出现的变量，",
+          "start_s": 6.35,
+          "end_s": 9.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "避免破坏与外层的共享约束。",
+          "start_s": 9.425,
+          "end_s": 11.54,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 11.33,
+          "matched_clause": "泛化算子 Gen 用于把单态类型 tau 提升为最一般的多态类型：只量化出现在 tau 里、却未在当前环境 Gamma 中自由出现的变量，避免破坏与外层的共享约束。"
+        }
+      ],
+      "symbol_links": [
+        [
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "page": 85,
+      "dur_s": 14.35,
+      "release_start_s": 13.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "升级为多态系统后，",
+          "start_s": 0.3,
+          "end_s": 2.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "判断式依然写作 Gamma 推出 exp 冒号 tau，",
+          "start_s": 2.1,
+          "end_s": 5.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "只是环境 Gamma 存多态类型而 tau 仍为单态；",
+          "start_s": 5.85,
+          "end_s": 9.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "只需修改变量常量公理",
+          "start_s": 9.85,
+          "end_s": 11.881,
+          "beat_idx": 0
+        },
+        {
+          "text": "和 let、",
+          "start_s": 11.881,
+          "end_s": 12.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "let rec 规则。",
+          "start_s": 12.625,
+          "end_s": 13.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 11.841,
+          "matched_clause": "升级为多态系统后，判断式依然写作 Gamma 推出 exp 冒号 tau，只是环境 Gamma 存多态类型而 tau 仍为单态；只需修改变量常量公理"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 11.441,
+          "reveal_end_s": 11.781,
+          "has_cue": true,
+          "cue_start_s": 11.921,
+          "cue_end_s": 13.69,
+          "matched_clause": "和 let、let rec 规则。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 11.891,
+          "reveal_end_s": 12.231,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 86,
+      "dur_s": 14.07,
+      "release_start_s": 13.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "来看多态 let 与 let rec 规则：",
+          "start_s": 0.3,
+          "end_s": 3.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "推导完 e1 为 tau 1 后，",
+          "start_s": 3.1,
+          "end_s": 5.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "用 Gen 泛化再把 x 加入 e2 的环境；",
+          "start_s": 5.25,
+          "end_s": 8.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "注意 let rec 在递归定义体 e1 内部仍使用单态 tau 1。",
+          "start_s": 8.65,
+          "end_s": 13.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 13.41,
+          "matched_clause": "来看多态 let 与 let rec 规则：推导完 e1 为 tau 1 后，用 Gen 泛化再把 x 加入 e2 的环境；注意 let rec 在递归定义体 e1 内部仍使用单态 tau 1。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 87,
+      "dur_s": 12.55,
+      "release_start_s": 11.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "多态变量公理负责消除多态：",
+          "start_s": 0.3,
+          "end_s": 2.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "若环境查得 x 为全称量化类型，",
+          "start_s": 2.825,
+          "end_s": 5.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "可通过替换 phi 将量词变量替换为任意单态类型，",
+          "start_s": 5.625,
+          "end_s": 9.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "常量也按同样规则实例化。",
+          "start_s": 9.775,
+          "end_s": 12.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.12,
+          "reveal_end_s": 0.46,
+          "has_cue": true,
+          "cue_start_s": 0.58,
+          "cue_end_s": 11.89,
+          "matched_clause": "多态变量公理负责消除多态：若环境查得 x 为全称量化类型，可通过替换 phi 将量词变量替换为任意单态类型，常量也按同样规则实例化。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.57,
+          "reveal_end_s": 0.91,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "page": 88,
+      "dur_s": 14.15,
+      "release_start_s": 13.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "最后强调一点：",
+          "start_s": 0.3,
+          "end_s": 1.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "进入多态系统后，",
+          "start_s": 1.6,
+          "end_s": 3.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "Fun 规则保持完全不变，",
+          "start_s": 3.075,
+          "end_s": 5.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "参数 tau 1 与返回 tau 2 依然是单态的，",
+          "start_s": 5.075,
+          "end_s": 8.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "形参在函数体内只能按同一类型使用。",
+          "start_s": 8.325,
+          "end_s": 11.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "本讲到此结束，",
+          "start_s": 11.5,
+          "end_s": 12.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "谢谢观看。",
+          "start_s": 12.825,
+          "end_s": 13.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.64,
+          "cue_end_s": 8.285,
+          "matched_clause": "进入多态系统后，Fun 规则保持完全不变，参数 tau 1 与返回 tau 2 依然是单态的，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.885,
+          "reveal_end_s": 8.225,
+          "has_cue": true,
+          "cue_start_s": 8.365,
+          "cue_end_s": 13.49,
+          "matched_clause": "形参在函数体内只能按同一类型使用。本讲到此结束，谢谢观看。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "student_id": "opt_novice",
+    "math_level": "novice",
+    "label_zh": "入门学生",
+    "mastery": {
+      "gradient_sign": 0.3,
+      "learning_rate": 0.25,
+      "stability_limit": 0.15
+    },
+    "misconceptions": [
+      "以为学习率越大下降必然越快",
+      "忘记乘曲率系数 a"
+    ],
+    "question_style": "依赖具体数字轨迹直观对比"
+  },
+  {
+    "student_id": "opt_intermediate",
+    "math_level": "intermediate",
+    "label_zh": "中等学生",
+    "mastery": {
+      "gradient_sign": 0.78,
+      "learning_rate": 0.62,
+      "stability_limit": 0.48
+    },
+    "misconceptions": [
+      "混淆震荡减小与发散增大"
+    ],
+    "question_style": "追问符号翻转原因与临界点"
+  },
+  {
+    "student_id": "opt_advanced",
+    "math_level": "advanced",
+    "label_zh": "进阶学生",
+    "mastery": {
+      "gradient_sign": 0.94,
+      "learning_rate": 0.89,
+      "stability_limit": 0.82
+    },
+    "misconceptions": [
+      "将 1/a 与 2/a 混用"
+    ],
+    "question_style": "关注收缩因子与单步最优条件"
+  }
+]

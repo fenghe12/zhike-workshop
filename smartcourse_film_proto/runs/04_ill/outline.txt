@@ -1,0 +1,88 @@
+p001 [img=0] Programming Languages and Compilers (CS 421) :: 9/29/26 | 1
+p002 [img=0] Recursive Types :: 9/29/26 | 2
+p003 [img=0] Recursive Data Types :: 9/29/26 | 3
+p004 [img=0] Recursive Data Type Values :: 9/29/26 | 4
+p005 [img=0] Recursive Data Type Values :: 9/29/26 | 5
+p006 [img=0] Recursive Functions :: 9/29/26 | 6
+p007 [img=0] Recursive Data Types :: 9/29/26 | 8
+p008 [img=0] Recursive Data Types :: 9/29/26 | 9
+p009 [img=0] Recursive Data Types :: 9/29/26 | 10
+p010 [img=0] Recursive Data Types :: 9/29/26 | 11
+p011 [img=0] Recursive Data Types :: 9/29/26 | 12
+p012 [img=0] Recursive Data Types :: 9/29/26 | 13
+p013 [img=0] Problem :: type int_Bin_Tree =Leaf of int | | Node of (int_Bin_Tree * int_Bin_Tree);
+p014 [img=0] Problem :: type int_Bin_Tree =Leaf of int | | Node of (int_Bin_Tree * int_Bin_Tree);
+p015 [img=0] Recursion over Recursive Data Types :: 9/29/26 | 17
+p016 [img=0] Recursion over Recursive Data Types :: 9/29/26 | 18
+p017 [img=0] Recursion over Recursive Data Types :: 9/29/26 | 19
+p018 [img=0] Your turn now :: Try Problem 3 on MP5 | 9/29/26
+p019 [img=0] Mapping over Recursive Types :: 9/29/26 | 21
+p020 [img=0] Mapping over Recursive Types :: 9/29/26 | 22
+p021 [img=0] Folding over Recursive Types :: 9/29/26 | 23
+p022 [img=0] Folding over Recursive Types :: 9/29/26 | 24
+p023 [img=0] Mutually Recursive Types :: 9/29/26 | 26
+p024 [img=0] Mutually Recursive Types - Values :: 9/29/26 | 27
+p025 [img=0] Mutually Recursive Types - Values :: 9/29/26 | 28
+p026 [img=0] Mutually Recursive Types - Values :: 9/29/26 | 29
+p027 [img=0] Mutually Recursive Types - Values :: 9/29/26 | 30
+p028 [img=0] Mutually Recursive Functions :: 9/29/26 | 31
+p029 [img=0] Mutually Recursive Functions :: 9/29/26 | 32
+p030 [img=0] Problem :: 9/29/26 | 33
+p031 [img=0] Problem :: 9/29/26 | 34
+p032 [img=0] Problem :: 9/29/26 | 35
+p033 [img=0] Problem :: 9/29/26 | 36
+p034 [img=0] Problem :: 9/29/26 | 37
+p035 [img=0] Problem :: 9/29/26 | 38
+p036 [img=0] Problem :: 9/29/26 | 39
+p037 [img=0] Nested Recursive Types :: 9/29/26 | 40
+p038 [img=0] Nested Recursive Type Values :: 9/29/26 | 41
+p039 [img=0] Nested Recursive Type Values :: 9/29/26 | 42
+p040 [img=0] Nested Recursive Type Values :: 9/29/26 | 43
+p041 [img=0] Nested Recursive Type Values :: 9/29/26 | 44
+p042 [img=0] Add nodes :: Let rec add_node int_ltree = | match int_ltree
+p043 [img=0] Mutually Recursive Functions :: 9/29/26 | 46
+p044 [img=0] Mutually Recursive Functions :: 9/29/26 | 47
+p045 [img=0] Why Data Types? :: 9/29/26 | 48
+p046 [img=0] Terminology :: 9/29/26 | 49
+p047 [img=0] Types as Specifications :: 9/29/26 | 50
+p048 [img=0] Sound Type System :: 9/29/26 | 52
+p049 [img=0] Strongly Typed Language :: 9/29/26 | 53
+p050 [img=0] Strongly Typed Language :: 9/29/26 | 54
+p051 [img=0] Static vs Dynamic Types :: 9/29/26 | 55
+p052 [img=0] Type Checking :: 9/29/26 | 56
+p053 [img=0] Type Checking :: 9/29/26 | 57
+p054 [img=0] Dynamic Type Checking :: 9/29/26 | 58
+p055 [img=0] Dynamic Type Checking :: 9/29/26 | 59
+p056 [img=0] Static Type Checking :: 9/29/26 | 60
+p057 [img=0] Static Type Checking :: 9/29/26 | 61
+p058 [img=0] Static Type Checking :: 9/29/26 | 62
+p059 [img=0] Type Declarations :: 9/29/26 | 65
+p060 [img=0] Type Inference :: 9/29/26 | 66
+p061 [img=0] Format of Type Judgments :: 9/29/26 | 67
+p062 [img=0] Axioms – Constants  (Monomorphic) :: 9/29/26 | 68
+p063 [img=0] Axioms – Variables (Monomorphic Rule) :: 9/29/26 | 69
+p064 [img=0] Simple Rules – Arithmetic  (Mono) :: 9/29/26 | 70
+p065 [img=0] Example:  {x:int} |- x + 2 = 3 :bool :: {x:int} |- x:int  {x:int} |- 2:int | {x : int} |- x + 2 : bool            {x:
+p066 [img=0] Example:  {x:int} |- x + 2 = 3 :bool :: {x:int} |- x:int  {x:int} |- 2:int | {x : int} |- x + 2 : int              {x
+p067 [img=0] Example:  {x:int} |- x + 2 = 3 :bool :: {x:int} |- x:int  {x:int} |- 2:int | {x : int} |- x + 2 : int              {x
+p068 [img=0] Example:  {x:int} |- x + 2 = 3 :bool :: {x:int} |- x:int  {x:int} |- 2:int | {x : int} |- x + 2 : int              {x
+p069 [img=0] Simple Rules - Booleans :: 9/29/26 | 76
+p070 [img=0] Type Variables in Rules :: 9/29/26 | 77
+p071 [img=0] Example derivation: if-then-else- ::  = {x:int, int_of_float:float -> int, y |  |- (fun y ->
+p072 [img=0] Function Application :: 9/29/26 | 79
+p073 [img=0] Example: Application ::  = {x:int, int_of_float:float -> int, y |  |- (fun y -> y > 3)
+p074 [img=0] Fun Rule :: 9/29/26 | 82
+p075 [img=0] Fun Examples :: 9/29/26 | 83
+p076 [img=0] (Monomorphic) Let and Let Rec :: 9/29/26 | 84
+p077 [img=0] Review: In Class Activity :: ACT 4 | 9/29/26
+p078 [img=0] Curry - Howard Isomorphism :: 9/29/26 | 102
+p079 [img=0] Curry - Howard Isomorphism :: 9/29/26 | 103
+p080 [img=0] Mea Culpa :: 9/29/26 | 105
+p081 [img=0] Support for Polymorphic Types :: Monomorpic Types (): | Basic Types: int, bool, float, string, u
+p082 [img=0] Example FreeVars Calculations :: Vars(‘a -> (int -> ‘b) -> ‘a) ={‘a , ‘b} | FreeVars (All ‘b. ‘a -> (int -> ‘b) -> ‘
+p083 [img=0] Support for Polymorphic Types :: Typing Environment  supplies polymorphi | Free variables of monomorphic type just 
+p084 [img=0] Monomorphic to Polymorphic :: Given: | type environment 
+p085 [img=0] Polymorphic Typing Rules :: A type judgement  has the form |  |- exp : 
+p086 [img=0] Polymorphic Let and Let Rec :: 9/29/26 | 111
+p087 [img=0] Polymorphic Variables (Identifiers) :: Variable axiom: |  |- x : j()     if (x) =   1, … , n
+p088 [img=0] Fun Rule Stays the Same :: 9/29/26 | 113

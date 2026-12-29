@@ -1,0 +1,42 @@
+{
+  "theme_name": "warm_sand_burgundy",
+  "canvas_size": [
+    1920,
+    1080
+  ],
+  "font_family": "Noto Sans CJK SC",
+  "font_index_sc": 2,
+  "header_rect": [
+    0.0,
+    0.0,
+    1.0,
+    0.085
+  ],
+  "footer_rect": [
+    0.0,
+    0.93,
+    1.0,
+    0.07
+  ],
+  "safe_rect": [
+    0.04,
+    0.11,
+    0.92,
+    0.8
+  ],
+  "sampled_bg_hex": "#FAF5EE",
+  "sampled_header_hex": "#6B1D2A",
+  "sampled_footer_hex": "#6B1D2A",
+  "palette": {
+    "name": "warm_sand_burgundy",
+    "bg": "#FAF5EE",
+    "header_bg": "#6B1D2A",
+    "header_fg": "#FDF8F0",
+    "footer_bg": "#6B1D2A",
+    "footer_fg": "#F5E6D3",
+    "title": "#6B1D2A",
+    "accent": "#B45309",
+    "text": "#2B211E",
+    "card_bg": "#FFFDF9"
+  }
+}

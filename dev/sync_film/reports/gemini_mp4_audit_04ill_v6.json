@@ -1,0 +1,42 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "04_ill__seg1_opening.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Full 42s audit passed cleanly (Opening 00:00-00:03, Slide 01 hero_cover 00:03-00:21, Slide 02 concept_cards 00:21-00:31, Slide 03 formula_derivation 00:31-00:41, Slide 04 transition tail 00:41-00:42). Clause-level A/V sync is tight across Slide 01 roadmap cues (00:13, 00:15, 00:18), Slide 02 self-reference and tree-expression cards (00:21, 00:27), and Slide 03 Leaf/Node cues (00:32, 00:34, 00:37). Underlines sit cleanly below descenders and underscores with zero clipping, all highlights start strictly after card/step reveals complete, spotlight dimming stays cleanly bounded inside rounded cards with smooth full-bright releases (~0.5s before transitions at 00:20, 00:30, 00:41), and math glyphs (Γ ⊢ e : τ, →, ×) render crisply. Minor acceptable notes: (1) on Slide 02 (00:21-00:30), middle Card 2 (基础情形) reveals dimmed at 00:21 and is never spotlighted because the narration moves directly from Card 1 to Card 3; (2) a minuscule dark matting smudge (~6px) appears near the outer edge of the Vidu host's left shoe around 00:19 on Slide 01, imperceptible at standard viewing scale.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "04_ill__seg2_templates.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Full 40s audit passed cleanly (Slide 05 figure_focus 00:00-00:12, Slide 06 formula_derivation 00:12-00:23, Slide 07 concept_cards 00:23-00:35, Slide 08 AST exercise tail 00:35-00:40). Slide 05 shows the full uncropped 4:3 tree slide with a clean thin gold hairline border during active focus (00:04-00:11) and accurately synced Root/Leaf cards (00:04, 00:07). Slide 06 fits the full OCaml match expression cleanly inside Box 1 with clear margins, highlights table rows 2-3 (00:13-00:19) and Box 2 + row 4 (00:20-00:22) in sync with narration, and keeps purple curved underlines well clear of descenders. Slide 07 and Slide 08 finish revealing every card/row before activating its highlight/underline, with clean full-bright spotlight releases before transitions (00:12, 00:23, 00:34-00:35) and zero rectangular backdrop dimming artifacts. Minor acceptable note: on Slide 07 (00:31-00:32), Card 2 (运算项) holds active spotlight for only ~0.55s (00:31.8-00:32.4) because the spoken word '运算' is brief, making the Card 1 -> Card 2 -> Card 3 progression brisk while remaining strictly sequential and clause-synced.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 5
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 2,
+    "course_name": "04_ill (04_ill_violet)",
+    "course_summary": "Both audited clips for 04_ill (04_ill_violet) passed all 6 QA dimensions (2/2 passed, all scores <= 1, zero defects >= 2). Progressive reveals, outer block spotlights with clean pre-transition full-bright releases, multiply highlighter sweeps, curved underlines clearing descenders, uncropped figure_focus framing, typography/math glyphs, and Vidu S3 host integration all meet design specifications. Only minor acceptable observations were noted: an unnarrated dimmed middle card on Slide 02 (00:21-00:30), a tiny ~6px Vidu shoe-edge matting smudge at 00:19 in seg1, and a brisk ~0.55s dwell on Slide 07 Card 2 (00:31-00:32) matching the brief spoken clause '运算' in seg2."
+  }
+]

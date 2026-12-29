@@ -1,0 +1,640 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "slide_01_studio_vidu.mp4",
+        "defects": [
+          "[00:09.8-00:10.2] Studio Vidu double-arm ghosting: during the crossfade splice between presenter video segments (clearly visible at 00:10.0), four arms and hands appear simultaneously as translucent ghost overlays on both sides of the presenter while transitioning from raised gesturing arms to arms hanging at her sides."
+        ],
+        "is_studio_vidu": true,
+        "note": "TV framing, the SmartCourse startup shutter reveal (00:00-00:02.0), progressive text reveals, subtitles, and clean blue underlines (~00:07.5, ~00:10.2, ~00:12.5-00:14.5, ~00:15.5-00:18.5) stay aligned with the spoken narration with no black TV bar and no subtitle occlusion. Note that the rendered Studio Vidu clip uses a 5-sentence opening narration with underlines on all 4 revealed metadata lines rather than the 4-sentence planned_cues summary. Fails due to severe Studio Vidu double-arm ghosting at 00:09.8-00:10.2.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 3
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "slide_07_fullscreen.mp4",
+        "defects": [
+          "[00:07.0-00:25.8] Clipped outer spotlight inside code box: the bright spotlight cutout stops roughly 95px short of the white code box's right black border, leaving a noticeable vertical dark-grey shadow band inside the right side of the white code box across all three code-highlight segments and lightly dimming the trailing semicolon of line 2 (GWINDOW_HEIGHT);."
+        ],
+        "is_studio_vidu": false,
+        "note": "Voice, progressive bullet reveals, subtitles, and all 5 planned cues align smoothly with zero premature cues, no spotlight flicker between consecutive code highlights, and clear separation above the bottom subtitle pill. Minor acceptable items: at 00:27.5-00:31.9 the multiply_highlight on bullet 2 (step_01_ln01) covers lines 1-2 while leaving the final wrapped word 'clicked.' unhighlighted; at 00:33.3-00:38.9 the clean_underline (step_02_ln01) lightly crosses the bottom descender loop of bold 'g' in 'gw' with tight bottom spotlight margin; minor TTS quirks ('GOval' pronounced roughly like 'Gu-vo' at 00:17 and small wording differences between spoken audio and subtitle text at 00:22 and 00:30). Fails due to the persistent right-edge spotlight clipping inside the white code box from 00:07.0 to 00:25.8.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 7
+      },
+      {
+        "clip_file": "slide_12_fullscreen.mp4",
+        "defects": [
+          "[00:20.0-00:45.1] Severe text collision and layout corruption: bullet 4 ('– Dragging the mouse generates a series of \"drag\" events.') renders directly on top of the wrapped word 'canvas.' from bullet 3, heavily overlapping and obscuring both strings for the entire second half of the clip.",
+          "[00:14.7-00:19.8, 00:32.8-00:39.0] Clipped outer spotlight across DrawLines window: the bright spotlight cutout extends partially over the DrawLines diagram window and terminates horizontally about 25-30% above the window bottom, casting an abrupt dark-grey shadow band across the lower portion of the white canvas.",
+          "[00:26.5-00:32.0] Visual-narration mismatch during dragAction step: while narration explains that each dragAction call extends the line to the new mouse position, the DrawLines window displays only a static cursor on an empty white canvas with no line extending; the line then appears abruptly on the next step (00:32.0-00:39.0) with two simultaneous black mouse cursors.",
+          "[00:13.3-00:19.8] Starburst label overflow: inside the DrawLines window, the label 'down' inside the yellow 'mousedown' starburst overflows past the left circle boundary onto the left triangle ray.",
+          "[00:07.5-00:13.2, 00:14.7-00:40.5] Inconsistent spotlight transitions: step_01_ln01 highlights without any outer spotlight dimming, subsequent cues turn on the mis-cropped spotlight, and the spotlight drops out briefly (00:39.2-00:40.4) between consecutive cued steps (step_05 to step_06)."
+        ],
+        "is_studio_vidu": false,
+        "note": "All 4 planned cues (step_01_ln01, step_02_ln01, step_05_ln01, step_06_mod01) target the correct line or diagram module after reveal completes, and the bottom subtitle bar never overlaps slide content. Fails severely due to bullet 3/4 text collision ('canvas.' overlapped by '– Dragging' from 00:20.0 to 00:45.1), outer spotlight clipping across the lower portion of the DrawLines window, missing line-extension visual during the dragAction narration (00:26.5-00:32.0), starburst text overflow, and inconsistent spotlight behavior.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 4,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 12
+      }
+    ],
+    "clips_audited": 3,
+    "clips_passed": 0,
+    "course_name": "01_stanford_interactive_graphics",
+    "course_summary": "Audited 3 rendered MP4 clips for 01_stanford_interactive_graphics; 0/3 passed strict visual and audio QA despite passing programmatic checks. Slide 1 (Studio Vidu) fails due to clear double-arm ghosting during a presenter crossfade splice at 00:09.8-00:10.2. Slide 7 fails due to the outer spotlight cutout cutting ~95px inside the right border of the white code box from 00:07.0 to 00:25.8 (shading a visible grey vertical band inside the code frame). Slide 12 fails severely due to bullet 3's wrapped word 'canvas.' colliding directly with bullet 4 ('– Dragging') from 00:20.0 to 00:45.1, outer spotlight clipping across the bottom 25-30% of the DrawLines window (00:14.7-00:19.8 and 00:32.8-00:39.0), missing line-extension animation during the dragAction narration (00:26.5-00:32.0), starburst label overflow (00:13.3-00:19.8), and inconsistent spotlight activation."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "slide_01_studio_vidu.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Clean Studio Vidu opening (00:00-00:09.5) with natural presenter lip-sync/gestures, no double-arm ghosting, no cropping, and no black TV bars; smooth cut to fullscreen slide at 00:09.5 and clean closing sentence (00:31.8-00:38.6). Minor acceptable items: (1) figure_module_lightup across 00:01-00:25 illuminates the entire XKCD comic frame identically for mod01/mod02/mod03 instead of narrowing to the caption (00:10-00:16) or bottom title-text (00:16-00:25), though all referenced content stays inside the lit frame; (2) the blue clean_underline under 'Conditional Probability' (00:26.5-00:31.5) lightly touches the bottom descender of 'y'; (3) a stray source-slide dark-purple vertical bar at x≈67% sits below the comic (00:00-00:32.5), intersects the blue underline under 'Probability' (00:26.5-00:31.5), and disappears around 00:33 after step 3 settles.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "slide_05_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean pass across all 16.38s. Despite the programmatic hard_gate_empty_reveal_steps:step_01 alert, the section-divider slide is fully visible from 00:00 with no empty reveal, no blank-air cue, and no flicker. The single cue (00:04.6-00:10.6) renders as a soft pale-yellow left-to-right multiply highlight cleanly covering 'Conditional Probabilities' (instead of planned clean_underline), with sharp text, aligned voice/subtitles, and clean static opening (00:00-00:04.5) and closing (00:10.8-00:16.4) segments.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 5
+      },
+      {
+        "clip_file": "slide_09_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean pass across all 40.84s with well-synced voice, progressive reveals (00:12.5, 00:20.5, 00:27.5), steady spotlight transitions, and accurate targeting on all 6 cues including a crisp blue underline under 'undefined when P(B)=0.' (00:35-00:40.8). Programmatic non_target_ink_overlap alerts on s09_c01 (00:01-00:07.6) and s09_c02 (00:08-00:12.2) do not visually collide with adjacent text lines; the only minor weakness is that both cues render as low-contrast warm-gray multiply rectangles over the lavender-purple box (slightly warming the white text without blurring or occluding any character).",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 9
+      },
+      {
+        "clip_file": "slide_11_fullscreen.mp4",
+        "defects": [
+          "[00:00.0-00:01.6] empty_or_premature_cue & reveal glitch: an empty green box floats in blank white space at cell (3,1) from 00:00.0-00:01.2 before row D1=3 reveals, and the outer gray spotlight dims on prematurely at 00:01.5 over the blank lower-right area while columns D2=3..D2=6 of rows D1=3..D1=6 are still mid-reveal.",
+          "[00:01.8-00:05.8] misaligned_cue (s11_c01): voice describes all green-boxed cells summing to 4 ((1,3), (2,2), (3,1)), yet multiply_highlight highlights the entire D1=1 row ((1,1)-(1,6)), covering 5 non-matching cells and omitting (2,2) and (3,1).",
+          "[00:06.5-00:12.2] misaligned_cue (s11_c02): voice explicitly counts the three diagonal green-boxed cells (1,3), (2,2), and (3,1), yet multiply_highlight highlights the entire D1=3 row ((3,1)-(3,6)), again covering 5 wrong cells and omitting (1,3) and (2,2).",
+          "[00:18.8-00:24.5] misaligned_cue & occlusion/dimming (s11_c04): while voice targets P(A|B), the bright white spotlight window wrongly illuminates the upper three lines (Let A/B/C), leaving target P(A|B) outside the spotlight in the dimmed gray area under a muddy olive-khaki multiply box instead of the planned clean_underline, visibly reducing formula contrast/sharpness (confirming programmatic sharpness_drop 0.699 < 0.82).",
+          "[00:12.2-00:14.0] transition_or_flicker_glitch: spotlight drops fully to white at 00:12.6-00:13.2 between s11_c02 and s11_c03 before re-dimming onto Let A/B."
+        ],
+        "is_studio_vidu": false,
+        "note": "Failed with multiple real visual and cue-targeting defects: broken opening table reveal with floating empty green box and premature spotlight (00:00-00:01.6), two wrong full-row highlights (D1=1 at 00:01.8-00:05.8 and D1=3 at 00:06.5-00:12.2) instead of the diagonal sum-to-4 cells, and a misaligned spotlight window at 00:18.8-00:24.5 that lights up Let A/B/C while leaving the actual target P(A|B) dimmed under a muddy khaki rectangle. Only s11_c03 (00:14-00:18 on Let A/B) and the closing un-cued segment (00:25-00:31.2) render cleanly.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 3,
+          "misaligned_cue": 3,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 11
+      },
+      {
+        "clip_file": "slide_15_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean pass across all 46.04s. Voice, subtitles, progressive reveals, and all 4 cues align accurately: P(A|B)=? yellow highlight (00:07-00:16), crisp blue underline under P(B|A)=? (00:17-00:24), full table reveal completes before spotlight and D1=6 yellow row highlight activate (00:28-00:33.8), PollEv box reveals cleanly before spotlight and cue activate (00:35-00:38.8), and opening (00:00-00:06.5) and closing (00:39-00:46) none segments stay spotless. Minor acceptable items: two-stage pause during the table reveal (00:25-00:27), subtle teal-tinted highlight band over 'around you! PollEv.com/jolie312' (degraded from planned hairline_frame) with a slightly hard left/bottom spotlight feather edge near the slide margin (00:35-00:38.5), and a tiny stray source-slide dot below P(B|A)=? (00:17-00:33).",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 15
+      }
+    ],
+    "clips_audited": 5,
+    "clips_passed": 4,
+    "course_name": "02_uw_conditional_prob_ch1",
+    "course_summary": "Audited all 5 rendered MP4 clips (1 Studio Vidu + 4 fullscreen slides) for course 02_uw_conditional_prob_ch1: 4 passed (slides 1, 5, 9, 15) and 1 failed (slide 11). Programmatic failures on slides 5 (empty reveal step_01) and 9 (marginally elevated non_target_ink_overlap on purple definition box) did not produce real visual defects in the rendered videos, and Studio Vidu slide 1 and degraded_passed slide 15 both rendered cleanly with only minor acceptable cosmetic notes. Slide 11 genuinely failed QA due to an empty floating green box and premature spotlight during the opening table wipe (00:00.0-00:01.6), wrong full-row highlights on D1=1 (00:01.8-00:05.8) and D1=3 (00:06.5-00:12.2) instead of the three diagonal green-boxed cells, and a misaligned spotlight window at 00:18.8-00:24.5 that illuminated Let A/B/C while leaving target P(A|B) dimmed under a muddy khaki rectangle."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "slide_01_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean pass. Progressive reveals (Presenting Data -> IMGD 2905 -> Chapter 2 + textbook cover) stay synchronized with narration. At 00:08-00:13, the blue underline sits tightly along the bottom baseline of 'IMGD 2905' without obscuring legibility. At 00:15-00:19, cue 2 cleanly degrades to a subtle pale yellow highlight on 'Chapter 2' inside the spotlight around the book cover to avoid touching the cover below. Final summary (00:20-00:25) cleanly returns to full white with no stray cues.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "slide_03_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean pass. All four yellow multiply highlights (00:01-00:07, 00:09-00:18, 00:20-00:25, 00:27-00:31) cover the full target lines accurately, and all three bottom hierarchy figure module light-ups (Variables 00:32-00:38, Qualitative 00:39-00:45, Quantitative 00:46-00:53) isolate the exact target nodes. Outer spotlight remains continuous from 00:01.4 to 00:53.0 with zero flashes. Minor source-slide note: missing arrow symbol renders as a hollow box glyph in two sub-bullets.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 3
+      },
+      {
+        "clip_file": "slide_05_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean pass. Narration and reveals align tightly across all seven cues. The three Pareto chart module light-ups cleanly isolate the descending bars (00:14-00:19), red cumulative line (00:20-00:27), and right Cumulative % axis (00:28-00:34). Formula underline (00:36-00:43) and dollar-lock highlight (00:45-00:52) have zero text overlap. Minor acceptable items: cue 1 highlight (00:01-00:06) spans the first two wrapped lines of bullet 1 and omits the 3rd-line word 'frequent'; one brief ~1s fade-to-white reveal occurs at 00:35.2-00:36.2.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 5
+      },
+      {
+        "clip_file": "slide_06_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Visual pass despite programmatic warning on s06_c04 (0.058 > 0.045). Pixel-level inspection at 00:23 confirms the hairline frame overlaps only the source slide's existing black dashed border around 'Demo: imgdpops.xlsx', with zero text occlusion and full legibility. Pie chart light-up (00:26-00:33), legend light-up (00:34-00:40), and citation title underline (00:42-00:47) are crisp and aligned. Minor acceptable items: bullet 2 reveals slightly early at 00:02 within sentence 1; highlights at 00:01-00:07 and 00:09-00:12 cover the first two wrapped lines of multi-line bullets; one brief ~1s white reveal transition occurs at 00:41.0-00:42.0.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 6
+      },
+      {
+        "clip_file": "slide_09_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Visual pass despite programmatic warning on s09_c04 (0.051 > 0.045). Full-resolution inspection at 00:24 confirms the translucent pale yellow highlight cleanly covers both spoken instruction lines ('Select both column R and S' and 'Insert Scatter plot with lines') inside the bright spotlight with zero text clipping or blurring; the marginal programmatic overlap reflects tight line spacing above. Wipe reveal at 00:13, citation underline at 00:30-00:35, and cue-free final summary at 00:36-00:44 are all clean. Minor source-slide missing arrow glyphs appear in two formula lines.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 9
+      },
+      {
+        "clip_file": "slide_12_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Visual pass despite programmatic warning on s12_c06 (0.047 > 0.045). Full-resolution inspection at 00:41 confirms the hairline frame coincides with the source slide's existing black dashed border around 'Demo: majors.xlsx', with zero text occlusion. Both time-series chart frames (00:01-00:07, 00:24-00:30), both URL underlines (00:16-00:22, 00:32-00:37 cleanly above the sales peaks), and the 3-line instruction highlight (00:45-00:50) are accurate. Minor acceptable items: cue 2 (00:09-00:15) omits the 3rd wrapped word 'spaced!)'; four ~0.8-1.0s fade-to-white spotlight resets occur smoothly during progressive reveals (00:08, 00:24, 00:38, 00:44); minor source missing arrow glyphs appear at bottom right.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 12
+      },
+      {
+        "clip_file": "slide_14_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean pass. Top-right dashed box hairline frame (00:01-00:08) sits neatly inside the dashed border with only minimal proximity to the descender of 'y' in 'by'. All three radar grid module light-ups (C9 00:17-00:24, DIG 00:25-00:31, TL 00:32-00:39), bottom-left Excel instruction highlight (00:42-00:47), and bottom URL underline (00:49-00:54) align accurately with narration and avoid subtitle occlusion. Minor acceptable items: cue 2 (00:10-00:16) highlights the first 3 of 6 wrapped lines of bullet 2; two brief fade-to-white reveal transitions occur at 00:40-00:42 and 00:48-00:49; minor source missing arrow glyphs appear in bottom-left text.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 14
+      },
+      {
+        "clip_file": "slide_15_fullscreen.mp4",
+        "defects": [
+          "00:28.6-00:34.8 (s15_c05 / step_05_ln03): Outer spotlight illuminates the unrelated right bullet column (Gantt through Natal) instead of the bottom dashed takeaway box, leaving the spoken target line ('If common chart effective for message, use') dimmed under the grey overlay with a muddy low-contrast highlight (confirming programmatic sharpness drop 0.699 < 0.82).",
+          "00:35.0-00:41.4 (s15_c06 / step_05_ln04): Outer spotlight remains misaligned on the right bullet column (Gantt through Natal) instead of the bottom dashed takeaway box, dimming the second spoken target line ('Learn/use other charts as needed') with degraded contrast (confirming programmatic sharpness drop 0.699 < 0.82)."
+        ],
+        "is_studio_vidu": false,
+        "note": "FAIL due to severe spotlight misalignment on the final two cues (00:28.6-00:41.4). The first four bullet highlights (Bubble 00:01-00:05, Violin 00:07-00:12, Gantt 00:14-00:19, Pert 00:21-00:27) are clean on a white background. At 00:28.6, when the last two chart names and the bottom dashed takeaway box appear simultaneously, the outer spotlight abruptly activates onto the right bullet column (Gantt..Natal) while dimming the bottom takeaway box that the narrator is reading. Both closing cues (planned as clean_underline) render as dimmed yellow highlights inside the greyed-out box, directly causing the 0.699 sharpness drop and pulling visual focus to the wrong content.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 4,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 15
+      }
+    ],
+    "clips_audited": 8,
+    "clips_passed": 7,
+    "course_name": "03_wpi_present_data",
+    "course_summary": "Audited all 8 rendered fullscreen MP4 clips for course 03_wpi_present_data: 7 passed (slides 1, 3, 5, 6, 9, 12, 14) and 1 failed (slide 15). Programmatic non_target_ink_overlap alerts on slides 6 (s06_c04), 9 (s09_c04), and 12 (s12_c06) were verified at full 1080p resolution to be visually benign (hairline frames coinciding with pre-existing black dashed box borders on slides 6 and 12, and tight line spacing around a clean two-line translucent highlight on slide 9) with zero text occlusion. Slide 15 has a genuine severe defect at 00:28.6-00:41.4 where the outer spotlight illuminates the unrelated right bullet column (Gantt..Natal) instead of the bottom dashed takeaway box, dimming both closing target lines and confirming the programmatic 0.699 sharpness drop."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "slide_01_studio_vidu.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Studio Vidu intro (00:00-00:11.8) renders the presenter cleanly with natural hand gestures, no double-arm ghosting, and no black TV bar clipping; cuts cleanly to fullscreen at 00:11.8. All three cues—clean_underline on 'Elsa L Gunter' (00:07-00:11), clean_underline on '2112 SC, UIUC' (00:12.5-00:16), and multiply_highlight on the course URL (00:18-00:22)—activate strictly after text reveal finishes and keep all text crisp and unoccluded. Opening (00:00-00:05) and closing (00:23-00:29) none-cue segments have no stray visual cues.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "slide_02_fullscreen.mp4",
+        "defects": [
+          "[00:13-00:18] Cue s02_c02 (hairline_frame) wraps tightly around only the inner 'ty' glyphs inside the thick brown rounded box instead of framing the component box, producing an awkward nested frame.",
+          "[00:20-00:25] Cue s02_c03 (hairline_frame) is drawn inside the blue 'ty'' box where its bottom border directly collides with the apex of the blue curved arc and its top border overlaps the inner top edge of the blue component frame.",
+          "[00:26.5-00:30.5] Cue s02_c04 triggers an abrupt heavy dark-gray full-screen outer spotlight dim mask solely on this single cue (snapping back to pure white at 00:31), creating a jarring luminance flicker; it also combines an inner yellow highlight patch behind 'ty' with a feathered white halo that overlaps non-target red box border ink (confirming programmatic violation hard_gate_cue_non_target_ink_overlap:s02_c04:0.072>0.045) while dimming the two blue ellipsis dots referenced in the same narration sentence."
+        ],
+        "is_studio_vidu": false,
+        "note": "Cue 1 (00:07-00:11 multiply_highlight on the definition bullet) and the closing recursive arrow reveal (00:31-00:37.9, no cue) are clean, and all reveals stay synchronized with audio (aside from a minor TTS reading of 'ty' as 'T' at 00:29). However, cues 2-4 on the diagram boxes fail visual QA: s02_c02 and s02_c03 draw cramped inner hairline frames inside thick diagram boxes (with s02_c03 colliding with the blue curved arc and top box edge), and s02_c04 switches abruptly to an isolated dark-gray full-screen spotlight plus yellow inner box that flickers awkwardly, overlaps the red box border ink, and dims the blue ellipsis dots spoken about in that sentence. Note also that source PDF page 6 pre-renders a floating blue arc and two blue dots at 00:00-00:05 before the container appears.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 3,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 2
+      },
+      {
+        "clip_file": "slide_07_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "All six multiply_highlight cues—VarExp (00:07-00:10), ConstExp (00:12-00:17), MonOpAppExp (00:18-00:24), BinOpAppExp (00:26-00:32), combined IfExp+AppExp block (00:33-00:39), and FunExp (00:40-00:45)—align cleanly with the spoken branches, leave clear white vertical separation between adjacent code lines, and start strictly after progressive line reveals complete. Opening segment (00:00-00:05) stays cue-free, and the bottom subtitle band sits well clear of all code and footer text.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 7
+      },
+      {
+        "clip_file": "slide_15_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "All three multiply_highlight cues—VarExp/ConstExp (00:08-00:12), BinOpAppExp (00:14-00:18), and FunExp/AppExp (00:20-00:25)—and the clean_underline cue on 'How to count the number of variables in an exp?' (00:27-00:32) align tightly with narration and appear strictly after progressive reveals finish. Opening (00:00-00:06) and closing (00:33-00:40) none-cue segments stay free of stray cues, and the bottom subtitle band does not overlap slide text or footer elements.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 15
+      }
+    ],
+    "clips_audited": 4,
+    "clips_passed": 3,
+    "course_name": "04_uiuc_type_systems",
+    "course_summary": "Audited all 4 rendered MP4 clips for 04_uiuc_type_systems: 3 passed cleanly (slide 1 Studio Vidu, slide 7 fullscreen, slide 15 fullscreen) with accurate A/V sync, clean reveals, readable cues, and zero subtitle occlusion. Slide 2 (slide_02_fullscreen.mp4) failed visual QA due to cramped inner hairline frames on diagram boxes (s02_c02 at 00:13-00:18 and s02_c03 at 00:20-00:25 colliding with the inner blue curve and top border) and an abrupt single-cue dark-gray outer spotlight dim flash plus non-target red border overlap on s02_c04 (00:26.5-00:30.5, confirming hard_gate_cue_non_target_ink_overlap:s02_c04:0.072>0.045)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "slide_01_studio_vidu.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Clean 25.5s Studio Vidu opener. From 00:00 to 00:11.6 the presenter gestures naturally with no double-arm ghosting, hand morphing, or face flicker, and the slide fits cleanly inside the TV bezel with no black bars. Progressive reveals at ~00:05.5, ~00:11.8 (clean cut to fullscreen slide), and ~00:18.8 align tightly with all 4 spoken sentences. Bottom subtitle band stays clear of the green footer bar throughout. Minor source-slide typography note (score 1): 'CIS 441/541' overlaps the small 'UNIVERSITY OF OREGON' wordmark beside the green 'O' logo in the source slide header, without affecting legibility.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "slide_11_fullscreen.mp4",
+        "defects": [
+          "[00:37.5-00:52.3] Severe bottom cropping cuts off almost the entire '-1 <= x, y <= +1' formula line under 'Screen space:' (leaving only the top 3-5 pixels visible) and horizontally slices '0<=x<=width, 0' in half while completely cropping out '<=y<=height' under 'Device space:'.",
+          "[00:37.8-00:52.3] The blue bottom border of the 'figure_module_lightup' highlight frame passes directly across the clipped formula text in both 'Screen space:' (00:37.8-00:45.4) and 'Device space:' (00:45.6-00:52.3).",
+          "[00:00.0-00:52.3] Severe slide text-wrapping corruption pushes orphaned words ('coordinates', 'z', 'frame', 'within') onto flush-left lines; from 00:22.4-00:52.3 the thick blue diagonal transition arrow from 'Camera space:' to 'Image space:' overlaps and obscures the orphaned 'z' and 'frame' lines."
+        ],
+        "is_studio_vidu": false,
+        "note": "52.3s fullscreen clip fails QA due to severe bottom cropping and layout corruption in the lower half of the slide, plus cue borders crossing clipped text. Audio sync across all 7 sentences is tight and all 7 cues target the spoken modules (minor: at 00:01.0-00:08.4 the World space spotlight cutout dims the top-left tip of the blue camera frustum icon, and at ~00:45.4 the Device space spotlight starts cross-fading ~0.2s before the right-edge wipe finishes). However, broken PPTX text wrapping pushes 'Screen space:' and 'Device space:' equations past the bottom slide canvas edge (~y=990px above the subtitle safe zone), making '-1 <= x, y <= +1' and '0<=x<=width, 0<=y<=height' unreadable right while the narrator explains those coordinate ranges, with the lightup frame bottom border running directly through the sliced characters.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 1,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 3,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 11
+      },
+      {
+        "clip_file": "slide_15_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean 28.4s fullscreen clip. All 4 spoken sentences align cleanly with the visual reveals and cues: 'clean_underline' activates on 'the points in the blue shape' (00:01.2-00:06.5), the irregular blue polygon wipes in cleanly (00:06.6-00:07.0) before the outer spotlight and blue 'hairline_frame' smoothly fade in around the polygon (00:07.6-00:13.6), and sentences 3-4 ('none', 00:13.7-00:28.4) remain completely clean with no flicker or unwanted cues. Bottom subtitle band has clear white margin below the polygon and hairline frame. Minor visual note (score 1): in the source slide layout, descenders of 'the points in the blue shape' dip into the dark green header bar, placing the blue 'clean_underline' inside the dark green bar (clearing the descenders without touching text, but with reduced contrast).",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 15
+      }
+    ],
+    "clips_audited": 3,
+    "clips_passed": 2,
+    "course_name": "05_oregon_cis441_graphics",
+    "course_summary": "Audited all 3 rendered clips for 05_oregon_cis441_graphics: 2 passed (slide 1 Studio Vidu opener and slide 15 fullscreen) and 1 failed (slide 11 fullscreen). Slide 1 and slide 15 have tight A/V sync, clean transitions, unoccluded subtitles, and only minor source-slide header typography overlap (score 1). Slide 11 fails due to severe text-wrapping corruption and bottom cropping at 00:37.5-00:52.3 that cuts off the spoken coordinate-range formulas under 'Screen space:' ('-1 <= x, y <= +1') and 'Device space:' ('0<=x<=width, 0<=y<=height'), with the 'figure_module_lightup' bottom border cutting directly through the clipped characters and the diagonal arrow overlapping orphaned 'z'/'frame' text in 'Camera space:' from 00:22.4 onward."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "slide_01_studio_vidu.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "All 4 sentences pass cleanly. Studio Vidu presenter gestures are natural with no double-arm ghosting or extra black TV bars; hairline_frame aligns tightly around the COBE map box (00:06.2-00:12.2); transition to fullscreen (00:12.4-00:12.5) and left-to-right caption reveal (00:12.5-00:12.8) complete cleanly before clean_underline activates on Cosmic Background Explorer (COBE), 1992++ (00:13.8-00:19.0); closing sentence (00:19.2-00:25.4) clears all cues with no subtitle occlusion.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "slide_03_fullscreen.mp4",
+        "defects": [
+          "00:38.8-00:40.4 (transition_or_flicker_glitch): After 31+ seconds of steady outer dimming (00:07.4-00:38.6, background luma ~168) across 5 consecutive cues (step_01_mod01 through step_02_main), the outer spotlight dimming drops completely off at 00:38.8, flashing the full white Planck chart at full brightness (luma 253) for ~1.2s (00:39.0-00:40.2, remaining un-dimmed ~0.8s after step_03 text finishes revealing at 00:39.4) before snapping back to dimmed gray (luma 176) at 00:40.4."
+        ],
+        "is_studio_vidu": false,
+        "note": "The four Planck angular power spectrum module light-ups (step_01_mod01 00:07.4-00:13.2, mod02 00:13.4-00:20.8, mod03 00:21.0-00:26.2, mod04 00:26.4-00:32.6) and the spherical-harmonic formula frame (step_02_main 00:32.8-00:38.8) are accurately positioned with smooth spotlight transitions and zero occlusion (minor ~0.3s linger of mod04 at 00:32.4-00:32.6 during formula fade-in). However, transitioning to sentence 7 triggers a noticeable ~1.2s bright-white outer-spotlight flash (00:38.8-00:40.4) with ~1.0s post-reveal cue onset delay. Additionally, on step_03_ln01 (00:40.4-00:46.3), no colored multiply_highlight bar renders on line 1; instead, only a soft outer-spotlight cutout illuminates all three lines of the qualitative caption (which matches the spoken explanation accurately and remains legible).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 3
+      },
+      {
+        "clip_file": "slide_08_fullscreen.mp4",
+        "defects": [
+          "00:14.42-00:14.62 (transition_or_flicker_glitch & empty_or_premature_cue): During the transition from step_02_ln01 to step_03_mod01 while sentence 3 is active and the right-hand figure is still fading in, an unwanted oversized thin teal rectangular outline (x~335-955, y~635-750) flashes for ~0.25s (6 frames) around the previous bottom-left citation (Hu, Sugiyama, & Silk / Astro-ph/9504057) and extends ~265px rightward over empty black space.",
+          "00:38.2-00:39.6 (transition_or_flicker_glitch): After 30+ seconds of steady outer dimming (00:07.4-00:38.0, background luma ~168) across step_02_ln01 and step_03_mod01-mod03, the outer spotlight dimming drops completely off at 00:38.2, flashing both large white scientific plots at full brightness (luma 252) for ~1.2s (00:38.4-00:39.4, remaining bright ~1.0s after Nature, 386, 37, March 6 1997 finishes revealing at 00:38.4) before snapping back to dimmed gray (luma 175) at 00:39.6."
+        ],
+        "is_studio_vidu": false,
+        "note": "All steady-state cues align accurately with zero text or subtitle occlusion: left figure hairline_frame (00:00.8-00:06.0), teal citation highlight on Hu, Sugiyama, & Silk / Astro-ph/9504057 (00:07.4-00:14.2), right figure module light-ups for envelope/drag (00:14.7-00:23.9), parameter response matrix (00:24.0-00:30.9), and legend (00:31.0-00:38.0), cyan underline on Nature, 386, 37, March 6 1997 (00:39.6-00:45.3), and clean closing sentence (00:45.4-00:53.4). Two noticeable transition glitches prevent passing: the spurious oversized teal box flashing over the old citation and blank space at 00:14.42-00:14.62 during right-figure fade-in, and the ~1.2s full-brightness outer-spotlight drop at 00:38.2-00:39.6. Minor TTS quirk at ~00:07 elides '杉' in '杉山'.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 2,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 8
+      }
+    ],
+    "clips_audited": 3,
+    "clips_passed": 1,
+    "course_name": "06_berkeley_astro_cmb",
+    "course_summary": "Audited all 3 rendered MP4 clips for 06_berkeley_astro_cmb (1 passed, 2 failed). Slide 1 (Studio Vidu) passed cleanly across all 6 QA dimensions with sharp presenter rendering, tight cue alignment, and zero occlusion or flicker. Slides 3 and 8 both exhibited strong steady-state module alignment and zero text/subtitle occlusion, but failed due to noticeable transition glitches: both slides drop outer spotlight dimming completely for ~1.2s between consecutive dimmed cues when revealing a new text step (Slide 3 at 00:38.8-00:40.4; Slide 8 at 00:38.2-00:39.6), creating a jarring bright-white flash across large white figures; Slide 8 additionally flashes a spurious oversized thin teal outline box across the previous citation and ~265px of blank black space at 00:14.42-00:14.62 while the right figure is fading in, and Slide 3 omits the colored multiply_highlight band on step_03_ln01 (rendering only a soft spotlight cutout over the 3-line caption)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "slide_01_studio_vidu.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Clean Studio Vidu opening (00:00-00:06.8) with natural presenter gestures, no double-arm ghosting, and clean TV slide framing with no black bars. Smooth transition to fullscreen at 00:07, well-aligned hairline light-ups on the M87 core (00:07-00:14.5) and jet (00:15-00:22.8), and clean return to the un-dimmed slide for the closing sentence (00:23-00:30.3). Audio, subtitles, and visual cues remain fully aligned with zero occlusion.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "slide_06_fullscreen.mp4",
+        "defects": [
+          "00:00-00:06 & 00:21-00:28 [visual_quality_and_cropping]: Subtitle font lacks Unicode superscript '5' (U+2075), rendering '10⁵⁴' as '10☒⁴' (00:00-00:06) and '10⁵⁵' as '10☒☒' (00:21-00:28).",
+          "00:29-00:36 [visual_quality_and_cropping]: A large dark-maroon solid rectangle abruptly pops in behind 'Via E = mc²' with an empty dark right half for 8 seconds before Einstein's portrait appears inside it at 00:37.",
+          "00:21-00:28 [visual_quality_and_cropping]: Step 2 reveals only the first line of the bottom blue conclusion ('This argument convinced many people that quasar engines are'), leaving a hanging half-sentence on screen until line 2 appears at 00:29."
+        ],
+        "is_studio_vidu": false,
+        "note": "Audio narration and all cue placements (highlights, underlines, and Einstein/Lynden-Bell portrait light-ups) align cleanly with zero subtitle occlusion. However, the clip fails visual QA due to missing-glyph tofu boxes for superscript '5' in the Chinese subtitles at 00:00-00:06 and 00:21-00:28, an unexpected empty dark-maroon backing box popping up behind 'Via E = mc²' at 00:29-00:36 before Einstein appears at 00:37, and the bottom blue conclusion being split mid-clause across steps 2 and 3.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 6
+      },
+      {
+        "clip_file": "slide_09_fullscreen.mp4",
+        "defects": [
+          "00:30.0-00:31.5 [transition_or_flicker_glitch]: When transitioning from step_00_mod03 to step_00_ln01, the outer dim spotlight drops out completely to full brightness for ~1.25s before re-dimming, causing a jarring full-screen white flash mid-slide.",
+          "00:31.5-00:46.0 [visual_quality_and_cropping]: The right-side text spotlight cutout has excessive left padding/feathering that bleeds ~250px into the adjacent white M87 figure panel, splitting the figure into an unintended bright hazy cloud over the right half of the orange jet, 'Biretta et al. 1999', and upper-right 'HST' while the rest of the figure remains dimmed."
+        ],
+        "is_studio_vidu": false,
+        "note": "The three figure-module light-ups (00:08-00:29.8) and subtitles are clean and well-aligned, and the programmatic 'hard_gate_empty_reveal_steps:step_01' warning did not cause any blank-air cue since all elements are visible from 00:00. Note also that at 00:38-00:46, the cue planned as clean_underline on step_00_ln04 renders as a dark-teal fill behind line 5 ('more than 98 % of the speed of light.'), which matches the spoken meaning. The clip fails QA due to the ~1.25s full-bright spotlight drop-out flash at 00:30.0-00:31.5 and the large left-bleed spotlight artifact slicing across the white M87 figure panel from 00:31.5 to 00:46.0.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 9
+      },
+      {
+        "clip_file": "slide_12_fullscreen.mp4",
+        "defects": [
+          "00:24.0-00:25.5 & 00:39.0-00:40.5 [transition_or_flicker_glitch]: The outer dim spotlight drops out completely to full bright blue/white for ~1.25s at both step transitions before re-dimming, creating two harsh full-screen brightness flashes mid-slide.",
+          "00:40.5-00:48.1 [visual_quality_and_cropping, text_or_subtitle_occlusion]: The horizontal blue clean_underline beneath 'Now' crosses directly through the vertical red arrow shaft underneath it, creating an unintended crossing-line intersection.",
+          "00:25.5-00:31.5 [misaligned_cue]: The yellow multiply_highlight for step_02_ln01 covers only the first two lines ('Quasars were once so / numerous that most big') and omits the third line ('galaxies had one.'), truncating the highlighted sentence mid-clause while the voice speaks the full claim."
+        ],
+        "is_studio_vidu": false,
+        "note": "The first three figure-module light-ups on the Y-axis (00:00-00:07), yellow peak (00:08-00:16), and X-axis (00:17-00:23.8), as well as the clean_underline under 'in many nearby galaxies.' (00:32-00:38.8) and bottom subtitles, are clean. However, the clip fails QA due to two ~1.25s full-screen bright flashes at step transitions (00:24.0-00:25.5 and 00:39.0-00:40.5), the blue underline under 'Now' crossing straight through the red downward arrow shaft (00:40.5-00:48.1), and the yellow highlight at 00:25.5-00:31.5 truncating the 3-line sentence before 'galaxies had one.'.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 12
+      }
+    ],
+    "clips_audited": 4,
+    "clips_passed": 1,
+    "course_name": "07_texas_black_holes",
+    "course_summary": "Audited all 4 rendered clips for 07_texas_black_holes: 1 passed (slide 1 Studio Vidu) and 3 failed (slides 6, 9, and 12). Slide 1 is clean across all 6 dimensions. Slide 6 fails due to missing superscript '5' tofu glyphs in subtitles (10☒⁴, 10☒☒), an empty dark-maroon box popping up behind 'Via E = mc²' 8s before Einstein reveals, and a mid-clause split of the bottom blue conclusion. Slide 9 fails due to a ~1.25s full-screen spotlight drop-out flash at 00:30.0-00:31.5 and heavy left-side spotlight bleed slicing across the white M87 figure during 00:31.5-00:46.0 (its programmatic empty-step warning did not produce a blank-air cue). Slide 12 fails due to two ~1.25s full-screen spotlight drop-out flashes (00:24.0-00:25.5 and 00:39.0-00:40.5), a blue underline under 'Now' crossing through the vertical red arrow shaft (00:40.5-00:48.1), and a yellow highlight truncating the 3-line sentence before 'galaxies had one.' (00:25.5-00:31.5)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "slide_01_studio_vidu.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Clean opening Studio Vidu clip (25.98s). Presenter gestures, hands, and posture remain natural during 00:00.0-00:13.6 with no double-arm ghosting or black bars inside the slide area. Both clean_underline cues on (coarse-grained and fine-grained) (00:07.8-00:13.5) and Landscape Ecology (00:14.0-00:20.1) appear strictly after text reveal finishes and sit cleanly below descenders. Cut from Studio Vidu to fullscreen at ~00:13.7 aligns cleanly with sentence 3; sentences 1 and 4 stay free of unwanted cues.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "slide_02_fullscreen.mp4",
+        "defects": [
+          "[00:22.3-00:24.8 & 00:30.2] Outer spotlight dimming flickers awkwardly between consecutive cued sentences: the full-frame dark-gray dim mask stays active from 00:06.9-00:22.2 (step_01_mod01 and step_01_mod02), fades completely off to full bright white for ~2.3s during 00:22.4-00:24.6 while citation and caption reveal, then turns dark gray again at 00:24.7-00:30.2 around the multiply_highlight on step_07_ln01 (with a white halo), before fading back to white at 00:30.2-00:30.3 (brief ~0.15s fade-out tail after sentence 5 subtitle appears).",
+          "[00:07, 00:17, 00:19, 00:26-00:27] Severe TTS mispronunciation of rare bird names relative to Chinese subtitles: '红尾鵟' is pronounced as three different wrong words ('红尾钱' at 00:07, '红尾鱼' at 00:17, '红尾他' at 00:27) and '鹪鹩' is pronounced as '角辽/胶辽' at 00:19 and 00:26."
+        ],
+        "is_studio_vidu": false,
+        "note": "Visual layout, diagram clarity, and subtitle placement are clean, and cues wait for reveals to finish without occluding text. However, the clip fails QA due to a noticeable full-canvas outer spotlight luminance flicker (gray -> white flash for 2.3s at 00:22.4-00:24.6 -> dark gray again at 00:24.7-00:30.2 for a multiply_highlight cue -> white at 00:30.3). Minor visual notes: Red-tailed Hawk label reveals slowly word-by-word across 00:06.5-00:09.0 (~2s behind narration), and the Red-tailed Hawk (00:06.9-00:14.9) and Carolina Wren (00:15.0-00:22.2) text labels sit dimmed outside the figure_module_lightup cutouts. Audio track also contains repeated TTS mispronunciations of '红尾鵟' and '鹪鹩'.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 2
+      },
+      {
+        "clip_file": "slide_03_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean two-column comparison clip (53.14s). All 7 sentences stay well aligned with progressive column reveals and cues. All three multiply_highlight blocks (00:08.0-00:14.0 on lines 1-3 of r-selected, 00:15.0-00:20.7 on Fast dispersers / Little parental care, and 00:30.0-00:35.8 on Long lived / Good competitors / Slow dispersers) have clean vertical margins with zero overlap onto adjacent lines, and both clean_underline cues (00:22.7-00:28.5 on r-selected = opportunistic and 00:37.5-00:45.6 on k-selected = equilibrium) sit cleanly below descenders. Every cue waits until its target text finishes revealing; opening and closing none sentences stay completely clean on a steady white background.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 3
+      }
+    ],
+    "clips_audited": 3,
+    "clips_passed": 2,
+    "course_name": "08_bio_grain_rselected",
+    "course_summary": "Audited all 3 rendered MP4 clips for course 08_bio_grain_rselected: 2 of 3 clips passed (Slide 1 Studio Vidu and Slide 3 fullscreen are clean across all 6 QA dimensions). Slide 2 fullscreen failed due to a noticeable outer spotlight flicker between 00:22.3 and 00:24.8 where the dark-gray dimming overlay drops to full bright white for ~2.3s between step_01_mod02 and step_07_ln01 before re-engaging dark-gray dimming for a multiply_highlight cue (00:24.7-00:30.2); Slide 2 also exhibits minor dimming exclusion of the Red-tailed Hawk and Carolina Wren text labels, slow word-by-word reveal of Red-tailed Hawk (00:06.5-00:09.0), and repeated TTS mispronunciations of '红尾鵟' and '鹪鹩'."
+  }
+]

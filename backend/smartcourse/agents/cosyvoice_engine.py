@@ -26,6 +26,7 @@ LANGUAGE_INSTRUCTIONS = {
     'ja': 'You are a helpful assistant. 请用日语表达。<|endofprompt|>',
     'ko': 'You are a helpful assistant. 请用韩语表达。<|endofprompt|>',
 }
+CJK_MATH_LETTER_POLICY='ascii_math_identifier_spacing_and_explicit_y_hat_name_v2'
 
 
 def prepare_spoken_text(text, language):
@@ -82,9 +83,14 @@ def normalize_language(language):
     return code
 
 
-def pronunciation_text(text, language):
-    spoken_text = prepare_spoken_text(text, language)
+def pronunciation_text(text, language, lexicon=None, context=None):
+    from app.pronunciation_lexicon import compile_utterance_tracks
+    tracks = compile_utterance_tracks(text, language, lexicon, context)
+    spoken_text = prepare_spoken_text(tracks['ttsInputText'], language)
     if language == 'zh':
+        pieces=re.split(r'(\[[^\]]+\])',spoken_text)
+        spoken_text=''.join(piece if i%2 else re.sub(r'(?<![A-Za-z0-9_])([xXyYfF])(?![A-Za-z0-9_])',
+                             lambda match: ' '+match.group()+' ',piece) for i,piece in enumerate(pieces))
         spoken_text = re.sub(r'(?i)\bM[-–]P\b', 'M P', spoken_text)
         spoken_text = re.sub(r'(?i)\bAND(?!\s*门)\b', 'AND 门', spoken_text)
     if language == 'ja':
@@ -113,12 +119,16 @@ class CosyVoiceEngine:
     def __init__(self):
         self._model = None
         self._remote_session = None
+        self._local_session = None
         self._speaker_keys = {}
         self._speaker_reference = None
         self._conversion_reference = None
         self._conversion_conditioning = None
 
     def close(self):
+        if self._local_session is not None:
+            self._local_session.close()
+            self._local_session = None
         if self._remote_session is not None:
             self._remote_session.close()
             self._remote_session = None
@@ -226,8 +236,26 @@ class CosyVoiceEngine:
             'referenceCacheUses':reference_cache_uses},ensure_ascii=False,indent=2))
         return len(audio)/sample_rate
 
-    def synthesize(self, text: str, speaker_prompt: str, output_path: str, language: str = "en", _check_pacing: bool = True) -> float:
+    def synthesize(self, text: str, speaker_prompt: str, output_path: str, language: str = "en", _check_pacing: bool = True, *, lexicon=None, context=None) -> float:
         language = normalize_language(language)
+        from app.pronunciation_lexicon import compile_utterance_tracks
+        if lexicon is None:
+            for ancestor in Path(output_path).resolve().parents:
+                lexicon_path=ancestor/'pronunciation-lexicon.json'
+                if lexicon_path.is_file():
+                    lexicon=json.loads(lexicon_path.read_text())
+                    context={**{'sentenceId':Path(output_path).stem,'lessonId':Path(output_path).stem.split('-P')[0]},**(context or {})}
+                    break
+        tracks=compile_utterance_tracks(text,language,lexicon,context)
+        track_path=Path(output_path).with_suffix('.utterance-tracks.json')
+        track_path.parent.mkdir(parents=True,exist_ok=True)
+        tracks['ttsInputText']=pronunciation_text(text,language,lexicon,context)
+        track_path.write_text(json.dumps(tracks,ensure_ascii=False,indent=2))
+        per_sentence=Path(output_path).parent/Path(output_path).stem/'utterance-tracks.json'
+        per_sentence.parent.mkdir(parents=True,exist_ok=True)
+        per_sentence.write_text(json.dumps(tracks,ensure_ascii=False,indent=2))
+        if lexicon is not None and (os.environ.get('SMARTCOURSE_REMOTE_MEDIA')=='1' or os.environ.get('SMARTCOURSE_COSYVOICE_EXECUTION')=='cpu_process'):
+            raise RuntimeError('Pronunciation controls use the native configured pronunciation worker; this legacy transport has no lexicon contract')
         reference = Path(speaker_prompt)
         if not reference.is_file():
             raise ValueError("当前任务缺少有效参考音频")
@@ -240,6 +268,13 @@ class CosyVoiceEngine:
             if self._remote_session.reference_bytes != reference.read_bytes():
                 raise ValueError('参考声音在执行期间发生变化，请重新启动当前阶段')
             return self._remote_session.synthesize(text, output_path, language)
+        from app.local_speech import LocalSpeechSession, needs_cpu_speech
+        if self._local_session is not None or needs_cpu_speech():
+            if lexicon is not None:
+                raise RuntimeError('The legacy CPU speech transport has no lexicon contract; use the configured native pronunciation worker')
+            if self._local_session is None:
+                self._local_session = LocalSpeechSession(reference)
+            return self._local_session.synthesize(text, output_path, language)
         import soundfile as sf
         import numpy as np
         samples, rate = sf.read(str(reference), always_2d=True)
@@ -264,21 +299,25 @@ class CosyVoiceEngine:
                 self._speaker_keys[mode]=key
             speaker_options={'zero_shot_spk_id':self._speaker_keys[mode]}
         chunks, timings = [], []
+        actual_input_utterances=[]
         cursor = 0
         sample_rate = self._model.sample_rate
         for source_unit in speech_chunks(text, 100000):
             first_sample = None
-            spoken_text = pronunciation_text(source_unit, language)
+            spoken_text = pronunciation_text(source_unit, language, lexicon, context)
             for utterance in speech_chunks(spoken_text, 120 if language in {'ja','ko','zh'} else 180):
+                actual_input_utterances.append(utterance)
                 outputs = []
                 if language in LANGUAGE_INSTRUCTIONS:
                     stream = self._model.inference_instruct2(
                         utterance, LANGUAGE_INSTRUCTIONS[language],
-                        str(reference), stream=False, text_frontend=False, **speaker_options)
+                        str(reference), stream=False, text_frontend=False,
+                        speed=float(os.environ.get('SMARTCOURSE_COSYVOICE_SPEED','1.0')), **speaker_options)
                 else:
                     stream = self._model.inference_cross_lingual(
                         "You are a helpful assistant.<|endofprompt|>" + utterance,
-                        str(reference), stream=False, text_frontend=False, **speaker_options)
+                        str(reference), stream=False, text_frontend=False,
+                        speed=float(os.environ.get('SMARTCOURSE_COSYVOICE_SPEED','1.0')), **speaker_options)
                 for output in stream:
                     outputs.append(output["tts_speech"].detach().cpu().numpy().reshape(-1))
                 if not outputs:
@@ -304,6 +343,9 @@ class CosyVoiceEngine:
         sf.write(str(destination), speech, self._model.sample_rate, subtype="PCM_16")
         destination.with_suffix('.timing.json').write_text(json.dumps({
             'source':'cosyvoice3_generated_pcm','inputText':text,'sampleRate':sample_rate,
+            'actualTtsInputUtterances':actual_input_utterances,
+            'actualChineseMathLetterPolicyVersion':CJK_MATH_LETTER_POLICY if language=='zh'else None,
+            'actualChineseMathLetterPolicy':('Expand exact ŷ as 带帽号的 y and separate standalone x/y/f identifiers; canonical inputText stays unchanged and actual submitted utterances retain this explicit version.'if language=='zh'else None),
             'totalSamples':len(speech),'sentences':timings},ensure_ascii=False,indent=2))
         if _check_pacing and language == 'en':
             self.stabilize_file(destination, reference, language)

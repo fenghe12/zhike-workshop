@@ -1,0 +1,1238 @@
+{
+  "course_slug": "03_wpi_editorial",
+  "theme_id": "editorial_coral",
+  "theme_name": "刊印珊瑚蓝（数据可视化与设计）",
+  "use_vidu": true,
+  "with_bumpers": true,
+  "intro_dur_s": 3.2,
+  "outro_dur_s": 3.5,
+  "slides_dur_s": 585.09,
+  "total_dur_s": 591.79,
+  "host_slides": 9,
+  "slides": [
+    {
+      "page": 1,
+      "start_s": 0.0,
+      "end_s": 17.87,
+      "dur_s": 17.87,
+      "beat_times": [
+        [
+          0.3,
+          8.5
+        ],
+        [
+          8.78,
+          17.42
+        ]
+      ],
+      "beat_texts": [
+        "WPI IMGD 2905 第二章：Presenting Data 数据呈现与图表设计",
+        "课程主线：图表类型选型 → 优秀图表准则 → 常见错误与误导剖析"
+      ]
+    },
+    {
+      "page": 2,
+      "start_s": 17.87,
+      "end_s": 26.9,
+      "dur_s": 9.03,
+      "beat_times": [
+        [
+          0.3,
+          8.58
+        ]
+      ],
+      "beat_texts": [
+        "本章路线：图表类型（本节先讲）→ 图表设计准则 → 常见错误与误导"
+      ]
+    },
+    {
+      "page": 3,
+      "start_s": 26.9,
+      "end_s": 36.97,
+      "dur_s": 10.07,
+      "beat_times": [
+        [
+          0.3,
+          9.62
+        ]
+      ],
+      "beat_texts": [
+        "变量分类树：定性（有序 / 无序）与定量（离散 / 连续）决定图表选型"
+      ]
+    },
+    {
+      "page": 4,
+      "start_s": 36.97,
+      "end_s": 46.52,
+      "dur_s": 9.55,
+      "beat_times": [
+        [
+          0.3,
+          9.1
+        ]
+      ],
+      "beat_texts": [
+        "柱状图用柱长直观对比数值：付费墙越高，玩家愿意步行的替代时长越长"
+      ]
+    },
+    {
+      "page": 5,
+      "start_s": 46.52,
+      "end_s": 64.95,
+      "dur_s": 18.43,
+      "beat_times": [
+        [
+          0.3,
+          8.86
+        ],
+        [
+          9.14,
+          17.98
+        ]
+      ],
+      "beat_texts": [
+        "帕累托图 = 降序频数柱状图 + 累计百分比折线（双纵轴组合图）",
+        "聚焦前 3 类贡献 80% 的关键少数；Excel 用 D$2:D$12 锁定范围求累计占比"
+      ]
+    },
+    {
+      "page": 6,
+      "start_s": 64.95,
+      "end_s": 77.06,
+      "dur_s": 12.11,
+      "beat_times": [
+        [
+          0.3,
+          11.66
+        ]
+      ],
+      "beat_texts": [
+        "饼图展示部分占整体比例：切片越少越清晰，难以精确比较多个饼图"
+      ]
+    },
+    {
+      "page": 7,
+      "start_s": 77.06,
+      "end_s": 86.33,
+      "dur_s": 9.27,
+      "beat_times": [
+        [
+          0.3,
+          8.82
+        ]
+      ],
+      "beat_texts": [
+        "交叉分类表：同时汇总多维分类计数与占比（年级 × 住校状态示例）"
+      ]
+    },
+    {
+      "page": 8,
+      "start_s": 86.33,
+      "end_s": 98.52,
+      "dur_s": 12.19,
+      "beat_times": [
+        [
+          0.3,
+          11.74
+        ]
+      ],
+      "beat_texts": [
+        "频数分布：按样本量选择合适组数（≤100 点用 7–10 组，200+ 用 13–20 组）"
+      ]
+    },
+    {
+      "page": 9,
+      "start_s": 98.52,
+      "end_s": 108.75,
+      "dur_s": 10.23,
+      "beat_times": [
+        [
+          0.3,
+          9.78
+        ]
+      ],
+      "beat_texts": [
+        "累积分布图（CDF）：直观读出最值与中位数，对比多组数据分布形态"
+      ]
+    },
+    {
+      "page": 10,
+      "start_s": 108.75,
+      "end_s": 119.3,
+      "dur_s": 10.55,
+      "beat_times": [
+        [
+          0.3,
+          10.1
+        ]
+      ],
+      "beat_texts": [
+        "直方图用于连续数值区间（柱间无隙）：年龄分布峰值与 20 分钟投降尖峰"
+      ]
+    },
+    {
+      "page": 11,
+      "start_s": 119.3,
+      "end_s": 130.73,
+      "dur_s": 11.43,
+      "beat_times": [
+        [
+          0.3,
+          10.98
+        ]
+      ],
+      "beat_texts": [
+        "茎叶图：十位为茎、个位为叶，纸笔即可兼顾分布形状与精确数值"
+      ]
+    },
+    {
+      "page": 12,
+      "start_s": 130.73,
+      "end_s": 141.32,
+      "dur_s": 10.59,
+      "beat_times": [
+        [
+          0.3,
+          10.14
+        ]
+      ],
+      "beat_texts": [
+        "时间序列图：横轴日期等比例排布，清晰揭示长期趋势与季节周期"
+      ]
+    },
+    {
+      "page": 13,
+      "start_s": 141.32,
+      "end_s": 151.95,
+      "dur_s": 10.63,
+      "beat_times": [
+        [
+          0.3,
+          10.18
+        ]
+      ],
+      "beat_texts": [
+        "散点图揭示双数值变量关联与非线性拐点（OnLive 服务器失败率案例）"
+      ]
+    },
+    {
+      "page": 14,
+      "start_s": 151.95,
+      "end_s": 162.3,
+      "dur_s": 10.35,
+      "beat_times": [
+        [
+          0.3,
+          9.9
+        ]
+      ],
+      "beat_texts": [
+        "雷达图（星形图）：将战队五路经济分布叠加在均值轮廓上快速对比"
+      ]
+    },
+    {
+      "page": 15,
+      "start_s": 162.3,
+      "end_s": 174.65,
+      "dur_s": 12.35,
+      "beat_times": [
+        [
+          0.3,
+          11.9
+        ]
+      ],
+      "beat_texts": [
+        "扩展图表原则：基础图表够清晰即优先使用，特定领域按需拓展专用图表"
+      ]
+    },
+    {
+      "page": 16,
+      "start_s": 174.65,
+      "end_s": 186.16,
+      "dur_s": 11.51,
+      "beat_times": [
+        [
+          0.3,
+          11.06
+        ]
+      ],
+      "beat_texts": [
+        "游戏遥测可视化三维度：玩家选择、活动空间密度、关卡移动与行为路径"
+      ]
+    },
+    {
+      "page": 17,
+      "start_s": 186.16,
+      "end_s": 197.03,
+      "dur_s": 10.87,
+      "beat_times": [
+        [
+          0.3,
+          10.42
+        ]
+      ],
+      "beat_texts": [
+        "空间饼图：地块饼图颜色表示防御塔类型比例，半径反映建造频次"
+      ]
+    },
+    {
+      "page": 18,
+      "start_s": 197.03,
+      "end_s": 208.14,
+      "dur_s": 11.11,
+      "beat_times": [
+        [
+          0.3,
+          10.66
+        ]
+      ],
+      "beat_texts": [
+        "地图热力图：暖色高亮定位阵亡冲突区（左）与资源拾取主通道（右）"
+      ]
+    },
+    {
+      "page": 19,
+      "start_s": 208.14,
+      "end_s": 218.45,
+      "dur_s": 10.31,
+      "beat_times": [
+        [
+          0.3,
+          9.86
+        ]
+      ],
+      "beat_texts": [
+        "刺客信条遥测热力图：定位测试失败红区，针对性降低局部关卡难度"
+      ]
+    },
+    {
+      "page": 20,
+      "start_s": 218.45,
+      "end_s": 229.68,
+      "dur_s": 11.23,
+      "beat_times": [
+        [
+          0.3,
+          10.78
+        ]
+      ],
+      "beat_texts": [
+        "表格热力图：借助色阶在保留精确数字的同时瞬间突显高低极值"
+      ]
+    },
+    {
+      "page": 21,
+      "start_s": 229.68,
+      "end_s": 240.71,
+      "dur_s": 11.03,
+      "beat_times": [
+        [
+          0.3,
+          10.58
+        ]
+      ],
+      "beat_texts": [
+        "移动轨迹着色（Infinite Mario）：叠加熟练度、角色状态与生理紧张度"
+      ]
+    },
+    {
+      "page": 22,
+      "start_s": 240.71,
+      "end_s": 251.98,
+      "dur_s": 11.27,
+      "beat_times": [
+        [
+          0.3,
+          10.82
+        ]
+      ],
+      "beat_texts": [
+        "跨区移动双视图：地图流向保留空间感，转移矩阵消除连线重叠"
+      ]
+    },
+    {
+      "page": 23,
+      "start_s": 251.98,
+      "end_s": 264.05,
+      "dur_s": 12.07,
+      "beat_times": [
+        [
+          0.3,
+          11.62
+        ]
+      ],
+      "beat_texts": [
+        "节点连线行为图：节点表局面、边宽表流量，直观定位探索分支与卡关点"
+      ]
+    },
+    {
+      "page": 24,
+      "start_s": 264.05,
+      "end_s": 274.92,
+      "dur_s": 10.87,
+      "beat_times": [
+        [
+          0.3,
+          10.42
+        ]
+      ],
+      "beat_texts": [
+        "进入第二部分：优秀图表设计准则（xkcd #833：务必清晰标注坐标轴）"
+      ]
+    },
+    {
+      "page": 25,
+      "start_s": 274.92,
+      "end_s": 284.63,
+      "dur_s": 9.71,
+      "beat_times": [
+        [
+          0.3,
+          9.26
+        ]
+      ],
+      "beat_texts": [
+        "准则 1/5：降低读者理解负担为首要指标，优先采用直接标注取代图例框"
+      ]
+    },
+    {
+      "page": 26,
+      "start_s": 284.63,
+      "end_s": 296.5,
+      "dur_s": 11.87,
+      "beat_times": [
+        [
+          0.3,
+          11.42
+        ]
+      ],
+      "beat_texts": [
+        "准则 2/5：使用具体关键词、完整单位与说明性图注，实现图表自明"
+      ]
+    },
+    {
+      "page": 27,
+      "start_s": 296.5,
+      "end_s": 320.97,
+      "dur_s": 24.47,
+      "beat_times": [
+        [
+          0.3,
+          12.78
+        ],
+        [
+          13.06,
+          24.02
+        ]
+      ],
+      "beat_texts": [
+        "准则 3/5：剥离底纹、密网与 3D 阴影，信息墨水比由 32% 升至 92%",
+        "同数据优选：用停机率（Downtime = 1 − Uptime）取代运行率，差距立现"
+      ]
+    },
+    {
+      "page": 28,
+      "start_s": 320.97,
+      "end_s": 332.76,
+      "dur_s": 11.79,
+      "beat_times": [
+        [
+          0.3,
+          11.34
+        ]
+      ],
+      "beat_texts": [
+        "“以删促优”四步法：去底框 → 简网格 → 直标注 → 突出核心数据"
+      ]
+    },
+    {
+      "page": 29,
+      "start_s": 332.76,
+      "end_s": 343.99,
+      "dur_s": 11.23,
+      "beat_times": [
+        [
+          0.3,
+          10.78
+        ]
+      ],
+      "beat_texts": [
+        "准则 4/5：遵守零起点、自变量横轴与等距递增等惯例，谨慎破例"
+      ]
+    },
+    {
+      "page": 30,
+      "start_s": 343.99,
+      "end_s": 356.66,
+      "dur_s": 12.67,
+      "beat_times": [
+        [
+          0.3,
+          12.22
+        ]
+      ],
+      "beat_texts": [
+        "准则 5/5：坚持平面直角坐标、明确原点与单纵轴，杜绝 3D 透视扭曲"
+      ]
+    },
+    {
+      "page": 31,
+      "start_s": 356.66,
+      "end_s": 367.85,
+      "dur_s": 11.19,
+      "beat_times": [
+        [
+          0.3,
+          10.74
+        ]
+      ],
+      "beat_texts": [
+        "好图表核查清单：坐标轴刻度、曲线图例、误差网格、整体自洽四维把关"
+      ]
+    },
+    {
+      "page": 32,
+      "start_s": 367.85,
+      "end_s": 376.88,
+      "dur_s": 9.03,
+      "beat_times": [
+        [
+          0.3,
+          8.58
+        ]
+      ],
+      "beat_texts": [
+        "图表讲述三步法：先说坐标轴与单位 → 再说明数据系列 → 最后点出核心观点"
+      ]
+    },
+    {
+      "page": 33,
+      "start_s": 376.88,
+      "end_s": 386.95,
+      "dur_s": 10.07,
+      "beat_times": [
+        [
+          0.3,
+          9.62
+        ]
+      ],
+      "beat_texts": [
+        "准则小结：清单自检 + 多轮迭代打磨 + 主动配以文字或口头引导"
+      ]
+    },
+    {
+      "page": 34,
+      "start_s": 386.95,
+      "end_s": 395.78,
+      "dur_s": 8.83,
+      "beat_times": [
+        [
+          0.3,
+          8.38
+        ]
+      ],
+      "beat_texts": [
+        "进入第三部分：六大常见制图错误 → 经典视觉误导图表剖析"
+      ]
+    },
+    {
+      "page": 35,
+      "start_s": 395.78,
+      "end_s": 406.49,
+      "dur_s": 10.71,
+      "beat_times": [
+        [
+          0.3,
+          10.26
+        ]
+      ],
+      "beat_texts": [
+        "错误 1/6：单图信息超载（折线 ≥6、柱 ≥10、饼 ≥8、直方图单组 <5）"
+      ]
+    },
+    {
+      "page": 36,
+      "start_s": 406.49,
+      "end_s": 417.16,
+      "dur_s": 10.67,
+      "beat_times": [
+        [
+          0.3,
+          10.22
+        ]
+      ],
+      "beat_texts": [
+        "错误 2/6：单图叠放多条不同单位纵轴极易混淆，应拆图或精简指标"
+      ]
+    },
+    {
+      "page": 37,
+      "start_s": 417.16,
+      "end_s": 428.27,
+      "dur_s": 11.11,
+      "beat_times": [
+        [
+          0.3,
+          10.66
+        ]
+      ],
+      "beat_texts": [
+        "错误 3/6：用直白文字与单位（如 Player arrival rate）取代晦涩符号"
+      ]
+    },
+    {
+      "page": 38,
+      "start_s": 428.27,
+      "end_s": 439.86,
+      "dur_s": 11.59,
+      "beat_times": [
+        [
+          0.3,
+          11.14
+        ]
+      ],
+      "beat_texts": [
+        "错误 4/6：冗余标签、双套坐标与不必要明细会掩盖图表核心观点"
+      ]
+    },
+    {
+      "page": 39,
+      "start_s": 439.86,
+      "end_s": 450.65,
+      "dur_s": 10.79,
+      "beat_times": [
+        [
+          0.3,
+          10.34
+        ]
+      ],
+      "beat_texts": [
+        "错误 5/6：软件自动刻度常压缩数据主体，实战中应主动手动微调范围"
+      ]
+    },
+    {
+      "page": 40,
+      "start_s": 450.65,
+      "end_s": 461.92,
+      "dur_s": 11.27,
+      "beat_times": [
+        [
+          0.3,
+          10.82
+        ]
+      ],
+      "beat_texts": [
+        "错误 6/6：折线隐含连续插值意义，无序分类数据应改用柱状图"
+      ]
+    },
+    {
+      "page": 41,
+      "start_s": 461.92,
+      "end_s": 473.03,
+      "dur_s": 11.11,
+      "beat_times": [
+        [
+          0.3,
+          10.66
+        ]
+      ],
+      "beat_texts": [
+        "《统计数字会撒谎》：掌握识图素养，防范无意歪曲并识破视觉操纵"
+      ]
+    },
+    {
+      "page": 42,
+      "start_s": 473.03,
+      "end_s": 484.82,
+      "dur_s": 11.79,
+      "beat_times": [
+        [
+          0.3,
+          11.34
+        ]
+      ],
+      "beat_texts": [
+        "非零起点与量程操纵：截取窄区间过度放大（左）或拉大上限刻意压扁（右）"
+      ]
+    },
+    {
+      "page": 43,
+      "start_s": 484.82,
+      "end_s": 496.13,
+      "dur_s": 11.31,
+      "beat_times": [
+        [
+          0.3,
+          10.86
+        ]
+      ],
+      "beat_texts": [
+        "1938 年《邓氏评论》：同一组薪资数据因是否从零起算呈现截然相反观感"
+      ]
+    },
+    {
+      "page": 44,
+      "start_s": 496.13,
+      "end_s": 506.6,
+      "dur_s": 10.47,
+      "beat_times": [
+        [
+          0.3,
+          10.02
+        ]
+      ],
+      "beat_texts": [
+        "四分之三法则：保留 (0,0) 原点，并令最高点纵高 H_max ≥ 3/4 × W_max"
+      ]
+    },
+    {
+      "page": 45,
+      "start_s": 506.6,
+      "end_s": 518.43,
+      "dur_s": 11.83,
+      "beat_times": [
+        [
+          0.3,
+          11.38
+        ]
+      ],
+      "beat_texts": [
+        "双重叠加图：强相关指标彼此可预测，单曲线表达比重复渲染更客观"
+      ]
+    },
+    {
+      "page": 46,
+      "start_s": 518.43,
+      "end_s": 528.82,
+      "dur_s": 10.39,
+      "beat_times": [
+        [
+          0.3,
+          9.94
+        ]
+      ],
+      "beat_texts": [
+        "必须呈现离散度：补全波动区间或误差棒，防止把重叠数据误判为显著领先"
+      ]
+    },
+    {
+      "page": 47,
+      "start_s": 528.82,
+      "end_s": 541.09,
+      "dur_s": 12.27,
+      "beat_times": [
+        [
+          0.3,
+          11.82
+        ]
+      ],
+      "beat_texts": [
+        "象形图缩放原则：高宽同翻倍会使面积变 4 倍，务必按面积比例缩放"
+      ]
+    },
+    {
+      "page": 48,
+      "start_s": 541.09,
+      "end_s": 552.16,
+      "dur_s": 11.07,
+      "beat_times": [
+        [
+          0.3,
+          10.62
+        ]
+      ],
+      "beat_texts": [
+        "直方图箱宽敏感性：相同数据在不同分箱下可呈“正态”或“指数”截然不同形态"
+      ]
+    },
+    {
+      "page": 49,
+      "start_s": 552.16,
+      "end_s": 562.27,
+      "dur_s": 10.11,
+      "beat_times": [
+        [
+          0.3,
+          9.66
+        ]
+      ],
+      "beat_texts": [
+        "断轴误导（1953 杂志广告）：跳过 0–310 万让 3.2% 涨幅看似高出近 5 倍"
+      ]
+    },
+    {
+      "page": 50,
+      "start_s": 562.27,
+      "end_s": 573.94,
+      "dur_s": 11.67,
+      "beat_times": [
+        [
+          0.3,
+          11.22
+        ]
+      ],
+      "beat_texts": [
+        "图形花招 1/2：弧形酒杯扭曲面积比例，叠加不等距年份暗中放大增幅"
+      ]
+    },
+    {
+      "page": 51,
+      "start_s": 573.94,
+      "end_s": 585.09,
+      "dur_s": 11.15,
+      "beat_times": [
+        [
+          0.3,
+          10.7
+        ]
+      ],
+      "beat_texts": [
+        "图形花招 2/2 与总结：警惕装饰图遮蔽刻度与零点，坚持清晰规范呈现数据"
+      ]
+    }
+  ],
+  "verify_report": [
+    {
+      "page": 1,
+      "template": "hero_cover",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s01_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s01_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s01_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 11.71,
+      "vidu_frames": 432
+    },
+    {
+      "page": 2,
+      "template": "flow_pipeline",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s02_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s02_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s02_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 12.94,
+      "vidu_frames": 228
+    },
+    {
+      "page": 3,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s03_b00_6.4s.png"
+      ]
+    },
+    {
+      "page": 4,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s04_b00_6.0s.png"
+      ]
+    },
+    {
+      "page": 5,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/wpi03_p05_pareto_chart.py",
+      "motion_diff_12": 20.826,
+      "motion_diff_23": 2.998,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s05_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s05_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s05_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 6,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s06_b00_7.7s.png"
+      ]
+    },
+    {
+      "page": 7,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s07_b00_5.8s.png"
+      ]
+    },
+    {
+      "page": 8,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s08_b00_7.7s.png"
+      ]
+    },
+    {
+      "page": 9,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s09_b00_6.5s.png"
+      ]
+    },
+    {
+      "page": 10,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s10_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 11,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s11_b00_7.2s.png"
+      ]
+    },
+    {
+      "page": 12,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s12_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 13,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s13_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 14,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s14_b00_6.5s.png"
+      ]
+    },
+    {
+      "page": 15,
+      "template": "concept_cards",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s15_b00_7.8s.png"
+      ]
+    },
+    {
+      "page": 16,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s16_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s16_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s16_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 12.14,
+      "vidu_frames": 288
+    },
+    {
+      "page": 17,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s17_b00_6.9s.png"
+      ]
+    },
+    {
+      "page": 18,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s18_b00_7.0s.png"
+      ]
+    },
+    {
+      "page": 19,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s19_b00_6.5s.png"
+      ]
+    },
+    {
+      "page": 20,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s20_b00_7.1s.png"
+      ]
+    },
+    {
+      "page": 21,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s21_b00_7.0s.png"
+      ]
+    },
+    {
+      "page": 22,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s22_b00_7.1s.png"
+      ]
+    },
+    {
+      "page": 23,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s23_b00_7.7s.png"
+      ]
+    },
+    {
+      "page": 24,
+      "template": "figure_focus",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s24_b00_6.9s.png"
+      ],
+      "vidu_motion_mean": 12.57,
+      "vidu_frames": 264
+    },
+    {
+      "page": 25,
+      "template": "dual_mapping",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s25_b00_6.1s.png"
+      ],
+      "vidu_motion_mean": 12.69,
+      "vidu_frames": 240
+    },
+    {
+      "page": 26,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s26_b00_7.5s.png"
+      ]
+    },
+    {
+      "page": 27,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/wpi03_p27_data_ink_ratio.py",
+      "motion_diff_12": 19.514,
+      "motion_diff_23": 3.836,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s27_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s27_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s27_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 28,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s28_b00_7.5s.png"
+      ]
+    },
+    {
+      "page": 29,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s29_b00_7.1s.png"
+      ]
+    },
+    {
+      "page": 30,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s30_b00_8.0s.png"
+      ]
+    },
+    {
+      "page": 31,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s31_b00_7.1s.png"
+      ]
+    },
+    {
+      "page": 32,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s32_b00_5.7s.png"
+      ]
+    },
+    {
+      "page": 33,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s33_b00_6.4s.png"
+      ],
+      "vidu_motion_mean": 13.49,
+      "vidu_frames": 252
+    },
+    {
+      "page": 34,
+      "template": "flow_pipeline",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s34_b00_5.6s.png"
+      ],
+      "vidu_motion_mean": 13.99,
+      "vidu_frames": 216
+    },
+    {
+      "page": 35,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s35_b00_6.8s.png"
+      ]
+    },
+    {
+      "page": 36,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s36_b00_6.7s.png"
+      ]
+    },
+    {
+      "page": 37,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s37_b00_7.0s.png"
+      ]
+    },
+    {
+      "page": 38,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s38_b00_7.3s.png"
+      ]
+    },
+    {
+      "page": 39,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s39_b00_6.8s.png"
+      ]
+    },
+    {
+      "page": 40,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s40_b00_7.1s.png"
+      ]
+    },
+    {
+      "page": 41,
+      "template": "figure_focus",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s41_b00_7.0s.png"
+      ],
+      "vidu_motion_mean": 11.86,
+      "vidu_frames": 276
+    },
+    {
+      "page": 42,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s42_b00_7.5s.png"
+      ]
+    },
+    {
+      "page": 43,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s43_b00_7.2s.png"
+      ]
+    },
+    {
+      "page": 44,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s44_b00_6.6s.png"
+      ]
+    },
+    {
+      "page": 45,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s45_b00_7.5s.png"
+      ]
+    },
+    {
+      "page": 46,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s46_b00_6.6s.png"
+      ]
+    },
+    {
+      "page": 47,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s47_b00_7.8s.png"
+      ]
+    },
+    {
+      "page": 48,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s48_b00_7.0s.png"
+      ]
+    },
+    {
+      "page": 49,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s49_b00_6.4s.png"
+      ]
+    },
+    {
+      "page": 50,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s50_b00_7.4s.png"
+      ]
+    },
+    {
+      "page": 51,
+      "template": "figure_focus",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s51_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s51_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/03_wpi/out_vidu/verify_frames/s51_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 9.85,
+      "vidu_frames": 276
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "chapter_id": "02_optimization",
+  "domain": "optimization",
+  "title_zh": "最优化方法：梯度下降学习率与震荡发散分析",
+  "source_pptx": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/02_optimization/source_deck.pptx",
+  "source_slide_index": 1,
+  "reference_slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/02_optimization/reference_slide.png",
+  "style_spec_path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/02_optimization/style_spec.json",
+  "initial_theta": {
+    "curvature_a": 2.0,
+    "w_star": 0.0,
+    "w0": 2.0,
+    "lr": 0.15,
+    "steps": 5
+  },
+  "params_schema": {
+    "curvature_a": {
+      "type": "float",
+      "range": [
+        0.5,
+        4.0
+      ]
+    },
+    "lr": {
+      "type": "float",
+      "range": [
+        0.01,
+        2.0
+      ]
+    },
+    "w0": {
+      "type": "float",
+      "range": [
+        -4.0,
+        4.0
+      ]
+    },
+    "steps": {
+      "type": "int",
+      "range": [
+        2,
+        10
+      ]
+    }
+  },
+  "predicates": [
+    "dynamics_mode",
+    "is_oscillating",
+    "is_diverging",
+    "reached_optimum"
+  ],
+  "turns": [
+    {
+      "turn_idx": 1,
+      "question": "把学习率 η 从 0.15 提高到 0.75，为什么参数开始在极小值两侧来回跳动？",
+      "delta_theta": {
+        "lr": 0.75
+      },
+      "expected_action": "modify_parameter",
+      "expected_focus_cell": "left_mid",
+      "expected_delta_d_keys": [
+        "contraction_factor",
+        "loss_final",
+        "lr",
+        "sign_flips",
+        "trajectory_loss",
+        "trajectory_w",
+        "w1",
+        "w2",
+        "w3",
+        "w_final"
+      ],
+      "expected_delta_r_keys": [
+        "dynamics_mode",
+        "is_oscillating"
+      ],
+      "visual_element_bindings": {
+        "loss_curve": [
+          "lr",
+          "w0",
+          "w1",
+          "w2",
+          "w_final",
+          "loss_final",
+          "trajectory_w"
+        ],
+        "step_trace": [
+          "contraction_factor",
+          "w1",
+          "w2",
+          "w3",
+          "sign_flips"
+        ],
+        "regime_card": [
+          "critical_lr",
+          "loss_final"
+        ]
+      },
+      "key_numeric_keys": [
+        "lr",
+        "w0",
+        "w1",
+        "w2",
+        "w_final",
+        "critical_lr"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "在 L(w)=0.5×2.0·w²、初值 w₀=2.0、学习率 η=0.75 时，第一步迭代后的 w₁ 是多少？",
+          "options": [
+            "-1.0",
+            "5.0",
+            "0.5",
+            "2.0"
+          ],
+          "ground_truth_answer": "-1.0",
+          "target_misconception": "梯度更新符号写反，或漏掉曲率系数 a",
+          "numeric_refs": [
+            2.0,
+            0.75,
+            2.0,
+            -1.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "若把学习率改为 η=1.2（临界值为 1.0），误差距离 |w_t| 将如何变化？",
+          "options": [
+            "单调减小",
+            "震荡减小",
+            "发散增大",
+            "保持不变"
+          ],
+          "ground_truth_answer": "发散增大",
+          "target_misconception": "误认为学习率越大下降必然越快",
+          "numeric_refs": [
+            1.2,
+            1.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "要使二次函数一步直接到达极小值点 w*=0，最优学习率 η* 应为多少？",
+          "options": [
+            "0.5",
+            "1.0",
+            "2.0",
+            "0.25"
+          ],
+          "ground_truth_answer": "0.5",
+          "target_misconception": "将稳定上限 2/a 与一步最优值 1/a 混淆",
+          "numeric_refs": [
+            0.5,
+            1.0,
+            2.0
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "lr": 0.75,
+        "w0": 2.0,
+        "w1": -1.0,
+        "w2": 0.5,
+        "w_final": -0.0625,
+        "critical_lr": 1.0
+      },
+      "verified_preview_r": {
+        "dynamics_mode": "oscillating_decreasing",
+        "is_oscillating": true,
+        "is_diverging": false,
+        "reached_optimum": false
+      }
+    },
+    {
+      "turn_idx": 2,
+      "question": "继续增大到 η=1.10（超过临界值 1.0），前 5 步损失值是变小还是发散放大？",
+      "delta_theta": {
+        "lr": 1.1
+      },
+      "expected_action": "show_counterexample",
+      "expected_focus_cell": "left_top",
+      "expected_delta_d_keys": [
+        "contraction_factor",
+        "loss_final",
+        "lr",
+        "trajectory_loss",
+        "trajectory_w",
+        "w1",
+        "w2",
+        "w3",
+        "w_final"
+      ],
+      "expected_delta_r_keys": [
+        "dynamics_mode",
+        "is_diverging"
+      ],
+      "visual_element_bindings": {
+        "loss_curve": [
+          "lr",
+          "w0",
+          "w1",
+          "w2",
+          "w_final",
+          "loss_final",
+          "trajectory_w"
+        ],
+        "step_trace": [
+          "contraction_factor",
+          "w1",
+          "w2",
+          "w3",
+          "sign_flips"
+        ],
+        "regime_card": [
+          "critical_lr",
+          "loss_final"
+        ]
+      },
+      "key_numeric_keys": [
+        "lr",
+        "w1",
+        "w2",
+        "w_final",
+        "loss_final",
+        "critical_lr"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "在 L(w)=0.5×2.0·w²、初值 w₀=2.0、学习率 η=1.1 时，第一步迭代后的 w₁ 是多少？",
+          "options": [
+            "-2.4",
+            "6.4",
+            "-0.2",
+            "2.0"
+          ],
+          "ground_truth_answer": "-2.4",
+          "target_misconception": "梯度更新符号写反，或漏掉曲率系数 a",
+          "numeric_refs": [
+            2.0,
+            1.1,
+            2.0,
+            -2.4000000000000004
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "若把学习率改为 η=0.25（临界值为 1.0），误差距离 |w_t| 将如何变化？",
+          "options": [
+            "单调减小",
+            "震荡减小",
+            "发散增大",
+            "保持不变"
+          ],
+          "ground_truth_answer": "单调减小",
+          "target_misconception": "误认为学习率越大下降必然越快",
+          "numeric_refs": [
+            0.25,
+            1.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "要使二次函数一步直接到达极小值点 w*=0，最优学习率 η* 应为多少？",
+          "options": [
+            "0.5",
+            "1.0",
+            "2.0",
+            "0.25"
+          ],
+          "ground_truth_answer": "0.5",
+          "target_misconception": "将稳定上限 2/a 与一步最优值 1/a 混淆",
+          "numeric_refs": [
+            0.5,
+            1.0,
+            2.0
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "lr": 1.1,
+        "w1": -2.4,
+        "w2": 2.88,
+        "w_final": -4.9766,
+        "loss_final": 24.7669,
+        "critical_lr": 1.0
+      },
+      "verified_preview_r": {
+        "dynamics_mode": "diverging",
+        "is_oscillating": true,
+        "is_diverging": true,
+        "reached_optimum": false
+      }
+    },
+    {
+      "turn_idx": 3,
+      "question": "若恰好设置学习率 η=0.50（等于 1/a），第 1 步迭代结果是多少？",
+      "delta_theta": {
+        "lr": 0.5
+      },
+      "expected_action": "derive_formula",
+      "expected_focus_cell": "left_bottom",
+      "expected_delta_d_keys": [
+        "contraction_factor",
+        "loss_final",
+        "lr",
+        "sign_flips",
+        "trajectory_loss",
+        "trajectory_w",
+        "w1",
+        "w2",
+        "w3",
+        "w_final"
+      ],
+      "expected_delta_r_keys": [
+        "dynamics_mode",
+        "is_diverging",
+        "is_oscillating",
+        "reached_optimum"
+      ],
+      "visual_element_bindings": {
+        "loss_curve": [
+          "lr",
+          "w0",
+          "w1",
+          "w2",
+          "w_final",
+          "loss_final",
+          "trajectory_w"
+        ],
+        "step_trace": [
+          "contraction_factor",
+          "w1",
+          "w2",
+          "w3",
+          "sign_flips"
+        ],
+        "regime_card": [
+          "critical_lr",
+          "loss_final"
+        ]
+      },
+      "key_numeric_keys": [
+        "lr",
+        "w0",
+        "w1",
+        "loss_final",
+        "critical_lr"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "在 L(w)=0.5×2.0·w²、初值 w₀=2.0、学习率 η=0.5 时，第一步迭代后的 w₁ 是多少？",
+          "options": [
+            "0.0",
+            "4.0",
+            "1.0",
+            "2.0"
+          ],
+          "ground_truth_answer": "0.0",
+          "target_misconception": "梯度更新符号写反，或漏掉曲率系数 a",
+          "numeric_refs": [
+            2.0,
+            0.5,
+            2.0,
+            0.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "若把学习率改为 η=1.2（临界值为 1.0），误差距离 |w_t| 将如何变化？",
+          "options": [
+            "单调减小",
+            "震荡减小",
+            "发散增大",
+            "保持不变"
+          ],
+          "ground_truth_answer": "发散增大",
+          "target_misconception": "误认为学习率越大下降必然越快",
+          "numeric_refs": [
+            1.2,
+            1.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "要使二次函数一步直接到达极小值点 w*=0，最优学习率 η* 应为多少？",
+          "options": [
+            "0.5",
+            "1.0",
+            "2.0",
+            "0.25"
+          ],
+          "ground_truth_answer": "0.5",
+          "target_misconception": "将稳定上限 2/a 与一步最优值 1/a 混淆",
+          "numeric_refs": [
+            0.5,
+            1.0,
+            2.0
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "lr": 0.5,
+        "w0": 2.0,
+        "w1": 0.0,
+        "loss_final": 0.0,
+        "critical_lr": 1.0
+      },
+      "verified_preview_r": {
+        "dynamics_mode": "exact_one_step",
+        "is_oscillating": false,
+        "is_diverging": false,
+        "reached_optimum": true
+      }
+    }
+  ],
+  "student_profiles": [
+    {
+      "student_id": "opt_novice",
+      "math_level": "novice",
+      "label_zh": "入门学生",
+      "mastery": {
+        "gradient_sign": 0.3,
+        "learning_rate": 0.25,
+        "stability_limit": 0.15
+      },
+      "misconceptions": [
+        "以为学习率越大下降必然越快",
+        "忘记乘曲率系数 a"
+      ],
+      "question_style": "依赖具体数字轨迹直观对比"
+    },
+    {
+      "student_id": "opt_intermediate",
+      "math_level": "intermediate",
+      "label_zh": "中等学生",
+      "mastery": {
+        "gradient_sign": 0.78,
+        "learning_rate": 0.62,
+        "stability_limit": 0.48
+      },
+      "misconceptions": [
+        "混淆震荡减小与发散增大"
+      ],
+      "question_style": "追问符号翻转原因与临界点"
+    },
+    {
+      "student_id": "opt_advanced",
+      "math_level": "advanced",
+      "label_zh": "进阶学生",
+      "mastery": {
+        "gradient_sign": 0.94,
+        "learning_rate": 0.89,
+        "stability_limit": 0.82
+      },
+      "misconceptions": [
+        "将 1/a 与 2/a 混用"
+      ],
+      "question_style": "关注收缩因子与单步最优条件"
+    }
+  ],
+  "verifier_id": "opt_gradient_descent",
+  "notes": "Standalone themed PPTX generated by build_benchmarks.py"
+}

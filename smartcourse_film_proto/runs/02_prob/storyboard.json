@@ -1,0 +1,1980 @@
+{
+  "course_slug": "02_prob_math",
+  "course_tag": "条件概率",
+  "course_code": "CSE 312 / UW",
+  "theme_id": "math_obsidian",
+  "slides": [
+    {
+      "page": 1,
+      "section": "条件概率导学",
+      "template": "hero_cover",
+      "teacher_host": true,
+      "kicker": "UNIVERSITY OF WASHINGTON  ·  CSE 312  ·  LECTURE 5",
+      "headline": "Conditional Probability 条件概率",
+      "subhead": "条件概率定义、全概率公式、贝叶斯定理与概率空间更新",
+      "tagline": "当获得新的观测信息后，如何严格更新事件发生的可能性",
+      "figure_asset": "img_1",
+      "chips": [
+        {
+          "title": "条件概率定义",
+          "desc": "以已知事件缩小样本空间：P(A | B) = P(A ∩ B) / P(B)"
+        },
+        {
+          "title": "贝叶斯定理",
+          "desc": "借助先验与检测指标，安全反转条件方向求解后验概率"
+        },
+        {
+          "title": "全概率公式",
+          "desc": "依托样本空间互斥划分，分段加权汇总复杂事件的概率"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "欢迎学习华盛顿大学 CSE 312 第五讲条件概率。封面漫画提醒我们，一旦身处特定情境，雷击这类罕见事件的概率就会剧变。",
+          "subtitle": "UW CSE 312 Lecture 5：从雷击漫画看“新信息如何彻底改写概率”"
+        },
+        {
+          "narration": "本讲系统学习条件概率定义、贝叶斯定理与全概率公式，并通过红蓝双骰与旺卡金券案例一步步推演。",
+          "subtitle": "本讲主线：条件概率定义 → 贝叶斯定理 → 全概率公式 → 严谨技术性质"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "课程事务提醒",
+      "template": "concept_cards",
+      "headline": "课程公告与作业进度安排",
+      "subhead": "ANNOUNCEMENTS  ·  HOMEWORK SCHEDULE",
+      "anchor_badge": "进度提醒",
+      "anchor_title": "作业提交与发布节点",
+      "anchor_summary": "本节衔接离散概率基础与条件概率新内容，请按时完成第一份作业，并留出时间练习贝叶斯推理题。",
+      "cards": [
+        {
+          "tag": "截止提醒",
+          "title": "HW1 今晚 23:59 截止提交",
+          "desc": "涵盖样本空间、概率公理、均匀概率空间与生日问题等前序核心基础。"
+        },
+        {
+          "tag": "新题发布",
+          "title": "HW2 将于今日稍晚发布",
+          "desc": "重点训练条件概率计算、全概率划分与贝叶斯反转推理的规范建模步骤。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "开讲前同步两项安排：第一份作业今晚十一点五十九分截止，第二份作业稍晚发布，请及时结合本节练习。",
+          "subtitle": "HW1 今晚 11:59pm 截止；HW2 今日稍晚发布"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "section": "知识脉络导航",
+      "template": "dual_mapping",
+      "headline": "课程知识位置：从概率公理走向条件推理",
+      "subhead": "WHERE ARE WE?  ·  LAST TIME VS TODAY",
+      "left_header": "上次课程（Last Time）：无条件概率基础",
+      "right_header": "本次课程（Today）：动态条件推理体系",
+      "rows": [
+        {
+          "left_title": "样本空间、事件与概率公理",
+          "left_desc": "Sample Space, Events & Probability Axioms，奠定严谨测度框架"
+        ,
+          "right_title": "条件概率（Conditional Probability）",
+          "right_desc": "引入已知条件限制样本空间，定量刻画信息更新后的概率"
+        },
+        {
+          "left_title": "均匀概率空间（Uniform Space）",
+          "left_desc": "当每个基本结果等可能时，概率退化为集合计数之比"
+        ,
+          "right_title": "贝叶斯定理（Bayes Theorem）",
+          "right_desc": "建立 P(A | B) 与 P(B | A) 的定量桥梁，实现逆向推断"
+        },
+        {
+          "left_title": "经典实例与生日悖论",
+          "left_desc": "More Examples & Birthday Paradox，体会计数与直觉的偏差"
+        ,
+          "right_title": "全概率公式（Law of Total Probability）",
+          "right_desc": "按样本空间划分拆解目标事件，分块累加求得无条件概率"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "上次课我们学习了样本空间、概率公理与均匀概率；今天聚焦条件概率、贝叶斯定理和全概率公式三大核心工具。",
+          "subtitle": "承上启下：由无条件概率基础迈向条件概率、贝叶斯定理与全概率公式"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "section": "概率空间复习",
+      "template": "formula_derivation",
+      "headline": "核心基础回顾：离散概率空间与均匀空间",
+      "subhead": "RECAP  ·  DISCRETE PROBABILITY SPACE (Ω, P) & UNIFORM SPACE",
+      "legend_title": "基本概念符号表",
+      "symbols": [
+        {"label": "样本空间", "expr": "Ω (所有可能结果集合)"},
+        {"label": "随机事件", "expr": "E ⊆ Ω (结果子集)"},
+        {"label": "概率测度", "expr": "P : Ω → [0, 1]"},
+        {"label": "均匀空间", "expr": "所有 ω ∈ Ω 等可能"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "非负性",
+          "title": "每个基本结果的概率值均落在零到一之间",
+          "formula": "P(ω)  ≥  0   (∀ ω ∈ Ω)"
+        },
+        {
+          "badge": "规范性",
+          "title": "样本空间中全部基本结果的概率总和恒等于一",
+          "formula": "Σ_{ω∈Ω} P(ω)  =  1"
+        },
+        {
+          "badge": "均匀概率",
+          "title": "等可能情形下，事件概率等于事件基数除以样本空间基数",
+          "formula": "P(E)  =  |E| / |Ω|"
+        }
+      ],
+      "takeaway": "离散概率空间由二元组 (Ω, P) 完整定义；后续条件化操作实质上是构造新的合法概率空间",
+      "beats": [
+        {
+          "narration": "回顾离散概率空间：每个结果概率非负且总和为一；在均匀空间中，事件概率等于事件大小除以样本空间大小。",
+          "subtitle": "复习：(Ω, P) 满足 P(ω) ≥ 0 与 Σ P(ω) = 1；均匀空间 P(E) = |E| / |Ω|"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "section": "第一章 条件概率",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "第一章：条件概率（Conditional Probabilities）",
+      "subhead": "CHAPTER 01  ·  UPDATING BELIEFS WITH PARTIAL OBSERVATIONS",
+      "anchor_badge": "章节导引",
+      "anchor_title": "当部分结果已经揭晓",
+      "anchor_summary": "现实中我们很少完全盲猜，往往手握部分线索。条件概率负责把这些已知线索精确转化为样本空间的收缩规则。",
+      "cards": [
+        {
+          "tag": "核心问题",
+          "title": "获得新信息后，概率应当如何重算？",
+          "desc": "原本可能发生的结果一旦与已知信息冲突，其可能性就必须立即归零。"
+        },
+        {
+          "tag": "直觉实验",
+          "title": "红蓝双骰跌落桌下的猜点游戏",
+          "desc": "通过观察“两骰点数之和为四”这一额外线索，直观剖析条件对概率的影响。"
+        },
+        {
+          "tag": "目标产出",
+          "title": "建立统一公式 P(A | B)",
+          "desc": "从具体算例抽象出适用任意离散概率空间的规范数学定义。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "正式进入第一章条件概率。获得额外信息后样本空间会收缩，先通过红蓝双骰实验建立直观认识。",
+          "subtitle": "开启第一章：探讨获得部分观测线索后的条件概率计算方法"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "section": "双骰条件化机理",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/prob02_p06_conditioning_venn.py",
+      "headline": "条件概率机理：样本空间 Ω 收缩至条件事件 B",
+      "subhead": "CONDITIONING MECHANISM  ·  RED & BLUE DICE SUM = 4  ·  P(A | B) = P(A ∩ B) / P(B)",
+      "beats": [
+        {
+          "narration": "同时掷红蓝两枚均匀骰子，已知点数之和为四。事件 A 红骰为五原本占六格，条件 B 和为四仅占三格。",
+          "subtitle": "掷红蓝两骰（共 36 种结果）：已知事件 B（点数之和为 4），求红骰为 5 的概率"
+        },
+        {
+          "narration": "已知事件 B 发生，样本空间立刻收缩到 B 内三格，其余三十三格归零。由韦恩图可见，A 与 B 交集为空，因此条件概率为零。",
+          "subtitle": "样本空间收缩至 B = {(1,3), (2,2), (3,1)}，按 P(A | B) = P(A ∩ B) / P(B) 得 0"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "section": "条件前后对比",
+      "template": "dual_mapping",
+      "headline": "答案揭晓：条件前六分之一，条件后归零",
+      "subhead": "CONDITIONING  ·  IMPACT OF KNOWING THE SUM IS 4",
+      "left_header": "无条件情形（未获知点数和）",
+      "right_header": "条件情形（已知两骰之和为 4）",
+      "rows": [
+        {
+          "left_title": "有效样本空间：全部 36 种组合",
+          "left_desc": "红骰与蓝骰各自等可能取 1 至 6，总计 6 × 6 = 36 个等可能结果",
+          "right_title": "有效样本空间：仅限和为 4 的组合",
+          "right_desc": "两枚正整数点数相加等于 4，单枚骰子点数最高只能取到 3"
+        },
+        {
+          "left_title": "红骰点数为 5 的概率：1 / 6",
+          "left_desc": "共有 (5,1) 至 (5,6) 六种结果满足，P(红=5) = 6 / 36 = 1 / 6",
+          "right_title": "红骰点数为 5 的条件概率：0",
+          "right_desc": "任何包含红骰为 5 的组合总和至少为 6，不可能满足总和为 4"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "答案揭晓：无条件时红骰掷出五点的概率是六分之一；已知两骰和为四后，单骰不可能到五，概率降为零。",
+          "subtitle": "对比结果：无条件 P(红=5) = 1/6，已知“和为 4”后条件概率降为 0"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "section": "限制样本空间",
+      "template": "flow_pipeline",
+      "headline": "条件化的本质：限制样本空间并重分配概率",
+      "subhead": "CONDITIONING  ·  RESTRICTING THE SAMPLE SPACE",
+      "steps": [
+        {
+          "node": "原始空间 Ω",
+          "sub": "36 个结果",
+          "caption": "{1,2,3,4,5,6} × {1,2,3,4,5,6} 等可能分布"
+        },
+        {
+          "node": "施加条件 B",
+          "sub": "两骰之和 = 4",
+          "caption": "仅保留满足条件的 {(1,3), (2,2), (3,1)}"
+        },
+        {
+          "node": "外部归零",
+          "sub": "33 个结果 → 0",
+          "caption": "落于限制空间之外的结果概率全部设为零"
+        },
+        {
+          "node": "内部重算",
+          "sub": "总和须保持 1",
+          "caption": "遗留问题：留在 B 内部的各结果概率该如何按比例放大？"
+        }
+      ],
+      "takeaway": "条件化把原始空间缩小到 {(1,3), (2,2), (3,1)}，外部概率归零，内部则需按比例归一化使总和仍为 1",
+      "beats": [
+        {
+          "narration": "条件化的本质是把样本空间限制到和为四的三种结果，区域外概率全部归零，接下来要确定区域内的概率如何重算。",
+          "subtitle": "限制样本空间至 {(1,3), (2,2), (3,1)}：外部概率归零，内部按比例重归一化"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "section": "条件概率定义",
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "headline": "条件概率的正式数学定义",
+      "subhead": "FORMAL DEFINITION OF CONDITIONAL PROBABILITY",
+      "legend_title": "定义要素解析",
+      "symbols": [
+        {"label": "目标事件", "expr": "A ⊆ Ω"},
+        {"label": "已知条件", "expr": "B ⊆ Ω 且 P(B) > 0"},
+        {"label": "同时发生", "expr": "A ∩ B (分子交集)"},
+        {"label": "归一化分母", "expr": "P(B) (新空间总测度)"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "核心定义",
+          "title": "对满足 P(B) > 0 的事件 B，A 在 B 给定下的条件概率为",
+          "formula": "P(A | B)  =  P(A ∩ B) / P(B)"
+        },
+        {
+          "badge": "边界条件",
+          "title": "若 P(B) = 0，事件 B 不可能发生，条件概率无定义",
+          "formula": "P(B) = 0   ⇒   P(A | B)  undefined"
+        }
+      ],
+      "takeaway": "除以 P(B) 正是将事件 B 内部的概率质量按比例放大，使其在限制后的新空间中总和恰好为 1",
+      "beats": [
+        {
+          "narration": "这就是条件概率定义：当 P B 大于零时，P A 给定 B 等于 P A 交 B 除以 P B；若 P B 等于零则无定义。",
+          "subtitle": "正式定义：若 P(B) > 0，则 P(A | B) = P(A ∩ B) / P(B)；P(B) = 0 时无定义"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "section": "双骰网格建模",
+      "template": "figure_focus",
+      "headline": "红蓝双骰完整样本空间与三组事件设定",
+      "subhead": "CONDITIONING  ·  6×6 OUTCOME GRID & EVENTS A, B, C",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "样本空间表格",
+          "title": "36 个有序点数对 (D_1, D_2)",
+          "desc": "左侧红色行号 D_1 代表红骰点数，顶部蓝色列号 D_2 代表蓝骰点数，每格概率均为 1/36。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.305, 0.215, 0.985, 0.925]
+        },
+        {
+          "badge": "事件定义",
+          "title": "明确设定 A、B、C 三个事件",
+          "desc": "A：红骰点数为 5；B：两骰之和为 4；C：蓝骰点数为 3。接下来逐一用公式演算。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "把双骰三十六个结果排成六乘六表格，行是红骰，列是蓝骰，并设定 A 为红五、B 为和四、C 为蓝三。",
+          "subtitle": "设定事件：A（红骰=5）、B（和=4）、C（蓝骰=3），依托 6×6 网格计算"
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "section": "圈定条件事件 B",
+      "template": "figure_focus",
+      "headline": "套用公式求 P(A | B)：先在网格标出条件 B",
+      "subhead": "CONDITIONING  ·  HIGHLIGHTING EVENT B = {(1,3), (2,2), (3,1)}",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "第一步",
+          "title": "绿框锁定事件 B（和为 4）",
+          "desc": "网格中仅有左上副对角线上的三个格子 (1,3)、(2,2) 与 (3,1) 满足两骰点数之和等于 4。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.305, 0.215, 0.985, 0.925]
+        },
+        {
+          "badge": "待求目标",
+          "title": "计算条件概率 P(A | B)",
+          "desc": "先找出分母对应的事件 B 区域，再检查红骰等于 5 的第 5 行是否与绿框重叠。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "用公式重算 P A 给定 B：先在网格里用绿框标出和为四的一三、二二、三一三格，圈定条件事件 B。",
+          "subtitle": "第一步：在 6×6 网格绿框标出条件事件 B = {(1,3), (2,2), (3,1)}"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "section": "代入验证 P(A|B)",
+      "template": "figure_focus",
+      "headline": "代入公式完成验证：P(A | B) = 0",
+      "subhead": "CONDITIONING  ·  P(A ∩ B) = 0  &  P(B) = 3/36",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "分子与分母",
+          "title": "交集为空集，分母为 3 / 36",
+          "desc": "第 5 行（红骰=5）与三个绿框毫无交点，因此 P(A ∩ B) = P(∅) = 0，而 P(B) = 3 / 36。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.02, 0.45, 0.34, 0.88]
+        },
+        {
+          "badge": "代数结论",
+          "title": "P(A | B) = 0 / (3/36) = 0",
+          "desc": "形式定义给出的计算结果与前面直觉推断完全一致。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "代入分子与分母：A 与 B 交集为空集，概率为零；分母 P B 为三十六分之三，相除得零，与直觉完全一致。",
+          "subtitle": "验证：P(A ∩ B) = P(∅) = 0，P(B) = 3/36，故 P(A | B) = 0"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "section": "切换新题 P(A|C)",
+      "template": "concept_cards",
+      "headline": "进阶算例：已知蓝骰为 3，求红骰为 5 的概率",
+      "subhead": "CONDITIONING  ·  COMPUTING P(A | C)",
+      "anchor_badge": "思考练习",
+      "anchor_title": "待求目标：P(A | C)",
+      "anchor_summary": "条件更换为事件 C（蓝骰点数等于 3），目标仍为事件 A（红骰点数等于 5）。两枚骰子互不干扰，直觉上这个条件会影响结果吗？",
+      "cards": [
+        {
+          "tag": "条件事件 C",
+          "title": "蓝骰点数为 3（列 D_2 = 3）",
+          "desc": "对应表格第 3 整列，共 6 个等可能结果，故 P(C) = 6 / 36 = 1 / 6。"
+        },
+        {
+          "tag": "目标事件 A",
+          "title": "红骰点数为 5（行 D_1 = 5）",
+          "desc": "对应表格第 5 整行，共 6 个结果；接下来在网格上寻找行列交点。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "换个条件来求 P A 给定 C：已知蓝骰点数为三，求红骰点数为五的概率，下面用公式检验蓝骰是否影响红骰。",
+          "subtitle": "新问题：已知 C（蓝骰=3），利用公式求解 A（红骰=5）的条件概率 P(A | C)"
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "section": "网格交点 P(A|C)",
+      "template": "figure_focus",
+      "headline": "行列相交于 (5, 3)：P(A | C) = 1 / 6",
+      "subhead": "CONDITIONING  ·  P(A ∩ C) = 1/36  &  P(C) = 6/36",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "几何交集",
+          "title": "第 5 行与第 3 列仅交于 (5, 3)",
+          "desc": "紫色竖条标出事件 C（6 格），灰褐横条标出事件 A（6 格），唯一重叠格为 (5, 3)。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.305, 0.215, 0.985, 0.925]
+        },
+        {
+          "badge": "计算结果",
+          "title": "P(A | C) = (1/36) / (6/36) = 1 / 6",
+          "desc": "条件概率恰好等于无条件概率 P(A) = 1/6，印证蓝骰结果不改变红骰分布。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "涂出代表 C 的第三列与代表 A 的第五行，唯一交点是五逗号三，三十六分之一除以三十六分之六，恰好仍是六分之一。",
+          "subtitle": "行列交点仅 (5,3)：P(A | C) = (1/36) / (6/36) = 1/6 = P(A)"
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "section": "课堂练习三题",
+      "template": "comparison_matrix",
+      "headline": "条件概率课堂练习：新事件组三连问",
+      "subhead": "CONDITIONING PRACTICE  ·  A: RED 6  ·  B: SUM 7  ·  C: SUM 9",
+      "columns": [
+        {
+          "title": "练习一：P(A | B)",
+          "metric": "红骰=6 | 和=7",
+          "items": [
+            "条件 B：两骰点数之和等于 7",
+            "目标 A：红骰点数恰好为 6",
+            "提示：先数出和为 7 的格子总数"
+          ]
+        },
+        {
+          "title": "练习二：P(A | C)",
+          "metric": "红骰=6 | 和=9",
+          "items": [
+            "条件 C：两骰点数之和等于 9",
+            "目标 A：红骰点数恰好为 6",
+            "提示：和为 9 比和为 7 格子更少"
+          ]
+        },
+        {
+          "title": "练习三：P(B | A)",
+          "metric": "和=7 | 红骰=6",
+          "items": [
+            "条件 A：红骰点数已经固定为 6",
+            "目标 B：两骰点数之和等于 7",
+            "留意：条件与目标相对练习一对调"
+          ]
+        }
+      ],
+      "takeaway": "重新设定 A（红骰=6）、B（和=7）、C（和=9），分别计算三个条件概率并观察第一题与第三题的联系",
+      "beats": [
+        {
+          "narration": "来组三题小练习：记 A 为红骰六，B 为和七，C 为和九，依次思考 P A 给定 B、P A 给定 C 和 P B 给定 A。",
+          "subtitle": "课堂练习：A(红=6)、B(和=7)、C(和=9)，求 P(A|B)、P(A|C)、P(B|A)"
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "section": "练习一解析",
+      "template": "formula_derivation",
+      "headline": "练习一解析：已知和为 7，求红骰为 6 的概率",
+      "subhead": "CONDITIONING PRACTICE  ·  COMPUTING P(A | B)",
+      "legend_title": "网格计数清单",
+      "symbols": [
+        {"label": "事件 A", "expr": "红骰 = 6 (共 6 格)"},
+        {"label": "事件 B", "expr": "和 = 7 (主副对角线 6 格)"},
+        {"label": "B 的元素", "expr": "(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)"},
+        {"label": "交集 A ∩ B", "expr": "{(6, 1)} (仅 1 格)"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "写出定义",
+          "title": "按条件概率公式展开分子与分母",
+          "formula": "P(A | B)  =  P(A ∩ B) / P(B)"
+        },
+        {
+          "badge": "代入求值",
+          "title": "交集仅占 1 格，事件 B 占 6 格，相除化简",
+          "formula": "P(A | B)  =  (1 / 36) / (6 / 36)  =  1 / 6"
+        }
+      ],
+      "takeaway": "在满足点数和为 7 的六种等可能组合中，仅 (6, 1) 一组红骰为 6，因此 P(A | B) = 1 / 6",
+      "beats": [
+        {
+          "narration": "第一题求 P A 给定 B：两骰和为七共六组，仅六逗号一满足红骰为六，三十六分之一除以三十六分之六得六分之一。",
+          "subtitle": "练习一解：P(A | B) = P(A ∩ B) / P(B) = (1/36) / (6/36) = 1/6"
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "section": "练习二解析",
+      "template": "formula_derivation",
+      "headline": "练习二解析：已知和为 9，求红骰为 6 的概率",
+      "subhead": "CONDITIONING PRACTICE  ·  COMPUTING P(A | C)",
+      "legend_title": "网格计数清单",
+      "symbols": [
+        {"label": "事件 A", "expr": "红骰 = 6"},
+        {"label": "事件 C", "expr": "和 = 9 (仅 4 格)"},
+        {"label": "C 的元素", "expr": "(3,6), (4,5), (5,4), (6,3)"},
+        {"label": "交集 A ∩ C", "expr": "{(6, 3)} (仅 1 格)"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "写出定义",
+          "title": "确定条件空间 C 仅含四个有效结果",
+          "formula": "P(A | C)  =  P(A ∩ C) / P(C)"
+        },
+        {
+          "badge": "代入求值",
+          "title": "交集仍为 1 格，但分母缩减为 4 / 36，概率升高",
+          "formula": "P(A | C)  =  (1 / 36) / (4 / 36)  =  1 / 4"
+        }
+      ],
+      "takeaway": "由于点数之和为 9 排除了红骰取 1 或 2 的可能，样本空间缩至 4 格，红骰为 6 的概率由 1/6 升至 1/4",
+      "beats": [
+        {
+          "narration": "第二题求 P A 给定 C：和为九只有三六、四五、五四、六三四组，仅六逗号三红骰为六，故条件概率升至四分之一。",
+          "subtitle": "练习二解：P(A | C) = (1/36) / (4/36) = 1/4"
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "section": "练习三解析",
+      "template": "formula_derivation",
+      "headline": "练习三解析：已知红骰为 6，求和为 7 的概率",
+      "subhead": "CONDITIONING PRACTICE  ·  COMPUTING P(B | A)",
+      "legend_title": "网格计数清单",
+      "symbols": [
+        {"label": "条件 A", "expr": "红骰 = 6 (第 6 行 6 格)"},
+        {"label": "目标 B", "expr": "两骰之和 = 7"},
+        {"label": "A 的元素", "expr": "(6,1),(6,2),(6,3),(6,4),(6,5),(6,6)"},
+        {"label": "交集 B ∩ A", "expr": "{(6, 1)} (仅 1 格)"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "写出定义",
+          "title": "分母换为 P(A)，分子仍为同一交集 B ∩ A",
+          "formula": "P(B | A)  =  P(B ∩ A) / P(A)"
+        },
+        {
+          "badge": "代入求值",
+          "title": "红骰固定为 6 后，需蓝骰恰为 1 才能凑成 7",
+          "formula": "P(B | A)  =  (1 / 36) / (6 / 36)  =  1 / 6"
+        }
+      ],
+      "takeaway": "已知红骰等于 6 时，两骰总和为 7 等价于蓝骰掷出 1，六种可能中仅占一种，故 P(B | A) = 1 / 6",
+      "beats": [
+        {
+          "narration": "第三题调换条件求 P B 给定 A：已知红骰为六共六种结果，仅蓝骰为一凑成和七，结果同样是六分之一。",
+          "subtitle": "练习三解：P(B | A) = P(B ∩ A) / P(A) = (1/36) / (6/36) = 1/6"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "section": "练习结果汇总",
+      "template": "comparison_matrix",
+      "headline": "练习结果汇总与关键观察",
+      "subhead": "CONDITIONING PRACTICE  ·  SUMMARY OF THREE RESULTS",
+      "columns": [
+        {
+          "title": "红骰=6 | 和=7",
+          "metric": "P(A | B) = 1/6",
+          "items": [
+            "分母 P(B) = 6 / 36",
+            "分子交集 {(6,1)} = 1 / 36",
+            "与无条件 P(A) 相等"
+          ]
+        },
+        {
+          "title": "红骰=6 | 和=9",
+          "metric": "P(A | C) = 1/4",
+          "items": [
+            "分母 P(C) = 4 / 36",
+            "分子交集 {(6,3)} = 1 / 36",
+            "条件使红 6 概率上升"
+          ]
+        },
+        {
+          "title": "和=7 | 红骰=6",
+          "metric": "P(B | A) = 1/6",
+          "items": [
+            "分母 P(A) = 6 / 36",
+            "分子交集 {(6,1)} = 1 / 36",
+            "恰巧与 P(A | B) 同值"
+          ]
+        }
+      ],
+      "takeaway": "本例中因为 P(A) = P(B) = 1/6，才使得 P(A | B) 与 P(B | A) 恰好同为 1/6；一般情形下两者并不相等",
+      "beats": [
+        {
+          "narration": "三题答案依次是六分之一、四分之一和六分之一。这里 P A 给定 B 与 P B 给定 A 恰好相等，一般情况也是如此吗？",
+          "subtitle": "三题汇总：1/6、1/4、1/6 —— 引出思考：P(A | B) 与 P(B | A) 总是相等吗？"
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "section": "条件方向辨析",
+      "template": "concept_cards",
+      "headline": "关键辨析：条件的方向重要吗？",
+      "subhead": "DIRECTION MATTERS?  ·  IS P(A | B) EQUAL TO P(B | A)?",
+      "anchor_badge": "核心提问",
+      "anchor_title": "P(A | B) 与 P(B | A) 相等吗？",
+      "anchor_summary": "初学条件概率最容易犯的错误，就是将“已知 B 发生求 A”与“已知 A 发生求 B”混为一谈。",
+      "cards": [
+        {
+          "tag": "公式对比",
+          "title": "分子相同，分母完全不同",
+          "desc": "P(A | B) 以 P(B) 为分母，而 P(B | A) 以 P(A) 为分母；只要 P(A) ≠ P(B)，两者必然不同。"
+        },
+        {
+          "tag": "现实直觉",
+          "title": "就像逻辑蕴含“若 p 则 q”不可直接逆推",
+          "desc": "下一页我们用日常生活中的下雪与高速堵车场景，直观感受方向颠倒带来的巨大差距。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "提出关键问题：P A 给定 B 与 P B 给定 A 相同吗？两者分子相同但分母分别是 P B 与 P A，绝不可随意互换。",
+          "subtitle": "核心提问：P(A | B) 与 P(B | A) 分子相同但分母不同，两者是否相等？"
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "section": "方向至关重要",
+      "template": "dual_mapping",
+      "teacher_host": true,
+      "headline": "方向至关重要：下雪与高速堵车鲜明对比",
+      "subhead": "DIRECTION MATTERS  ·  P(A | B) ≠ P(B | A) IN GENERAL",
+      "left_header": "正向条件：P(高速堵车 | 正在下雪)",
+      "right_header": "反向条件：P(正在下雪 | 高速堵车)",
+      "rows": [
+        {
+          "left_title": "概率数值：非常接近 1",
+          "left_desc": "在西雅图等城市，一旦下雪路面湿滑，高速公路几乎必然拥堵",
+          "right_title": "概率数值：小得多",
+          "right_desc": "早晚高峰、交通事故、施工都会造成堵车，晴天堵车远远多于雪天"
+        },
+        {
+          "left_title": "类比逻辑蕴含：p → q",
+          "left_desc": "条件概率的竖线具有明确的方向性，调换前后顺序含义彻底改变",
+          "right_title": "仅特定事件才偶然相等",
+          "right_desc": "只有当 P(A) = P(B)（或交集为空）等少数特殊情形下，两者数值才会一致"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "答案是否定的。已知下雪时高速堵车概率接近一，可反过来已知堵车时正在下雪的概率却小得多，条件方向至关重要。",
+          "subtitle": "方向至关重要：P(堵车 | 下雪) ≈ 1，但 P(下雪 | 堵车) 远小于 1"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "section": "旺卡案例引入",
+      "template": "concept_cards",
+      "headline": "经典实战案例：旺卡巧克力金券检测",
+      "subhead": "WONKA BARS  ·  EXAMPLE WORKING WITH CONDITIONAL PROBABILITIES",
+      "anchor_badge": "实战案例",
+      "anchor_title": "Wonka Bars 金券之谜",
+      "anchor_summary": "接下来通过一个极具代表性的稀缺检测问题，演示为什么混淆条件方向会严重误导直觉，并由此自然引出贝叶斯定理与全概率公式。",
+      "cards": [
+        {
+          "tag": "场景原型",
+          "title": "稀缺目标与高精度检测仪",
+          "desc": "与医学罕见病筛查、金融欺诈预警、垃圾邮件识别具有完全相同的数学结构。"
+        },
+        {
+          "tag": "贯穿主线",
+          "title": "串起本讲全部三大核心公式",
+          "desc": "我们将依次经历建模翻译、贝叶斯列式、全概率求分母与最终直觉纠偏四个阶段。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "接下来进入经典案例旺卡巧克力金券检测，它与罕见病筛查数学同构，将自然引出贝叶斯定理与全概率公式。",
+          "subtitle": "经典实战：旺卡巧克力金券检测（与医学筛查同构的条件概率建模）"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "section": "旺卡题干设定",
+      "template": "concept_cards",
+      "headline": "旺卡金券问题：千分之一金券与精密电子秤",
+      "subhead": "WONKA BARS  ·  PROBLEM SETUP",
+      "anchor_badge": "题目设定",
+      "anchor_title": "电子秤报警后，真有金券吗？",
+      "anchor_summary": "直接盲买上千块巧克力太贵，你买来一台高精度电子秤逐一称重筛选，期待能低成本锁定金券。",
+      "cards": [
+        {
+          "tag": "基础稀缺率",
+          "title": "仅 0.1% 的巧克力内含金券",
+          "desc": "平均每 1000 块旺卡巧克力中，只有 1 块藏有金色入场券。"
+        },
+        {
+          "tag": "真阳性表现",
+          "title": "若真有金券，电子秤 99.9% 会报警",
+          "desc": "几乎不会漏检，灵敏度高达百分之九十九点九。"
+        },
+        {
+          "tag": "假阳性误报",
+          "title": "若没有金券，电子秤仅 1% 误报警",
+          "desc": "单看数字似乎非常精准，现在拿起一块巧克力触发了报警，请问它含金券的概率是多少？"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "题干条件：仅千分之一巧克力含金券；有券时电子秤百分之九十九点九报警，无券时百分之一误报。报警后真有金券的概率多大？",
+          "subtitle": "已知：金券率 0.1%，有券报警 99.9%，无券误报 1%；求报警后真有金券的概率"
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "section": "直觉投票预测",
+      "template": "comparison_matrix",
+      "headline": "课堂直觉测验：你觉得答案最接近哪一项？",
+      "subhead": "WILLY WONKA POLL  ·  INTUITION CHECK BEFORE CALCULATION",
+      "columns": [
+        {
+          "title": "低概率阵营",
+          "metric": "A. 0.1%  /  B. 10%",
+          "items": [
+            "A. 0.1%（与盲买相同）",
+            "B. 10%（约十分之一）",
+            "看似与 99.9% 精度格格不入"
+          ]
+        },
+        {
+          "title": "居中猜想",
+          "metric": "C. 50%",
+          "items": [
+            "对半开的保守估计",
+            "考虑到金券确实非常稀有",
+            "但仍未精确权衡基数比例"
+          ]
+        },
+        {
+          "title": "高概率直觉",
+          "metric": "D. 99%  /  E. 99.9%",
+          "items": [
+            "大多数人第一反应的选项",
+            "容易把误报率 1% 直接当成 99% 准",
+            "忽略了绝大多数样本并无金券"
+          ]
+        }
+      ],
+      "takeaway": "先在心中记住你的直觉选项：接下来我们严格使用事件符号与公式一步步推导出精确数值",
+      "beats": [
+        {
+          "narration": "先凭直觉选出最接近的答案：百分之零点一、十、五十、九十九，还是九十九点九？记下你的直觉，下面用公式严密求解。",
+          "subtitle": "直觉投票：0.1%、10%、50%、99%、99.9% —— 先记下直觉，随后严谨求解"
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "section": "定义事件与目标",
+      "template": "flow_pipeline",
+      "headline": "第一步：定义清晰事件符号并锁定待求概率",
+      "subhead": "CONDITIONING  ·  TRANSLATING WORDS INTO EVENTS A AND B",
+      "steps": [
+        {
+          "node": "事件 A",
+          "sub": "Scale ALERTS",
+          "caption": "定义 A 表示“电子秤发出报警提示”"
+        },
+        {
+          "node": "事件 B",
+          "sub": "Has Ticket",
+          "caption": "定义 B 表示“手中巧克力含有金券”"
+        },
+        {
+          "node": "识别条件",
+          "sub": "If it alerts...",
+          "caption": "题干“如果它报警了”说明已知事件 A 发生"
+        },
+        {
+          "node": "锁定目标",
+          "sub": "P(B | A) = ?",
+          "caption": "待求量为在 A 发生条件下 B 发生的概率"
+        }
+      ],
+      "takeaway": "解复杂概率题的黄金起点：先把文字逐一抽象为明确的事件符号 A、B，再精准写下所求条件概率 P(B | A)",
+      "beats": [
+        {
+          "narration": "第一步先清晰定义事件：记 A 为电子秤报警，B 为巧克力含金券；已知报警求有券，目标正是 P B 给定 A。",
+          "subtitle": "符号建模：A = 电子秤报警，B = 含有金券，目标待求为 P(B | A)"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "section": "梳理题干条件",
+      "template": "dual_mapping",
+      "headline": "第二步：将题干三条信息对应到事件概率",
+      "subhead": "CONDITIONING  ·  MAPPING PROBLEM STATEMENTS TO PROBABILITIES",
+      "left_header": "题干原文描述",
+      "right_header": "判断事件与条件方向",
+      "rows": [
+        {
+          "left_title": "0.1% 的旺卡巧克力含有金券",
+          "left_desc": "针对随机抽取的巧克力，未附加任何称重检测条件",
+          "right_title": "无条件先验概率（关于 B）",
+          "right_desc": "直接描述事件 B 在整个总体中的基础占比"
+        },
+        {
+          "left_title": "若有金券，电子秤 99.9% 会报警",
+          "left_desc": "前半句“若有金券”是前提，后半句“会报警”是结果",
+          "right_title": "条件在 B 下的概率（A | B）",
+          "right_desc": "已知 B 成立时，观察到检测事件 A 的条件概率"
+        },
+        {
+          "left_title": "若无金券，电子秤仅 1% 会误报警",
+          "left_desc": "前半句“若无金券”对应 B 的补集 B^c，后半句仍为报警 A",
+          "right_title": "条件在 B^c 下的概率（A | B^c）",
+          "right_desc": "已知 B 不成立时，错误触发事件 A 的条件概率"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "第二步逐句识别已知条件：千分之一是无条件先验，另外两条报警率分别以有金券 B 与无金券 B 的补集为前提。",
+          "subtitle": "逐句识别：先验关于 B，两项检测准确率分别以 B 和 B^c 为条件"
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "section": "写出已知概率表",
+      "template": "dual_mapping",
+      "headline": "精确写出三项已知概率表达式与数值",
+      "subhead": "CONDITIONING  ·  EXACT PROBABILITY ASSIGNMENTS",
+      "left_header": "题干条件语句",
+      "right_header": "规范概率记号与数值",
+      "rows": [
+        {
+          "left_title": "金券在全部巧克力中的占比为 0.1%",
+          "left_desc": "Willy Wonka placed golden tickets on 0.1% of bars",
+          "right_title": "P(B) = 0.001",
+          "right_desc": "随之立即得知无金券概率 P(B^c) = 1 - 0.001 = 0.999"
+        },
+        {
+          "left_title": "含金券时电子秤报警率为 99.9%",
+          "left_desc": "Given bar has ticket, scale alerts 99.9% of the time",
+          "right_title": "P(A | B) = 0.999",
+          "right_desc": "即检测灵敏度（真阳性率 True Positive Rate）"
+        },
+        {
+          "left_title": "无金券时电子秤误报率为 1%",
+          "left_desc": "Given bar has no ticket, scale falsely alerts 1% of the time",
+          "right_title": "P(A | B^c) = 0.01",
+          "right_desc": "即假阳性率（False Positive Rate），注意条件是 B^c"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "精确写下三项数值：P B 等于零点零零一，P A 给定 B 等于零点九九九，P A 给定 B 的补集等于零点零一。",
+          "subtitle": "三项已知量：P(B) = 0.001，P(A | B) = 0.999，P(A | B^c) = 0.01"
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "section": "汇总已知与未知",
+      "template": "formula_derivation",
+      "headline": "问题汇总：已知方向与待求方向恰好相反",
+      "subhead": "CONDITIONING  ·  SUMMARIZING KNOWN VS UNKNOWN",
+      "legend_title": "旺卡模型参数面板",
+      "symbols": [
+        {"label": "事件 A", "expr": "电子秤报警"},
+        {"label": "事件 B", "expr": "巧克力有金券"},
+        {"label": "先验概率", "expr": "P(B) = 0.001"},
+        {"label": "已知条件", "expr": "P(A|B)=0.999, P(A|B^c)=0.01"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "手中已知",
+          "title": "所有条件概率都以是否含金券（B 或 B^c）为前提",
+          "formula": "P(B) = 0.001,   P(A | B) = 0.999,   P(A | B^c) = 0.01"
+        },
+        {
+          "badge": "待求目标",
+          "title": "我们要反过来以“电子秤报警 A”作为条件求 B",
+          "formula": "P(B | A)  =  ???"
+        }
+      ],
+      "takeaway": "清点全部已知量后矛盾一目了然：手里握着 P(A | B)，题目却要求反向的 P(B | A)",
+      "beats": [
+        {
+          "narration": "汇总面板一目了然：已知条件全以 B 或 B 的补集为前提，而我们要找的却是反向条件概率 P B 给定 A。",
+          "subtitle": "问题汇总：已知 P(B)、P(A | B)、P(A | B^c)，需要求解反向的 P(B | A)"
+        }
+      ]
+    },
+    {
+      "page": 29,
+      "section": "反转条件方向",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "核心挑战：如何反转条件概率的方向？",
+      "subhead": "REVERSING THE CONDITIONING  ·  BRIDGING P(A | B) AND P(B | A)",
+      "anchor_badge": "思维转折",
+      "anchor_title": "从“因推果”走向“果推因”",
+      "anchor_summary": "前文已经确认 P(A | B) 与 P(B | A) 一般不相等，但它们共享同一个联合交集 A ∩ B，因此存在精确的定量换算关系。",
+      "cards": [
+        {
+          "tag": "已知方向",
+          "title": "已知是否有金券 → 预测电子秤是否报警",
+          "desc": "P(A | B) = 99.9% 与 P(A | B^c) = 1%，由检测仪器出厂标定直接给出。"
+        },
+        {
+          "tag": "反转需求",
+          "title": "已知电子秤报警 → 反推是否真有金券",
+          "desc": "我们手握结果 A，想反推隐藏原因 B 的概率 P(B | A)，需要一座专门的数学桥梁。"
+        },
+        {
+          "tag": "关键工具",
+          "title": "贝叶斯定理（Bayes' Rule）登场",
+          "desc": "下一页将用概率树与概率质量条动态演示贝叶斯定理如何完成这一反转。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "困境已经明确：已知有券或无券时的报警率，却要反推报警时含金券的概率。怎样建立正反条件之间的定量桥梁？",
+          "subtitle": "反转条件方向：已知 P(A | B) 与 P(A | B^c)，如何定量反推 P(B | A)？"
+        }
+      ]
+    },
+    {
+      "page": 30,
+      "section": "贝叶斯定理机理",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/prob02_p30_bayes_tree.py",
+      "headline": "贝叶斯定理机理：概率树信号流与条件方向反转",
+      "subhead": "BAYES' RULE  ·  PRIOR P(B) → TEST P(A | B) → JOINT → POSTERIOR P(B | A)",
+      "beats": [
+        {
+          "narration": "贝叶斯定理正是反转条件方向的核心桥梁。左侧概率树中，先验 P B 与检测 P A 给定 B 沿分支相乘，生成真阳性与假阳性联合概率。",
+          "subtitle": "概率树正向流动：先验 P(B) × 检测 P(A | B) 生成真阳性与假阳性联合概率"
+        },
+        {
+          "narration": "电子秤报警后，仅保留两条报警路径并归一化。看右侧质量条，假阳性质量十倍于真阳性，故后验 P B 给定 A 仅为十一分之一，约百分之九点零九。",
+          "subtitle": "贝叶斯定理：P(B | A) = P(A | B)P(B) / P(A) = 0.000999 / 0.010989 ≈ 9.09%"
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "section": "代入贝叶斯方程",
+      "template": "formula_derivation",
+      "headline": "将旺卡已知数值代入贝叶斯公式",
+      "subhead": "BAYES' RULE  ·  SUBSTITUTING WONKA BAR PARAMETERS",
+      "legend_title": "已代入项核对",
+      "symbols": [
+        {"label": "左侧已知", "expr": "P(A | B) = 0.999"},
+        {"label": "分母已知", "expr": "P(B) = 0.001"},
+        {"label": "待求目标", "expr": "P(B | A) = ???"},
+        {"label": "尚缺一项", "expr": "P(A) = ???"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "贝叶斯公式",
+          "title": "写下关联 P(A | B) 与 P(B | A) 的通用恒等式",
+          "formula": "P(A | B)  =  P(B | A) · P(A) / P(B)"
+        },
+        {
+          "badge": "代入数值",
+          "title": "填入 P(A | B) = 0.999 与 P(B) = 0.001",
+          "formula": "0.999  =  P(B | A) · P(A) / 0.001"
+        }
+      ],
+      "takeaway": "把已知数填入贝叶斯公式后，等式中仅剩待求的 P(B | A) 和无条件报警概率 P(A)",
+      "beats": [
+        {
+          "narration": "回到黑板分步演算：把零点九九九和零点零零一代入贝叶斯公式，等式右侧还剩下待求的 P B 给定 A 与未知量 P A。",
+          "subtitle": "代入贝叶斯公式：0.999 = P(B | A) · P(A) / 0.001"
+        }
+      ]
+    },
+    {
+      "page": 32,
+      "section": "锁定最后缺口",
+      "template": "flow_pipeline",
+      "headline": "解题卡点定位：距答案只差一个 P(A)",
+      "subhead": "BAYES' RULE  ·  ALL WE NEED LEFT IS P(A)",
+      "steps": [
+        {
+          "node": "已知量就绪",
+          "sub": "P(A|B), P(B)",
+          "caption": "0.999 与 0.001 均已准确填入方程"
+        },
+        {
+          "node": "方程现缺口",
+          "sub": "缺少 P(A)",
+          "caption": "电子秤随机抽检一块巧克力的总报警率尚未给出"
+        },
+        {
+          "node": "专项求解",
+          "sub": "计算 P(A)",
+          "caption": "需要把有券和无券两种情况的报警概率合起来"
+        },
+        {
+          "node": "回代求解",
+          "sub": "得出 P(B | A)",
+          "caption": "一旦算清 P(A)，即可直接解出目标后验概率"
+        }
+      ],
+      "takeaway": "方程 0.999 = P(B | A) · P(A) / 0.001 只剩一个中间未知量：总体报警概率 P(A)",
+      "beats": [
+        {
+          "narration": "方程缺口已经非常清晰：只要先算出电子秤总体上的无条件报警概率 P A，就能立刻解出目标 P B 给定 A。",
+          "subtitle": "当前唯一缺口：先求无条件报警概率 P(A)，即可直接解出 P(B | A)"
+        }
+      ]
+    },
+    {
+      "page": 33,
+      "section": "如何求 P(A)",
+      "template": "concept_cards",
+      "headline": "如何从条件概率反求无条件概率 P(A)？",
+      "subhead": "WHAT'S P(A)?  ·  INTRODUCING THE LAW OF TOTAL PROBABILITY",
+      "anchor_badge": "方法预告",
+      "anchor_title": "由条件汇总无条件",
+      "anchor_summary": "题干并未直接告诉我们电子秤平均多久响一次，只给出了分别在有金券 B 与无金券 B^c 两种情形下的报警率。",
+      "cards": [
+        {
+          "tag": "已知条件",
+          "title": "掌握了 B 与 B^c 下的条件报警率",
+          "desc": "我们清楚 P(A | B) = 0.999 以及 P(A | B^c) = 0.01，也知道两类巧克力的权重比例。"
+        },
+        {
+          "tag": "专用工具",
+          "title": "全概率公式（Law of Total Probability）",
+          "desc": "按事件 B 与 B^c 把所有可能情形不重不漏地拆分，再按各自权重加权求和。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "手中只有 B 与 B 补集下的条件报警率，怎样反求无条件概率 P A？这正需要运用全概率公式。",
+          "subtitle": "已知 P(A | B) 与 P(A | B^c)，借助“全概率公式”汇总求无条件概率 P(A)"
+        }
+      ]
+    },
+    {
+      "page": 34,
+      "section": "全概率试算 P(A)",
+      "template": "formula_derivation",
+      "headline": "应用全概率公式算出 P(A) = 0.010989",
+      "subhead": "WHAT'S P(A)?  ·  APPLYING LAW OF TOTAL PROBABILITY",
+      "legend_title": "两条报警路径",
+      "symbols": [
+        {"label": "路径一(有券)", "expr": "P(A | B) · P(B) = 0.000999"},
+        {"label": "路径二(无券)", "expr": "P(A | B^c) · P(B^c) = 0.00999"},
+        {"label": "无券权重", "expr": "P(B^c) = 1 - 0.001 = 0.999"},
+        {"label": "报警总概率", "expr": "P(A) = 0.010989"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "展开公式",
+          "title": "将报警事件按“有金券 B”与“无金券 B^c”两路加权相加",
+          "formula": "P(A)  =  P(A | B) · P(B)  +  P(A | B^c) · P(B^c)"
+        },
+        {
+          "badge": "数值计算",
+          "title": "代入两组数据求和，可见第二项比第一项整整大十倍",
+          "formula": "P(A)  =  0.999 × 0.001  +  0.01 × 0.999  =  0.010989"
+        }
+      ],
+      "takeaway": "全概率公式快速给出 P(A) = 0.010989；接下来我们专门绕道推导这一公式为什么严格成立",
+      "beats": [
+        {
+          "narration": "按全概率公式把两路报警概率加权相加，算得 P A 等于零点零一零九八九。下面先暂停一下，推导它为何严格成立。",
+          "subtitle": "全概率试算：P(A) = 0.999×0.001 + 0.01×0.999 = 0.010989"
+        }
+      ]
+    },
+    {
+      "page": 35,
+      "section": "第二章 全概率公式",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "专题推导：全概率公式（Law of Total Probability）",
+      "subhead": "DETOUR  ·  GEOMETRIC INTUITION & RIGOROUS DERIVATION",
+      "anchor_badge": "专题绕道",
+      "anchor_title": "知其然，更知其所以然",
+      "anchor_summary": "为了确保每次使用全概率公式时不遗漏、不重复，我们先厘清“样本空间划分”的定义，再用图形与集合代数双视角给出完整证明。",
+      "cards": [
+        {
+          "tag": "第一步",
+          "title": "定义样本空间的划分（Partition）",
+          "desc": "明确事件族 E_1, ..., E_k 构成划分所需的“两两互斥”与“完备覆盖”双条件。"
+        },
+        {
+          "tag": "第二步",
+          "title": "几何切片与乘法规则结合",
+          "desc": "用分区图直观切割任意事件 A，再用条件概率乘法式改写每一块碎片。"
+        },
+        {
+          "tag": "第三步",
+          "title": "提炼任意 k 分区的通用定理",
+          "desc": "完成后立即带着这个可靠工具返回旺卡案例算出最终答案。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "暂离旺卡案例片刻，专门把全概率公式的几何直觉与代数证明梳理清楚，为各类复杂拆分打好基础。",
+          "subtitle": "专题绕道：系统学习样本空间划分与全概率公式的严格推导"
+        }
+      ]
+    },
+    {
+      "page": 36,
+      "section": "样本空间的划分",
+      "template": "figure_focus",
+      "headline": "什么叫做样本空间的“划分”（Partition）？",
+      "subhead": "PARTITIONS OF A SAMPLE SPACE  ·  MUTUALLY EXCLUSIVE & EXHAUSTIVE",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "几何划分图",
+          "title": "E_1、E_2、E_3、E_4 无缝拼满 Ω",
+          "desc": "右侧矩形 Ω 被四个不同颜色的多边形完全铺满，彼此之间严丝合缝且没有任何重叠。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.71, 0.16, 0.98, 0.97]
+        },
+        {
+          "badge": "两条充要条件",
+          "title": "两两互斥且并集覆盖全空间",
+          "desc": "① 任意两块交集为空（E_i ∩ E_j = ∅）；② 全部并集等于 Ω。最简单的二元划分正是 A 与 A^c。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "事件族构成样本空间划分需满足两条：两两互不重叠，且并集无缝铺满全空间。事件 A 与其补集就是最简洁的二元划分。",
+          "subtitle": "划分定义：两两互斥（E_i ∩ E_j = ∅）且完备覆盖（∪ E_i = Ω）；A 与 A^c 构成二元划分"
+        }
+      ]
+    },
+    {
+      "page": 37,
+      "section": "分区推导起点",
+      "template": "concept_cards",
+      "headline": "全概率公式图解推导：建立四分区基底",
+      "subhead": "LAW OF TOTAL PROBABILITY  ·  STARTING FROM A 4-PART PARTITION",
+      "anchor_badge": "图解步骤 01",
+      "anchor_title": "四块互不相交的区域",
+      "anchor_summary": "设 E_1、E_2、E_3、E_4 已经把样本空间 Ω 完美切分为四块，样本空间里的每一个基本结果 ω 都恰好只落入其中一块。",
+      "cards": [
+        {
+          "tag": "不重复",
+          "title": "每个结果最多属于一个分区 E_i",
+          "desc": "两两互斥保证了后续对各分区分别统计概率时，绝不会把任何结果重复计数。"
+        },
+        {
+          "tag": "不遗漏",
+          "title": "每个结果至少属于一个分区 E_i",
+          "desc": "完备覆盖保证了把各分区的局部贡献加起来，就完整覆盖了样本空间里的全部结果。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "现在以 E 一至 E 四四个互不重叠且覆盖全空间的分区为起点，逐步推出全概率公式的几何形态。",
+          "subtitle": "推导起点：已知 E_1, E_2, E_3, E_4 构成样本空间 Ω 的一个完整划分"
+        }
+      ]
+    },
+    {
+      "page": 38,
+      "section": "叠加目标事件 A",
+      "template": "figure_focus",
+      "headline": "在划分好的空间中放置任意目标事件 A",
+      "subhead": "LAW OF TOTAL PROBABILITY  ·  OVERLAYING TARGET EVENT A",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "图解步骤 02",
+          "title": "椭圆事件 A 横跨四个分区",
+          "desc": "现在要求任意事件 A 的概率 P(A)，从右图可以看到灰色椭圆 A 与 E_1、E_2、E_3、E_4 各自产生一块交集。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.71, 0.16, 0.98, 0.97]
+        },
+        {
+          "badge": "拆分直觉",
+          "title": "整体面积等于各块碎片面积之和",
+          "desc": "四条分界线自然把事件 A 切割成四块互不重叠的小片。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "在四分区上叠放待求概率的灰色椭圆事件 A，直观看到分区边界把事件 A 切割成了四块互不相交的碎片。",
+          "subtitle": "图解第二步：引入目标事件 A，它被分区界线自然切割为四个不重叠片段"
+        }
+      ]
+    },
+    {
+      "page": 39,
+      "section": "分解为交集之和",
+      "template": "figure_focus",
+      "headline": "第一步等式：P(A) 等于四块交集概率之和",
+      "subhead": "LAW OF TOTAL PROBABILITY  ·  SUM OF DISJOINT INTERSECTIONS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "交集拆分",
+          "title": "四块碎片互不相交，满足概率可加性",
+          "desc": "P(A) = P(A ∩ E_1) + P(A ∩ E_2) + P(A ∩ E_3) + P(A ∩ E_4)，每一项对应椭圆落在该色块中的部分。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.03, 0.66, 0.70, 0.90]
+        },
+        {
+          "badge": "下一步预告",
+          "title": "如何把交集改写为条件概率？",
+          "desc": "实际问题中直接给出条件概率 P(A | E_i) 居多，下一步将用乘法规则完成转换。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "四块切片两两互斥且拼起来正好是 A，根据互斥事件可加性，P A 等于 A 与四个分区各自交集的概率相加。",
+          "subtitle": "可加性分解：P(A) = P(A ∩ E_1) + P(A ∩ E_2) + P(A ∩ E_3) + P(A ∩ E_4)"
+        }
+      ]
+    },
+    {
+      "page": 40,
+      "section": "引入乘法规则",
+      "template": "formula_derivation",
+      "headline": "关键变形：由条件概率定义引出乘法规则",
+      "subhead": "LAW OF TOTAL PROBABILITY  ·  CHAIN / MULTIPLICATION RULE",
+      "legend_title": "代数移项桥梁",
+      "symbols": [
+        {"label": "原始定义", "expr": "P(A | B) = P(A ∩ B) / P(B)"},
+        {"label": "移项变形", "expr": "两边同乘以 P(B)"},
+        {"label": "乘法规则", "expr": "P(A ∩ B) = P(A | B) · P(B)"},
+        {"label": "替换对象", "expr": "将 B 替换为每个分区 E_i"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "条件定义",
+          "title": "从条件概率基本定义出发",
+          "formula": "P(A | B)  =  P(A ∩ B) / P(B)"
+        },
+        {
+          "badge": "乘法规则",
+          "title": "两边同乘分母，将交集概率表示为条件概率与先验之积",
+          "formula": "P(A ∩ B)  =  P(A | B) · P(B)"
+        }
+      ],
+      "takeaway": "乘法规则是连接交集 P(A ∩ E_i) 与条件概率 P(A | E_i) 的核心变形桥梁",
+      "beats": [
+        {
+          "narration": "把条件概率定义两边同乘分母 P B，立即得到乘法规则：P A 交 B 等于 P A 给定 B 乘以 P B。",
+          "subtitle": "乘法规则变形：由 P(A | B) = P(A ∩ B) / P(B) 得 P(A ∩ B) = P(A | B) · P(B)"
+        }
+      ]
+    },
+    {
+      "page": 41,
+      "section": "完成条件加权展开",
+      "template": "figure_focus",
+      "headline": "逐项代入乘法规则：得出四分区全概率展开式",
+      "subhead": "LAW OF TOTAL PROBABILITY  ·  WEIGHTED SUM OF CONDITIONALS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "逐项代换",
+          "title": "四块交集全部改写为条件概率加权项",
+          "desc": "将 P(A ∩ E_i) 替换为 P(A | E_i)P(E_i)，即得 P(A) = P(A|E_1)P(E_1) + ... + P(A|E_4)P(E_4)。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.03, 0.62, 0.71, 0.95]
+        },
+        {
+          "badge": "加权平均视角",
+          "title": "各分区内概率按分区大小加权求和",
+          "desc": "每个分区 E_i 的自身占比 P(E_i) 充当权重，决定该区域内条件概率对整体的贡献。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "将乘法规则逐项代回四块交集之和，每块都化为条件概率乘以分区权重，四分区全概率公式推导完成。",
+          "subtitle": "完成展开：P(A) = P(A|E_1)P(E_1) + P(A|E_2)P(E_2) + P(A|E_3)P(E_3) + P(A|E_4)P(E_4)"
+        }
+      ]
+    },
+    {
+      "page": 42,
+      "section": "形式化五步证明",
+      "template": "flow_pipeline",
+      "headline": "全概率公式的严谨集合代数五步证明",
+      "subhead": "LAW OF TOTAL PROBABILITY (MORE FORMALLY)  ·  5-STEP ALGEBRAIC PROOF",
+      "steps": [
+        {
+          "node": "A = A ∩ Ω",
+          "sub": "因为 A ⊆ Ω",
+          "caption": "任何事件与全空间取交集均保持自身不变"
+        },
+        {
+          "node": "替换 Ω",
+          "sub": "划分完备性",
+          "caption": "写成 A ∩ (E_1 ∪ E_2 ∪ E_3 ∪ E_4)"
+        },
+        {
+          "node": "分配律展开",
+          "sub": "交对并分配",
+          "caption": "化为 (A ∩ E_1) ∪ ... ∪ (A ∩ E_4)"
+        },
+        {
+          "node": "互斥可加性",
+          "sub": "各块不相交",
+          "caption": "由 E_i 互斥推得各交集互斥，概率直接相加"
+        },
+        {
+          "node": "乘法代换",
+          "sub": "条件定义",
+          "caption": "每项 P(A ∩ E_i) 改写为 P(A | E_i)P(E_i)"
+        }
+      ],
+      "takeaway": "脱离图形辅助，仅凭子集恒等、划分定义、分配律、互斥可加性与条件概率定义五步即可完成严密证明",
+      "beats": [
+        {
+          "narration": "脱离图形也能五步严谨证出：取 A 交全空间、代入划分、用分配律展开、按互斥拆成连加，最后代入乘法规则。",
+          "subtitle": "五步严密证明：A ∩ Ω → 划分替换 → 分配律 → 互斥可加性 → 乘法展开"
+        }
+      ]
+    },
+    {
+      "page": 43,
+      "section": "通用全概率定理",
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "headline": "推广定理：任意 k 分区的全概率公式",
+      "subhead": "GENERALIZED LAW OF TOTAL PROBABILITY",
+      "legend_title": "定理前提条件",
+      "symbols": [
+        {"label": "事件划分", "expr": "E_1, E_2, ..., E_k 划分 Ω"},
+        {"label": "两两互斥", "expr": "E_i ∩ E_j = ∅ (i ≠ j)"},
+        {"label": "完备覆盖", "expr": "E_1 ∪ E_2 ∪ ... ∪ E_k = Ω"},
+        {"label": "目标事件", "expr": "任意事件 A ⊆ Ω"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "通用定理",
+          "title": "对样本空间 Ω 的任意划分 E_1, E_2, ..., E_k 与任意事件 A",
+          "formula": "P(A)  =  Σ_{i} P(A ∩ E_i)  =  Σ_{i} P(A | E_i) · P(E_i)"
+        }
+      ],
+      "takeaway": "当直接求 P(A) 很困难、但按不同场景分别求 P(A | E_i) 很直观时，全概率公式就是最佳破题工具",
+      "beats": [
+        {
+          "narration": "推广到任意 k 个分区，就得到通用全概率公式：P A 等于各分区条件概率 P A 给定 E i 乘以 P E i 的总和。",
+          "subtitle": "全概率公式：若 E_1..E_k 划分 Ω，则 P(A) = Σ P(A ∩ E_i) = Σ P(A | E_i)P(E_i)"
+        }
+      ]
+    },
+    {
+      "page": 44,
+      "section": "重返旺卡案例",
+      "template": "concept_cards",
+      "headline": "重返旺卡金券案例：完成最后临门一脚",
+      "subhead": "BACK TO THE WONKA BARS!  ·  PUTTING LOTP & BAYES TOGETHER",
+      "anchor_badge": "回归主线",
+      "anchor_title": "工具齐备，解开金券悬念",
+      "anchor_summary": "经过全概率公式的完整推导，我们现在手握贝叶斯定理与全概率公式两件利器，回到旺卡巧克力问题算出最终答案。",
+      "cards": [
+        {
+          "tag": "回顾目标",
+          "title": "求报警条件下的金券后验概率 P(B | A)",
+          "desc": "还记得你在第 24 页选的直觉答案吗？马上就会揭晓它与真实数学结果的距离。"
+        },
+        {
+          "tag": "组合拳路",
+          "title": "全概率算分母 P(A) + 贝叶斯解 P(B | A)",
+          "desc": "先以 B 与 B^c 划分空间算出 P(A)，再代回贝叶斯等式一步求出精确分数。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "全概率公式推导完毕，现在带着这套完整工具重返旺卡金券案例，正式算出最终后验概率。",
+          "subtitle": "重返旺卡案例：联手全概率公式与贝叶斯定理揭晓最终答案"
+        }
+      ]
+    },
+    {
+      "page": 45,
+      "section": "复盘旺卡条件",
+      "template": "concept_cards",
+      "headline": "快速复盘：旺卡金券原始题干参数",
+      "subhead": "WONKA BARS RECAP  ·  THREE KEY NUMBERS",
+      "anchor_badge": "题干回看",
+      "anchor_title": "三项关键原始数值",
+      "anchor_summary": "在代入求解前再次确认题干中的三组百分比，防止小数点位数出错。",
+      "cards": [
+        {
+          "tag": "参数 01",
+          "title": "金券基础比例：0.1%（千分之一）",
+          "desc": "Willy Wonka placed golden tickets on 0.1% of bars。"
+        },
+        {
+          "tag": "参数 02",
+          "title": "真阳性报警率：99.9%",
+          "desc": "若所称巧克力确实含金券，电子秤 99.9% 会发出警报。"
+        },
+        {
+          "tag": "参数 03",
+          "title": "假阳性误报率：1%",
+          "desc": "若巧克力不含金券，电子秤仍有 1% 的概率错误发出警报。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "快速复盘题干三组数据：千分之一有金券，有券时九十九点九报警，无券时百分之一误报。",
+          "subtitle": "条件复盘：金券率 0.1%，真阳性 99.9%，假阳性 1%，求报警后含券概率"
+        }
+      ]
+    },
+    {
+      "page": 46,
+      "section": "核对符号映射",
+      "template": "dual_mapping",
+      "headline": "再次核对事件符号与三项已知概率",
+      "subhead": "CONDITIONING RECAP  ·  EVENTS A, B & GIVEN VALUES",
+      "left_header": "事件符号与待求量",
+      "right_header": "对应的精确数值",
+      "rows": [
+        {
+          "left_title": "A = 电子秤报警，B = 含金券",
+          "left_desc": "待求目标为条件概率 P(B | A)",
+          "right_title": "P(B) = 0.001（先验）",
+          "right_desc": "对应补集无金券概率 P(B^c) = 0.999"
+        },
+        {
+          "left_title": "有金券条件下触发报警",
+          "left_desc": "真阳性条件概率 P(A | B)",
+          "right_title": "P(A | B) = 0.999",
+          "right_desc": "漏检率仅为 0.001"
+        },
+        {
+          "left_title": "无金券条件下错误报警",
+          "left_desc": "假阳性条件概率 P(A | B^c)",
+          "right_title": "P(A | B^c) = 0.01",
+          "right_desc": "注意基数 P(B^c) 高达 0.999，乘积不可小觑"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "核对事件映射：A 为报警、B 为有金券，三项已知数分别对应零点零零一、零点九九九和零点零一。",
+          "subtitle": "符号核对：P(B)=0.001，P(A|B)=0.999，P(A|B^c)=0.01，待求 P(B|A)"
+        }
+      ]
+    },
+    {
+      "page": 47,
+      "section": "列写贝叶斯方程",
+      "template": "formula_derivation",
+      "headline": "写出贝叶斯方程并等待填入 P(A)",
+      "subhead": "BAYES RULE RECAP  ·  SETTING UP THE EQUATION FOR P(B | A)",
+      "legend_title": "方程结构",
+      "symbols": [
+        {"label": "关系桥梁", "expr": "P(A | B) = P(B | A)P(A) / P(B)"},
+        {"label": "代入左侧", "expr": "P(A | B) = 0.999"},
+        {"label": "代入分母", "expr": "P(B) = 0.001"},
+        {"label": "待填分母", "expr": "由 LoTP 计算 P(A)"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "定理形式",
+          "title": "写下联系 P(A | B) 与 P(B | A) 的贝叶斯公式",
+          "formula": "P(A | B)  =  P(B | A) · P(A) / P(B)"
+        },
+        {
+          "badge": "代入已知",
+          "title": "填入 0.999 与 0.001，明确只差 P(A) 即可求解",
+          "formula": "0.999  =  P(B | A) · P(A) / 0.001"
+        }
+      ],
+      "takeaway": "方程已搭建完毕，下一步用刚证明的全概率公式给出 P(A) 的严格推导与数值",
+      "beats": [
+        {
+          "narration": "再次写好贝叶斯等式：零点九九九等于 P B 给定 A 乘以 P A 除以零点零零一，马上填入全概率算出的 P A。",
+          "subtitle": "贝叶斯方程就绪：0.999 = P(B | A) · P(A) / 0.001，待填入 P(A)"
+        }
+      ]
+    },
+    {
+      "page": 48,
+      "section": "严格计算 P(A)",
+      "template": "formula_derivation",
+      "headline": "利用 B 与 B^c 的划分正式算出 P(A)",
+      "subhead": "WHAT'S P(A)?  ·  B AND B^c PARTITION THE SAMPLE SPACE",
+      "legend_title": "二元划分检验",
+      "symbols": [
+        {"label": "互斥检验", "expr": "B ∩ B^c = ∅ (成立)"},
+        {"label": "完备检验", "expr": "B ∪ B^c = Ω (成立)"},
+        {"label": "真阳贡献", "expr": "0.999 × 0.001 = 0.000999"},
+        {"label": "假阳贡献", "expr": "0.01 × 0.999 = 0.009990"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "验证前提",
+          "title": "B（有金券）与 B^c（无金券）构成样本空间的合法划分",
+          "formula": "P(A)  =  P(A | B) · P(B)  +  P(A | B^c) · P(B^c)"
+        },
+        {
+          "badge": "精确求和",
+          "title": "代入数值求得总体报警概率 P(A)",
+          "formula": "P(A)  =  0.999 × 0.001 + 0.01 × 0.999  =  0.010989"
+        }
+      ],
+      "takeaway": "因为 B 与 B^c 互斥且完备，可严格套用全概率公式，算得随机一块巧克力报警的概率为 0.010989",
+      "beats": [
+        {
+          "narration": "因为 B 与 B 的补集严格构成样本空间划分，应用全概率公式算得总体报警概率 P A 等于零点零一零九八九。",
+          "subtitle": "由二元划分 {B, B^c} 应用 LoTP：P(A) = 0.999×0.001 + 0.01×0.999 = 0.010989"
+        }
+      ]
+    },
+    {
+      "page": 49,
+      "section": "揭晓最终答案",
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "headline": "解出 P(B | A) = 1 / 11：中奖机会仅约 10%！",
+      "subhead": "SOLVING FOR P(B | A)  ·  THE SURPRISING POSTERIOR RESULT",
+      "legend_title": "最终结果对照",
+      "symbols": [
+        {"label": "真阳性分子", "expr": "0.999 × 0.001 = 0.000999"},
+        {"label": "总报警分母", "expr": "P(A) = 0.010989"},
+        {"label": "精确分数", "expr": "0.000999 / 0.010989 = 1 / 11"},
+        {"label": "小数近似", "expr": "≈ 0.0909 (约 9.09%)"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "代入解方程",
+          "title": "将 P(A) = 0.010989 代回贝叶斯等式",
+          "formula": "0.999  =  P(B | A) · 0.010989 / 0.001"
+        },
+        {
+          "badge": "最终答案",
+          "title": "约去公因子 0.000999，得到惊人的简洁分数",
+          "formula": "P(B | A)  =  1 / 11  ≈  0.0909   (仅约 10%)"
+        }
+      ],
+      "takeaway": "哪怕电子秤报警率高达 99.9%、误报率仅 1%，响起警报的巧克力中奖概率也只有 1/11（约 9.09%）",
+      "beats": [
+        {
+          "narration": "代回贝叶斯方程约去公因子，解得 P B 给定 A 精确等于十一分之一，仅约百分之九点零九，远低于多数人的直觉！",
+          "subtitle": "揭晓结果：P(B | A) = 1/11 ≈ 0.0909，报警后含金券机会仅约 10%！"
+        }
+      ]
+    },
+    {
+      "page": 50,
+      "section": "千块自然频率",
+      "template": "flow_pipeline",
+      "headline": "等等，为什么才 10%？用 1000 块巧克力直观拆解",
+      "subhead": "WAIT A MINUTE...  ·  NATURAL FREQUENCY EXPLANATION (N = 1000)",
+      "steps": [
+        {
+          "node": "1000 块总体",
+          "sub": "1 有券 vs 999 无券",
+          "caption": "0.1% 对应约 1 块真金券与 999 块普通巧克力"
+        },
+        {
+          "node": "真金券称重",
+          "sub": "1 × 99.9% ≈ 1 次",
+          "caption": "那 1 块真金券几乎确定会触发电子秤报警"
+        },
+        {
+          "node": "普通款误报",
+          "sub": "999 × 1% ≈ 10 次",
+          "caption": "999 块无券巧克力里 1% 误报，产生约 10 次假警报"
+        },
+        {
+          "node": "汇总报警堆",
+          "sub": "1 / (1 + 10) = 1/11",
+          "caption": "全部 11 次警报中，仅 1 次来自真正的金券"
+        }
+      ],
+      "takeaway": "用具体个数代替抽象小数瞬间豁然开朗：1 次真报警被 10 次假报警包围，命中率自然是 1 / 11",
+      "beats": [
+        {
+          "narration": "用一千块巧克力直观解惑：约一块真金券报警，九百九十九块无券中有约十块误报，十一声警报里真金券只占一声。",
+          "subtitle": "自然频率解惑：1000 块中约 1 块真报警 + 10 块误报警 → 真金券仅占 1 / 11"
+        }
+      ]
+    },
+    {
+      "page": 51,
+      "section": "千格可视化图",
+      "template": "figure_focus",
+      "headline": "千格可视化：1 金、10 红与 989 紫的悬殊比例",
+      "subhead": "VISUALLY  ·  TRUE POSITIVE VS FALSE POSITIVE VS TRUE NEGATIVE",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "1000 块全景",
+          "title": "金块 1（TP）、红块 10（FP）、紫块 989（TN）",
+          "desc": "左侧十组百格方阵代表 1000 块巧克力：仅左上角 1 枚金色真阳性，散布在方阵里的红色假阳性却足有 10 枚。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.04, 0.23, 0.47, 0.96]
+        },
+        {
+          "badge": "深层原因",
+          "title": "检测本身几乎总是对的，但基数几乎全是“无”",
+          "desc": "全图 990 块判对、仅 10 块红格判错，仪器确实很准；但只要筛选“响警报的 11 块”，红块数量仍十倍于金块。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "千格全景图一目了然：一金真阳性、九百八十九紫真阴性、十红假阳性；仪器整体几乎全对，只是无券基数过于庞大。",
+          "subtitle": "千格全景：1 金（TP）、10 红（FP）、989 紫（TN），海量阴性基数放大了假阳性数量"
+        }
+      ]
+    },
+    {
+      "page": 52,
+      "section": "刷新直觉一",
+      "template": "concept_cards",
+      "headline": "刷新直觉（一）：检测其实带来了近百倍跃升",
+      "subhead": "UPDATING YOUR INTUITION  ·  TAKE 1: MASSIVE RELATIVE GAIN",
+      "anchor_badge": "直觉纠偏 01",
+      "anchor_title": "从 1/1000 到 1/11",
+      "anchor_summary": "看到后验概率只有 9.09%，很多人会误以为电子秤“不好用”；换个参照系对比就会发现它价值惊人。",
+      "cards": [
+        {
+          "tag": "盲选起点",
+          "title": "不用检测时，中奖概率仅为 1 / 1000",
+          "desc": "随机买一块巧克力几乎不可能中奖，平均要买上千块才能碰到一张金券。"
+        },
+        {
+          "tag": "检测跃迁",
+          "title": "报警后概率升至 1 / 11，提升近 100 倍",
+          "desc": "阳性结果把你找到金券的把握放大了九十多倍，大幅压缩了搜寻范围。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "第一条直觉更新：电子秤其实很有价值，它把中奖机会从千分之一拉升到十一分之一，提升了将近一百倍。",
+          "subtitle": "直觉更新一：报警使中奖率从 1/1000 跃升至 1/11，信息增益高达近百倍"
+        }
+      ]
+    },
+    {
+      "page": 53,
+      "section": "刷新直觉二",
+      "template": "dual_mapping",
+      "headline": "刷新直觉（二）：人脑对“多个 9”的数量级盲区",
+      "subhead": "UPDATING YOUR INTUITION  ·  TAKE 2: COUNTING THE NINES MATTERS",
+      "left_header": "人类直觉盲区",
+      "right_header": "数学上的量级抵消机制",
+      "rows": [
+        {
+          "left_title": "99%、99.9%、99.99% 听起来差不多",
+          "left_desc": "大脑容易把它们统统归类为“基本板上钉钉”，忽略到底有几个 9",
+          "right_title": "每多一个 9，误报率就缩减整整十倍",
+          "right_desc": "1%、0.1%、0.01% 在数量级上天差地别，决定最终假阳性多寡"
+        },
+        {
+          "left_title": "忽视阴性总体的“9 的个数”",
+          "left_desc": "本例无金券人群占比高达 99.9%（三个 9），基数极其悬殊",
+          "right_title": "仪器精度中的 9 与阴性基数中的 9 相互抵消",
+          "right_desc": "阴性样本 99.9% 乘上 1% 误报，量级上直接抵消了检测仪器的高准确率"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "第二条直觉更新：人脑容易把百分之九十九与九十九点九混为一谈，而其中九的个数会与阴性总体量级相互抵消。",
+          "subtitle": "直觉更新二：99% 与 99.9% 相差一个数量级，极易与庞大阴性基数相互抵消"
+        }
+      ]
+    },
+    {
+      "page": 54,
+      "section": "刷新直觉三",
+      "template": "flow_pipeline",
+      "headline": "刷新直觉（三）：把检测视为“更新信念”的贝叶斯过程",
+      "subhead": "UPDATING YOUR INTUITION  ·  TAKE 3: PRIOR → OBSERVATION → POSTERIOR",
+      "steps": [
+        {
+          "node": "先验信念",
+          "sub": "Prior P(B)",
+          "caption": "检测前基于背景信息持有的初始概率估计（0.1%）"
+        },
+        {
+          "node": "观测信号",
+          "sub": "Test Alerts A",
+          "caption": "电子秤报警提供强有力的正向信息增量"
+        },
+        {
+          "node": "贝叶斯更新",
+          "sub": "乘以先验因子",
+          "caption": "Bayes 公式表明 P(B | A) 永远包含先验因子 P(B)"
+        },
+        {
+          "node": "后验信念",
+          "sub": "Posterior P(B|A)",
+          "caption": "将先验更新为更准确的新估计（约 9.09%）"
+        }
+      ],
+      "takeaway": "把每一次阳性检测理解为“调高对目标的信心”，由先验 P(B) 演进至后验 P(B | A)，才能避免绝对化误判",
+      "beats": [
+        {
+          "narration": "第三条直觉更新：检测的作用是把先验信念更新为后验信念；公式中总含先验因子 P B，因此报警代表信心大增。",
+          "subtitle": "直觉更新三：贝叶斯推理将先验信念 P(B) 更新为后验信念 P(B | A)"
+        }
+      ]
+    },
+    {
+      "page": 55,
+      "section": "第三章 技术细节",
+      "template": "concept_cards",
+      "headline": "第三章：严谨技术细节（The Technical Stuff）",
+      "subhead": "CHAPTER 03  ·  PROOF OF BAYES' RULE & CONDITIONED PROBABILITY SPACES",
+      "anchor_badge": "严谨收尾",
+      "anchor_title": "补齐定理证明与记号规范",
+      "anchor_summary": "建立直觉与应用之后，本讲最后部分给出贝叶斯定理的严密代数证明，并澄清条件概率空间的性质与高频书写误区。",
+      "cards": [
+        {
+          "tag": "证明补全",
+          "title": "贝叶斯定理的三行严密证明",
+          "desc": "仅需条件概率定义与集合交集交换律，无需任何额外假设。"
+        },
+        {
+          "tag": "空间性质",
+          "title": "条件化之后仍是合法概率空间",
+          "desc": "明确哪些补集规则与公理在固定条件下依然成立，避开经典陷阱。"
+        },
+        {
+          "tag": "记号避坑",
+          "title": "多条件交集写法 P(A | B ∩ C)",
+          "desc": "纠正嵌套竖线 P([A | B] | C) 的非法记号习惯。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "最后进入严谨技术细节，补齐贝叶斯定理代数证明，并梳理条件概率空间的公理性质与记号规范。",
+          "subtitle": "第三章：贝叶斯定理证明、条件概率空间公理与规范记号辨析"
+        }
+      ]
+    },
+    {
+      "page": 56,
+      "section": "贝叶斯定理证明",
+      "template": "formula_derivation",
+      "teacher_host": true,
+      "headline": "贝叶斯定理的严密代数证明",
+      "subhead": "PROOF OF BAYES' RULE  ·  THREE CLEAN ALGEBRAIC STEPS",
+      "legend_title": "证明所用公理",
+      "symbols": [
+        {"label": "依据一", "expr": "P(A | B) = P(A ∩ B) / P(B)"},
+        {"label": "依据二", "expr": "P(B ∩ A) = P(B | A) · P(A)"},
+        {"label": "依据三", "expr": "集合交集交换律 A ∩ B = B ∩ A"},
+        {"label": "必要前提", "expr": "P(A) > 0 且 P(B) > 0"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "第一步",
+          "title": "由条件概率定义展开左侧与对称式",
+          "formula": "P(A | B) = P(A ∩ B) / P(B),   P(B ∩ A) = P(B | A) · P(A)"
+        },
+        {
+          "badge": "第二步",
+          "title": "利用集合交集交换律：A ∩ B = B ∩ A",
+          "formula": "P(A ∩ B)  =  P(B ∩ A)  =  P(B | A) · P(A)"
+        },
+        {
+          "badge": "第三步",
+          "title": "将分子替换回定义式，直接证得贝叶斯定理",
+          "formula": "P(A | B)  =  P(B ∩ A) / P(B)  =  P(B | A) · P(A) / P(B)"
+        }
+      ],
+      "takeaway": "贝叶斯定理并非神秘公理，它仅仅是条件概率定义结合交集交换律 A ∩ B = B ∩ A 的直接推论",
+      "beats": [
+        {
+          "narration": "贝叶斯定理三步即可证毕：写出正反条件概率定义，利用集合交集交换律替换分子，公式自然成立。",
+          "subtitle": "三步证毕：条件概率定义 + 交集交换律 P(A ∩ B) = P(B ∩ A) → 贝叶斯定理"
+        }
+      ]
+    },
+    {
+      "page": 57,
+      "section": "条件空间性质一",
+      "template": "concept_cards",
+      "headline": "技术说明：条件化后依然是合法的概率空间",
+      "subhead": "A TECHNICAL NOTE  ·  (A, P(· | A)) IS A VALID PROBABILITY SPACE",
+      "anchor_badge": "空间结构",
+      "anchor_title": "从 (Ω, P) 到 (A, P(· | A))",
+      "anchor_summary": "只要原空间 (Ω, P) 合法且 A ⊆ Ω 满足 P(A) > 0，固定条件 A 后得到的 (A, P(· | A)) 满足全部概率公理。",
+      "cards": [
+        {
+          "tag": "原空间回顾",
+          "title": "原空间中全体结果概率之和恒为 1",
+          "desc": "Σ_{ω∈Ω} P(ω) = 1，由此推得补集公式 P(E^c) = 1 - P(E)。"
+        },
+        {
+          "tag": "核心警示",
+          "title": "切忌错写 P(E | A^c) = 1 - P(E | A)！",
+          "desc": "把条件从 A 换成 A^c 相当于更换了整个样本空间，两者相加一般完全不等于 1。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "技术要点：对 A 施加条件后仍构成合法概率空间；但务必谨记，P E 给定 A 的补集绝不等于一减 P E 给定 A。",
+          "subtitle": "条件空间 (A, P(· | A)) 合法；警示：P(E | A^c) ≠ 1 - P(E | A)"
+        }
+      ]
+    },
+    {
+      "page": 58,
+      "section": "条件空间补集律",
+      "template": "dual_mapping",
+      "headline": "原空间与条件概率空间的公理一一对应",
+      "subhead": "A TECHNICAL NOTE  ·  VALID COMPLEMENT RULE INSIDE CONDITIONED SPACE",
+      "left_header": "原始概率空间 (Ω, P)",
+      "right_header": "固定条件 A 后的空间 (A, P(· | A))",
+      "rows": [
+        {
+          "left_title": "归一化公理：Σ_{ω∈Ω} P(ω) = 1",
+          "left_desc": "原样本空间内所有基本结果的概率总和等于 1",
+          "right_title": "条件归一化：Σ_{ω∈A} P(ω | A) = 1",
+          "right_desc": "在固定条件 A 内部，全部基本结果的条件概率总和同样等于 1"
+        },
+        {
+          "left_title": "补集公式：P(E^c) = 1 - P(E)",
+          "left_desc": "同一空间内，事件 E 与其补集 E^c 的概率互补",
+          "right_title": "条件补集公式：P(E^c | A) = 1 - P(E | A)",
+          "right_desc": "保持竖线右侧条件 A 不变，仅对左侧目标事件 E 取补才成立"
+        },
+        {
+          "left_title": "常见错用陷阱",
+          "left_desc": "误对竖线右侧的条件事件取补集",
+          "right_title": "牢记：P(E | A^c) ≠ 1 - P(E | A)",
+          "right_desc": "改变竖线右侧即切换了样本空间，两项之间没有相加为一的必然关系"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "对照原空间与条件空间：固定条件 A 对左侧事件取补满足相加为一，但对右侧条件取补会切换样本空间，等式不成立。",
+          "subtitle": "公理对照：P(E^c | A) = 1 - P(E | A) 成立，但 P(E | A^c) ≠ 1 - P(E | A)"
+        }
+      ]
+    },
+    {
+      "page": 59,
+      "section": "带背景的贝叶斯",
+      "template": "formula_derivation",
+      "headline": "推广示例：在已给定背景 S 的空间中应用贝叶斯定理",
+      "subhead": "AN EXAMPLE  ·  BAYES' THEOREM CONDITIONED ON BACKGROUND EVENT S",
+      "legend_title": "背景条件 S 保持不变",
+      "symbols": [
+        {"label": "背景条件", "expr": "全局已知事件 S"},
+        {"label": "新概率测度", "expr": "P_S(·) = P(· | S)"},
+        {"label": "联合条件", "expr": "同时已知 B 与 S 记为 B ∩ S"},
+        {"label": "适用法则", "expr": "原有全部定理照常生效"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "带背景形式",
+          "title": "将贝叶斯公式中的每一项统一附加条件 S",
+          "formula": "P(A | B ∩ S)  =  P(B | A ∩ S) · P(A | S) / P(B | S)"
+        }
+      ],
+      "takeaway": "因为 (S, P(· | S)) 本身就是合法概率空间，贝叶斯定理、全概率公式等一切结论在全程携带背景 S 时依然严格成立",
+      "beats": [
+        {
+          "narration": "直接应用举例：在已经给定背景事件 S 的条件空间里，贝叶斯定理只需在每项条件末尾保留 S 即可继续成立。",
+          "subtitle": "带背景条件的贝叶斯定理：P(A | B ∩ S) = P(B | A ∩ S) · P(A | S) / P(B | S)"
+        }
+      ]
+    },
+    {
+      "page": 60,
+      "section": "规范记号辨析",
+      "template": "dual_mapping",
+      "headline": "记号避坑指南：竖线表达式本身并非事件",
+      "subhead": "A QUICK TECHNICAL REMARK  ·  NEVER WRITE P([A | B] | C)",
+      "left_header": "错误写法：P([A | B] | C)",
+      "right_header": "规范写法：P(A | B ∩ C)",
+      "rows": [
+        {
+          "left_title": "常见误解：“已知 C 下再求 A 给定 B”",
+          "left_desc": "试图把条件表达式 [A | B] 当作一个普通集合事件继续套条件",
+          "right_title": "正确含义：“同时已知 B 与 C 时求 A”",
+          "right_desc": "所有已知信息统一写在竖线右侧，以集合交集 B ∩ C 表示"
+        },
+        {
+          "left_title": "为何非法：A | B 并不是样本空间的子集",
+          "left_desc": "竖线含义是指定目标事件并缩小样本空间，不是一种集合运算",
+          "right_title": "多重线索统一并入交集条件",
+          "right_desc": "若有更多已知条件 B, C, D，统一规范写为 P(A | B ∩ C ∩ D)"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "记号避坑：千万不要写嵌套竖线，因为 A 竖线 B 本身不是事件；同时已知 B 和 C 应规范写为 P A 给定 B 交 C。",
+          "subtitle": "记号规范：A | B 不是事件，多条件统一写作交集 P(A | B ∩ C)"
+        }
+      ]
+    },
+    {
+      "page": 61,
+      "section": "全课总结与建议",
+      "template": "hero_cover",
+      "teacher_host": true,
+      "kicker": "UW CSE 312  ·  LECTURE 5 SUMMARY + TIPS",
+      "headline": "全课核心总结与解题实战建议",
+      "subhead": "定义清晰事件 → 写出已知与待求 → 匹配条件、全概率与贝叶斯桥梁",
+      "tagline": "解题习惯：先清晰命名所有事件符号，再将文字信息逐一译为概率公式",
+      "chips": [
+        {
+          "title": "条件概率定义",
+          "desc": "P(A | B) = P(A ∩ B) / P(B)，本质是限制样本空间并归一化"
+        },
+        {
+          "title": "贝叶斯定理",
+          "desc": "P(A | B) = P(B | A)P(A) / P(B)，连接正反方向条件更新信念"
+        },
+        {
+          "title": "全概率公式",
+          "desc": "若 E_1..E_n 划分 Ω，则 P(A) = Σ P(A | E_i)P(E_i)"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "总结本讲三大核心公式：条件概率定义刻画空间收缩，贝叶斯定理实现条件反转，全概率公式按划分加权汇总。",
+          "subtitle": "三大基石：条件概率定义、贝叶斯定理、全概率公式（E_1..E_n 划分 Ω）"
+        },
+        {
+          "narration": "解题实战建议：面对复杂概率题，先清晰定义事件符号并写出已知与待求式，再据此匹配合适定理串联求解。",
+          "subtitle": "实战建议：先定义事件符号 → 写清已知与待求 → 精准匹配定理串联求解"
+        }
+      ]
+    }
+  ]
+}

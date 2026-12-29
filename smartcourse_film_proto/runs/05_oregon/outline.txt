@@ -1,0 +1,141 @@
+p001 [img=6] Hank Childs, University of Oregon :: April 20, 2021 | CIS 441/541: Intro to Computer Graphics
+p002 [img=1] Midway Experience :: 
+p003 [img=1] Proposed Change to Syllabus/Quiz Structure :: 
+p004 [img=0] Thursday’s Lecture – Asynchronous (sort of) :: Links are posted on class webpages to Yo | These lectures are from last offering, b
+p005 [img=0] So What Do We Do On Thursday? :: Watch YouTube videos before Thursday’s c | Call in at 9am on Thursday
+p006 [img=0] Class Plan :: Abhishek and I are working hard on prepa | Projects will start coming faster
+p007 [img=0] Current Plan (1/2) :: 
+p008 [img=0] Current Plan (2/2) :: Weeks 8-10  you work on final projects | Lectures will be on misc. topics in grap
+p009 [img=1] Week 4 Office Hours :: 
+p010 [img=0] Cameras and Matrices :: Note: I will be am repeating some of thi
+p011 [img=0] Our goal :: World space: | Triangles in native Cartesian coordinate
+p012 [img=0] MATH! :: Concepts coming: | Spaces
+p013 [img=0] MATH! :: Concepts coming: | Spaces
+p014 [img=0] Space :: A “space” is a set of points | Many types of spaces
+p015 [img=0] Here is a space ‘S’:the points in the blue shape :: 
+p016 [img=0] We can pick an arbitrary point in S and call it our “origin.” :: O
+p017 [img=0] Consider two directions, D1 and D2. :: O | D1
+p018 [img=0] Imagine you live at “O” and you want to get to “X.”  Can you do it? :: O | D1
+p019 [img=0] Imagine you live at “O” and you want to get to “X.”  Can you do it? :: O | D1
+p020 [img=0] Imagine you live at “O” and you want to get to “X.”  Can you do it? :: O | D1
+p021 [img=0] Imagine you live at “O” and you want to get to “X.”  Can you do it? :: O | D1
+p022 [img=0] Imagine you live at “O” and you want to get to “X2.”  Can you do it? :: O | D1
+p023 [img=0] Imagine you live at “O” and you want to get to “X2.”  Can you do it? :: O | D1
+p024 [img=0] Imagine you live at “O” and you want to get to “X3.”  Can you do it? :: O | D1
+p025 [img=0] Imagine you live at “O” and you want to get to “X4.”  Can you do it? :: O | D1
+p026 [img=0] Imagine you live at “O” and you want to get to “X4.”  Can you do it? :: O | D1
+p027 [img=0] Conventions! :: Let (a, b) mean: | The number of steps ‘a’ in direction D1
+p028 [img=0] Where is (-3, 2)? :: O | D1
+p029 [img=0] MATH! :: Concepts coming: | Spaces
+p030 [img=0] A basis :: Paraphrasing Wikipedia: | Let B = { D1, D2 } (a set of two vectors
+p031 [img=0] Why unique? :: D1 | D2
+p032 [img=0] What does it mean to form a basis? :: For any vector v, there are unique coord | v = c1*v1 + c2*v2 + … + cn*vn
+p033 [img=0] A basis :: Paraphrasing Wikipedia: | Let B = { D1, D2 } (a set of two vectors
+p034 [img=0] Most common basis :: D1 = X-axis   (i.e., (1,0,0)-(0,0,0)) | D2 = Y-axis   (i.e., (0,1,0)-(0,0,0))
+p035 [img=0] But we could have other bases :: Instead of “basis 1” (B1) | D1 = X-axis   (i.e., (1,0,0)-(0,0,0))
+p036 [img=0] MATH! :: Concepts coming: | Spaces
+p037 [img=0] Frames :: Frame: | A way to place a coordinate system into 
+p038 [img=0] Example of Frames :: Frame F = (v1, v2, O) | v1 = (0, -1)
+p039 [img=0] Example of Frames :: Frame F = (v1, v2, O) | v1 = (0, -1)
+p040 [img=0] Each box is a frame, and each arrow converts to the next frame :: World space: | Triangles in native Cartesian coordinate
+p041 [img=0] Context :: Models stored in “world space” frame | Pick an origin, store all points relativ
+p042 [img=0] (x1,y1,z1)  P1 :: (x2,y2,z2)  P2 | (x3,y3,z3)  P3
+p043 [img=1] But wait! There’s more… :: And matrices also useful for more than f | So let’s get comfy with matrices (next t
+p044 [img=0] THIS IS WHERE WE STOPPED LAST TIME :: 
+p045 [img=0] Matrix :: Defined: a rectangular array of numbers  | Example
+p046 [img=1] Matrix: wikipedia picture :: 
+p047 [img=0] Matrix :: What do you do with matrices? | Lots of things
+p048 [img=0] Multiplying two 2x2 matrices :: (a   b)        (e    f)          (a*e+b* | (c   d)  X  (g    h)   =   (c*e+d*g     
+p049 [img=0] Multiplying two 2x2 matrices :: (a   b)        (e    f)          (a*e+b* | X  (g    h)   =
+p050 [img=0] Identity Matrix :: (a   b)        (1    0)          (a    b | X  (0    1)   =
+p051 [img=0] (a   b)        (2    0)          (2a    b) :: X  (0    1)   = | (a,b)
+p052 [img=0] (a   b)        (s    0)          (sa    tb) :: X  (0    t)   = | Scale in both dimensions
+p053 [img=0] (a   b)        (0   -1)          (b    -a) :: X  (1    0)   = | Rotate 90 degrees clockwise
+p054 [img=0] (a   b)        (0     1)          (-b    a) :: X  (-1    0)   = | Rotate 90 degrees counter-clockwise
+p055 [img=0] (a   b)        (cos(Ω)  -sin(Ω))          (cos(Ω)*a + sin(Ω)*b, :: -sin(Ω)*a +cos(Ω)*b) | X  (sin(Ω)    cos(Ω))   =
+p056 [img=0] Combining transformations :: How do we rotate by 90 degrees clockwise | Answer: multiply by matrix that multipli
+p057 [img=0] Combining transformations :: How do we scale X by 2 and then rotate b | Answer: multiply by matrix that scales X
+p058 [img=0] Translations :: Translation is harder: | (a)           (c)          (a+c)
+p059 [img=0] Homogeneous Coordinates :: (1   0    0) | (x    y     1)   X   (0   1    0)   =   
+p060 [img=0] Homogeneous Coordinates :: Translation | We can now fit translation into
+p061 [img=0] Graphics :: Two really important operations: | Transform from one frame to another
+p062 [img=3]  :: 
+p063 [img=1] 3dfx Voodoo (source: wikipedia) :: 
+p064 [img=0] Early GPUs :: Special hardware to do 4x4 matrix operat | A lot of them (in parallel)
+p065 [img=0] GPUs now :: Many, many, many cores | Each code less powerful than typical CPU
+p066 [img=0] STOP HERE – rest on YouTube :: Look as a class
+p067 [img=0] Our goal :: World space: | Triangles in native Cartesian coordinate
+p068 [img=0] World Space :: World Space is the space defined by the  | This space contains the portion of the s
+p069 [img=0] Our goal :: World space: | Triangles in native Cartesian coordinate
+p070 [img=0] Our goal :: World space: | Triangles in native Cartesian coordinate
+p071 [img=2] How do we specify a camera? :: The “viewing pyramid” or | “view frustum”.
+p072 [img=1] What is the up axis? :: Up axis is the direction from the base o | Up
+p073 [img=2] What is the up axis? :: Up axis is the direction from the base o | +
+p074 [img=2] What is the up axis? :: Up axis is the direction from the base o | (if you lie down while watching TV, the 
+p075 [img=1] Image Space Diagram :: Up
+p076 [img=0] Our goal :: World space: | Triangles in native Cartesian coordinate
+p077 [img=0] Our goal :: World space: | Triangles in native Cartesian coordinate
+p078 [img=0] Image Space :: Image Space is the three-dimensional coo | It is the space where the camera transfo
+p079 [img=1] Image Space Diagram :: Up | X=1
+p080 [img=0] Our goal :: World space: | Triangles in native Cartesian coordinate
+p081 [img=0] Screen Space :: Screen Space is the intersection of the  | Points in image space are mapped into sc
+p082 [img=1] Screen Space Diagram :: X | -1
+p083 [img=0] Our goal :: World space: | Triangles in native Cartesian coordinate
+p084 [img=0] Device Space :: Device Space is the lowest level coordin | Device space is usually defined to be th
+p085 [img=1] Device Space Example :: 
+p086 [img=0] Device Space With Depth Information :: Extends Device Space to three dimensions | Coordinates are (x, y, z) with
+p087 [img=2] How do we transform? :: For a camera C, | Calculate Camera Frame
+p088 [img=0] Easiest Transform :: World space: | Triangles in native Cartesian coordinate
+p089 [img=0] Image Space to Device Space :: (x, y, z)  ( x’, y’, z’), where | x’ = n*(x+1)/2 = nx/2 + n/2
+p090 [img=0] More Math Prep :: Note: Ken Joy’s graphics notes are fanta | http://www.idav.ucdavis.edu/education/Gr
+p091 [img=0] What is the norm of a vector? :: The norm of a vector is its length | Denoted with || . ||
+p092 [img=0] What does it means for a vector to be normalized? :: The vector A is normalized if ||A|| = 1. | This is also called a unit vector.
+p093 [img=0] What is a dot product? :: A.B = A.x*B.x + A.y*B.y | (or A.x*B.x + A.y*B.y + A.z*B.z)
+p094 [img=0] What is the cross product? :: AxB = (A.y*B.z - A.z*B.y, | B.x*A.z - A.x*B.z,
+p095 [img=0] Homogeneous Coordinates :: Defined: a system of coordinates used in | Primary uses:
+p096 [img=0] Interpretation of Homogeneous Coordinates :: 4D points: (x, y, z, w) | Our typical frame: (x, y, z, 1)
+p097 [img=1] Interpretation of Homogeneous Coordinates :: 4D points: (x, y, z, w) | Our typical frame: (x, y, z, 1)
+p098 [img=0] Projecting back to w=1 line :: Let P = (x, y, z, w) be a 4D point with  | Goal: find P’ = (x’, y’, z’, 1) such P p
+p099 [img=1] Projecting back to w==1 line :: Idea for projection: | Draw line from P to origin.
+p100 [img=1] So what is Q? :: Similar triangles argument: | x’ = x/w
+p101 [img=0] Our goal :: World space: | Triangles in native Cartesian coordinate
+p102 [img=0] Basis pt 2 (more linear algebra-y this time) :: Camera frame must be a basis: | Spans space … can get any point through 
+p103 [img=0] (REPEAT) Why unique? :: D1 | D2
+p104 [img=1] Camera frame construction :: Must choose (u,v,w,O) | O = camera position
+p105 [img=1] Camera frame construction :: Must choose (u,v,w,O) | O = camera position
+p106 [img=0] But wait … what if dot(v2,v3) != 0? :: We can get around this with two cross pr | u = Up x (O-focus)
+p107 [img=1] Camera frame summarized :: O = camera position | u = Up x (O-focus)
+p108 [img=0] Our goal :: World space: | Triangles in native Cartesian coordinate
+p109 [img=0] This Will Come Up Later :: Consider the meaning of Cartesian coordi | [x  y  z 1][<1,0,0>]
+p110 [img=0] The Two Frames of the Camera Transform :: Our two frames: | Cartesian:
+p111 [img=0] The Two Frames of the Camera Transform :: Our two frames: | Cartesian:
+p112 [img=0] Converting From Cartesian Frame To Camera Frame :: The Cartesian vector <1,0,0> can be repr | <1,0,0> = e1,1 * u + e1,2 * v + e1,3 * w
+p113 [img=0] Putting Our Equations Into Matrix Form :: <1,0,0> = e1,1 * u + e1,2 * v + e1,3 * w | <0,1,0> = e2,1 * u + e2,2 * v + e2,3 * w
+p114 [img=0] Here Comes The Trick… :: Consider the meaning of Cartesian coordi | [x  y  z 1][<1,0,0>]
+p115 [img=0] Here Comes The Trick… :: But: | [<1,0,0>]                     [e1,1    e
+p116 [img=1] And Cramer’s Rule Can Solve This, For Example… :: (u == v1, v == v2, w == v3 from previous
+p117 [img=0] Solving the Camera Transform :: [e1,1    e1,2    e1,3   0]     [u.x  v.x | [e2,1    e2,2    e2,3   0]     [u.y  v.y
+p118 [img=0] Our goal :: World space: | Triangles in native Cartesian coordinate
+p119 [img=2]  :: 
+p120 [img=1] View Transformation :: w = +1 | w = -1
+p121 [img=0] Derivation of Viewing Transformation :: I personally don’t think it is a good us | Well derived at:
+p122 [img=0] The View Transformation :: Input parameters: (α, n, f) | Transforms view frustum to image space c
+p123 [img=1] Let’s do an example :: α=90 | Input parameters: (α, n, f) = (90, 5, 10
+p124 [img=1] Let’s do an example :: α=90 | Input parameters: (α, n, f) = (90, 5, 10
+p125 [img=1] Let’s do an example :: α=90 | Input parameters: (α, n, f) = (90, 5, 10
+p126 [img=1] Let’s do an example :: α=90 | Input parameters: (α, n, f) = (90, 5, 10
+p127 [img=1] Let’s do an example :: α=90 | Input parameters: (α, n, f) = (90, 5, 10
+p128 [img=1] View Transformation :: w = +1 | w = -1
+p129 [img=1] View Transformation :: w = +1 | w = -1
+p130 [img=0] Putting It All Together :: 
+p131 [img=2] How do we transform? :: For a camera C, | Calculate Camera Frame
+p132 [img=0] Project 1E :: 
+p133 [img=4] Project #1E (6%), Due Tues April 27th :: Goal: add arbitrary camera positions | Extend your project1D code
+p134 [img=0] Project #1E, expanded :: Matrix.cxx: complete | Methods:
+p135 [img=0] Project #1E, expanded :: Camera.cxx: you work on this | class Camera
+p136 [img=0] Project #1E, deliverables :: Same as usual, but times 4 | 4 images, corresponding to
+p137 [img=0] Project #1E, game plan :: vector<Triangle> t = GetTriangles(); | AllocateScreen();
+p138 [img=0] Correct answers given for GetCamera(0, 1000) :: Camera Frame: U = 0, 0.707107, -0.707107 | Camera Frame: V = -0.816497, 0.408248, 0
+p139 [img=0] Project #1E pitfalls :: All vertex multiplications use 4D points | Make sure you divide by w.
+p140 [img=0] Project #1E, pitfalls :: People often get a matrix confused with  | Regarding multiple renderings:
+p141 [img=0] Project #1F (8%), Due Monday May 3rd :: Goal: add shading, movie

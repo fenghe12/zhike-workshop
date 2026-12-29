@@ -1,0 +1,45 @@
+[
+  {
+    "student_id": "alg_novice",
+    "math_level": "novice",
+    "label_zh": "入门学生",
+    "mastery": {
+      "dp_state_def": 0.28,
+      "transition_prev_row": 0.2,
+      "backtrack_path": 0.15
+    },
+    "misconceptions": [
+      "只看单件价值最高做决定",
+      "混淆 0/1 背包与完全背包"
+    ],
+    "question_style": "需要逐格展示两个候选值比较"
+  },
+  {
+    "student_id": "alg_intermediate",
+    "math_level": "intermediate",
+    "label_zh": "中等学生",
+    "mastery": {
+      "dp_state_def": 0.72,
+      "transition_prev_row": 0.6,
+      "backtrack_path": 0.5
+    },
+    "misconceptions": [
+      "对性价比贪心反例缺乏直觉"
+    ],
+    "question_style": "注重表格差分高亮与反例对比"
+  },
+  {
+    "student_id": "alg_advanced",
+    "math_level": "advanced",
+    "label_zh": "进阶学生",
+    "mastery": {
+      "dp_state_def": 0.92,
+      "transition_prev_row": 0.88,
+      "backtrack_path": 0.84
+    },
+    "misconceptions": [
+      "处理临界容量时易漏查表项"
+    ],
+    "question_style": "追问贪心与动态规划差距来源"
+  }
+]

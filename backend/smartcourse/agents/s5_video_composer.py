@@ -89,6 +89,10 @@ class ComposeConfig:
 
 # ==================== PPTX → PNG 转换 ====================
 def convert_pptx_to_images(pptx_path: str, output_dir: str = None, force_refresh: bool = False) -> List[str]:
+    if Path(pptx_path).suffix.lower() == '.pptx' and Path(pptx_path).is_file():
+        from app.slide_track_manifest import detect_pptx_dynamic_elements, office_exporter
+        if any(page['has_dynamic_elements'] for page in detect_pptx_dynamic_elements(pptx_path)):
+            office_exporter()
     if force_refresh and output_dir:
         directory = Path(output_dir)
         for image in directory.glob('slide_*.png'):
@@ -98,6 +102,115 @@ def convert_pptx_to_images(pptx_path: str, output_dir: str = None, force_refresh
         return render_pdf_pages(pptx_path,output_dir or str(Path(pptx_path).with_suffix(''))+'-pages')
     from app.pptx_render import render_pptx
     return render_pptx(pptx_path, output_dir or str(Path(pptx_path).with_suffix(''))+'-pages')
+
+
+def compose_visual_tracks(tracks, pages, avatar_videos, bbox_map, audio_path, output_path, subtitle_srt=None):
+    """Encode explicit visual tracks, avatars, audio and captions in one FFmpeg invocation."""
+    from app.dynamic_slide_capture import persistent_capture_env, probe_video, validate_dynamic_video
+    from app.avatar_layout import map_avatar_box
+    import math
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    env = persistent_capture_env()
+    command = [env['SMARTCOURSE_FFMPEG'], '-y', '-filter_complex_threads', '2']
+    filters, frame_counts, cumulative, previous_end = [], [], 0.0, 0
+    for index, (track, page) in enumerate(zip(tracks, pages)):
+        duration = float(page['duration'])
+        if not math.isfinite(duration) or duration <= 0:
+            raise ValueError('Page duration must be positive and finite')
+        cumulative += duration
+        end_frame = round(cumulative * 30)
+        count = end_frame - previous_end
+        previous_end = end_frame
+        if count <= 0:
+            raise ValueError('Every page must occupy at least one frame')
+        frame_counts.append(count)
+        if track.track_type == 'static_slide':
+            if not track.image_path or not Path(track.image_path).is_file():
+                raise ValueError(f'Page {track.page_id} has no static image')
+            command += ['-loop', '1', '-framerate', '30', '-i', str(track.image_path)]
+        else:
+            if not track.video_path or not Path(track.video_path).is_file():
+                raise ValueError(f'Page {track.page_id} has no dynamic video track')
+            if track.track_type in {'dynamic_web_capture', 'native_office_animation'}:
+                validation = validate_dynamic_video(track.video_path)
+                if validation['actualFrames'] < count:
+                    raise ValueError(f'Page {track.page_id} dynamic track is shorter than its timeline')
+            else:
+                video = next(s for s in probe_video(track.video_path, include_frames=False)['streams'] if s['codec_type'] == 'video')
+                if float(video['duration']) + 1 / 30 < count / 30:
+                    raise ValueError(f'Page {track.page_id} Manim track is shorter than its timeline')
+            command += ['-i', str(track.video_path)]
+        if page.get('layout')=='slide_only':
+            source_index=command.count('-i')-1
+            filters.append(f'[{source_index}:v]fps=30,trim=end_frame={count},setpts=PTS-STARTPTS,scale=1728:972,pad=1920:1080:96:0:color=0xf5f8fb,setsar=1,format=yuv420p[page{index}]')
+            continue
+        avatar = avatar_videos.get(track.page_id)
+        if not avatar or not Path(avatar).is_file():
+            raise ValueError(f'Page {track.page_id} has no avatar video')
+        avatar_probe = next(s for s in probe_video(avatar, include_frames=False)['streams'] if s['codec_type'] == 'video')
+        if float(avatar_probe['duration']) + 1 / 30 < count / 30:
+            raise ValueError(f'Page {track.page_id} avatar is shorter than its timeline')
+        command += ['-i', str(avatar)]
+        box = bbox_map[track.page_id]
+        x, y, width, height = map_avatar_box(box, 1920, 1080, avatar_probe['width'], avatar_probe['height'])
+        base_index=command.count('-i')-2
+        base = f'[{base_index}:v]fps=30,trim=end_frame={count},setpts=PTS-STARTPTS,scale=1920:1080,setsar=1'
+        portrait=f'scale={width}:{height}'
+        if box.get('layout_mode')=='stage_split':
+            left,top,sw,sh=box['slide_rect']
+            x,y=box['x_px'],box['y_px']
+            width,height=box['width_px'],box['height_px']
+            base+=f',scale={sw}:{sh},pad=1920:1080:{left}:{top}:color=0xf3f6f8'
+            portrait=f'scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height}'
+        elif box.get('layout_mode') == 'side_panel':
+            content_width = round(box['slide_content_width_px'] * 1920 / box['img_w'])
+            content_height = round(box.get('slide_content_height_px', box['img_h']) * 1080 / box['img_h'])
+            margin = 30
+            scale = min((content_width - 2 * margin) / 1920, (content_height - 2 * margin) / 1080)
+            sw, sh = round(1920 * scale / 2) * 2, round(1080 * scale / 2) * 2
+            if x < content_width:
+                raise ValueError('Avatar overlaps the declared slide content area')
+            base += f',scale={sw}:{sh},pad=1920:1080:{(content_width-sw)//2}:{(content_height-sh)//2}:color=0x091429'
+            if box.get('independent_caption_band'):
+                base=base.rsplit('pad=',1)[0]+f'pad=1920:1080:{(content_width-sw)//2}:{(content_height-sh)//2}:color=0xf3f6f8' 
+        filters.append(base + f'[base{index}]')
+        filters.append(f'[{base_index+1}:v]fps=30,trim=end_frame={count},setpts=PTS-STARTPTS,{portrait},setsar=1[face{index}]')
+        filters.append(f'[base{index}][face{index}]overlay={x}:{y}:shortest=1,format=yuv420p[page{index}]')
+    command += ['-i', str(audio_path)]
+    filters.append(''.join(f'[page{i}]' for i in range(len(tracks))) + f'concat=n={len(tracks)}:v=1:a=0[course]')
+    if subtitle_srt:
+        def escape_filter(value):
+            return str(Path(value).resolve()).replace('\\', '\\\\').replace(':', '\\:').replace("'", "'\\''")
+        style=('FontName=Noto Sans CJK SC,FontSize=14,MarginV=7,PrimaryColour=&H00453517,Outline=0,Shadow=0'
+               if all(p.get('layout')=='slide_only' for p in pages) or all(b.get('independent_caption_band') for b in bbox_map.values()) else 'FontName=SmartCourse CJK,FontSize=21,MarginV=32,Outline=1')
+        if bbox_map and all(b.get('layout_mode')=='stage_split' for b in bbox_map.values()):
+            style='FontName=Noto Sans CJK SC,FontSize=68,Alignment=5,WrapStyle=0,MarginL=24,MarginR=24,MarginV=12,PrimaryColour=&H00453517,Outline=0,Shadow=0'
+            filters.append('[course]split=2[whole][subsource]')
+            filters.append(f"[subsource]crop=1248:176:32:856,subtitles=filename='{escape_filter(subtitle_srt)}':fontsdir='{escape_filter(env['SMARTCOURSE_M3_RUNTIME'] + '/fonts')}':force_style='{style}'[band]")
+            filters.append('[whole][band]overlay=32:856[captioned]')
+        else:
+            filters.append(f"[course]subtitles=filename='{escape_filter(subtitle_srt)}':fontsdir='{escape_filter(env['SMARTCOURSE_M3_RUNTIME'] + '/fonts')}':force_style='{style}'[captioned]")
+        output_label = '[captioned]'
+    else:
+        output_label = '[course]'
+    command += ['-filter_complex', ';'.join(filters), '-map', output_label, '-map', f"{command.count('-i')-1}:a:0",
+                '-af', f'atrim=duration={sum(frame_counts)/30:.9f},asetpts=PTS-STARTPTS',
+                '-frames:v', str(sum(frame_counts)), '-r', '30', '-vsync', 'cfr', '-c:v', 'libx264',
+                '-preset', 'medium', '-crf', '18', '-threads', '4', '-pix_fmt', 'yuv420p',
+                '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(output)]
+    output.with_suffix('.compose-command.json').write_text(json.dumps({'command':command,'frameCounts':frame_counts}, indent=2))
+    with output.with_suffix('.compose.log').open('w') as log:
+        subprocess.run(command, env=env, check=True, stdout=log, stderr=subprocess.STDOUT)
+    validation = validate_dynamic_video(output, sum(frame_counts)/30)
+    audio = next(s for s in probe_video(output, include_frames=False)['streams'] if s['codec_type'] == 'audio')
+    difference = abs(float(audio['duration']) - float(validation['videoStream']['duration']))
+    if difference > .0333:
+        raise RuntimeError(f'Audio/video duration difference is {difference:.9f}s')
+    validation['audioStream'] = audio
+    validation['audioVideoDurationDifferenceSec'] = difference
+    output.with_suffix('.validation.json').write_text(json.dumps(validation, indent=2))
+    return validation
 
 
 # ==================== 核心合成器 ====================

@@ -1,0 +1,583 @@
+[
+  {
+    "slide_num": 1,
+    "title_text": "Cosmic Background Explorer (COBE), 1992++",
+    "has_native_timing": false,
+    "step_count": 2,
+    "cue_count": 2,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 12.56,
+      "cue_checks": [
+        {
+          "cue_id": "s01_c01",
+          "primitive": "hairline_frame",
+          "painted_px": 1337,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0015
+        },
+        {
+          "cue_id": "s01_c02",
+          "primitive": "clean_underline",
+          "painted_px": 4465,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9893
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9893,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_01/slide_01_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_01/slide_01_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_01/slide_01_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_01/slide_01_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 2,
+    "title_text": "Slide 2",
+    "has_native_timing": false,
+    "step_count": 1,
+    "cue_count": 3,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 0.32,
+      "cue_checks": [
+        {
+          "cue_id": "s02_c01",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 0.9989,
+          "target_luma_retention": 0.9987
+        },
+        {
+          "cue_id": "s02_c02",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 0.9996,
+          "target_luma_retention": 0.9992
+        },
+        {
+          "cue_id": "s02_c03",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 0.9992,
+          "target_luma_retention": 0.9989
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9989,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_02/slide_02_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_02/slide_02_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_02/slide_02_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_02/slide_02_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 3,
+    "title_text": "Qualitatively: Mean-squared temperature fluctuation on angular scale 200/l degre",
+    "has_native_timing": false,
+    "step_count": 3,
+    "cue_count": 6,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 39.2,
+      "cue_checks": [
+        {
+          "cue_id": "s03_c01",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0216,
+          "target_luma_retention": 0.9938
+        },
+        {
+          "cue_id": "s03_c02",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0282,
+          "target_luma_retention": 0.9925
+        },
+        {
+          "cue_id": "s03_c03",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0287,
+          "target_luma_retention": 0.9913
+        },
+        {
+          "cue_id": "s03_c04",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0382,
+          "target_luma_retention": 0.9927
+        },
+        {
+          "cue_id": "s03_c05",
+          "primitive": "hairline_frame",
+          "painted_px": 36912,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.006
+        },
+        {
+          "cue_id": "s03_c06",
+          "primitive": "multiply_highlight",
+          "painted_px": 24470,
+          "non_target_ink_overlap_ratio": 0.0067,
+          "target_sharpness_retention": 0.8236
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0067,
+      "min_target_sharpness_retention": 0.8236,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_03/slide_03_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_03/slide_03_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_03/slide_03_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_03/slide_03_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 4,
+    "title_text": "Boomerang Balloon CMB Map, 2000",
+    "has_native_timing": false,
+    "step_count": 5,
+    "cue_count": 6,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 37.5,
+      "cue_checks": [
+        {
+          "cue_id": "s04_c01",
+          "primitive": "hairline_frame",
+          "painted_px": 2401,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0025
+        },
+        {
+          "cue_id": "s04_c02",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0117,
+          "target_luma_retention": 0.9931
+        },
+        {
+          "cue_id": "s04_c03",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0105,
+          "target_luma_retention": 0.996
+        },
+        {
+          "cue_id": "s04_c04",
+          "primitive": "clean_underline",
+          "painted_px": 37766,
+          "non_target_ink_overlap_ratio": 0.0306,
+          "target_sharpness_retention": 0.9884
+        },
+        {
+          "cue_id": "s04_c05",
+          "primitive": "hairline_frame",
+          "painted_px": 1682,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9957
+        },
+        {
+          "cue_id": "s04_c06",
+          "primitive": "clean_underline",
+          "painted_px": 2672,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9877
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0306,
+      "min_target_sharpness_retention": 0.9877,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_04/slide_04_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_04/slide_04_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_04/slide_04_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_04/slide_04_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 5,
+    "title_text": "Wilkinson Microwave Anisotropy Probe (WMAP), 2001-2010First results 2003, ”Final",
+    "has_native_timing": false,
+    "step_count": 2,
+    "cue_count": 2,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 15.04,
+      "cue_checks": [
+        {
+          "cue_id": "s05_c01",
+          "primitive": "hairline_frame",
+          "painted_px": 395,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9996
+        },
+        {
+          "cue_id": "s05_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 87537,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.8234
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.8234,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_05/slide_05_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_05/slide_05_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_05/slide_05_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_05/slide_05_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 6,
+    "title_text": "Planck CMB mission, 2009-2013 [“Final” results ~ 2018]",
+    "has_native_timing": false,
+    "step_count": 2,
+    "cue_count": 1,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 15.2,
+      "cue_checks": [
+        {
+          "cue_id": "s06_c01",
+          "primitive": "clean_underline",
+          "painted_px": 5437,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9879
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9879,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_06/slide_06_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_06/slide_06_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_06/slide_06_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_06/slide_06_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 7,
+    "title_text": "Qualitatively: Mean-squared temperature fluctuation on angular scale 200/l degre",
+    "has_native_timing": false,
+    "step_count": 3,
+    "cue_count": 6,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 41.8,
+      "cue_checks": [
+        {
+          "cue_id": "s07_c01",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0216,
+          "target_luma_retention": 0.9937
+        },
+        {
+          "cue_id": "s07_c02",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0282,
+          "target_luma_retention": 0.9925
+        },
+        {
+          "cue_id": "s07_c03",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0287,
+          "target_luma_retention": 0.9913
+        },
+        {
+          "cue_id": "s07_c04",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0382,
+          "target_luma_retention": 0.9927
+        },
+        {
+          "cue_id": "s07_c05",
+          "primitive": "hairline_frame",
+          "painted_px": 36911,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.006
+        },
+        {
+          "cue_id": "s07_c06",
+          "primitive": "multiply_highlight",
+          "painted_px": 24470,
+          "non_target_ink_overlap_ratio": 0.0067,
+          "target_sharpness_retention": 0.8236
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0067,
+      "min_target_sharpness_retention": 0.8236,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_07/slide_07_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_07/slide_07_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_07/slide_07_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_07/slide_07_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 8,
+    "title_text": "Hu, Sugiyama, & Silk Astro-ph/9504057",
+    "has_native_timing": false,
+    "step_count": 4,
+    "cue_count": 6,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 38.46,
+      "cue_checks": [
+        {
+          "cue_id": "s08_c01",
+          "primitive": "hairline_frame",
+          "painted_px": 1479,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0022
+        },
+        {
+          "cue_id": "s08_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 31384,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.8254
+        },
+        {
+          "cue_id": "s08_c03",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0043,
+          "target_luma_retention": 0.9968
+        },
+        {
+          "cue_id": "s08_c04",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0093,
+          "target_luma_retention": 0.9933
+        },
+        {
+          "cue_id": "s08_c05",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0067,
+          "target_luma_retention": 0.9916
+        },
+        {
+          "cue_id": "s08_c06",
+          "primitive": "clean_underline",
+          "painted_px": 2945,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9862
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.8254,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_08/slide_08_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_08/slide_08_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_08/slide_08_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_08/slide_08_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 9,
+    "title_text": "Hu, Sugiyama, & Silk Astro-ph/9504057",
+    "has_native_timing": false,
+    "step_count": 2,
+    "cue_count": 5,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 42.38,
+      "cue_checks": [
+        {
+          "cue_id": "s09_c01",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0045,
+          "target_luma_retention": 0.9965
+        },
+        {
+          "cue_id": "s09_c02",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0025,
+          "target_luma_retention": 0.9968
+        },
+        {
+          "cue_id": "s09_c03",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0234,
+          "target_luma_retention": 0.9945
+        },
+        {
+          "cue_id": "s09_c04",
+          "primitive": "figure_module_lightup",
+          "target_sharpness_retention": 1.0077,
+          "target_luma_retention": 0.9927
+        },
+        {
+          "cue_id": "s09_c05",
+          "primitive": "clean_underline",
+          "painted_px": 3945,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9872
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9872,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_09/slide_09_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_09/slide_09_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_09/slide_09_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/06_berkeley_astro_cmb/slides_rendered/slide_09/slide_09_audit_try0.jpg"
+    }
+  }
+]

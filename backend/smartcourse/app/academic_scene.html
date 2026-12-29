@@ -1,0 +1,42 @@
+<!DOCTYPE html><meta charset="utf-8"><style>*{margin:0}canvas{width:100vw;height:100vh;display:block}</style><canvas width="1920" height="1080"></canvas><script>
+const c=document.querySelector('canvas').getContext('2d'),scene=location.hash.slice(1),ink='#153650',blue='#255bc4',teal='#008676',orange='#d65526',grid='#dae4ec',grey='#597384',tau=Math.PI*2;
+const label=(s,x,y,z=30,col=ink,b=400)=>{c.fillStyle=col;c.font=b+' '+z+'px Noto Sans CJK SC, sans-serif';c.fillText(s,x,y)};
+function line(points,color=grid,w=2){c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+function circle(x,y,r,color){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=color;c.fill()}
+function rect(x,y,w,h,color,r=14){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=color;c.fill()}
+let trigger=null;addEventListener('smartcourse:cue',e=>{trigger=e.detail.timeMs/1000});
+const data={jump:['运动学','起跳轨迹与竖直速度','质心高度与竖直速度随时间同步变化','竖直初速度  9.8 m/s','到达最高点时，竖直速度为零。'],gradient:['机器学习','梯度下降与学习率','沿负梯度方向更新参数，观察等高线与损失变化','损失函数  L = x² + 2y²','学习率决定每一步沿负梯度方向移动的距离。'],network:['神经网络','前向传播与节点激活','输入特征经过加权求和与非线性变换，得到输出','激活函数  ReLU(z) = max(0, z)','连线宽度表示权重大小，橙色表示负权重。']}[scene];
+function plot(x,y,w,h){for(let i=0;i<=5;i++)line([[x,y+h*i/5],[x+w,y+h*i/5]]);line([[x,y],[x,y+h],[x+w,y+h]],grey,3)}
+function draw(ms){
+ const t=ms/1000,u=trigger===null?0:Math.max(0,t-trigger),on=trigger!==null;
+ c.fillStyle='#f5f8fb';c.fillRect(0,0,1920,1080);rect(0,0,1920,12,teal,0);
+ label('智课工坊     /     '+data[0],94,82,27,teal,650);label(data[1],90,171,61,ink,700);label(data[2],94,229,30,grey);label('交互实验   /   '+t.toFixed(2)+' s',1520,85,28,grey);
+ rect(80,280,1110,620,'white',24);rect(1220,280,620,620,'white',24);label(data[3],1270,360,30,ink,600);
+ if(scene==='jump'){
+ const p=Math.min(1,u/2),x=220+p*845,y=752-1240*p*(1-p);
+ label('水平位移与高度',140,358,30,ink,600);plot(160,400,945,397);
+ let path=Array.from({length:101},(_,i)=>[220+8.45*i,752-1240*(i/100)*(1-i/100)]);c.setLineDash([9,9]);line(path,'#a4bdcd',4);c.setLineDash([]);line(path.slice(0,1+Math.round(p*100)),teal,6);
+ c.save();c.translate(x,y);c.rotate(.09*Math.sin(p*tau));rect(-64,-38,128,58,ink,9);rect(-56,-32,112,34,'#c3dce5',4);rect(-34,-55,68,17,teal,4);rect(-16,-70,32,15,ink,4);circle(7,-63,5,'#9ce9df');for(let j=0;j<5;j++)rect(-45+j*10,-22,5,13,grey,1);for(let m of [-1,1]){circle(m*43,19,25,'#213949');circle(m*43,19,14,'#9cb2bf');circle(m*43,19,6,ink);for(let j=0;j<6;j++){let a=tau*j/6+p*12;circle(m*43+10*Math.cos(a),19+10*Math.sin(a),2,ink)}}circle(34,-14,10,blue);c.restore();
+ label('0',155,845,25,grey);label('水平位移  / m',913,850,25,grey);
+ for(let i=0;i<2;i++){let v=i?(on&&p<1?9.8-19.6*p:0):19.6*p*(1-p),col=i?blue:teal,Y=i?688:476;
+ label((i?'竖直速度   ':'高度   ')+v.toFixed(2)+(i?' m/s':' m'),1270,Y-30,30,col,600);plot(1270,Y,490,130);
+ let points=Array.from({length:101},(_,j)=>[1270+4.9*j,Y+130*(i?j/100:(1-4*j/100*(1-j/100)))]);line(points,grid,4);line(points.slice(0,1+Math.round(p*100)),col,5);if(i&&(!on||p===1)){if(p===1)line([[1760,Y+130],[1760,Y+65]],col,3);circle(1270+p*490,Y+65,9,col)}else circle(...points[Math.round(p*100)],9,col)}
+ }else if(scene==='gradient'){
+ label('参数空间   /   等高线',140,358,30,ink,600);
+ for(let i=9;i>=1;i--){c.beginPath();c.ellipse(650,620,49*i,25*i,0,0,tau);c.fillStyle='hsl(175,45%,'+(79+2*i)+'%)';c.fill();c.strokeStyle='#79bfb4';c.lineWidth=2;c.stroke()}
+ line([[150,620],[1110,620]],grey);line([[650,395],[650,851]],grey);label('x',1115,628);label('y',662,408);
+ let a=-3.4,b=1.8,path=[],loss=[],n=t*5,eta=.025,steps=Math.max(1,Math.ceil(n)),dx=Math.min(16,490/steps);
+ for(let i=0;i<=steps;i++){path.push([650+100*a,620-80*b]);loss.push([1270+i*dx,Math.max(535,Math.min(812,812-16*(a*a+2*b*b)))]);eta=on&&i/5>=trigger?.16:.025;let step=Math.min(1,n-i);if(step>0){a*=1-2*eta*step;b*=1-4*eta*step}}
+ line(path,blue,6);path.forEach(p=>circle(...p,6,blue));circle(...path.at(-1),13,orange);label('学习率   '+eta.toFixed(3),1270,442,35,teal,650);label('损失   '+(a*a+2*b*b).toFixed(4),1270,502,30,ink);plot(1270,535,490,277);line(loss,blue,5);label('迭代次数',1620,860,25,grey)
+ }else{
+ const layers=[[.8,.4,.6],[],[]],W=[[[.9,-.4,.3],[.5,.4,.7],[-.3,.9,.5],[.7,.3,-.5]],[[.3,.5,-.3,.7],[-.4,.6,.7,.1]]];
+ W.forEach((matrix,i)=>layers[i+1]=matrix.map(w=>Math.max(0,w.reduce((s,v,j)=>s+v*layers[i][j],0))));
+ const pos=(i,j)=>[253+i*374,610+(j-(layers[i].length-1)/2)*124];
+ W.forEach((matrix,i)=>matrix.forEach((w,k)=>w.forEach((v,j)=>{let a=pos(i,j),b=pos(i+1,k),col=v>0?teal:orange;line([a,b],col+'79',Math.abs(v)*5);let p=(u-i*1.25)/1.25;if(on&&p>=0&&p<=1)circle(a[0]+p*374,a[1]*(1-p)+b[1]*p,10,col)})));
+ layers.forEach((values,i)=>{label(['输入特征','隐藏层','输出层'][i],pos(i,0)[0]-56,363,29,ink,600);values.forEach((v,j)=>{let [x,y]=pos(i,j),lit=i===0||on&&u>=1.25*i;circle(x,y,43,lit?teal:grid);label(lit?v.toFixed(2):'  —',x-28,y+9,25,lit?'white':grey,600)})});
+ label('输出向量',1270,470,30,grey);layers[2].forEach((v,i)=>{let p=Math.max(0,Math.min(1,(u-2.5)*3));rect(1270,550+i*120,480,32,grid);if(p)rect(1270,550+i*120,400*v*p,32,blue);label('y'+(i+1)+'    '+(p?v.toFixed(3):'待计算'),1270,530+i*120,26,ink)})
+ }
+ rect(85,945,9,50,teal,4);label(data[4],120,982,32,ink,550);label(on?'动作已触发':'等待讲解词',1580,982,28,on?teal:grey);requestAnimationFrame(draw)
+}
+document.fonts.ready.then(()=>{requestAnimationFrame(draw);window.__SC_READY=true})
+</script>

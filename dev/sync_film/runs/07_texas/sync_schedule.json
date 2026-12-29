@@ -1,0 +1,1815 @@
+{
+  "slug": "07_texas",
+  "course_slug": "07_texas_cosmos",
+  "total_slides": 29,
+  "total_sync_items": 63,
+  "vidu_clips_reused": 6,
+  "slides": [
+    {
+      "page": 1,
+      "dur_s": 18.07,
+      "release_start_s": 17.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "欢迎来到得克萨斯大学奥斯汀分校天文学导论课程，",
+          "start_s": 0.3,
+          "end_s": 4.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "本讲由约翰·科门迪主讲活动星系核与超大质量黑洞。",
+          "start_s": 4.05,
+          "end_s": 8.38,
+          "beat_idx": 0
+        },
+        {
+          "text": "画面中是巨椭圆星系 M 87 中心喷射出的高亮相对论喷流，",
+          "start_s": 8.66,
+          "end_s": 13.735,
+          "beat_idx": 1
+        },
+        {
+          "text": "我们将一步步揭示驱动它的宇宙终极引擎。",
+          "start_s": 13.735,
+          "end_s": 17.62,
+          "beat_idx": 1
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 8.52,
+          "reveal_end_s": 8.86,
+          "has_cue": true,
+          "cue_start_s": 8.98,
+          "cue_end_s": 13.685,
+          "matched_clause": "画面中是巨椭圆星系 M 87 中心喷射出的高亮相对论喷流，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 13.595,
+          "reveal_end_s": 13.935,
+          "has_cue": true,
+          "cue_start_s": 14.055,
+          "cue_end_s": 17.4,
+          "matched_clause": "我们将一步步揭示驱动它的宇宙终极引擎。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 14.045,
+          "reveal_end_s": 14.385,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 2,
+      "dur_s": 10.91,
+      "release_start_s": 10.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "在武仙座 A 的多波段合成图像中，",
+          "start_s": 0.3,
+          "end_s": 3.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "中央椭圆星系两侧喷出极其壮观的射电喷流",
+          "start_s": 3.225,
+          "end_s": 6.746,
+          "beat_idx": 0
+        },
+        {
+          "text": "与巨型射电瓣，",
+          "start_s": 6.746,
+          "end_s": 8.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "尺度远远超出宿主",
+          "start_s": 8.025,
+          "end_s": 9.535,
+          "beat_idx": 0
+        },
+        {
+          "text": "星系本身。",
+          "start_s": 9.535,
+          "end_s": 10.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.696,
+          "matched_clause": "在武仙座 A 的多波段合成图像中，中央椭圆星系两侧喷出极其壮观的射电喷流"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.606,
+          "reveal_end_s": 6.946,
+          "has_cue": true,
+          "cue_start_s": 7.066,
+          "cue_end_s": 10.24,
+          "matched_clause": "与巨型射电瓣，尺度远远超出宿主星系本身。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 3,
+      "dur_s": 11.63,
+      "release_start_s": 11.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "一九六三年，",
+          "start_s": 0.3,
+          "end_s": 1.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "马尔滕·施密特测出射电源 3C 273 的红移达到光速的百分之十六，",
+          "start_s": 1.425,
+          "end_s": 6.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "按哈勃定律推算它极其遥远，",
+          "start_s": 6.825,
+          "end_s": 9.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "光度竟超越整座星系。",
+          "start_s": 9.3,
+          "end_s": 11.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 1.285,
+          "reveal_end_s": 1.625,
+          "has_cue": true,
+          "cue_start_s": 1.745,
+          "cue_end_s": 6.775,
+          "matched_clause": "马尔滕·施密特测出射电源 3C 273 的红移达到光速的百分之十六，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.685,
+          "reveal_end_s": 7.025,
+          "has_cue": true,
+          "cue_start_s": 7.145,
+          "cue_end_s": 10.96,
+          "matched_clause": "按哈勃定律推算它极其遥远，光度竟超越整座星系。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 4,
+      "dur_s": 11.63,
+      "release_start_s": 11.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "这一震撼发现让施密特在一九六六年登上时代周刊封面，",
+          "start_s": 0.3,
+          "end_s": 5.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "而解释类星体庞大的供能需求，",
+          "start_s": 5.25,
+          "end_s": 8.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "正是黑洞引擎假说诞生的最初动因。",
+          "start_s": 8.025,
+          "end_s": 11.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.975,
+          "matched_clause": "这一震撼发现让施密特在一九六六年登上时代周刊封面，而解释类星体庞大的供能需求，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.885,
+          "reveal_end_s": 8.225,
+          "has_cue": true,
+          "cue_start_s": 8.345,
+          "cue_end_s": 10.96,
+          "matched_clause": "正是黑洞引擎假说诞生的最初动因。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 5,
+      "dur_s": 11.31,
+      "release_start_s": 10.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "以著名的天鹅座 A 为例，",
+          "start_s": 0.3,
+          "end_s": 2.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "许多射电星系与类星体都从中心亮点射出极细的准直喷流，",
+          "start_s": 2.45,
+          "end_s": 7.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "向两侧庞大的射电瓣持续输送能量。",
+          "start_s": 7.675,
+          "end_s": 10.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 2.31,
+          "reveal_end_s": 2.65,
+          "has_cue": true,
+          "cue_start_s": 2.77,
+          "cue_end_s": 7.625,
+          "matched_clause": "许多射电星系与类星体都从中心亮点射出极细的准直喷流，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.535,
+          "reveal_end_s": 7.875,
+          "has_cue": true,
+          "cue_start_s": 7.995,
+          "cue_end_s": 10.64,
+          "matched_clause": "向两侧庞大的射电瓣持续输送能量。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 6,
+      "dur_s": 35.07,
+      "release_start_s": 34.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "如果尝试用恒星核聚变解释类星体，",
+          "start_s": 0.3,
+          "end_s": 3.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "射电晕储存的十的五十四次方焦耳能量，",
+          "start_s": 3.325,
+          "end_s": 6.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "按质能方程折算重达一千万个太阳。",
+          "start_s": 6.825,
+          "end_s": 9.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "但氢核聚变效率不到百分之一，",
+          "start_s": 9.8,
+          "end_s": 12.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "必然在太阳系大小的空间里堆积十亿倍太阳质量的残余物质。",
+          "start_s": 12.55,
+          "end_s": 17.58,
+          "beat_idx": 0
+        },
+        {
+          "text": "林登贝尔在一九六九年指出，",
+          "start_s": 17.86,
+          "end_s": 20.16,
+          "beat_idx": 1
+        },
+        {
+          "text": "这团质量仅靠引力收缩就能释放十的五十五次方焦耳能量。",
+          "start_s": 20.16,
+          "end_s": 25.51,
+          "beat_idx": 1
+        },
+        {
+          "text": "在黑洞吸积盘中，",
+          "start_s": 25.51,
+          "end_s": 26.935,
+          "beat_idx": 1
+        },
+        {
+          "text": "物质坠落可将百分之十到四十的静止质量转化为辐射，",
+          "start_s": 26.935,
+          "end_s": 31.71,
+          "beat_idx": 1
+        },
+        {
+          "text": "并借磁场沿两极发射相对论喷流。",
+          "start_s": 31.71,
+          "end_s": 34.62,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    },
+    {
+      "page": 7,
+      "dur_s": 12.83,
+      "release_start_s": 12.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "喷流形态也直接指向黑洞。",
+          "start_s": 0.3,
+          "end_s": 2.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "在 M 87 中，",
+          "start_s": 2.525,
+          "end_s": 3.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "喷流在极长时间里始终保持笔直方向，",
+          "start_s": 3.45,
+          "end_s": 6.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "排除了分散超新星爆发模型，",
+          "start_s": 6.625,
+          "end_s": 9.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "说明核心是单个高速自转的黑洞陀螺仪。",
+          "start_s": 9.075,
+          "end_s": 12.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 9.025,
+          "matched_clause": "喷流形态也直接指向黑洞。在 M 87 中，喷流在极长时间里始终保持笔直方向，排除了分散超新星爆发模型，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.935,
+          "reveal_end_s": 9.275,
+          "has_cue": true,
+          "cue_start_s": 9.395,
+          "cue_end_s": 12.16,
+          "matched_clause": "说明核心是单个高速自转的黑洞陀螺仪。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 8,
+      "dur_s": 14.79,
+      "release_start_s": 14.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "更关键的是，",
+          "start_s": 0.3,
+          "end_s": 1.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "喷流中的明亮节结以几乎等于光速的速度向外飞驰，",
+          "start_s": 1.45,
+          "end_s": 5.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "这意味着驱动它们的引擎尺度必须像黑洞一样极度致密，",
+          "start_s": 5.875,
+          "end_s": 10.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "这是类星体由黑洞驱动最清晰的观测判据。",
+          "start_s": 10.7,
+          "end_s": 14.34,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 1.31,
+          "reveal_end_s": 1.65,
+          "has_cue": true,
+          "cue_start_s": 1.77,
+          "cue_end_s": 10.65,
+          "matched_clause": "喷流中的明亮节结以几乎等于光速的速度向外飞驰，这意味着驱动它们的引擎尺度必须像黑洞一样极度致密，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 1.73,
+          "reveal_end_s": 2.07,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 10.56,
+          "reveal_end_s": 10.9,
+          "has_cue": true,
+          "cue_start_s": 11.02,
+          "cue_end_s": 14.12,
+          "matched_clause": "这是类星体由黑洞驱动最清晰的观测判据。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 9,
+      "dur_s": 22.27,
+      "release_start_s": 21.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "比雷塔团队利用哈勃望远镜从一九九四年到一九九八年连续追踪 M 87 喷流，",
+          "start_s": 0.3,
+          "end_s": 6.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "发现节结在四年间看似移动了二十四光年，",
+          "start_s": 6.275,
+          "end_s": 9.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "视速度高达六倍光速。",
+          "start_s": 9.675,
+          "end_s": 11.46,
+          "beat_idx": 0
+        },
+        {
+          "text": "这源自喷流近乎朝向我们高速喷射造成的光行时投影效应，",
+          "start_s": 11.74,
+          "end_s": 15.99,
+          "beat_idx": 1
+        },
+        {
+          "text": "并未突破光速上限，",
+          "start_s": 15.99,
+          "end_s": 17.715,
+          "beat_idx": 1
+        },
+        {
+          "text": "经相对论换算节结真实速度超过光速的百分之九十八。",
+          "start_s": 17.715,
+          "end_s": 21.82,
+          "beat_idx": 1
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 11.41,
+          "matched_clause": "比雷塔团队利用哈勃望远镜从一九九四年到一九九八年连续追踪 M 87 喷流，发现节结在四年间看似移动了二十四光年，视速度高达六倍光速。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 11.6,
+          "reveal_end_s": 11.94,
+          "has_cue": true,
+          "cue_start_s": 12.06,
+          "cue_end_s": 21.6,
+          "matched_clause": "这源自喷流近乎朝向我们高速喷射造成的光行时投影效应，并未突破光速上限，经相对论换算节结真实速度超过光速的百分之九十八。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 10,
+      "dur_s": 14.71,
+      "release_start_s": 14.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "综合来看，",
+          "start_s": 0.3,
+          "end_s": 1.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "只要类星体由百万到数十亿倍太阳质量的黑洞驱动，",
+          "start_s": 1.25,
+          "end_s": 5.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "周围气体形成炽热吸积盘释放引力能，",
+          "start_s": 5.65,
+          "end_s": 8.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "并借磁场沿自转轴射出喷流，",
+          "start_s": 8.9,
+          "end_s": 11.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "所有奇异现象就能得到统一解释。",
+          "start_s": 11.4,
+          "end_s": 14.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 1.11,
+          "reveal_end_s": 1.45,
+          "has_cue": true,
+          "cue_start_s": 1.57,
+          "cue_end_s": 5.6,
+          "matched_clause": "只要类星体由百万到数十亿倍太阳质量的黑洞驱动，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.51,
+          "reveal_end_s": 5.85,
+          "has_cue": true,
+          "cue_start_s": 5.97,
+          "cue_end_s": 8.85,
+          "matched_clause": "周围气体形成炽热吸积盘释放引力能，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 8.76,
+          "reveal_end_s": 9.1,
+          "has_cue": true,
+          "cue_start_s": 9.22,
+          "cue_end_s": 14.04,
+          "matched_clause": "并借磁场沿自转轴射出喷流，所有奇异现象就能得到统一解释。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 11,
+      "dur_s": 16.63,
+      "release_start_s": 16.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "然而这里存在一个大问题：",
+          "start_s": 0.3,
+          "end_s": 2.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "虽然大家广泛接受黑洞图景并开展了大量研究，",
+          "start_s": 2.55,
+          "end_s": 6.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "但多年间始终缺乏直接观测依据。",
+          "start_s": 6.675,
+          "end_s": 9.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "由于人很容易相信自己期待的结果，",
+          "start_s": 9.825,
+          "end_s": 13.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "黑洞搜寻的验证",
+          "start_s": 13.0,
+          "end_s": 14.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "标准必须极其严苛。",
+          "start_s": 14.4,
+          "end_s": 16.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 12.95,
+          "matched_clause": "然而这里存在一个大问题：虽然大家广泛接受黑洞图景并开展了大量研究，但多年间始终缺乏直接观测依据。由于人很容易相信自己期待的结果，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 12.86,
+          "reveal_end_s": 13.2,
+          "has_cue": true,
+          "cue_start_s": 13.32,
+          "cue_end_s": 15.96,
+          "matched_clause": "黑洞搜寻的验证标准必须极其严苛。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 12,
+      "dur_s": 17.91,
+      "release_start_s": 17.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "去哪里找它们呢？",
+          "start_s": 0.3,
+          "end_s": 2.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "类星体空间密度曲线显示，",
+          "start_s": 2.025,
+          "end_s": 4.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "百亿年前它们极为繁盛，",
+          "start_s": 4.625,
+          "end_s": 7.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "多数大星系都曾拥有类星体。",
+          "start_s": 7.025,
+          "end_s": 9.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "如今绝大多数已经熄灭，",
+          "start_s": 9.85,
+          "end_s": 12.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "意味着熄火后的黑洞引擎正潜伏在众多近邻星系中心。",
+          "start_s": 12.35,
+          "end_s": 17.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 1.885,
+          "reveal_end_s": 2.225,
+          "has_cue": true,
+          "cue_start_s": 2.345,
+          "cue_end_s": 9.8,
+          "matched_clause": "类星体空间密度曲线显示，百亿年前它们极为繁盛，多数大星系都曾拥有类星体。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 9.71,
+          "reveal_end_s": 10.05,
+          "has_cue": true,
+          "cue_start_s": 10.17,
+          "cue_end_s": 17.24,
+          "matched_clause": "如今绝大多数已经熄灭，意味着熄火后的黑洞引擎正潜伏在众多近邻星系中心。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 13,
+      "dur_s": 17.39,
+      "release_start_s": 16.77,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "黑洞只有在持续吞噬周围气体和恒星时，",
+          "start_s": 0.3,
+          "end_s": 4.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "才会点亮成为耀眼的类星体。",
+          "start_s": 4.4,
+          "end_s": 7.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "一旦周边燃料耗尽，",
+          "start_s": 7.35,
+          "end_s": 9.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "它便归于沉寂，",
+          "start_s": 9.35,
+          "end_s": 11.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "藏身在平静的近邻星系中央，",
+          "start_s": 11.0,
+          "end_s": 13.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "等待我们用恒星运动去称量。",
+          "start_s": 13.975,
+          "end_s": 16.94,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.3,
+          "matched_clause": "黑洞只有在持续吞噬周围气体和恒星时，才会点亮成为耀眼的类星体。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.21,
+          "reveal_end_s": 7.55,
+          "has_cue": true,
+          "cue_start_s": 7.67,
+          "cue_end_s": 16.72,
+          "matched_clause": "一旦周边燃料耗尽，它便归于沉寂，藏身在平静的近邻星系中央，等待我们用恒星运动去称量。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 14,
+      "dur_s": 13.91,
+      "release_start_s": 13.29,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "为了分辨近邻星系最核心区域的恒星运动，",
+          "start_s": 0.3,
+          "end_s": 3.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "研究团队登上海拔四千多米的夏威夷莫纳克亚山顶，",
+          "start_s": 3.95,
+          "end_s": 8.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "依托前景这座加-法-夏威夷望远镜展开高分辨率光谱观测。",
+          "start_s": 8.5,
+          "end_s": 13.46,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.45,
+          "matched_clause": "为了分辨近邻星系最核心区域的恒星运动，研究团队登上海拔四千多米的夏威夷莫纳克亚山顶，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.36,
+          "reveal_end_s": 8.7,
+          "has_cue": true,
+          "cue_start_s": 8.82,
+          "cue_end_s": 13.24,
+          "matched_clause": "依托前景这座加-法-夏威夷望远镜展开高分辨率光谱观测。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 15,
+      "dur_s": 14.59,
+      "release_start_s": 13.97,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "真实的天文观测远没有想象中浪漫。",
+          "start_s": 0.3,
+          "end_s": 3.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "在 CFHT 狭小的控制室里，",
+          "start_s": 3.45,
+          "end_s": 5.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "面对厚重的观测手册和密密麻麻的仪器面板，",
+          "start_s": 5.7,
+          "end_s": 9.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "天文学家常常在深夜为了解决突发故障而抓耳挠腮。",
+          "start_s": 9.625,
+          "end_s": 14.14,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 13.92,
+          "matched_clause": "真实的天文观测远没有想象中浪漫。在 CFHT 狭小的控制室里，面对厚重的观测手册和密密麻麻的仪器面板，天文学家常常在深夜为了解决突发故障而抓耳挠腮。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 16,
+      "dur_s": 13.59,
+      "release_start_s": 12.97,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "一旦系统就绪，",
+          "start_s": 0.3,
+          "end_s": 1.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "观测者便紧盯控制台中央标有 CCD 中心的导星屏幕，",
+          "start_s": 1.55,
+          "end_s": 6.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "配合 HP 1000 计算机反复微调指向，",
+          "start_s": 6.025,
+          "end_s": 8.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "确保星系最明亮的核心精确落在光谱仪狭缝正中。",
+          "start_s": 8.975,
+          "end_s": 13.14,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 1.41,
+          "reveal_end_s": 1.75,
+          "has_cue": true,
+          "cue_start_s": 1.87,
+          "cue_end_s": 12.92,
+          "matched_clause": "观测者便紧盯控制台中央标有 CCD 中心的导星屏幕，配合 HP 1000 计算机反复微调指向，确保星系最明亮的核心精确落在光谱仪狭缝正中。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 1.86,
+          "reveal_end_s": 2.2,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 17,
+      "dur_s": 15.27,
+      "release_start_s": 14.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "正式搜寻的首个重点目标就是近邻巨头仙女座星系 M 31。",
+          "start_s": 0.3,
+          "end_s": 5.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "把它和满月按真实视角放在一起，",
+          "start_s": 5.425,
+          "end_s": 8.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "M 31 绵延数个满月宽度，",
+          "start_s": 8.525,
+          "end_s": 10.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "极近的距离使我们最容易看清它的核心运动。",
+          "start_s": 10.65,
+          "end_s": 14.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 10.6,
+          "matched_clause": "正式搜寻的首个重点目标就是近邻巨头仙女座星系 M 31。把它和满月按真实视角放在一起，M 31 绵延数个满月宽度，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 10.51,
+          "reveal_end_s": 10.85,
+          "has_cue": true,
+          "cue_start_s": 10.97,
+          "cue_end_s": 14.6,
+          "matched_clause": "极近的距离使我们最容易看清它的核心运动。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 18,
+      "dur_s": 37.07,
+      "release_start_s": 36.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把光谱仪狭缝纵向切过 M 31 核盘中心，",
+          "start_s": 0.3,
+          "end_s": 4.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "上半侧恒星远离地球产生红移，",
+          "start_s": 4.05,
+          "end_s": 7.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "下半侧恒星朝我们逼近产生蓝移。",
+          "start_s": 7.175,
+          "end_s": 10.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "去除亮度变化后，",
+          "start_s": 10.35,
+          "end_s": 12.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "二维光谱上的暗吸收线在核心处突然剧烈折曲，",
+          "start_s": 12.075,
+          "end_s": 16.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "形成醒目的锯齿状结构。",
+          "start_s": 16.675,
+          "end_s": 19.06,
+          "beat_idx": 0
+        },
+        {
+          "text": "把每条吸收线的红蓝偏移换算为视线速度，",
+          "start_s": 19.34,
+          "end_s": 23.14,
+          "beat_idx": 1
+        },
+        {
+          "text": "便得到右侧陡峭的旋转速度尖峰：",
+          "start_s": 23.14,
+          "end_s": 26.015,
+          "beat_idx": 1
+        },
+        {
+          "text": "在中心一角秒内速度飙升至正负一百五十五公里每秒，",
+          "start_s": 26.015,
+          "end_s": 30.99,
+          "beat_idx": 1
+        },
+        {
+          "text": "远超无黑洞恒星基线，",
+          "start_s": 30.99,
+          "end_s": 33.015,
+          "beat_idx": 1
+        },
+        {
+          "text": "直接测出约一亿倍太阳质量的中心黑洞。",
+          "start_s": 33.015,
+          "end_s": 36.62,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    },
+    {
+      "page": 19,
+      "dur_s": 16.27,
+      "release_start_s": 15.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "一九九九年科门迪与本德尔发布的高分辨观测中，",
+          "start_s": 0.3,
+          "end_s": 4.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "M 31 核心随机速度弥散冲上两百五十公里每秒，",
+          "start_s": 4.7,
+          "end_s": 8.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "旋转速度剧烈反转，",
+          "start_s": 8.975,
+          "end_s": 10.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "代入金斯方程精确测定黑洞质量达一点四亿倍太阳质量。",
+          "start_s": 10.775,
+          "end_s": 15.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.56,
+          "reveal_end_s": 4.9,
+          "has_cue": true,
+          "cue_start_s": 5.02,
+          "cue_end_s": 15.6,
+          "matched_clause": "M 31 核心随机速度弥散冲上两百五十公里每秒，旋转速度剧烈反转，代入金斯方程精确测定黑洞质量达一点四亿倍太阳质量。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 20,
+      "dur_s": 16.87,
+      "release_start_s": 16.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "随着研究深入，",
+          "start_s": 0.3,
+          "end_s": 1.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "天文学家以 M 32 为试金石持续升级建模方法：",
+          "start_s": 1.65,
+          "end_s": 5.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "从八十年代各向同性解析模型，",
+          "start_s": 5.6,
+          "end_s": 8.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "历经球对称最大熵",
+          "start_s": 8.25,
+          "end_s": 9.807,
+          "beat_idx": 0
+        },
+        {
+          "text": "和二积分模型，",
+          "start_s": 9.807,
+          "end_s": 11.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "演进到结合二维运动学与视线速度分布的三积分史瓦西模型。",
+          "start_s": 11.15,
+          "end_s": 16.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 5.46,
+          "reveal_end_s": 5.8,
+          "has_cue": true,
+          "cue_start_s": 5.92,
+          "cue_end_s": 8.2,
+          "matched_clause": "从八十年代各向同性解析模型，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.11,
+          "reveal_end_s": 8.45,
+          "has_cue": true,
+          "cue_start_s": 8.57,
+          "cue_end_s": 9.757,
+          "matched_clause": "历经球对称最大熵"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 9.667,
+          "reveal_end_s": 10.007,
+          "has_cue": true,
+          "cue_start_s": 10.127,
+          "cue_end_s": 11.1,
+          "matched_clause": "和二积分模型，"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 11.01,
+          "reveal_end_s": 11.35,
+          "has_cue": true,
+          "cue_start_s": 11.47,
+          "cue_end_s": 16.2,
+          "matched_clause": "演进到结合二维运动学与视线速度分布的三积分史瓦西模型。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 21,
+      "dur_s": 15.55,
+      "release_start_s": 14.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "令人安心的是，",
+          "start_s": 0.3,
+          "end_s": 1.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "尽管二十年间空间分辨率提升超过十倍、",
+          "start_s": 1.575,
+          "end_s": 4.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "建模技术历经四代革新，",
+          "start_s": 4.925,
+          "end_s": 6.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "M 32 的黑洞质量结果依",
+          "start_s": 6.95,
+          "end_s": 8.818,
+          "beat_idx": 0
+        },
+        {
+          "text": "然高度稳定。",
+          "start_s": 8.818,
+          "end_s": 9.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "这说明星系并不会利用自由度去构造怪异轨道来伪造黑洞信号。",
+          "start_s": 9.925,
+          "end_s": 15.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 1.435,
+          "reveal_end_s": 1.775,
+          "has_cue": true,
+          "cue_start_s": 1.895,
+          "cue_end_s": 8.768,
+          "matched_clause": "尽管二十年间空间分辨率提升超过十倍、建模技术历经四代革新，M 32 的黑洞质量结果依"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.678,
+          "reveal_end_s": 9.018,
+          "has_cue": true,
+          "cue_start_s": 9.138,
+          "cue_end_s": 14.88,
+          "matched_clause": "然高度稳定。这说明星系并不会利用自由度去构造怪异轨道来伪造黑洞信号。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 22,
+      "dur_s": 15.99,
+      "release_start_s": 15.37,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "推动这场黑洞普查革命的核心力量，",
+          "start_s": 0.3,
+          "end_s": 3.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "是由科门迪、",
+          "start_s": 3.35,
+          "end_s": 4.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "费伯、",
+          "start_s": 4.6,
+          "end_s": 5.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "里奇斯通、",
+          "start_s": 5.225,
+          "end_s": 6.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "特里梅因、",
+          "start_s": 6.05,
+          "end_s": 7.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "格布哈特和本德尔等人组成的 Nuker 团队，",
+          "start_s": 7.275,
+          "end_s": 10.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "他们借助哈勃空间望远镜系统测绘了大批近邻星系核。",
+          "start_s": 10.85,
+          "end_s": 15.54,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 15.32,
+          "matched_clause": "推动这场黑洞普查革命的核心力量，是由科门迪、费伯、里奇斯通、特里梅因、格布哈特和本德尔等人组成的 Nuker 团队，他们借助哈勃空间望远镜系统测绘了大批近邻星系核。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 23,
+      "dur_s": 16.67,
+      "release_start_s": 16.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "团队采用的核心算法源自马丁·史瓦西一九七九年的轨道叠加法：",
+          "start_s": 0.3,
+          "end_s": 5.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "先由星系光度构造引力势，",
+          "start_s": 5.55,
+          "end_s": 7.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "再在势场中计算所有代表性恒星轨道，",
+          "start_s": 7.9,
+          "end_s": 11.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "最后用非负权重线性组合，",
+          "start_s": 11.125,
+          "end_s": 13.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "同时拟合实测面亮度与速度分布。",
+          "start_s": 13.375,
+          "end_s": 16.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.85,
+          "matched_clause": "团队采用的核心算法源自马丁·史瓦西一九七九年的轨道叠加法：先由星系光度构造引力势，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.76,
+          "reveal_end_s": 8.1,
+          "has_cue": true,
+          "cue_start_s": 8.22,
+          "cue_end_s": 11.075,
+          "matched_clause": "再在势场中计算所有代表性恒星轨道，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 10.985,
+          "reveal_end_s": 11.325,
+          "has_cue": true,
+          "cue_start_s": 11.445,
+          "cue_end_s": 16.0,
+          "matched_clause": "最后用非负权重线性组合，同时拟合实测面亮度与速度分布。"
+        }
+      ],
+      "symbol_links": [
+        [
+          3
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "page": 24,
+      "dur_s": 13.83,
+      "release_start_s": 13.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "是不是每座星系中心都必然藏着",
+          "start_s": 0.3,
+          "end_s": 3.013,
+          "beat_idx": 0
+        },
+        {
+          "text": "超大质量黑洞？",
+          "start_s": 3.013,
+          "end_s": 4.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "答案是否定的。",
+          "start_s": 4.35,
+          "end_s": 5.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "像三角座星系 M 33 这样没有经典核球的纯盘星系，",
+          "start_s": 5.925,
+          "end_s": 10.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "就成为检验黑洞起源的关键反例。",
+          "start_s": 10.425,
+          "end_s": 13.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 2.963,
+          "matched_clause": "是不是每座星系中心都必然藏着"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.873,
+          "reveal_end_s": 3.213,
+          "has_cue": true,
+          "cue_start_s": 3.333,
+          "cue_end_s": 13.16,
+          "matched_clause": "超大质量黑洞？答案是否定的。像三角座星系 M 33 这样没有经典核球的纯盘星系，就成为检验黑洞起源的关键反例。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 25,
+      "dur_s": 16.43,
+      "release_start_s": 15.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "放大观测 M 33 最核心的致密核星团，",
+          "start_s": 0.3,
+          "end_s": 3.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "测得其中典型恒星的速度弥散仅为二十加减一公里每秒，",
+          "start_s": 3.5,
+          "end_s": 8.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "说明中心即便存在黑洞，",
+          "start_s": 8.475,
+          "end_s": 10.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "质量也必然小于一千五百个太阳，",
+          "start_s": 10.55,
+          "end_s": 13.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "远远谈不上超大质量黑洞。",
+          "start_s": 13.525,
+          "end_s": 15.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.425,
+          "matched_clause": "放大观测 M 33 最核心的致密核星团，测得其中典型恒星的速度弥散仅为二十加减一公里每秒，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.335,
+          "reveal_end_s": 8.675,
+          "has_cue": true,
+          "cue_start_s": 8.795,
+          "cue_end_s": 15.76,
+          "matched_clause": "说明中心即便存在黑洞，质量也必然小于一千五百个太阳，远远谈不上超大质量黑洞。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 26,
+      "dur_s": 12.43,
+      "release_start_s": 11.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "汇总所有近邻星系动力学普查数据，",
+          "start_s": 0.3,
+          "end_s": 3.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们迎来了激动人心的结论：",
+          "start_s": 3.15,
+          "end_s": 5.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "实测到的超大质量黑洞质量分布，",
+          "start_s": 5.35,
+          "end_s": 7.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "刚好能够完美解释历史上全部类星体的总能量输出。",
+          "start_s": 7.975,
+          "end_s": 11.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 11.76,
+          "matched_clause": "汇总所有近邻星系动力学普查数据，我们迎来了激动人心的结论：实测到的超大质量黑洞质量分布，刚好能够完美解释历史上全部类星体的总能量输出。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 27,
+      "dur_s": 30.03,
+      "release_start_s": 29.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "古尔特金与 Nuker 团队在二零零九年汇总了恒星、",
+          "start_s": 0.3,
+          "end_s": 4.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "气体与脉泽三类动力学样本，",
+          "start_s": 4.725,
+          "end_s": 7.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "绘出了极具代表性的黑洞质量与核球速度弥散标度关系，",
+          "start_s": 7.325,
+          "end_s": 12.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "质量随速度弥散的四点二次方紧密攀升。",
+          "start_s": 12.325,
+          "end_s": 15.94,
+          "beat_idx": 0
+        },
+        {
+          "text": "连同平行的黑洞质量与核球光度关系一起，",
+          "start_s": 16.22,
+          "end_s": 19.97,
+          "beat_idx": 1
+        },
+        {
+          "text": "这组前沿图谱揭示了一个深层规律：",
+          "start_s": 19.97,
+          "end_s": 23.195,
+          "beat_idx": 1
+        },
+        {
+          "text": "黑洞质量与宿主星系核球性质高度协同，",
+          "start_s": 23.195,
+          "end_s": 26.795,
+          "beat_idx": 1
+        },
+        {
+          "text": "而与无核球纯盘星系截然不同。",
+          "start_s": 26.795,
+          "end_s": 29.58,
+          "beat_idx": 1
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 15.89,
+          "matched_clause": "古尔特金与 Nuker 团队在二零零九年汇总了恒星、气体与脉泽三类动力学样本，绘出了极具代表性的黑洞质量与核球速度弥散标度关系，质量随速度弥散的四点二次方紧密攀升。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 16.08,
+          "reveal_end_s": 16.42,
+          "has_cue": true,
+          "cue_start_s": 16.54,
+          "cue_end_s": 29.36,
+          "matched_clause": "连同平行的黑洞质量与核球光度关系一起，这组前沿图谱揭示了一个深层规律：黑洞质量与宿主星系核球性质高度协同，而与无核球纯盘星系截然不同。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 28,
+      "dur_s": 10.51,
+      "release_start_s": 9.89,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "由此得出全讲最核心的科学结论：",
+          "start_s": 0.3,
+          "end_s": 3.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "星系核球的形成，",
+          "start_s": 3.025,
+          "end_s": 4.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "以及中心黑洞在类星体时期的吸积壮大，",
+          "start_s": 4.45,
+          "end_s": 7.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "在宇宙历史上是同步发生的。",
+          "start_s": 7.6,
+          "end_s": 10.06,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.84,
+          "reveal_end_s": 1.18,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 2.885,
+          "reveal_end_s": 3.225,
+          "has_cue": true,
+          "cue_start_s": 3.345,
+          "cue_end_s": 9.84,
+          "matched_clause": "星系核球的形成，以及中心黑洞在类星体时期的吸积壮大，在宇宙历史上是同步发生的。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 29,
+      "dur_s": 22.43,
+      "release_start_s": 21.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "这一发现将河外天文学原本相对独立的两大研究领域——类星",
+          "start_s": 0.3,
+          "end_s": 5.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "体物理与星系形成演化——彻底统一在同一个物理框架之下。",
+          "start_s": 5.425,
+          "end_s": 10.86,
+          "beat_idx": 0
+        },
+        {
+          "text": "仰望哈勃深空场中跨越百亿光年的万千星系，",
+          "start_s": 11.14,
+          "end_s": 15.04,
+          "beat_idx": 1
+        },
+        {
+          "text": "每一座大星系核球的诞生都与中心黑洞的璀璨成长交织共生。",
+          "start_s": 15.04,
+          "end_s": 20.24,
+          "beat_idx": 1
+        },
+        {
+          "text": "感谢观看本讲课程。",
+          "start_s": 20.24,
+          "end_s": 21.98,
+          "beat_idx": 1
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.84,
+          "reveal_end_s": 1.18,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 11.0,
+          "reveal_end_s": 11.34,
+          "has_cue": true,
+          "cue_start_s": 11.46,
+          "cue_end_s": 21.76,
+          "matched_clause": "仰望哈勃深空场中跨越百亿光年的万千星系，每一座大星系核球的诞生都与中心黑洞的璀璨成长交织共生。感谢观看本讲课程。"
+        }
+      ],
+      "symbol_links": []
+    }
+  ]
+}

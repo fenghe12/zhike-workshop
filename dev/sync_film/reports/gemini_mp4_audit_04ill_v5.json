@@ -1,0 +1,44 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "04_ill__seg1_opening.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Audited full 42.0s clip (intro 00:00-00:03, Slide 1 hero_cover 00:03-00:21, Slide 2 concept_cards 00:21-00:31, Slide 3 formula_derivation 00:31-00:41, Slide 4 fade-in 00:41-00:42). Vidu S3 digital-human host composites cleanly onto the purple gradient backdrop with crisp edges and no seams or ghosting. Progressive reveals, warm highlighter sweeps, purple curved underlines, and hairline frames activate strictly after elements finish revealing and clear all text descenders and bottom subtitles. Outer spotlight dims non-active cards cleanly without flicker and releases to 100% full-bright ~0.4-0.5s before each slide transition (00:20.8, 00:30.8, 00:40.9). Minor acceptable timing note (av_sync_drift=1): on Slide 3, left-table row '叶构造器 | Leaf of int' activates with Step 1 at 00:31.8 during the opening clause before 'Leaf' is spoken at 00:35.4.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "04_ill__seg2_templates.mp4",
+        "defects": [
+          "00:33.8-00:35.4 (Slide 7 concept_cards): Broken-light spotlight and highlight flicker before slide transition. Card 3 ('控制与函数 | IfExp、AppExp 与 FunExp') turns off its warm highlight/underline and releases the outer spotlight to 100% full-bright across all three cards at 00:33.8 after narration ends (00:33.7), stays neutral full-bright for ~1.0s (00:33.8-00:34.8), then abruptly snaps the Card 3 highlight/underline and outer spotlight dimming on Cards 1-2 back ON during silence at 00:34.9-00:35.1 (~0.2s flash) before fading back OFF again at 00:35.2-00:35.4 right before crossfading to Slide 8 at 00:35.7."
+        ],
+        "is_studio_vidu": false,
+        "note": "Audited full 40.0s clip (Slide 5 figure_focus 00:00-00:12, Slide 6 formula_derivation 00:12-00:23, Slide 7 concept_cards 00:23-00:35, Slide 8 start 00:36-00:40). Slide 5 keeps the full 4:3 tree diagram uncropped with a clean whole-figure hairline frame and accurate clause sync. Slide 6 renders long OCaml code cleanly inside its container with right padding, crisp underline clearance below all descenders, aligned left-table highlights, and clean spotlight release at 00:22.9. Slide 8 rows reveal and highlight cleanly in spoken order. FAILED due to a jarring spotlight/highlight flicker defect on Slide 7 at 00:33.8-00:35.4 where Card 3's highlight and outer dimming release for 1.0s and then flash back on for ~0.2s at 00:34.9-00:35.1 during post-narration silence before releasing again; Slide 7 Card 3 also briefly settles from full-bright to dimmed right as it finishes revealing at 00:32.0.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 3,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 5
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 1,
+    "course_name": "04_ill (04_ill_violet)",
+    "course_summary": "1 of 2 clips passed QA for 04_ill (04_ill_violet). Clip 1 (04_ill__seg1_opening.mp4, intro + Slides 1-3) passed cleanly with seamless Vidu S3 host compositing, accurate clause-synced reveals/cues, clean underline clearance, and smooth pre-transition spotlight releases. Clip 2 (04_ill__seg2_templates.mp4, Slides 5-8) failed on transition_or_flicker_glitch (score 3): Slides 5, 6, and 8 are clean (uncropped figure_focus, crisp formulas, aligned cues), while Slide 7 exhibits a broken-light spotlight/highlight re-flash at 00:34.9-00:35.1 after having already released to 100% full-bright at 00:33.8 during post-narration silence, then releasing a second time at 00:35.2-00:35.4 prior to the Slide 8 transition."
+  }
+]

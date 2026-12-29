@@ -1,0 +1,3699 @@
+{
+  "slug": "02_prob",
+  "course_slug": "02_prob_math",
+  "total_slides": 61,
+  "total_sync_items": 147,
+  "vidu_clips_reused": 10,
+  "slides": [
+    {
+      "page": 1,
+      "dur_s": 23.15,
+      "release_start_s": 22.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "欢迎学习华盛顿大学 CSE 312 第五讲条件概率。",
+          "start_s": 0.3,
+          "end_s": 5.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "封面漫画提醒我们，",
+          "start_s": 5.45,
+          "end_s": 7.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "一旦身处特定情境，",
+          "start_s": 7.025,
+          "end_s": 9.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "雷击这类罕见事件的概率就会剧变。",
+          "start_s": 9.425,
+          "end_s": 13.18,
+          "beat_idx": 0
+        },
+        {
+          "text": "本讲系统学习条件概率定义、",
+          "start_s": 13.46,
+          "end_s": 16.135,
+          "beat_idx": 1
+        },
+        {
+          "text": "贝叶斯定理",
+          "start_s": 16.135,
+          "end_s": 17.164,
+          "beat_idx": 1
+        },
+        {
+          "text": "与全概率公式，",
+          "start_s": 17.164,
+          "end_s": 18.585,
+          "beat_idx": 1
+        },
+        {
+          "text": "并通过红蓝双骰与旺卡金券案例一步步推演。",
+          "start_s": 18.585,
+          "end_s": 22.7,
+          "beat_idx": 1
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 13.32,
+          "reveal_end_s": 13.66,
+          "has_cue": true,
+          "cue_start_s": 13.78,
+          "cue_end_s": 16.085,
+          "matched_clause": "本讲系统学习条件概率定义、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 15.995,
+          "reveal_end_s": 16.335,
+          "has_cue": true,
+          "cue_start_s": 16.455,
+          "cue_end_s": 17.114,
+          "matched_clause": "贝叶斯定理"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 17.024,
+          "reveal_end_s": 17.364,
+          "has_cue": true,
+          "cue_start_s": 17.484,
+          "cue_end_s": 22.48,
+          "matched_clause": "与全概率公式，并通过红蓝双骰与旺卡金券案例一步步推演。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 2,
+      "dur_s": 9.59,
+      "release_start_s": 8.97,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "开讲前同步两项安排：",
+          "start_s": 0.3,
+          "end_s": 2.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "第一份作业今晚十一点五十九分截止，",
+          "start_s": 2.175,
+          "end_s": 5.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "第二份作业稍晚发布，",
+          "start_s": 5.375,
+          "end_s": 7.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "请及时结合本节练习。",
+          "start_s": 7.25,
+          "end_s": 9.14,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.235,
+          "cue_end_s": 5.325,
+          "matched_clause": "第一份作业今晚十一点五十九分截止，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.235,
+          "reveal_end_s": 5.575,
+          "has_cue": true,
+          "cue_start_s": 5.695,
+          "cue_end_s": 8.92,
+          "matched_clause": "第二份作业稍晚发布，请及时结合本节练习。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 3,
+      "dur_s": 9.63,
+      "release_start_s": 9.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "上次课我们学习了样本空间、",
+          "start_s": 0.3,
+          "end_s": 2.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "概率公理",
+          "start_s": 2.45,
+          "end_s": 3.288,
+          "beat_idx": 0
+        },
+        {
+          "text": "与均匀概率；",
+          "start_s": 3.288,
+          "end_s": 4.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "今天聚焦条件概率、",
+          "start_s": 4.525,
+          "end_s": 6.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "贝叶斯定理",
+          "start_s": 6.05,
+          "end_s": 6.924,
+          "beat_idx": 0
+        },
+        {
+          "text": "和全概率公式三大核心工具。",
+          "start_s": 6.924,
+          "end_s": 9.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.36,
+          "reveal_end_s": 0.7,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "dual_column_mode": {
+        "left_start_s": 0.94,
+        "left_end_s": 4.465,
+        "right_start_s": 4.605,
+        "right_end_s": 8.95
+      },
+      "symbol_links": []
+    },
+    {
+      "page": 4,
+      "dur_s": 10.27,
+      "release_start_s": 9.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "回顾离散概率空间：",
+          "start_s": 0.3,
+          "end_s": 2.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "每个结果概率非负且总和为一；",
+          "start_s": 2.1,
+          "end_s": 4.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "在均匀空间中，",
+          "start_s": 4.775,
+          "end_s": 6.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "事件概率等于事件大小除以样本空间大小。",
+          "start_s": 6.125,
+          "end_s": 9.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.725,
+          "matched_clause": "回顾离散概率空间：每个结果概率非负且总和为一；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.635,
+          "reveal_end_s": 4.975,
+          "has_cue": true,
+          "cue_start_s": 5.095,
+          "cue_end_s": 6.075,
+          "matched_clause": "在均匀空间中，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.985,
+          "reveal_end_s": 6.325,
+          "has_cue": true,
+          "cue_start_s": 6.445,
+          "cue_end_s": 9.6,
+          "matched_clause": "事件概率等于事件大小除以样本空间大小。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 5,
+      "dur_s": 9.15,
+      "release_start_s": 8.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "正式进入第一章条件概率。",
+          "start_s": 0.3,
+          "end_s": 2.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "获得额外信息后样本空间会收缩，",
+          "start_s": 2.65,
+          "end_s": 5.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "先通过红蓝双骰实验建立直观认识。",
+          "start_s": 5.575,
+          "end_s": 8.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.525,
+          "matched_clause": "正式进入第一章条件概率。获得额外信息后样本空间会收缩，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.435,
+          "reveal_end_s": 5.775,
+          "has_cue": true,
+          "cue_start_s": 5.895,
+          "cue_end_s": 8.48,
+          "matched_clause": "先通过红蓝双骰实验建立直观认识。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.885,
+          "reveal_end_s": 6.225,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 6,
+      "dur_s": 20.99,
+      "release_start_s": 20.37,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "同时掷红蓝两枚均匀骰子，",
+          "start_s": 0.3,
+          "end_s": 2.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "已知点数之和为四。",
+          "start_s": 2.8,
+          "end_s": 4.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "事件 A 红骰为五原本占六格，",
+          "start_s": 4.5,
+          "end_s": 7.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "条件 B 和为四仅占三格。",
+          "start_s": 7.35,
+          "end_s": 9.62,
+          "beat_idx": 0
+        },
+        {
+          "text": "已知事件 B 发生，",
+          "start_s": 9.9,
+          "end_s": 11.4,
+          "beat_idx": 1
+        },
+        {
+          "text": "样本空间立刻收缩到 B 内三格，",
+          "start_s": 11.4,
+          "end_s": 14.0,
+          "beat_idx": 1
+        },
+        {
+          "text": "其余三十三格归零。",
+          "start_s": 14.0,
+          "end_s": 15.925,
+          "beat_idx": 1
+        },
+        {
+          "text": "由韦恩图可见，",
+          "start_s": 15.925,
+          "end_s": 17.3,
+          "beat_idx": 1
+        },
+        {
+          "text": "A 与 B 交集为空，",
+          "start_s": 17.3,
+          "end_s": 18.725,
+          "beat_idx": 1
+        },
+        {
+          "text": "因此条件概率为零。",
+          "start_s": 18.725,
+          "end_s": 20.54,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    },
+    {
+      "page": 7,
+      "dur_s": 10.71,
+      "release_start_s": 10.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "答案揭晓：",
+          "start_s": 0.3,
+          "end_s": 1.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "无条件时红骰掷出五点的概率是六分之一；",
+          "start_s": 1.35,
+          "end_s": 5.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "已知两骰和为四后，",
+          "start_s": 5.45,
+          "end_s": 7.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "单骰不可能到五，",
+          "start_s": 7.5,
+          "end_s": 9.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "概率降为零。",
+          "start_s": 9.075,
+          "end_s": 10.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 1.21,
+          "reveal_end_s": 1.55,
+          "has_cue": true,
+          "cue_start_s": 1.67,
+          "cue_end_s": 10.04,
+          "matched_clause": "无条件时红骰掷出五点的概率是六分之一；已知两骰和为四后，单骰不可能到五，概率降为零。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 8,
+      "dur_s": 11.03,
+      "release_start_s": 10.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "条件化的本质是把样本空间限制到和为四的三种结果，",
+          "start_s": 0.3,
+          "end_s": 5.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "区域外概率全部归零，",
+          "start_s": 5.1,
+          "end_s": 6.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "接下来要确定区域内的概率如何重算。",
+          "start_s": 6.975,
+          "end_s": 10.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 0.82,
+          "reveal_end_s": 1.16,
+          "has_cue": true,
+          "cue_start_s": 1.28,
+          "cue_end_s": 6.925,
+          "matched_clause": "条件化的本质是把样本空间限制到和为四的三种结果，区域外概率全部归零，"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 6.835,
+          "reveal_end_s": 7.175,
+          "has_cue": true,
+          "cue_start_s": 7.295,
+          "cue_end_s": 10.36,
+          "matched_clause": "接下来要确定区域内的概率如何重算。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 9,
+      "dur_s": 9.99,
+      "release_start_s": 9.37,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "这就是条件概率定义：",
+          "start_s": 0.3,
+          "end_s": 2.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "当 P B 大于零时，",
+          "start_s": 2.475,
+          "end_s": 4.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "P A 给定 B 等于 P A 交 B 除以 P B；",
+          "start_s": 4.1,
+          "end_s": 7.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "若 P B 等于零则无定义。",
+          "start_s": 7.225,
+          "end_s": 9.54,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.175,
+          "matched_clause": "这就是条件概率定义：当 P B 大于零时，P A 给定 B 等于 P A 交 B 除以 P B；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.085,
+          "reveal_end_s": 7.425,
+          "has_cue": true,
+          "cue_start_s": 7.545,
+          "cue_end_s": 9.32,
+          "matched_clause": "若 P B 等于零则无定义。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "page": 10,
+      "dur_s": 10.03,
+      "release_start_s": 9.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把双骰三十六个结果排成六乘六表格，",
+          "start_s": 0.3,
+          "end_s": 4.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "行是红骰，",
+          "start_s": 4.125,
+          "end_s": 5.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "列是蓝骰，",
+          "start_s": 5.2,
+          "end_s": 5.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "并设定 A 为红五、",
+          "start_s": 5.7,
+          "end_s": 7.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "B 为和四、",
+          "start_s": 7.75,
+          "end_s": 8.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "C 为蓝三。",
+          "start_s": 8.5,
+          "end_s": 9.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.65,
+          "matched_clause": "把双骰三十六个结果排成六乘六表格，行是红骰，列是蓝骰，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.56,
+          "reveal_end_s": 5.9,
+          "has_cue": true,
+          "cue_start_s": 6.02,
+          "cue_end_s": 9.36,
+          "matched_clause": "并设定 A 为红五、B 为和四、C 为蓝三。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 11,
+      "dur_s": 8.67,
+      "release_start_s": 8.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "用公式重算 P A 给定 B：",
+          "start_s": 0.3,
+          "end_s": 2.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "先在网格里用绿框标出和为四的一三、",
+          "start_s": 2.075,
+          "end_s": 5.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "二二、",
+          "start_s": 5.35,
+          "end_s": 5.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "三一三格，",
+          "start_s": 5.825,
+          "end_s": 6.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "圈定条件事件 B。",
+          "start_s": 6.8,
+          "end_s": 8.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.135,
+          "cue_end_s": 8.0,
+          "matched_clause": "先在网格里用绿框标出和为四的一三、二二、三一三格，圈定条件事件 B。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 12,
+      "dur_s": 9.47,
+      "release_start_s": 8.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "代入分子与分母：",
+          "start_s": 0.3,
+          "end_s": 1.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "A 与 B 交集为空集，",
+          "start_s": 1.8,
+          "end_s": 3.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "概率为零；",
+          "start_s": 3.45,
+          "end_s": 4.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "分母 P B 为三十六分之三，",
+          "start_s": 4.375,
+          "end_s": 6.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "相除得零，",
+          "start_s": 6.525,
+          "end_s": 7.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "与直觉完全一致。",
+          "start_s": 7.525,
+          "end_s": 9.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.475,
+          "matched_clause": "代入分子与分母：A 与 B 交集为空集，概率为零；分母 P B 为三十六分之三，相除得零，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.385,
+          "reveal_end_s": 7.725,
+          "has_cue": true,
+          "cue_start_s": 7.845,
+          "cue_end_s": 8.8,
+          "matched_clause": "与直觉完全一致。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 13,
+      "dur_s": 9.47,
+      "release_start_s": 8.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "换个条件来求 P A 给定 C：",
+          "start_s": 0.3,
+          "end_s": 2.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "已知蓝骰点数为三，",
+          "start_s": 2.4,
+          "end_s": 4.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "求红骰点数为五的概率，",
+          "start_s": 4.025,
+          "end_s": 6.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "下面用公式检验蓝骰是否影响红骰。",
+          "start_s": 6.075,
+          "end_s": 9.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.975,
+          "matched_clause": "换个条件来求 P A 给定 C：已知蓝骰点数为三，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.885,
+          "reveal_end_s": 4.225,
+          "has_cue": true,
+          "cue_start_s": 4.345,
+          "cue_end_s": 8.8,
+          "matched_clause": "求红骰点数为五的概率，下面用公式检验蓝骰是否影响红骰。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 14,
+      "dur_s": 10.19,
+      "release_start_s": 9.57,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "涂出代表 C 的第三列与代表 A 的第五行，",
+          "start_s": 0.3,
+          "end_s": 3.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "唯一交点是五逗号三，",
+          "start_s": 3.55,
+          "end_s": 5.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "三十六分之一除以三十六分之六，",
+          "start_s": 5.375,
+          "end_s": 8.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "恰好仍是六分之一。",
+          "start_s": 8.1,
+          "end_s": 9.74,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.61,
+          "cue_end_s": 8.05,
+          "matched_clause": "唯一交点是五逗号三，三十六分之一除以三十六分之六，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.96,
+          "reveal_end_s": 8.3,
+          "has_cue": true,
+          "cue_start_s": 8.42,
+          "cue_end_s": 9.52,
+          "matched_clause": "恰好仍是六分之一。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 15,
+      "dur_s": 12.03,
+      "release_start_s": 11.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "来组三题小练习：",
+          "start_s": 0.3,
+          "end_s": 2.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "记 A 为红骰六，",
+          "start_s": 2.275,
+          "end_s": 3.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "B 为和七，",
+          "start_s": 3.875,
+          "end_s": 5.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "C 为和九，",
+          "start_s": 5.275,
+          "end_s": 6.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "依次思考 P A 给定 B、",
+          "start_s": 6.475,
+          "end_s": 8.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "P A 给定 C 和 P B 给定 A。",
+          "start_s": 8.85,
+          "end_s": 11.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 11.36,
+          "matched_clause": "来组三题小练习：记 A 为红骰六，B 为和七，C 为和九，依次思考 P A 给定 B、P A 给定 C 和 P B 给定 A。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 0.93,
+          "reveal_end_s": 1.27,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 16,
+      "dur_s": 11.67,
+      "release_start_s": 11.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第一题求 P A 给定 B：",
+          "start_s": 0.3,
+          "end_s": 2.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "两骰和为七共六组，",
+          "start_s": 2.325,
+          "end_s": 4.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "仅六逗号一满足红骰为六，",
+          "start_s": 4.275,
+          "end_s": 7.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "三十六分之一除以三十六分之六得六分之一。",
+          "start_s": 7.075,
+          "end_s": 11.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.225,
+          "matched_clause": "第一题求 P A 给定 B：两骰和为七共六组，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.135,
+          "reveal_end_s": 4.475,
+          "has_cue": true,
+          "cue_start_s": 4.595,
+          "cue_end_s": 11.0,
+          "matched_clause": "仅六逗号一满足红骰为六，三十六分之一除以三十六分之六得六分之一。"
+        }
+      ],
+      "symbol_links": [
+        [],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 17,
+      "dur_s": 12.35,
+      "release_start_s": 11.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第二题求 P A 给定 C：",
+          "start_s": 0.3,
+          "end_s": 2.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "和为九只有三六、",
+          "start_s": 2.575,
+          "end_s": 4.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "四五、",
+          "start_s": 4.475,
+          "end_s": 4.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "五四、",
+          "start_s": 4.975,
+          "end_s": 5.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "六三四组，",
+          "start_s": 5.575,
+          "end_s": 6.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "仅六逗号三红骰为六，",
+          "start_s": 6.65,
+          "end_s": 9.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "故条件概率升至四分之一。",
+          "start_s": 9.05,
+          "end_s": 11.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.91,
+          "reveal_end_s": 9.25,
+          "has_cue": true,
+          "cue_start_s": 9.37,
+          "cue_end_s": 11.68,
+          "matched_clause": "故条件概率升至四分之一。"
+        }
+      ],
+      "symbol_links": [
+        [],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 18,
+      "dur_s": 10.43,
+      "release_start_s": 9.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第三题调换条件求 P B 给定 A：",
+          "start_s": 0.3,
+          "end_s": 3.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "已知红骰为六共六种结果，",
+          "start_s": 3.15,
+          "end_s": 5.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "仅蓝骰为一凑成和七，",
+          "start_s": 5.725,
+          "end_s": 7.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "结果同样是六分之一。",
+          "start_s": 7.85,
+          "end_s": 9.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.01,
+          "reveal_end_s": 3.35,
+          "has_cue": true,
+          "cue_start_s": 3.47,
+          "cue_end_s": 9.76,
+          "matched_clause": "已知红骰为六共六种结果，仅蓝骰为一凑成和七，结果同样是六分之一。"
+        }
+      ],
+      "symbol_links": [
+        [],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 19,
+      "dur_s": 10.95,
+      "release_start_s": 10.33,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "三题答案依次是六分之一、",
+          "start_s": 0.3,
+          "end_s": 2.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "四分之一和六分之一。",
+          "start_s": 2.75,
+          "end_s": 4.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "这里 P A 给定 B 与 P B 给定 A 恰好相等，",
+          "start_s": 4.875,
+          "end_s": 8.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "一般情况也是如此吗？",
+          "start_s": 8.425,
+          "end_s": 10.5,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 4.935,
+          "cue_end_s": 10.28,
+          "matched_clause": "这里 P A 给定 B 与 P B 给定 A 恰好相等，一般情况也是如此吗？"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 20,
+      "dur_s": 9.75,
+      "release_start_s": 9.13,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "提出关键问题：",
+          "start_s": 0.3,
+          "end_s": 1.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "P A 给定 B 与 P B 给定 A 相同吗？",
+          "start_s": 1.525,
+          "end_s": 4.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "两者分子相同但分母分别是 P B 与 P A，",
+          "start_s": 4.4,
+          "end_s": 7.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "绝不可随意互换。",
+          "start_s": 7.85,
+          "end_s": 9.3,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.585,
+          "cue_end_s": 7.8,
+          "matched_clause": "P A 给定 B 与 P B 给定 A 相同吗？两者分子相同但分母分别是 P B 与 P A，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.71,
+          "reveal_end_s": 8.05,
+          "has_cue": true,
+          "cue_start_s": 8.17,
+          "cue_end_s": 9.08,
+          "matched_clause": "绝不可随意互换。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 21,
+      "dur_s": 11.39,
+      "release_start_s": 10.77,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "答案是否定的。",
+          "start_s": 0.3,
+          "end_s": 1.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "已知下雪时高速堵车概率接近一，",
+          "start_s": 1.725,
+          "end_s": 4.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "可反过来已知堵车时正在下雪的概率却小得多，",
+          "start_s": 4.8,
+          "end_s": 9.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "条件方向至关重要。",
+          "start_s": 9.1,
+          "end_s": 10.94,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.785,
+          "cue_end_s": 9.05,
+          "matched_clause": "已知下雪时高速堵车概率接近一，可反过来已知堵车时正在下雪的概率却小得多，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.96,
+          "reveal_end_s": 9.3,
+          "has_cue": true,
+          "cue_start_s": 9.42,
+          "cue_end_s": 10.72,
+          "matched_clause": "条件方向至关重要。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 22,
+      "dur_s": 9.35,
+      "release_start_s": 8.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "接下来进入经典案例旺卡巧克力金券检测，",
+          "start_s": 0.3,
+          "end_s": 3.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "它与罕见病筛查数学同构，",
+          "start_s": 3.7,
+          "end_s": 5.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "将自然引出贝叶斯定理与全概率公式。",
+          "start_s": 5.875,
+          "end_s": 8.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.76,
+          "cue_end_s": 5.825,
+          "matched_clause": "它与罕见病筛查数学同构，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.735,
+          "reveal_end_s": 6.075,
+          "has_cue": true,
+          "cue_start_s": 6.195,
+          "cue_end_s": 8.68,
+          "matched_clause": "将自然引出贝叶斯定理与全概率公式。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 23,
+      "dur_s": 11.79,
+      "release_start_s": 11.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "题干条件：",
+          "start_s": 0.3,
+          "end_s": 1.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "仅千分之一巧克力含金券；",
+          "start_s": 1.25,
+          "end_s": 3.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "有券时电子秤百分之九十九点九报警，",
+          "start_s": 3.575,
+          "end_s": 6.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "无券时百分之一误报。",
+          "start_s": 6.925,
+          "end_s": 8.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "报警后真有金券的概率多大？",
+          "start_s": 8.825,
+          "end_s": 11.34,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.31,
+          "cue_end_s": 3.525,
+          "matched_clause": "仅千分之一巧克力含金券；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.435,
+          "reveal_end_s": 3.775,
+          "has_cue": true,
+          "cue_start_s": 3.895,
+          "cue_end_s": 8.775,
+          "matched_clause": "有券时电子秤百分之九十九点九报警，无券时百分之一误报。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 8.685,
+          "reveal_end_s": 9.025,
+          "has_cue": true,
+          "cue_start_s": 9.145,
+          "cue_end_s": 11.12,
+          "matched_clause": "报警后真有金券的概率多大？"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 24,
+      "dur_s": 10.71,
+      "release_start_s": 10.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "先凭直觉选出最接近的答案：",
+          "start_s": 0.3,
+          "end_s": 2.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "百分之零点一、十、",
+          "start_s": 2.725,
+          "end_s": 4.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "五十、九十九，",
+          "start_s": 4.325,
+          "end_s": 5.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "还是九十九点九？",
+          "start_s": 5.625,
+          "end_s": 7.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "记下你的直觉，",
+          "start_s": 7.1,
+          "end_s": 8.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "下面用公式严密求解。",
+          "start_s": 8.6,
+          "end_s": 10.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 0.82,
+          "reveal_end_s": 1.16,
+          "has_cue": true,
+          "cue_start_s": 1.28,
+          "cue_end_s": 10.04,
+          "matched_clause": "先凭直觉选出最接近的答案：百分之零点一、十、五十、九十九，还是九十九点九？记下你的直觉，下面用公式严密求解。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 25,
+      "dur_s": 10.35,
+      "release_start_s": 9.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第一步先清晰定义事件：",
+          "start_s": 0.3,
+          "end_s": 2.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "记 A 为电子秤报警，",
+          "start_s": 2.5,
+          "end_s": 4.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "B 为巧克力含金券；",
+          "start_s": 4.475,
+          "end_s": 6.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "已知报警求有券，",
+          "start_s": 6.275,
+          "end_s": 7.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "目标正是 P B 给定 A。",
+          "start_s": 7.95,
+          "end_s": 9.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.425,
+          "matched_clause": "第一步先清晰定义事件：记 A 为电子秤报警，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.335,
+          "reveal_end_s": 4.675,
+          "has_cue": true,
+          "cue_start_s": 4.795,
+          "cue_end_s": 6.225,
+          "matched_clause": "B 为巧克力含金券；"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.135,
+          "reveal_end_s": 6.475,
+          "has_cue": true,
+          "cue_start_s": 6.595,
+          "cue_end_s": 7.9,
+          "matched_clause": "已知报警求有券，"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 7.81,
+          "reveal_end_s": 8.15,
+          "has_cue": true,
+          "cue_start_s": 8.27,
+          "cue_end_s": 9.68,
+          "matched_clause": "目标正是 P B 给定 A。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 26,
+      "dur_s": 10.71,
+      "release_start_s": 10.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第二步逐句识别已知条件：",
+          "start_s": 0.3,
+          "end_s": 2.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "千分之一是无条件先验，",
+          "start_s": 2.75,
+          "end_s": 4.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "另外两条报警率分别以有金券 B 与无金券 B 的补集为前提。",
+          "start_s": 4.975,
+          "end_s": 10.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.925,
+          "matched_clause": "第二步逐句识别已知条件：千分之一是无条件先验，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.835,
+          "reveal_end_s": 5.175,
+          "has_cue": true,
+          "cue_start_s": 5.295,
+          "cue_end_s": 10.04,
+          "matched_clause": "另外两条报警率分别以有金券 B 与无金券 B 的补集为前提。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 27,
+      "dur_s": 11.43,
+      "release_start_s": 10.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "精确写下三项数值：",
+          "start_s": 0.3,
+          "end_s": 2.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "P B 等于零点零零一，",
+          "start_s": 2.225,
+          "end_s": 4.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "P A 给定 B 等于零点九九九，",
+          "start_s": 4.65,
+          "end_s": 7.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "P A 给定 B 的补集等于零点零一。",
+          "start_s": 7.55,
+          "end_s": 10.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.6,
+          "matched_clause": "精确写下三项数值：P B 等于零点零零一，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.51,
+          "reveal_end_s": 4.85,
+          "has_cue": true,
+          "cue_start_s": 4.97,
+          "cue_end_s": 7.5,
+          "matched_clause": "P A 给定 B 等于零点九九九，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 7.41,
+          "reveal_end_s": 7.75,
+          "has_cue": true,
+          "cue_start_s": 7.87,
+          "cue_end_s": 10.76,
+          "matched_clause": "P A 给定 B 的补集等于零点零一。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 28,
+      "dur_s": 9.27,
+      "release_start_s": 8.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "汇总面板一目了然：",
+          "start_s": 0.3,
+          "end_s": 1.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "已知条件全以 B 或 B 的补集为前提，",
+          "start_s": 1.9,
+          "end_s": 5.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "而我们要找的却是反向条件概率 P B 给定 A。",
+          "start_s": 5.05,
+          "end_s": 8.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.96,
+          "cue_end_s": 8.6,
+          "matched_clause": "已知条件全以 B 或 B 的补集为前提，而我们要找的却是反向条件概率 P B 给定 A。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          3
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "page": 29,
+      "dur_s": 10.23,
+      "release_start_s": 9.61,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "困境已经明确：",
+          "start_s": 0.3,
+          "end_s": 1.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "已知有券或无券时的报警率，",
+          "start_s": 1.625,
+          "end_s": 4.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "却要反推报警时含金券的概率。",
+          "start_s": 4.125,
+          "end_s": 6.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "怎样建立正反条件之间的定量桥梁？",
+          "start_s": 6.75,
+          "end_s": 9.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.685,
+          "cue_end_s": 4.075,
+          "matched_clause": "已知有券或无券时的报警率，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.985,
+          "reveal_end_s": 4.325,
+          "has_cue": true,
+          "cue_start_s": 4.445,
+          "cue_end_s": 9.56,
+          "matched_clause": "却要反推报警时含金券的概率。怎样建立正反条件之间的定量桥梁？"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.435,
+          "reveal_end_s": 4.775,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 30,
+      "dur_s": 25.27,
+      "release_start_s": 24.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "贝叶斯定理正是反转条件方向的核心桥梁。",
+          "start_s": 0.3,
+          "end_s": 3.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "左侧概率树中，",
+          "start_s": 3.9,
+          "end_s": 5.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "先验 P B 与检测 P A 给定 B 沿分支相乘，",
+          "start_s": 5.2,
+          "end_s": 8.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "生成真阳性与假阳性联合概率。",
+          "start_s": 8.45,
+          "end_s": 11.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "电子秤报警后，",
+          "start_s": 11.38,
+          "end_s": 12.83,
+          "beat_idx": 1
+        },
+        {
+          "text": "仅保留两条报警路径并归一化。",
+          "start_s": 12.83,
+          "end_s": 15.755,
+          "beat_idx": 1
+        },
+        {
+          "text": "看右侧质量条，",
+          "start_s": 15.755,
+          "end_s": 17.155,
+          "beat_idx": 1
+        },
+        {
+          "text": "假阳性质量十倍于真阳性，",
+          "start_s": 17.155,
+          "end_s": 19.83,
+          "beat_idx": 1
+        },
+        {
+          "text": "故后验 P B 给定 A 仅为十一分之一，",
+          "start_s": 19.83,
+          "end_s": 23.13,
+          "beat_idx": 1
+        },
+        {
+          "text": "约百分之九点零九。",
+          "start_s": 23.13,
+          "end_s": 24.82,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    },
+    {
+      "page": 31,
+      "dur_s": 10.67,
+      "release_start_s": 10.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "回到黑板分步演算：",
+          "start_s": 0.3,
+          "end_s": 2.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "把零点九九九和零点零零一代入贝叶斯公式，",
+          "start_s": 2.025,
+          "end_s": 5.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "等式右侧还剩下待求的 P B 给定 A 与未知量 P A。",
+          "start_s": 5.8,
+          "end_s": 10.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.085,
+          "cue_end_s": 10.0,
+          "matched_clause": "把零点九九九和零点零零一代入贝叶斯公式，等式右侧还剩下待求的 P B 给定 A 与未知量 P A。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "page": 32,
+      "dur_s": 9.19,
+      "release_start_s": 8.57,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "方程缺口已经非常清晰：",
+          "start_s": 0.3,
+          "end_s": 2.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "只要先算出电子秤总体上的无条件报警概率 P A，",
+          "start_s": 2.325,
+          "end_s": 6.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "就能立刻解出目标 P B 给定 A。",
+          "start_s": 6.125,
+          "end_s": 8.74,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 2.275,
+          "matched_clause": "方程缺口已经非常清晰："
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 2.185,
+          "reveal_end_s": 2.525,
+          "has_cue": true,
+          "cue_start_s": 2.645,
+          "cue_end_s": 6.075,
+          "matched_clause": "只要先算出电子秤总体上的无条件报警概率 P A，"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 5.985,
+          "reveal_end_s": 6.325,
+          "has_cue": true,
+          "cue_start_s": 6.445,
+          "cue_end_s": 8.52,
+          "matched_clause": "就能立刻解出目标 P B 给定 A。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 33,
+      "dur_s": 8.47,
+      "release_start_s": 7.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "手中只有 B 与 B 补集下的条件报警率，",
+          "start_s": 0.3,
+          "end_s": 3.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "怎样反求无条件概率 P A？",
+          "start_s": 3.425,
+          "end_s": 5.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "这正需要运用全概率公式。",
+          "start_s": 5.75,
+          "end_s": 8.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.7,
+          "matched_clause": "手中只有 B 与 B 补集下的条件报警率，怎样反求无条件概率 P A？"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.61,
+          "reveal_end_s": 5.95,
+          "has_cue": true,
+          "cue_start_s": 6.07,
+          "cue_end_s": 7.8,
+          "matched_clause": "这正需要运用全概率公式。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 34,
+      "dur_s": 11.23,
+      "release_start_s": 10.61,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "按全概率公式把两路报警概率加权相加，",
+          "start_s": 0.3,
+          "end_s": 3.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "算得 P A 等于零点零一零九八九。",
+          "start_s": 3.95,
+          "end_s": 7.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "下面先暂停一下，",
+          "start_s": 7.075,
+          "end_s": 8.8,
+          "beat_idx": 0
+        },
+        {
+          "text": "推导它为何严格成立。",
+          "start_s": 8.8,
+          "end_s": 10.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 10.56,
+          "matched_clause": "按全概率公式把两路报警概率加权相加，算得 P A 等于零点零一零九八九。下面先暂停一下，推导它为何严格成立。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 35,
+      "dur_s": 8.23,
+      "release_start_s": 7.61,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "暂离旺卡案例片刻，",
+          "start_s": 0.3,
+          "end_s": 1.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "专门把全概率公式的几何直觉与代数证明梳理清楚，",
+          "start_s": 1.825,
+          "end_s": 5.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "为各类复杂拆分打好基础。",
+          "start_s": 5.75,
+          "end_s": 7.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 0.82,
+          "reveal_end_s": 1.16,
+          "has_cue": true,
+          "cue_start_s": 1.28,
+          "cue_end_s": 7.56,
+          "matched_clause": "暂离旺卡案例片刻，专门把全概率公式的几何直觉与代数证明梳理清楚，为各类复杂拆分打好基础。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 36,
+      "dur_s": 12.31,
+      "release_start_s": 11.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "事件族构成样本空间划分需满足两条：",
+          "start_s": 0.3,
+          "end_s": 4.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "两两互不重叠，",
+          "start_s": 4.025,
+          "end_s": 5.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "且并集无缝铺满全空间。",
+          "start_s": 5.55,
+          "end_s": 7.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "事件 A 与其补集就是最简洁的二元划分。",
+          "start_s": 7.95,
+          "end_s": 11.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 11.64,
+          "matched_clause": "事件族构成样本空间划分需满足两条：两两互不重叠，且并集无缝铺满全空间。事件 A 与其补集就是最简洁的二元划分。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 37,
+      "dur_s": 9.95,
+      "release_start_s": 9.33,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "现在以 E 一至 E 四四个互不重叠且覆盖全空间的分区为起点，",
+          "start_s": 0.3,
+          "end_s": 6.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "逐步推出全概率公式的几何形态。",
+          "start_s": 6.375,
+          "end_s": 9.5,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 9.28,
+          "matched_clause": "现在以 E 一至 E 四四个互不重叠且覆盖全空间的分区为起点，逐步推出全概率公式的几何形态。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 38,
+      "dur_s": 9.71,
+      "release_start_s": 9.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "在四分区上叠放待求概率的灰色椭圆事件 A，",
+          "start_s": 0.3,
+          "end_s": 4.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "直观看到分区边界把事件 A 切割成了四块互不相交的碎片。",
+          "start_s": 4.175,
+          "end_s": 9.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.125,
+          "matched_clause": "在四分区上叠放待求概率的灰色椭圆事件 A，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.035,
+          "reveal_end_s": 4.375,
+          "has_cue": true,
+          "cue_start_s": 4.495,
+          "cue_end_s": 9.04,
+          "matched_clause": "直观看到分区边界把事件 A 切割成了四块互不相交的碎片。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 39,
+      "dur_s": 9.67,
+      "release_start_s": 9.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "四块切片两两互斥且拼起来正好是 A，",
+          "start_s": 0.3,
+          "end_s": 3.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "根据互斥事件可加性，",
+          "start_s": 3.525,
+          "end_s": 5.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "P A 等于 A 与四个分区各自交集的概率相加。",
+          "start_s": 5.5,
+          "end_s": 9.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 9.0,
+          "matched_clause": "四块切片两两互斥且拼起来正好是 A，根据互斥事件可加性，P A 等于 A 与四个分区各自交集的概率相加。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 40,
+      "dur_s": 8.87,
+      "release_start_s": 8.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把条件概率定义两边同乘分母 P B，",
+          "start_s": 0.3,
+          "end_s": 3.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "立即得到乘法规则：",
+          "start_s": 3.65,
+          "end_s": 5.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "P A 交 B 等于 P A 给定 B 乘以 P B。",
+          "start_s": 5.55,
+          "end_s": 8.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 8.2,
+          "matched_clause": "把条件概率定义两边同乘分母 P B，立即得到乘法规则：P A 交 B 等于 P A 给定 B 乘以 P B。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 41,
+      "dur_s": 8.99,
+      "release_start_s": 8.37,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "将乘法规则逐项代回四块交集之和，",
+          "start_s": 0.3,
+          "end_s": 3.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "每块都化为条件概率乘以分区权重，",
+          "start_s": 3.225,
+          "end_s": 6.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "四分区全概率公式推导完成。",
+          "start_s": 6.225,
+          "end_s": 8.54,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.175,
+          "matched_clause": "将乘法规则逐项代回四块交集之和，每块都化为条件概率乘以分区权重，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.085,
+          "reveal_end_s": 6.425,
+          "has_cue": true,
+          "cue_start_s": 6.545,
+          "cue_end_s": 8.32,
+          "matched_clause": "四分区全概率公式推导完成。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 42,
+      "dur_s": 11.31,
+      "release_start_s": 10.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "脱离图形也能五步严谨证出：",
+          "start_s": 0.3,
+          "end_s": 3.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "取 A 交全空间、",
+          "start_s": 3.1,
+          "end_s": 4.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "代入划分、",
+          "start_s": 4.6,
+          "end_s": 5.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "用分配律展开、",
+          "start_s": 5.675,
+          "end_s": 7.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "按互斥拆成连加，",
+          "start_s": 7.125,
+          "end_s": 8.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "最后代入乘法规则。",
+          "start_s": 8.925,
+          "end_s": 10.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.16,
+          "cue_end_s": 4.55,
+          "matched_clause": "取 A 交全空间、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.46,
+          "reveal_end_s": 4.8,
+          "has_cue": true,
+          "cue_start_s": 4.92,
+          "cue_end_s": 5.625,
+          "matched_clause": "代入划分、"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.535,
+          "reveal_end_s": 5.875,
+          "has_cue": true,
+          "cue_start_s": 5.995,
+          "cue_end_s": 7.075,
+          "matched_clause": "用分配律展开、"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 6.985,
+          "reveal_end_s": 7.325,
+          "has_cue": true,
+          "cue_start_s": 7.445,
+          "cue_end_s": 8.875,
+          "matched_clause": "按互斥拆成连加，"
+        },
+        {
+          "idx": 4,
+          "reveal_start_s": 8.785,
+          "reveal_end_s": 9.125,
+          "has_cue": true,
+          "cue_start_s": 9.245,
+          "cue_end_s": 10.64,
+          "matched_clause": "最后代入乘法规则。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 43,
+      "dur_s": 9.83,
+      "release_start_s": 9.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "推广到任意 k 个分区，",
+          "start_s": 0.3,
+          "end_s": 2.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "就得到通用全概率公式：",
+          "start_s": 2.4,
+          "end_s": 4.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "P A 等于各分区条件概率 P A 给定 E i 乘以 P E i 的总和。",
+          "start_s": 4.675,
+          "end_s": 9.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 9.16,
+          "matched_clause": "推广到任意 k 个分区，就得到通用全概率公式：P A 等于各分区条件概率 P A 给定 E i 乘以 P E i 的总和。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 44,
+      "dur_s": 8.47,
+      "release_start_s": 7.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "全概率公式推导完毕，",
+          "start_s": 0.3,
+          "end_s": 2.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "现在带着这套完整工具重返旺卡金券案例，",
+          "start_s": 2.225,
+          "end_s": 5.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "正式算出最终后验概率。",
+          "start_s": 5.9,
+          "end_s": 8.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.8,
+          "matched_clause": "全概率公式推导完毕，现在带着这套完整工具重返旺卡金券案例，正式算出最终后验概率。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 45,
+      "dur_s": 7.79,
+      "release_start_s": 7.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "快速复盘题干三组数据：",
+          "start_s": 0.3,
+          "end_s": 2.15,
+          "beat_idx": 0
+        },
+        {
+          "text": "千分之一有金券，",
+          "start_s": 2.15,
+          "end_s": 3.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "有券时九十九点九报警，",
+          "start_s": 3.65,
+          "end_s": 5.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "无券时百分之一误报。",
+          "start_s": 5.575,
+          "end_s": 7.34,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.21,
+          "cue_end_s": 7.12,
+          "matched_clause": "千分之一有金券，有券时九十九点九报警，无券时百分之一误报。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 46,
+      "dur_s": 8.51,
+      "release_start_s": 7.89,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "核对事件映射：",
+          "start_s": 0.3,
+          "end_s": 1.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "A 为报警、",
+          "start_s": 1.55,
+          "end_s": 2.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "B 为有金券，",
+          "start_s": 2.375,
+          "end_s": 3.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "三项已知数分别对应零点零零一、",
+          "start_s": 3.4,
+          "end_s": 6.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "零点九九九和零点零一。",
+          "start_s": 6.075,
+          "end_s": 8.06,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.61,
+          "cue_end_s": 2.325,
+          "matched_clause": "A 为报警、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.235,
+          "reveal_end_s": 2.575,
+          "has_cue": true,
+          "cue_start_s": 2.695,
+          "cue_end_s": 7.84,
+          "matched_clause": "B 为有金券，三项已知数分别对应零点零零一、零点九九九和零点零一。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 2.685,
+          "reveal_end_s": 3.025,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 47,
+      "dur_s": 12.95,
+      "release_start_s": 12.33,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "再次写好贝叶斯等式：",
+          "start_s": 0.3,
+          "end_s": 3.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "零点九九九等于 P B 给定 A 乘以 P A 除以零点零零一，",
+          "start_s": 3.1,
+          "end_s": 8.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "马上填入全概率算出的 P A。",
+          "start_s": 8.925,
+          "end_s": 12.5,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.875,
+          "matched_clause": "再次写好贝叶斯等式：零点九九九等于 P B 给定 A 乘以 P A 除以零点零零一，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.785,
+          "reveal_end_s": 9.125,
+          "has_cue": true,
+          "cue_start_s": 9.245,
+          "cue_end_s": 12.28,
+          "matched_clause": "马上填入全概率算出的 P A。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 48,
+      "dur_s": 10.11,
+      "release_start_s": 9.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "因为 B 与 B 的补集严格构成样本空间划分，",
+          "start_s": 0.3,
+          "end_s": 4.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "应用全概率公式算得总体报警概率 P A 等于零点零一零九八九。",
+          "start_s": 4.1,
+          "end_s": 9.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.05,
+          "matched_clause": "因为 B 与 B 的补集严格构成样本空间划分，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.96,
+          "reveal_end_s": 4.3,
+          "has_cue": true,
+          "cue_start_s": 4.42,
+          "cue_end_s": 9.44,
+          "matched_clause": "应用全概率公式算得总体报警概率 P A 等于零点零一零九八九。"
+        }
+      ],
+      "symbol_links": [
+        [],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "page": 49,
+      "dur_s": 10.11,
+      "release_start_s": 9.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "代回贝叶斯方程约去公因子，",
+          "start_s": 0.3,
+          "end_s": 2.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "解得 P B 给定 A 精确等于十一分之一，",
+          "start_s": 2.775,
+          "end_s": 5.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "仅约百分之九点零九，",
+          "start_s": 5.925,
+          "end_s": 7.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "远低于多数人的直觉！",
+          "start_s": 7.875,
+          "end_s": 9.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.875,
+          "matched_clause": "代回贝叶斯方程约去公因子，解得 P B 给定 A 精确等于十一分之一，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.785,
+          "reveal_end_s": 6.125,
+          "has_cue": true,
+          "cue_start_s": 6.245,
+          "cue_end_s": 9.44,
+          "matched_clause": "仅约百分之九点零九，远低于多数人的直觉！"
+        }
+      ],
+      "symbol_links": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "page": 50,
+      "dur_s": 10.55,
+      "release_start_s": 9.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "用一千块巧克力直观解惑：",
+          "start_s": 0.3,
+          "end_s": 2.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "约一块真金券报警，",
+          "start_s": 2.6,
+          "end_s": 4.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "九百九十九块无券中有约十块误报，",
+          "start_s": 4.425,
+          "end_s": 7.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "十一声警报里真金券只占一声。",
+          "start_s": 7.4,
+          "end_s": 10.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 2.55,
+          "matched_clause": "用一千块巧克力直观解惑："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.46,
+          "reveal_end_s": 2.8,
+          "has_cue": true,
+          "cue_start_s": 2.92,
+          "cue_end_s": 4.375,
+          "matched_clause": "约一块真金券报警，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.285,
+          "reveal_end_s": 4.625,
+          "has_cue": true,
+          "cue_start_s": 4.745,
+          "cue_end_s": 7.35,
+          "matched_clause": "九百九十九块无券中有约十块误报，"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 7.26,
+          "reveal_end_s": 7.6,
+          "has_cue": true,
+          "cue_start_s": 7.72,
+          "cue_end_s": 9.88,
+          "matched_clause": "十一声警报里真金券只占一声。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 51,
+      "dur_s": 12.39,
+      "release_start_s": 11.77,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "千格全景图一目了然：",
+          "start_s": 0.3,
+          "end_s": 2.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "一金真阳性、",
+          "start_s": 2.55,
+          "end_s": 3.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "九百八十九紫真阴性、",
+          "start_s": 3.875,
+          "end_s": 6.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "十红假阳性；",
+          "start_s": 6.125,
+          "end_s": 7.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "仪器整体几乎全对，",
+          "start_s": 7.475,
+          "end_s": 9.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "只是无券基数过于庞大。",
+          "start_s": 9.525,
+          "end_s": 11.94,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.425,
+          "matched_clause": "千格全景图一目了然：一金真阳性、九百八十九紫真阴性、十红假阳性；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.335,
+          "reveal_end_s": 7.675,
+          "has_cue": true,
+          "cue_start_s": 7.795,
+          "cue_end_s": 11.72,
+          "matched_clause": "仪器整体几乎全对，只是无券基数过于庞大。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 52,
+      "dur_s": 8.71,
+      "release_start_s": 8.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第一条直觉更新：",
+          "start_s": 0.3,
+          "end_s": 1.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "电子秤其实很有价值，",
+          "start_s": 1.575,
+          "end_s": 3.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "它把中奖机会从千分之一拉升到十一分之一，",
+          "start_s": 3.35,
+          "end_s": 6.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "提升了将近一百倍。",
+          "start_s": 6.725,
+          "end_s": 8.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.41,
+          "cue_end_s": 6.675,
+          "matched_clause": "它把中奖机会从千分之一拉升到十一分之一，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.585,
+          "reveal_end_s": 6.925,
+          "has_cue": true,
+          "cue_start_s": 7.045,
+          "cue_end_s": 8.04,
+          "matched_clause": "提升了将近一百倍。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 53,
+      "dur_s": 9.75,
+      "release_start_s": 9.13,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第二条直觉更新：",
+          "start_s": 0.3,
+          "end_s": 1.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "人脑容易把百分之九十九与九十九点九混为一谈，",
+          "start_s": 1.675,
+          "end_s": 5.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "而其中九的个数会与阴性总体量级相互抵消。",
+          "start_s": 5.65,
+          "end_s": 9.3,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.735,
+          "cue_end_s": 5.6,
+          "matched_clause": "人脑容易把百分之九十九与九十九点九混为一谈，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.51,
+          "reveal_end_s": 5.85,
+          "has_cue": true,
+          "cue_start_s": 5.97,
+          "cue_end_s": 9.08,
+          "matched_clause": "而其中九的个数会与阴性总体量级相互抵消。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 54,
+      "dur_s": 10.63,
+      "release_start_s": 10.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第三条直觉更新：",
+          "start_s": 0.3,
+          "end_s": 1.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "检测的作用是把先验信念更新为后验信念；",
+          "start_s": 1.75,
+          "end_s": 5.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "公式中总含先验因子 P B，",
+          "start_s": 5.5,
+          "end_s": 7.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "因此报警代表信心大增。",
+          "start_s": 7.975,
+          "end_s": 10.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.45,
+          "matched_clause": "第三条直觉更新：检测的作用是把先验信念更新为后验信念；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.36,
+          "reveal_end_s": 5.7,
+          "has_cue": true,
+          "cue_start_s": 5.82,
+          "cue_end_s": 9.96,
+          "matched_clause": "公式中总含先验因子 P B，因此报警代表信心大增。"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 5.81,
+          "reveal_end_s": 6.15,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 55,
+      "dur_s": 8.35,
+      "release_start_s": 7.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "最后进入严谨技术细节，",
+          "start_s": 0.3,
+          "end_s": 2.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "补齐贝叶斯定理代数证明，",
+          "start_s": 2.225,
+          "end_s": 4.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "并梳理条件概率空间的公理性质",
+          "start_s": 4.35,
+          "end_s": 6.847,
+          "beat_idx": 0
+        },
+        {
+          "text": "与记号规范。",
+          "start_s": 6.847,
+          "end_s": 7.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.285,
+          "cue_end_s": 4.3,
+          "matched_clause": "补齐贝叶斯定理代数证明，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.21,
+          "reveal_end_s": 4.55,
+          "has_cue": true,
+          "cue_start_s": 4.67,
+          "cue_end_s": 6.797,
+          "matched_clause": "并梳理条件概率空间的公理性质"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.707,
+          "reveal_end_s": 7.047,
+          "has_cue": true,
+          "cue_start_s": 7.167,
+          "cue_end_s": 7.68,
+          "matched_clause": "与记号规范。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 56,
+      "dur_s": 8.39,
+      "release_start_s": 7.77,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "贝叶斯定理三步即可证毕：",
+          "start_s": 0.3,
+          "end_s": 2.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "写出正反条件概率定义，",
+          "start_s": 2.375,
+          "end_s": 4.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "利用集合交集交换律替换分子，",
+          "start_s": 4.3,
+          "end_s": 6.725,
+          "beat_idx": 0
+        },
+        {
+          "text": "公式自然成立。",
+          "start_s": 6.725,
+          "end_s": 7.94,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.25,
+          "matched_clause": "贝叶斯定理三步即可证毕：写出正反条件概率定义，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.16,
+          "reveal_end_s": 4.5,
+          "has_cue": true,
+          "cue_start_s": 4.62,
+          "cue_end_s": 7.72,
+          "matched_clause": "利用集合交集交换律替换分子，公式自然成立。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.61,
+          "reveal_end_s": 4.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": [
+        [],
+        [
+          2
+        ],
+        []
+      ]
+    },
+    {
+      "page": 57,
+      "dur_s": 9.55,
+      "release_start_s": 8.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "技术要点：",
+          "start_s": 0.3,
+          "end_s": 1.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "对 A 施加条件后仍构成合法概率空间；",
+          "start_s": 1.225,
+          "end_s": 4.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "但务必谨记，",
+          "start_s": 4.425,
+          "end_s": 5.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "P E 给定 A 的补集绝不等于一减 P E 给定 A。",
+          "start_s": 5.55,
+          "end_s": 9.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.285,
+          "cue_end_s": 5.5,
+          "matched_clause": "对 A 施加条件后仍构成合法概率空间；但务必谨记，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.41,
+          "reveal_end_s": 5.75,
+          "has_cue": true,
+          "cue_start_s": 5.87,
+          "cue_end_s": 8.88,
+          "matched_clause": "P E 给定 A 的补集绝不等于一减 P E 给定 A。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 58,
+      "dur_s": 10.35,
+      "release_start_s": 9.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "对照原空间与条件空间：",
+          "start_s": 0.3,
+          "end_s": 2.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "固定条件 A 对左侧事件取补满足相加为一，",
+          "start_s": 2.325,
+          "end_s": 5.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "但对右侧条件取补会切换样本空间，",
+          "start_s": 5.85,
+          "end_s": 8.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "等式不成立。",
+          "start_s": 8.9,
+          "end_s": 9.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 2.275,
+          "matched_clause": "对照原空间与条件空间："
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 2.185,
+          "reveal_end_s": 2.525,
+          "has_cue": true,
+          "cue_start_s": 2.645,
+          "cue_end_s": 9.68,
+          "matched_clause": "固定条件 A 对左侧事件取补满足相加为一，但对右侧条件取补会切换样本空间，等式不成立。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 59,
+      "dur_s": 9.63,
+      "release_start_s": 9.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "直接应用举例：",
+          "start_s": 0.3,
+          "end_s": 1.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "在已经给定背景事件 S 的条件空间里，",
+          "start_s": 1.575,
+          "end_s": 4.75,
+          "beat_idx": 0
+        },
+        {
+          "text": "贝叶斯定理只需在每项条件末尾保留 S 即可继续成立。",
+          "start_s": 4.75,
+          "end_s": 9.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.96,
+          "matched_clause": "直接应用举例：在已经给定背景事件 S 的条件空间里，贝叶斯定理只需在每项条件末尾保留 S 即可继续成立。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "page": 60,
+      "dur_s": 11.15,
+      "release_start_s": 10.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "记号避坑：",
+          "start_s": 0.3,
+          "end_s": 1.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "千万不要写嵌套竖线，",
+          "start_s": 1.4,
+          "end_s": 3.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "因为 A 竖线 B 本身不是事件；",
+          "start_s": 3.625,
+          "end_s": 6.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "同时已知 B ",
+          "start_s": 6.45,
+          "end_s": 7.549,
+          "beat_idx": 0
+        },
+        {
+          "text": "和 C 应规范写为 P A 给定 B 交 C。",
+          "start_s": 7.549,
+          "end_s": 10.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.46,
+          "cue_end_s": 7.499,
+          "matched_clause": "千万不要写嵌套竖线，因为 A 竖线 B 本身不是事件；同时已知 B "
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.409,
+          "reveal_end_s": 7.749,
+          "has_cue": true,
+          "cue_start_s": 7.869,
+          "cue_end_s": 10.48,
+          "matched_clause": "和 C 应规范写为 P A 给定 B 交 C。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 61,
+      "dur_s": 20.43,
+      "release_start_s": 19.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "总结本讲三大核心公式：",
+          "start_s": 0.3,
+          "end_s": 2.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "条件概率定义刻画空间收缩，",
+          "start_s": 2.675,
+          "end_s": 5.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "贝叶斯定理实现条件反转，",
+          "start_s": 5.475,
+          "end_s": 8.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "全概率公式按划分加权汇总。",
+          "start_s": 8.05,
+          "end_s": 10.86,
+          "beat_idx": 0
+        },
+        {
+          "text": "解题实战建议：",
+          "start_s": 11.14,
+          "end_s": 12.415,
+          "beat_idx": 1
+        },
+        {
+          "text": "面对复杂概率题，",
+          "start_s": 12.415,
+          "end_s": 13.89,
+          "beat_idx": 1
+        },
+        {
+          "text": "先清晰定义事件符号并写出已知与待求式，",
+          "start_s": 13.89,
+          "end_s": 17.39,
+          "beat_idx": 1
+        },
+        {
+          "text": "再据此匹配合适定理串联求解。",
+          "start_s": 17.39,
+          "end_s": 19.98,
+          "beat_idx": 1
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 12.275,
+          "reveal_end_s": 12.615,
+          "has_cue": true,
+          "cue_start_s": 12.735,
+          "cue_end_s": 17.34,
+          "matched_clause": "面对复杂概率题，先清晰定义事件符号并写出已知与待求式，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 17.25,
+          "reveal_end_s": 17.59,
+          "has_cue": true,
+          "cue_start_s": 17.71,
+          "cue_end_s": 19.76,
+          "matched_clause": "再据此匹配合适定理串联求解。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 17.7,
+          "reveal_end_s": 18.04,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    }
+  ]
+}

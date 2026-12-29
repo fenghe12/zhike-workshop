@@ -64,6 +64,10 @@ class ComposeAgent:
             timeline = json.load(f)
         pages = timeline.get("pages", [])
 
+        from app.slide_track_manifest import build_slide_track_manifest
+        visual_tracks = build_slide_track_manifest(pptx_path, pages)
+
+        from app.avatar_layout import lecture_layout,stage_split
         bbox_data = {}
         if bbox_json and os.path.exists(bbox_json):
             with open(bbox_json, "r", encoding="utf-8") as f:
@@ -72,8 +76,17 @@ class ComposeAgent:
         else:
             bbox_map = {}
 
+        if timeline.get('layout')=='stage_split':
+            bbox_map={page['page_id']:stage_split(page['page_id']) for page in pages}
+            pages=[dict(page,layout='stage_split') for page in pages]
+        elif timeline.get('layout')=='large_lecturer':
+            bbox_map={page['page_id']:lecture_layout(page['page_id']) for page in pages}
         output_dir = os.path.join(self.workspace_root, task_id, "s5_output")
         os.makedirs(output_dir, exist_ok=True)
+        if timeline.get('layout') in ('stage_split','large_lecturer') or any(track.track_type != 'static_slide' for track in visual_tracks):
+            return self._compose_explicit_tracks(task_id, pptx_path, pages, visual_tracks,
+                                                 timeline_json, avatars_dir, bbox_map,
+                                                 output_dir, subtitle_srt, progress_callback)
         from app.media_checkpoint import reference_version,read_record,write_record
         source_version=reference_version(output_dir,pptx_path,'pptx')
         full_audio_path=Path(timeline_json).parent/'full_audio.wav'
@@ -188,6 +201,46 @@ class ComposeAgent:
         write_record(checkpoint,{'input':cache_input,'result':result})
         return result
 
+    def _compose_explicit_tracks(self, task_id, pptx_path, pages, tracks, timeline_json,
+                                 avatars_dir, bbox_map, output_dir, subtitle_srt, progress_callback):
+        from app.dynamic_slide_capture import capture_dynamic_slide, export_native_office_slide
+        from agents.s5_video_composer import compose_visual_tracks
+        missing_static = [track for track in tracks if track.track_type == 'static_slide' and not track.image_path]
+        if missing_static:
+            images = convert_pptx_to_images(pptx_path, str(Path(output_dir) / 'ppt_images'))
+            for track in missing_static:
+                track.image_path = images[track.page_id - 1]
+        for track, page in zip(tracks, pages):
+            if progress_callback:
+                progress_callback(track.page_id - 1, len(pages) + 1, track.page_id, '准备页面视觉轨道')
+            if track.track_type == 'dynamic_web_capture' and not track.video_path:
+                if not track.url:
+                    raise ValueError(f'Page {track.page_id} needs a dynamic URL or an MP4 track')
+                destination = Path(output_dir) / f'dynamic-page-{track.page_id:03d}.mp4'
+                capture_dynamic_slide(track.url, page['duration'], track.cues, destination,
+                                      destination.with_suffix('.telemetry.json'))
+                track.video_path = str(destination)
+            elif track.track_type == 'native_office_animation' and not track.video_path:
+                destination = Path(output_dir) / f'office-page-{track.page_id:03d}.mp4'
+                if page.get('nativeBindings'):
+                    from app.pptx_animation_compiler import compile_page,record
+                    folder=destination.with_suffix('.layers')
+                    ir=compile_page(pptx_path,track.page_id,folder,page['nativeBindings'],page['duration'])
+                    record(ir,folder,destination)
+                else:
+                    export_native_office_slide(pptx_path, track.page_id, page['duration'], destination)
+                track.video_path = str(destination)
+        avatars = {page['page_id']: str(Path(avatars_dir) / f"page_{page['page_id']:03d}.mp4") for page in pages}
+        audio = Path(timeline_json).parent / 'full_audio.wav'
+        final = Path(output_dir) / 'final_video.mp4'
+        validation = compose_visual_tracks(tracks, pages, avatars, bbox_map, audio, final, subtitle_srt)
+        Path(output_dir, 'slide-track-manifest.json').write_text(json.dumps([track.to_dict() for track in tracks], ensure_ascii=False, indent=2))
+        if progress_callback:
+            progress_callback(len(pages) + 1, len(pages) + 1, None, '混合课程合成完成')
+        return {'task_id': task_id, 'output_path': str(final), 'total_pages': len(pages),
+                'composed_segments': len(pages), 'file_size_mb': final.stat().st_size / 1024**2,
+                'visual_tracks': [track.to_dict() for track in tracks], 'validation': validation}
+
     def _bbox_to_position(self, x_px, y_px, img_w, img_h):
         cx = x_px / img_w if img_w else 0
         cy = y_px / img_h if img_h else 0
@@ -213,7 +266,37 @@ class ComposeAgent:
             logger.error(f"PPT segment {page_id} failed: {e}")
             return None
 
-    def _concat_videos(self, video_paths, output_path, audio_path=None, durations=None):
+    def _concat_frame_clock(self,video_paths,output_path,audio_path,frame_counts):
+        import wave
+        if not audio_path or len(video_paths)!=len(frame_counts)or any(isinstance(n,bool)or not isinstance(n,int)or n<=0 for n in frame_counts):
+            raise RuntimeError('Absolute frame-clock concatenation needs actual full audio and every positive page frame count.')
+        ffmpeg=os.environ.get('SMARTCOURSE_FFMPEG')or shutil.which('ffmpeg')
+        if not ffmpeg:raise RuntimeError('Actual FFmpeg unavailable.')
+        probe=os.environ.get('SMARTCOURSE_FFPROBE')
+        if not probe or not Path(probe).is_file():raise RuntimeError('Explicit actual FFprobe unavailable for absolute frame-clock concatenation.')
+        for path,expected in zip(video_paths,frame_counts):
+            response=subprocess.run([probe,'-v','error','-select_streams','v:0','-count_frames','-show_entries','stream=nb_read_frames,avg_frame_rate','-of','json',str(path)],capture_output=True,text=True,check=True)
+            actual=json.loads(response.stdout)['streams'][0]
+            from fractions import Fraction
+            if int(actual['nb_read_frames'])!=expected or Fraction(actual['avg_frame_rate'])!=30:
+                raise RuntimeError('Actual clip does not match the declared absolute PCM frame allocation.')
+        with wave.open(str(audio_path))as pcm:audio_seconds=pcm.getnframes()/pcm.getframerate()
+        video_seconds=sum(frame_counts)/30
+        if abs(video_seconds-audio_seconds)>1/30+.01:raise RuntimeError('Absolute frame clock differs from actual complete PCM beyond CFR tolerance.')
+        manifest=output_path+'.global-frame.concat.txt'
+        with open(manifest,'w')as stream:
+            for path,n in zip(video_paths,frame_counts):
+                escaped=os.path.abspath(path).replace("'","'\\''")
+                stream.write(f"file '{escaped}'\n"+f'duration {n/30:.9f}\n')
+        command=[ffmpeg,'-y','-f','concat','-safe','0','-i',manifest,'-i',str(audio_path),'-map','0:v:0','-map','1:a:0',
+            '-c:v','copy','-c:a','aac','-b:a','128k','-t',f'{video_seconds:.9f}','-movflags','+faststart',str(output_path)]
+        Path(output_path+'.global-frame-command.json').write_text(json.dumps({'command':command,'actualFrameCounts':frame_counts,
+            'actualFullPcm':str(audio_path),'actualFullPcmSeconds':audio_seconds,'finalIndependentMeasurement':'pending'},ensure_ascii=False,indent=2))
+        subprocess.run(command,capture_output=True,check=True,timeout=600)
+
+    def _concat_videos(self, video_paths, output_path, audio_path=None, durations=None,frame_counts=None):
+        if frame_counts is not None:return self._concat_frame_clock(video_paths,output_path,audio_path,frame_counts)
+
         concat_file = output_path + ".concat.txt"
         try:
             with open(concat_file, "w") as f:
@@ -264,8 +347,8 @@ class ComposeAgent:
             source = source.strip()
             if not source:
                 continue
-            tokens = source.split() if " " in source else list(source)
-            separator = " " if " " in source else ""
+            tokens = re.findall(r"[A-Za-z0-9_]+(?:[.'’\-][A-Za-z0-9_]+)*|\s+|.",source)
+            separator = ""
             no_line_start = set('，。、！？；：,.!?;:%）)]｝}」』】》〉”’')
             joined_tokens = []
             for token in tokens:
@@ -281,14 +364,22 @@ class ComposeAgent:
             def fit(limit):
                 lines, current = [], ""
                 for token in tokens:
+                    if not current and token.isspace():continue
+                    if width(token)>limit:
+                        if current.strip():lines.append(current.rstrip());current=""
+                        for char in token:
+                            if current and width(current+char)>limit:
+                                lines.append(current.rstrip());current=char
+                            else:current+=char
+                        continue
                     candidate = token if not current else current + separator + token
                     if current and width(candidate) > limit:
-                        lines.append(current)
-                        current = token
+                        lines.append(current.rstrip())
+                        current = token.lstrip()
                     else:
                         current = candidate
                 if current:
-                    lines.append(current)
+                    lines.append(current.rstrip())
                 return lines
 
             lines = fit(max_width)

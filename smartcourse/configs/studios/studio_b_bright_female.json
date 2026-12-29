@@ -1,0 +1,17 @@
+{
+  "studio_id": "studio_b_bright_left_female_prof",
+  "stage_bg_path": "assets/studios/studio_b_bright_left/stage_1080p.png",
+  "stage_geometry_path": "assets/studios/studio_b_bright_left/stage_geometry.json",
+  "teacher_image_path": "assets/studios/studio_b_bright_left/teacher_female_ivory_768x1344.jpg",
+  "lecturer_gender": "female",
+  "lecturer_side": "viewer_right",
+  "screen_side": "viewer_left",
+  "base_character_prompt": "Full-body photorealistic Chinese female university associate professor in her early 30s standing in front of a plain solid light gray studio backdrop. Preserve the reference person's exact face, eyes, shoulder-length dark brown softly waved hair, warm ivory tailored blazer, deep emerald-teal silk blouse, warm beige trousers, and beige pumps. Keep her head posture natural and eye gaze steady directly toward the camera without darting or wandering eyes. Fixed tripod camera, keep the plain background completely still.",
+  "lecturer_persona_zh": "亲切、明快、条理清晰的青年高校女副教授",
+  "teacher_prompt_wav": "/lpai/volumes/base-vla-lx-my/mayongjia/base-vla-lx-my/code/MindWolrd/repos/mindworld/fh/smartcourse-digital-human-20261221/assets/m4-avatar/studio_v3/assets/voices/ref_sweet_gentle_female.wav",
+  "teacher_tts_instruction": "You are a helpful assistant. 请用清脆、亲切、条理清晰的青年高校女副教授中文授课语气朗读，语调平和自然，避免撒娇和夸张感叹。<|endofprompt|>",
+  "teacher_zero_shot_prompt_text": "",
+  "student_prompt_wav": "/lpai/volumes/base-vla-lx-my/mayongjia/base-vla-lx-my/code/MindWolrd/repos/mindworld/fh/smartcourse-digital-human-20261221/outputs/su_offline_suite_miyun/audio/male_wat_prompt_16k.wav",
+  "student_prompt_text": "今天我们学习水循环太阳其中的能量使间表水蒸发也。",
+  "student_tts_instruction": "You are a helpful assistant. 请用清晰、自然、年轻男大学生的课堂提问语气朗读。<|endofprompt|>"
+}

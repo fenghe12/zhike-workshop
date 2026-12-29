@@ -1,0 +1,362 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "01_stanford_interactive_graphics__slide_01_studio_vidu.mp4",
+        "defects": [
+          "[00:00-00:25.4] visual_quality_and_cropping (score 4): Bottom subtitle capsule renders every Chinese character as missing-glyph tofu boxes ([][][][]) in a microscopic (~6-8px) unreadable font across the entire clip; only tiny ASCII strings (e.g. 'Jerry Cain', 'CS 106AX', 'Eric Roberts') appear between missing-glyph rectangles.",
+          "[00:13.4-00:17.0] av_sync_drift (score 1, minor): 'September 30, 2024' reveals at 00:13.4-00:13.6 (~3s before the narrator speaks the date around 00:17) and ahead of 'slides leveraged from those written by Eric Roberts' (00:14.8-00:15.0), which is spoken first in the sentence.",
+          "[00:13.3] transition_or_flicker_glitch (score 1, minor): Abrupt hard cut from the Studio Vidu scene to the fullscreen slide mid-reveal of 'September 30,', dropping the 'CS 106AX' underline immediately (no black frame or flicker)."
+        ],
+        "is_studio_vidu": true,
+        "note": "Studio Vidu presenter rendering (00:00-00:13.2) is clean with natural gestures, no double-arm ghosting, no black TV bars, and clean 'CS 106AX' underline (00:10.0-00:13.0). Closing transition sentence (00:19-00:25.4) flashes no unwanted cues. Failed solely due to severe CJK font corruption in the bottom subtitle band (microscopic tofu boxes throughout 00:00-00:25.4).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "01_stanford_interactive_graphics__slide_07_fullscreen.mp4",
+        "defects": [
+          "[00:00-00:38.9] visual_quality_and_cropping (score 4): Bottom subtitle capsule renders every Chinese character as missing-glyph tofu boxes ([][][][]) in a microscopic (~6-8px) unreadable font across the entire clip; only tiny ASCII identifiers ('DrawDots', 'gw', 'clickAction', 'GOval') appear between missing-glyph rectangles.",
+          "[00:14.0-00:17.5] misaligned_cue (score 2): While narrating clickAction creating a filled GOval dot, the yellow highlighter covers only line 1 of the multi-line constructor ('let dot = GOval(e.getX() - DOT_SIZE / 2,'), omitting its continuation lines ('e.getY() - DOT_SIZE / 2,', 'DOT_SIZE, DOT_SIZE);') and 'dot.setFilled(true);'.",
+          "[00:19.0-00:21.0] av_sync_drift (score 2): Yellow highlight on 'gw.addEventListener(\"click\", clickAction);' lags ~1.5-2.0s behind sentence start (spoken at 00:19.0, highlight appears at 00:20.5-00:21.0); Bullet 3 underline similarly lags ~1.5-2.0s after Bullet 3 reveals at 00:32.0.",
+          "[00:26.0-00:27.0] transition_or_flicker_glitch & av_sync_drift (score 2): Bullet 2 ('The key to understanding this program...') reveals at 00:26.0 inside the dimmed lower area while the outer spotlight remains stuck on the code box for ~1.0s before shifting down at 00:27.0.",
+          "[00:27.0-00:31.0] misaligned_cue (score 2): Green highlighter on Bullet 2 covers only the first two lines, leaving the wrapped third line ('clicked.') unhighlighted outside the highlight box.",
+          "[00:32.0-00:38.9] transition_or_flicker_glitch (score 2): The bottom boundary of the outer spotlight mask forms a razor-sharp, unfeathered horizontal clipping seam directly under Bullet 3, contrasting awkwardly with the soft feathering on the top, left, and right sides.",
+          "[00:34.0-00:38.9] text_or_subtitle_occlusion & misaligned_cue (score 2): Blue underline on Bullet 3 underlines only line 2 ('variable in DrawDots because gw is included in the closure.'), omitting line 1, and directly intersects/clips the descender of 'g' in 'gw'."
+        ],
+        "is_studio_vidu": false,
+        "note": "Slide 7 fails on multiple dimensions: severe CJK tofu-box subtitle corruption throughout (00:00-00:38.9), truncated multi-line highlights on the GOval call (00:14-00:17.5) and Bullet 2 (00:27-00:31), lagging spotlight/highlight transitions (00:19-00:21, 00:26-00:27), hard unfeathered bottom spotlight seam (00:32-00:38.9), and a Bullet 3 underline that cuts across the 'g' descender in 'gw' (00:34-00:38.9).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 7
+      },
+      {
+        "clip_file": "01_stanford_interactive_graphics__slide_12_fullscreen.mp4",
+        "defects": [
+          "[00:00-00:45.1] visual_quality_and_cropping (score 4): Bottom subtitle capsule renders every Chinese character as missing-glyph tofu boxes ([][][][]) in a microscopic (~6-8px) unreadable font across the entire clip; only tiny ASCII tokens ('addEventListener', 'mousedown', 'mousedownAction', 'drag', 'dragAction') appear between missing-glyph rectangles.",
+          "[00:10.0-00:12.9] misaligned_cue & av_sync_drift (score 3): Green highlighter remains stuck on Bullet 1 ('addEventListener') throughout 00:10.0-00:12.9 after narration moves to Bullet 2 ('Depressing the mouse button generates a \"mousedown\" event.').",
+          "[00:13.7-00:14.7] misaligned_cue & transition_or_flicker_glitch (score 3): When Bullet 3 ('mousedownAction') and the 'mouse down' sunburst appear at 00:13.5, the outer spotlight mistakenly illuminates ONLY Bullets 1-2 (dimming out the active Bullet 3 and the DrawLines canvas from 00:13.7-00:14.3), then awkwardly jumps downward across the middle of the DrawLines window at 00:14.5 before settling on Bullet 3 + canvas at 00:14.7.",
+          "[00:20.0-00:45.1] text_or_subtitle_occlusion & visual_quality_and_cropping (score 4): Severe persistent text-on-text collision — Bullet 3's wrapped second line ('canvas.') directly overlaps on top of Bullet 4's start ('– Dragging'), rendering both words mashed and illegible for the remaining 25 seconds of the clip.",
+          "[00:26.0-00:31.5] av_sync_drift (score 3): While Bullet 5 ('Each dragAction call extends the line to the new position.') is narrated, the 'drag' sunbursts fade out by 00:27.0 leaving only a single mouse cursor on a completely empty white DrawLines canvas with NO line drawn for 5 full seconds (00:27.0-00:31.5); the horizontal line does not appear until Bullet 6 at 00:32.0.",
+          "[00:39.0-00:39.5] transition_or_flicker_glitch (score 2): Bullet 7 reveals at 00:39.0 partially outside the prior spotlight region for ~0.5s before the spotlight shifts to include it at 00:39.5."
+        ],
+        "is_studio_vidu": false,
+        "note": "Slide 12 has the most severe defects in the batch: persistent overlapping bullet text ('canvas.' colliding directly onto '– Dragging' from 00:20.0-00:45.1), complete CJK tofu-box subtitle corruption (00:00-00:45.1), an empty canvas with no line during the 5-second dragAction narration (00:27.0-00:31.5), wrong-target spotlight dimming active Bullet 3 + canvas then jumping across the window (00:13.7-00:14.7), and Bullet 1 highlight remaining stuck during Bullet 2 narration (00:10.0-00:12.9). The Bullet 6 underline (00:33-00:38) and final DrawLines hairline frame (00:40-00:45) are clean.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 3,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 3,
+          "text_or_subtitle_occlusion": 4,
+          "transition_or_flicker_glitch": 3,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 12
+      }
+    ],
+    "clips_audited": 3,
+    "clips_passed": 0,
+    "course_name": "01_stanford_interactive_graphics",
+    "course_summary": "0 of 3 audited clips passed in course 01_stanford_interactive_graphics. All 3 clips suffer from a systemic subtitle-rendering failure where every Chinese character in the bottom subtitle capsule renders as microscopic missing-glyph tofu boxes ([][][][]). Slide 01 (Studio Vidu) otherwise renders cleanly with natural presenter motion and accurate 'CS 106AX' underlining. Slide 07 additionally exhibits truncated multi-line highlights (GOval at 00:14-00:17.5, Bullet 2 missing 'clicked.' at 00:27-00:31), ~1-2s cue/spotlight lag (00:19-00:21, 00:26-00:27), an unfeathered hard bottom spotlight edge (00:32-00:38.9), and a Bullet 3 underline clipping the descender of 'g' in 'gw' (00:34-00:38.9). Slide 12 additionally suffers from severe persistent text-on-text collision ('canvas.' overlapping '– Dragging' from 00:20.0-00:45.1), a 5-second empty canvas missing the drawn line during dragAction narration (00:27.0-00:31.5), wrong-target spotlighting and mid-window jump (00:13.7-00:14.7), and a stale Bullet 1 highlight during Bullet 2 speech (00:10.0-00:12.9)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "02_uw_conditional_prob_ch1__slide_11_fullscreen.mp4",
+        "defects": [
+          "[00:00.00-00:31.17] visual_quality_and_cropping: Bottom subtitle band is severely corrupted across the entire clip—shrunken into a tiny dark pill (~150x20px on 1920x1080) with microscopic text (~10px) where every Chinese character renders as missing-font tofu boxes (□), leaving only tiny ASCII tokens such as (1,3), (2,2), (3,1), A, B, D1, 5, and P(A|B).",
+          "[00:00.00-00:01.67] empty_or_premature_cue: At 00:00.00 all three green boxes ((1,3), (2,2), (3,1)) appear over blank white space before the table wipes in; after rows D1=1..2 appear (00:00.25), the green box for (3,1) floats empty over blank air until 00:01.45. At 00:01.33-00:01.66, both the outer spotlight cutout and the yellow highlighter fire prematurely before rows D1=3..6 finish revealing (spotlighting blank white gaps under D1=2 at 00:01.33-00:01.42 and on the right side of D1=3..6 at 00:01.50-00:01.60).",
+          "[00:01.33-00:01.83] transition_or_flicker_glitch: Yellow highlighter sweeps halfway across row D1=1 at 00:01.33-00:01.42, abruptly disappears/resets at 00:01.50-00:01.67 as the outer spotlight jumps abruptly from a 2-row box to a 6-row box, then restarts and sweeps across row D1=1 a second time at 00:01.75-00:01.83.",
+          "[00:01.33-00:05.90] misaligned_cue: While narration introduces all green-boxed cells with sum 4 ((1,3), (2,2), (3,1)), the yellow highlighter illuminates only the horizontal row D1=1 ((1,1)-(1,6)), missing (2,2) and (3,1) and falsely highlighting 5 non-matching cells.",
+          "[00:07.50-00:12.25] misaligned_cue: While narration explicitly lists the three diagonal green-boxed cells (1,3), (2,2), and (3,1), the yellow highlighter illuminates the entire horizontal row D1=3 ((3,1)-(3,6)), missing (1,3) and (2,2) and falsely highlighting 5 non-matching cells (3,2)-(3,6).",
+          "[00:12.50-00:13.75] av_sync_drift: After Let A and Let B reveal at 00:12.50 as narration defines event B (00:12.56-00:14.59), the spotlight lags on the table for ~1.0s before shifting to Let A/Let B at 00:13.62-00:13.75; similarly at 00:18.50-00:19.50 the spotlight lags ~0.9s before expanding down to include newly revealed P(A|B). In addition, 00:13.75-00:18.25 highlights both Let A and Let B as one block rather than isolating B then A, and the 00:19.50-00:24.50 spotlight halo bleeds onto the red D1=1..3 column."
+        ],
+        "is_studio_vidu": false,
+        "note": "Failed QA despite programmatic_status='passed'. Four dimensions have severe defects: (1) burned-in Chinese subtitles render as microscopic missing-glyph tofu boxes across the full 31.17s clip; (2) yellow table highlights target single horizontal rows (D1=1 at 00:01.33-00:05.90 and D1=3 at 00:07.50-00:12.25) instead of the three diagonal green-boxed cells (1,3), (2,2), (3,1); (3) the green box for (3,1), spotlight, and first yellow sweep appear prematurely over blank white space before rows D1=3..6 finish revealing; (4) the D1=1 yellow highlight vanishes mid-reveal (00:01.50-00:01.67) and redraws while the spotlight abruptly resizes. Slide text and table cells are not occluded by cues or the subtitle band, and the closing transition sentence (00:29.77-00:30.81) finishes cleanly without unwanted cue flashes.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 4,
+          "misaligned_cue": 4,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 3,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 11
+      }
+    ],
+    "clips_audited": 1,
+    "clips_passed": 0,
+    "course_name": "02_uw_conditional_prob_ch1",
+    "course_summary": "Audited 1 clip (slide 11, 31.17s) for course 02_uw_conditional_prob_ch1; 0/1 passed. Critical failures require regeneration/fixing: missing CJK font rendering and microscopic sizing in the bottom subtitle band throughout 00:00.00-00:31.17, wrong horizontal row highlights (D1=1 and D1=3) for diagonal sum-4 cells ((1,3), (2,2), (3,1)), premature empty green box and spotlight/highlight activation before rows D1=3..6 finish revealing (00:00.00-00:01.67), a double-draw flicker and abrupt spotlight resize at 00:01.33-00:01.83, and ~1s spotlight transition lag at 00:12.50-00:13.75 and 00:18.50-00:19.50."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "03_wpi_present_data__slide_01_studio_vidu.mp4",
+        "defects": [
+          "00:00.12-00:25.96 [visual_quality_and_cropping]: Burned-in bottom subtitle pill fails to load a CJK font and renders all Chinese characters as microscopic (~8px) missing-glyph tofu boxes (e.g., '□□□□IMGD 2905□□□□...' at 00:08.50), making subtitles completely illegible across the entire clip.",
+          "00:14.88-00:15.46 [misaligned_cue, transition_or_flicker_glitch]: After the hard cut from Studio Vidu to fullscreen at 00:14.54 and the reveal of 'Chapter 2' + textbook cover (00:14.54-00:14.80), the outer dimming spotlight fades in on the stale/wrong target ('IMGD 2905' and empty space above 'Presenting Data', 00:14.88-00:15.17) while dimming 'Chapter 2' and the textbook cover during '内容对应教材第二章', then visibly slides downward across 'Presenting Data' (00:15.17-00:15.46) to land on 'Chapter 2' + textbook cover."
+        ],
+        "is_studio_vidu": true,
+        "note": "Studio Vidu segment (00:00-00:14.50) has clean presenter motion with no double-arm ghosting, no black TV bars, clean 'IMGD 2905' wipe reveal (00:07.12-00:07.35) synced with narration (00:07.33), and a clean blue underline (~00:07.8-00:14.50). After hard-cutting to fullscreen at 00:14.54, the outer spotlight spawns on the previous 'IMGD 2905' region before gliding down to 'Chapter 2' + book cover (00:14.88-00:15.46). Closing summary (00:20.75-00:25.96) fades out cues cleanly. Main blocker is the broken CJK font rendering all Chinese subtitles as unreadable tofu boxes inside a tiny dark capsule for the full 25.96s duration.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "03_wpi_present_data__slide_15_fullscreen.mp4",
+        "defects": [
+          "00:00.04-00:41.92 [visual_quality_and_cropping]: Burned-in bottom subtitle pill fails to load a CJK font and renders all Chinese characters as microscopic (~8px) missing-glyph tofu boxes (only ASCII characters such as 'K' at 00:16.00 render), making subtitles completely illegible across the entire clip.",
+          "00:28.50-00:29.46 [misaligned_cue, transition_or_flicker_glitch]: After 'Nomogram', 'Natal', and the bottom dotted box reveal at 00:28.08-00:28.42, the outer dimming spotlight fades in on the previous/wrong group ('Pert / Smith / Skyline / Vowel', 00:28.50-00:29.08) while dimming the newly revealed bottom dotted box during '选图的核心原则很清晰', then visibly glides down-left across 'Nomogram / Natal' (00:29.08-00:29.46) onto the bottom dotted box.",
+          "00:07.50-00:09.26 [av_sync_drift, misaligned_cue]: Yellow highlighter activates on '• Violin' at 00:07.50 while the narrator is explicitly describing '展示层级关系的树图、极坐标图' (Tree, Polar, 00:06.25-00:09.26), ~2.3s before the Violin clause begins (00:09.85) and ~4.7s before '小提琴图' is spoken (~00:12.2). ('• Bubble' also highlights ~2.3s early at 00:01.29 before '气泡图' at ~00:03.6.)"
+        ],
+        "is_studio_vidu": false,
+        "note": "Progressive bullet reveals (00:00.04, 00:06.25, 00:13.38, 00:20.50, 00:28.08) align tightly with spoken sentence boundaries, and the two closing blue underlines (00:29.54-00:35.21 and 00:36.62-00:41.42) align well with the two principle clauses with zero descender clipping. However, the clip fails on three real defects: (1) burned-in Chinese subtitles render entirely as tiny tofu boxes throughout 00:00.04-00:41.92; (2) the outer spotlight at 00:28.50-00:29.46 first dims the new bottom summary box while spotlighting the stale 'Pert/Smith/Skyline/Vowel' group for ~0.6s before sliding down; and (3) the '• Violin' highlight turns on at 00:07.50 while '树图、极坐标图' are being spoken.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 15
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "03_wpi_present_data",
+    "course_summary": "Audited 2 rendered clips for course 03_wpi_present_data; 0 of 2 passed. Both clips share two systemic rendering defects: (1) missing CJK font in the burned-in bottom subtitle pill causing all Chinese characters to display as tiny unreadable tofu boxes ('□□□...') for the entire clip duration (visual_quality_and_cropping=4), and (2) an outer-spotlight transition bug where the spotlight initializes on the previous/stale element before gliding to the newly revealed target (slide 1 at 00:14.88-00:15.46 from 'IMGD 2905' to 'Chapter 2' textbook; slide 15 at 00:28.50-00:29.46 from 'Pert..Vowel' to the bottom summary box). Slide 15 additionally triggers the '• Violin' yellow highlight at 00:07.50 while the voiceover is still describing '树图、极坐标图' (Tree, Polar). Studio Vidu presenter quality on slide 1 (00:00-00:14.50) and text/cue clearance on both clips are otherwise clean."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "04_uiuc_type_systems__slide_02_fullscreen.mp4",
+        "defects": [
+          "[00:00.0-00:37.9] visual_quality_and_cropping (4/5): Bottom-center subtitle pill renders all Chinese characters as tiny (~6px), unreadable missing-glyph tofu boxes across the entire clip, with only microscopic ASCII fragments ('ty', 'ty'') visible.",
+          "[00:26.0-00:26.7] misaligned_cue (3/5) & transition_or_flicker_glitch (3/5): After build 10 reveals the right-side red 'ty' box at 00:25.7 and narration shifts to right-side components ('右侧还可以并列包含其余组件类型'), the dimming spotlight turns on at 00:26.0 over the WRONG component (the middle blue 'ty'' box) for ~0.55s while dimming the target red 'ty' box, then abruptly glides sideways across the gap onto red 'ty' (00:26.54-00:26.67).",
+          "[00:13.5-00:15.7] av_sync_drift (2/5): Yellow highlight on the left brown 'ty' box appears at 00:13.50 while narration is still explaining the outer blue container ('外层蓝框表示待定义类型', 00:13.85-00:15.65), ~2.5s before mentioning 'ty' (00:16.05-00:18.60).",
+          "[00:28.4-00:30.9] misaligned_cue (minor secondary): Narration mentions both the red 'ty' box and the trailing ellipsis dots ('例如红框的 ty，以及后面的省略字段'; TTS also pronounces red 'ty' as 'T'), while the spotlight covers only the red 'ty' box and keeps the two blue ellipsis dots dimmed."
+        ],
+        "is_studio_vidu": false,
+        "note": "Failed QA audit (0/1 passed). Two severe defects dominate: (1) complete Chinese subtitle font failure rendering microscopic tofu boxes in the bottom pill for the full 37.92s duration, and (2) the spotlight cue at 00:26.00-00:26.67 initializing on the wrong box (middle blue 'ty'') for ~0.55s before sweeping horizontally to the target red 'ty' box, matching the programmatic non-target overlap failure on s02_c04. Secondary sync drift occurs at 00:13.50 where brown 'ty' highlights ~2.5s early during outer-frame narration. All slide build reveals (00:06.5, 00:12.2, 00:18.8, 00:25.7, 00:31.2) precede their cues cleanly, and text/curve occlusion is minimal (the yellow 'ty'' highlight at 00:19.1-00:25.6 only touches the apex of the blue arc below without clipping ink).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 3,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 3,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 2
+      }
+    ],
+    "clips_audited": 1,
+    "clips_passed": 0,
+    "course_name": "04_uiuc_type_systems",
+    "course_summary": "Audited 1 clip for 04_uiuc_type_systems (slide 2 fullscreen, 37.92s): 0/1 passed. Slide 2 fails due to severe subtitle font corruption (all Chinese glyphs render as tiny tofu boxes at 00:00-00:37.9), a misaligned spotlight opening on the wrong box ('ty'') for ~0.55s at 00:26.0-00:26.5 before gliding horizontally onto the target red 'ty' box at 00:26.5-00:26.7, and early highlight timing on the brown 'ty' box at 00:13.5 (~2.5s ahead of narration)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "05_oregon_cis441_graphics__slide_11_fullscreen.mp4",
+        "defects": [
+          "[00:00.0-00:52.3] Severe subtitle rendering corruption (visual_quality_and_cropping / text_or_subtitle_occlusion): the bottom-center dark subtitle pill (~145-190x22px at y~1024-1046) renders at microscopic (~5px) height with missing CJK glyphs, showing unreadable white tofu boxes (□□□) with only tiny ASCII letters (e.g. 'x', 'y' at 00:38-00:44) throughout the entire clip.",
+          "[00:37.6-00:52.3] Severe bottom cropping of Screen space formula (visual_quality_and_cropping): the slide canvas cuts off sharply at y~992px, slicing horizontally across the upper third of '-1 <= x,y <= +1' so the lower ~70% of the formula line is missing.",
+          "[00:45.3-00:52.3] Severe bottom cropping of Device space formula (visual_quality_and_cropping): the same hard bottom edge at y~992px slices through the middle of '0<=x<=width, 0' and completely crops off the remaining y-range ('<=y<=height') even as the narration explicitly describes width and height bounds.",
+          "[00:37.8-00:45.5] Cue hairline border occludes formula text (text_or_subtitle_occlusion): the bottom horizontal blue border of the Screen space hairline frame cuts directly across the visible top of '-1 <= x,y <= +1'.",
+          "[00:45.5-00:51.8] Cue hairline border occludes formula text and crosses divider (text_or_subtitle_occlusion / misaligned_cue): the bottom blue border of the Device space hairline frame slices straight through '0<=x<=width, 0', and its left border extends left past the vertical column divider line.",
+          "[00:30.0-00:51.8] Hard-clipped spotlight glow (visual_quality_and_cropping): the feathered outer white spotlight glow is abruptly truncated along straight boundaries at y~992px (Image space, Screen space, Device space) and at the right edge x~1623px (Device space).",
+          "[00:22.5-00:52.3] Source-slide layout overlap (visual_quality_and_cropping): the diagonal blue arrow from Camera space to Image space crosses directly over the wrapped text 'Z' and 'frame' under Camera space."
+        ],
+        "is_studio_vidu": false,
+        "note": "Audio-visual synchronization, progressive wipe timing, and cross-fade transitions are clean and well-aligned across all 52.3s (no premature cues on blank air and no flicker). However, the clip fails severely on visual quality, cropping, and text/subtitle occlusion: (1) the bottom subtitle band renders completely illegible ~5px tofu boxes (missing CJK font) for the entire video, (2) the bottom of the slide canvas at y~992px severely crops off the formula lines '-1 <= x,y <= +1' (Screen space) and '0<=x<=width, 0<=y<=height' (Device space), and (3) the blue hairline cue borders for Screen space (00:37.8-00:45.5) and Device space (00:45.5-00:51.8) slice directly through those clipped formula characters. Minor box-fit imprecision also occurs on World space (top-left tip of blue camera chevron sits slightly inside the feathered dim edge, 00:01.5-00:08.5) and Device space (left frame border crosses the vertical divider).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 3,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 11
+      }
+    ],
+    "clips_audited": 1,
+    "clips_passed": 0,
+    "course_name": "05_oregon_cis441_graphics",
+    "course_summary": "0 of 1 audited clips passed for 05_oregon_cis441_graphics. Slide 11 has clean AV synchronization, reveal timing, and smooth spotlight transitions, but fails QA due to (1) an unreadable microscopic (~5px) tofu-box bottom subtitle band across the entire 52.3s clip (missing CJK font), (2) hard bottom cropping at y~992px that slices through '-1 <= x,y <= +1' in Screen space and cuts off the lower half and y-range of '0<=x<=width, 0<=y<=height' in Device space, and (3) blue hairline cue borders directly cutting across both bottom formula lines (00:37.8-00:51.8) with hard-clipped outer spotlight glows."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "06_berkeley_astro_cmb__slide_03_fullscreen.mp4",
+        "defects": [
+          "00:00-00:46 [visual_quality_and_cropping]: Burned-in bottom Chinese subtitle pill (centered at x=892..1027, y=1026..1048 on 1920x1080) is severely corrupted throughout the entire clip: every Chinese character renders as a missing-font tofu box at microscopic ~5-6 px glyph height inside a collapsed ~135x22 px pill (only ASCII digits/symbols such as 50, 1°, 500, 1000, and 200 appear), rendering the entire subtitle track unreadable.",
+          "00:38.95-00:40.25 [av_sync_drift]: After 'Qualitatively: Mean-squared temperature fluctuation on angular scale 200/l degrees.' finishes revealing at 00:39.04 during the narration '定性来看' (00:38.95-00:39.75), the bright spotlight stays parked on the previous upper spherical-harmonic formula for ~0.8s (leaving the newly revealed 'Qualitatively:' text dimmed in shadow) before gliding down at 00:39.75-00:40.25."
+        ],
+        "is_studio_vidu": false,
+        "note": "Slide imagery, region alignment, and reveal ordering are accurate across all 6 spotlight targets (left plateau l<50 at 00:07.3-00:13.2, 1st acoustic peak near 1° at 00:13.2-00:20.6, 2nd/3rd peaks l=500-1000 at 00:20.6-00:26.2, damping tail l>1000 at 00:26.2-00:32.5, upper formula T(theta,phi)/C_l at 00:32.6-00:38.9, and 'Qualitatively:' block at 00:40.2-00:45.8) with zero cue occlusion, zero premature cues on blank air, and smooth un-dimming at 00:45.8-00:46.3. Fails QA primarily due to completely unreadable microscopic tofu-box Chinese subtitles across 00:00-00:46, plus a noticeable ~0.8-1.0s spotlight lag at 00:38.95-00:40.25.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 3
+      },
+      {
+        "clip_file": "06_berkeley_astro_cmb__slide_08_fullscreen.mp4",
+        "defects": [
+          "00:00-00:53 [visual_quality_and_cropping]: Burned-in bottom Chinese subtitle pill (centered at x=888..1032, y=1026..1048 on 1920x1080) is severely corrupted throughout the entire clip: every Chinese character renders as a missing-font tofu box at microscopic ~5-6 px glyph height inside a collapsed ~144x22 px pill (only ASCII digits such as 1995 and 1997 appear), rendering the entire subtitle track unreadable."
+        ],
+        "is_studio_vidu": false,
+        "note": "Slide figures, cue alignment, framing, and reveal order are clean across all beats (left Hu-Sugiyama-Silk diagram 00:01.3-00:05.9, teal citation highlight 'Hu, Sugiyama, & Silk / Astro-ph/9504057' 00:07.2-00:14.1, right-figure upper envelope/drag panel 00:14.5-00:23.6, parameter response matrix 00:23.7-00:31.0, bottom-right legend 00:31.1-00:39.1, cyan underline on 'Nature, 386, 37, March 6 1997' 00:39.3-00:45.2, and clean un-dimmed closing synthesis 00:45.5-00:53.4) with zero occlusion, zero premature cues, and no flicker. Minor ~0.7-0.9s cue-shift settle delays occur after citation reveals at 00:06.1-00:07.5 and 00:38.2-00:39.4 (score 1, acceptable as highlights land on/before the spoken citation words). Fails QA solely due to completely unreadable microscopic tofu-box Chinese subtitles across 00:00-00:53.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 8
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "06_berkeley_astro_cmb",
+    "course_summary": "Audited 2 fullscreen clips (slides 3 and 8) for 06_berkeley_astro_cmb; 0/2 passed. Both clips have clean slide imagery, accurate region/element cue targeting, zero cue occlusion, zero premature cues on blank air, and flicker-free transitions, but BOTH fail due to severe bottom subtitle rendering corruption across their entire duration (every Chinese character renders as a microscopic ~5-6 px missing-font tofu box inside a ~140x22 px pill, leaving only ASCII numerals legible). Slide 3 also exhibits a noticeable ~0.8-1.0s spotlight lag at 00:38.95-00:40.25 where the spotlight lingers on the upper formula while the newly revealed 'Qualitatively:' text sits dimmed during '定性来看'."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "07_texas_black_holes__slide_06_fullscreen.mp4",
+        "defects": [
+          "00:00.0-00:50.1 [visual_quality_and_cropping]: Bottom-center subtitle pill renders all Chinese characters as tiny (~8-10px) unreadable missing-font tofu boxes, leaving only tiny ASCII tokens (10^54, E = mc^2, 1969) legible.",
+          "00:21.0-00:28.6 [visual_quality_and_cropping]: Progressive reveal splits the 2-line blue conclusion sentence mid-clause, showing only line 1 ('This argument convinced many people that quasar engines are') while cropping out line 2 for 7.6 seconds until 00:28.6.",
+          "00:28.6-00:36.8 [empty_or_premature_cue / transition_or_flicker_glitch / visual_quality_and_cropping]: A large solid near-black rectangular background patch abruptly pops in behind 'Via E = mc^2, this energy weighs 10 million Suns.' with a sharp cropped right edge 8 seconds before Einstein's portrait reveals at 00:36.8, distracting from the bottom conclusion transition.",
+          "00:29.6-00:36.8 [text_or_subtitle_occlusion]: Top edge of the translucent highlighter bar on line 2 ('supermassive black holes that swallow surrounding gas and stars.') visibly overlaps and clips the bottom descenders ('g', 'p', 'p', 'q', 'g') of line 1 directly above it (matches programmatic s06_c05 overlap violation) and leaves line 1 unhighlighted.",
+          "00:29.6-00:32.4 [av_sync_drift]: Spotlight and highlight jump onto the bottom black-hole conclusion line ~2.0s early while the narrator is still summarizing Donald Lynden-Bell's gravitational-contraction quote (00:28.8-00:31.3) before starting the black-hole conclusion sentence at 00:32.4."
+        ],
+        "is_studio_vidu": false,
+        "note": "Duration 50.14s. Early cues (Bullet 1 at 00:01.2, E=mc^2 underline at 00:07.6, Bullet 3 at 00:15.0, Bullet 5 at 00:22.2) and late portrait hairline frames (Einstein at 00:36.8, Lynden-Bell at 00:42.6) are visually clean (Bullet 5 highlight does not visibly overlap adjacent lines despite the programmatic s06_c04 warning, and Lynden-Bell's left border clears 'energy' by ~2px). However, the clip fails severely on microscopic tofu-box Chinese subtitles throughout, a dangling mid-sentence progressive reveal cut (00:21.0-00:28.6), a jarring dark rectangle prematurely popping in behind Via E=mc^2 (00:28.6-00:36.8), ~2s early jump onto the final conclusion (00:29.6), and descender overlap on the line-2 conclusion highlight (00:29.6-00:36.8).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 2,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 6
+      },
+      {
+        "clip_file": "07_texas_black_holes__slide_09_fullscreen.mp4",
+        "defects": [
+          "00:00.0-00:46.1 [visual_quality_and_cropping]: Bottom-center subtitle pill renders all Chinese characters as tiny (~8-10px) unreadable missing-font tofu boxes, leaving only tiny ASCII tokens (1999, M87, 1994, 1998, 5.5, 6.1, 98%) legible.",
+          "00:07.9-00:31.8 [av_sync_drift]: Repeated ~0.8s-1.4s late visual cue onset behind narration (00:07.85 speech -> 00:08.80 settle; 00:15.40 speech -> 00:16.20 settle; worst at 00:30.40 where narrator explicitly says '右侧文字指出' while the right-side text remains dimmed through 00:31.0 and spotlight/highlight only finish switching at 00:31.80).",
+          "00:08.2-00:29.6 [misaligned_cue / visual_quality_and_cropping]: Figure cues over the bright white left panel (upper orange M87 jet band 00:08.2-00:15.8, HST 1994-1998 epochs 00:15.8-00:23.8, and bottom 5.5c-6.1c speed labels 00:23.8-00:29.6) have extremely low contrast and are nearly invisible to a viewer watching at normal brightness, especially the bottom speed labels.",
+          "00:31.8-00:45.6 [transition_or_flicker_glitch]: Wide feathered spotlight around the right-side text bleeds onto the right border of the dimmed white figure panel, producing an awkward bright white vertical glow stripe along the panel edge.",
+          "00:39.4-00:45.6 [text_or_subtitle_occlusion]: Top edge of the dark teal highlight bar on 'more than 98 % of the speed of light.' visibly overlaps/clips the bottom descenders of 'y' in 'they' and 'y' in 'really' on the line directly above ('This means that they really move at'), matching the programmatic s09_c03 non-target ink overlap violation."
+        ],
+        "is_studio_vidu": false,
+        "note": "Duration 46.08s. Entire slide content is visible from 00:00 (no empty-air cues). Fails QA due to microscopic missing-font tofu-box Chinese subtitles across the whole clip, noticeable ~0.8s-1.4s A/V cue lag (most glaring at 00:30.4-00:31.8 when announcing the right-side text), nearly invisible left-figure cues during 00:08.2-00:29.6, awkward spotlight bleed onto the dimmed white panel border (00:31.8-00:45.6), and descender overlap on 'they really' by the final teal highlight bar (00:39.4-00:45.6).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 3,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 9
+      },
+      {
+        "clip_file": "07_texas_black_holes__slide_12_fullscreen.mp4",
+        "defects": [
+          "00:00.0-00:48.2 [visual_quality_and_cropping]: Bottom-center subtitle pill renders 100% of Chinese characters as microscopic (~8-10px) unreadable white tofu boxes across the entire clip (missed by programmatic checks).",
+          "00:25.8-00:31.6 [misaligned_cue]: Yellow highlighter on Paragraph 1 truncates the 3-line sentence mid-phrase, highlighting lines 1-2 ('Quasars were once so / numerous that most big') while completely omitting line 3 ('galaxies had one.').",
+          "00:33.0-00:39.0 [misaligned_cue]: For the 5-line Paragraph 2 ('Since almost all quasars have now switched off, dead quasar engines should be hiding in many nearby galaxies.'), the yellow highlighter highlights only the single bottom line ('in many nearby galaxies.') starting ~3.5s before the narrator reaches that phrase, omitting lines 1-4."
+        ],
+        "is_studio_vidu": false,
+        "note": "Duration 48.17s. Despite programmatic status 'passed', visual audit fails this clip. The plot spotlight/hairline cues (Y-axis 00:00.4-00:08.4, yellow peak 00:08.4-00:17.2, X-axis 00:17.2-00:25.0, and 'Now' reveal + highlight 00:39.1-00:47.6) are clean, unoccluded, and well-synced (only minor ~1.0s spotlight lag at 00:39.1-00:40.2 and active Y-axis spotlight during the 00:00.2-00:02.3 overview sentence). However, the entire clip suffers from severe microscopic tofu-box Chinese subtitle corruption (00:00-00:48), and Paragraph 1's highlighter visibly cuts off line 3 ('galaxies had one.') leaving an incomplete fragment highlighted during 00:25.8-00:31.6.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 4
+        },
+        "slide_num": 12
+      }
+    ],
+    "clips_audited": 3,
+    "clips_passed": 0,
+    "course_name": "07_texas_black_holes",
+    "course_summary": "Audited all 3 fullscreen clips (slides 6, 9, 12) for 07_texas_black_holes; 0/3 passed strict visual and audio QA. All 3 clips share a severe systemic rendering defect missed by programmatic checks: the bottom-center subtitle pill renders all Chinese characters as microscopic (~8-10px) missing-font tofu boxes from start to finish. Beyond subtitles: Slide 6 has a mid-sentence progressive reveal split (00:21.0-00:28.6), a jarring solid near-black rectangle popping in behind Via E=mc^2 8 seconds before Einstein reveals (00:28.6-00:36.8), ~2s early cue shift onto the final conclusion (00:29.6), and descender overlap on line 1 above the line-2 conclusion highlight (00:29.6-00:36.8); Slide 9 has ~0.8s-1.4s A/V sync lag (worst at 00:30.4-00:31.8), nearly invisible low-contrast cues on the white left figure (00:08.2-00:29.6), spotlight bleed onto the dimmed white panel edge (00:31.8-00:45.6), and descender overlap on 'they really' (00:39.4-00:45.6); Slide 12 has clean graph spotlights/timing overall but fails on both the systemic tofu-box subtitles and truncated multi-line text highlighting (cutting off 'galaxies had one.' at 00:25.8-00:31.6 and highlighting only the last line of the 5-line paragraph at 00:33.0-00:39.0)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "08_bio_grain_rselected__slide_02_fullscreen.mp4",
+        "defects": [
+          "[misaligned_cue @ 00:06.9-00:14.9] Upper hawk spotlight and blue hairline frame enclose only the right-side diagram and exclude the newly revealing 'Red-tailed Hawk' label on the left (revealing 00:06.2-00:09.0), leaving the species title dimmed in the dark grey outer veil.",
+          "[misaligned_cue @ 00:15.0-00:24.4] Lower wren spotlight and blue hairline frame enclose only the lower diagram and exclude the newly revealing 'Carolina Wren' label on the left (revealing 00:14.8-00:15.1), leaving the species title dimmed in the dark grey outer veil.",
+          "[misaligned_cue & av_sync_drift @ 00:22.1-00:24.3] After the Carolina Wren sentence ends at 00:22.14 and the narrator cites 'Hostetler and Holling 2000' (00:22.41-00:25.56) while 'Hostetler and Holling 2000' wipes in (00:22.3-00:22.9), the spotlight lingers ~2.2s on the Carolina Wren diagram and leaves 'Hostetler and Holling 2000' dimmed in grey outside any spotlight.",
+          "[av_sync_drift @ 00:24.3-00:26.4] Bottom caption ('Representation of scale-dependent landscape structures responded to by a wren and a hawk.') reveals at 00:24.3-00:24.5 and completes its yellow highlight sweep at 00:25.0, ~1.4s before the matching spoken clause begins at 00:26.40 (spanning a 0.84s mid-sentence pause at 00:25.56-00:26.40)."
+        ],
+        "is_studio_vidu": false,
+        "note": "Full 38.0s 1920x1080 clip audited visually and audibly. Clean overview (00:00.0-00:06.8), smooth outer-veil transitions with zero flicker across all 912 frames (00:06.8-00:07.1, 00:14.9-00:15.2, 00:24.3-00:24.7, 00:30.0-00:30.3), clean concluding full-slide view (00:30.3-00:38.0), no subtitle band occlusion, and clean translucent yellow highlighting on the bottom caption after its reveal completes (00:24.65-00:25.00; only a minor ~0.15s concurrent spotlight fade-in during the 00:24.30-00:24.45 text wipe). Fails QA because: (1) all three progressive-reveal labels ('Red-tailed Hawk', 'Carolina Wren', and 'Hostetler and Holling 2000') sit outside the spotlight boxes in the dimmed grey background; and (2) the Carolina Wren spotlight lingers ~2.2s into the 'Hostetler and Holling 2000' spoken citation (00:22.1-00:24.3) before jumping straight to the bottom caption (~1.4s before the caption clause starts at 00:26.4). Minor visual detail: the horizontal panel hairlines cross the connecting arrow shaft between the upper and lower sub-panels without clipping text. Additional audio note: TTS mispronounces the rare character '鵟' (kuang) inconsistently at ~00:07, ~00:17, and ~00:27.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 1,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 2
+      }
+    ],
+    "clips_audited": 1,
+    "clips_passed": 0,
+    "course_name": "08_bio_grain_rselected",
+    "course_summary": "Audited 1/1 clip for 08_bio_grain_rselected (slide 2 fullscreen); 0/1 passed. Although visual rendering, transitions, caption highlighter legibility, and flicker control are clean, slide 2 fails on misaligned_cue (2) and av_sync_drift (2): the upper and lower spotlight boxes exclude their sibling progressive-reveal species labels ('Red-tailed Hawk' at 00:06.9-00:14.9 and 'Carolina Wren' at 00:15.0-00:24.4), and during the 'Hostetler and Holling 2000' citation/reveal (00:22.4-00:24.3) the spotlight lingers ~2.2s on the lower wren diagram while leaving the citation dimmed, then completes highlighting the bottom caption at 00:25.0 (~1.4s before its matching clause starts at 00:26.4). TTS also mispronounces '鵟' inconsistently at ~00:07, ~00:17, and ~00:27."
+  }
+]

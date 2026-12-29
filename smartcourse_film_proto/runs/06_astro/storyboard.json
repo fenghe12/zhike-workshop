@@ -1,0 +1,312 @@
+{
+  "course_slug": "06_astro_cosmos",
+  "course_tag": "宇宙微波背景",
+  "course_code": "ASTRO 8873",
+  "theme_id": "cosmos_indigo",
+  "slides": [
+    {
+      "page": 1,
+      "section": "COBE 全天首测",
+      "template": "hero_cover",
+      "kicker": "OHIO STATE UNIVERSITY  ·  ASTRONOMY 8873",
+      "headline": "宇宙微波背景各向异性",
+      "subhead": "Cosmic Background Explorer (COBE), 1992++",
+      "tagline": "1992 年 COBE 卫星首次在全天尺度探测到早期宇宙微弱的原始温度涨落",
+      "figure_asset": "img_1",
+      "chips": [
+        {
+          "title": "全天温度涨落",
+          "desc": "红蓝交替分布标示早期宇宙密度扰动印记"
+        },
+        {
+          "title": "观测精度跃迁",
+          "desc": "从 COBE、Boomerang 到 WMAP 与 Planck"
+        },
+        {
+          "title": "声学功率谱",
+          "desc": "通过球谐展开与主峰位置测定宇宙几何与组分"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "本节介绍宇宙微波背景辐射的温度各向异性，从一九九二年 COBE 卫星的首张全天涨落图出发。",
+          "subtitle": "COBE（1992++）：首次测得早期宇宙微波背景温度各向异性"
+        },
+        {
+          "narration": "图中红蓝斑块对应早期宇宙极微弱的密度与温度扰动，它们正是后来星系和大尺度结构的种子。",
+          "subtitle": "红蓝斑块记录了早期宇宙原始密度扰动的空间分布"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "球谐多极分解",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/astro06_p02_spherical_harmonics.py",
+      "headline": "球谐函数多极矩分解：从粗尺度到细斑块",
+      "subhead": "SPHERICAL HARMONICS Y_lm(θ, φ) ON FULL-SKY MOLLWEIDE PROJECTION",
+      "beats": [
+        {
+          "narration": "为定量刻画球面上的温度涨落，需要将天图按球谐函数分解。图中的椭圆外框是球面全天展开采用的莫尔韦德投影。",
+          "subtitle": "球谐函数将全天球面温度场按不同空间尺度分解为正交模态"
+        },
+        {
+          "narration": "从上到下多极矩 l 增大，冷热斑块的角尺度越来越小；从左到右方位数 m 增大，涨落纹理从纬向条带逐渐变为经向分瓣。",
+          "subtitle": "多极矩 ℓ 决定角尺度精细度，方位数 m 决定经纬分布形态"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "section": "声学功率谱",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/astro06_p03_acoustic_spectrum.py",
+      "headline": "CMB 声学功率谱：主峰位于 ℓ ≈ 200（约 1°）",
+      "subhead": "PLANCK POWER SPECTRUM & ANGULAR SCALE RELATION  θ ≈ 200 / ℓ",
+      "beats": [
+        {
+          "narration": "把各阶多极矩的均方温度涨落画成曲线，就得到声学功率谱。角尺度与多极矩近似满足两百除以 l 度。",
+          "subtitle": "功率谱纵轴为均方温度涨落 D_ℓ，角尺度满足 θ ≈ 200 / ℓ 度"
+        },
+        {
+          "narration": "可以看到最显著的第一声学主峰位于 l 约等于两百、对应约一度角尺度，右侧在 l 约五百四十和八百一十处依次出现次级谐波峰，更高多极矩进入阻尼尾。",
+          "subtitle": "第一声学主峰位于 ℓ ≈ 200（θ ≈ 1°），随后出现次级谐波峰与阻尼尾"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "section": "Boomerang 2000",
+      "template": "figure_focus",
+      "headline": "Boomerang 南极气球实验（2000）",
+      "subhead": "BOOMERANG BALLOON CMB MAP · HIGH-RESOLUTION REGIONAL PATCH",
+      "figure_asset": "slide_png",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "角分辨提升",
+          "title": "看清 1° 尺度冷热斑块",
+          "desc": "相比 COBE 的 7° 粗分辨，2000 年气球实验清晰拍出了约一度角尺度的声学起伏结构。",
+          "zoom": 1.18,
+          "focus_xy": [0.5, 0.56],
+          "roi_norm": [0.16, 0.22, 0.84, 0.82]
+        },
+        {
+          "badge": "空间几何验证",
+          "title": "首次精准锁定第一主峰",
+          "desc": "结合 Hu、Sugiyama 与 Silk 理论曲线，直接支持宇宙空间在大尺度上接近平坦。",
+          "zoom": 1.05,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "两千年的 Boomerang 南极长航时气球实验，大幅提高了角分辨率，首次在局部天区清晰拍出一度尺度的温度斑块。",
+          "subtitle": "Boomerang（2000）：高分辨率局域天图清晰呈现 1° 尺度温度斑块"
+        },
+        {
+          "narration": "这些观测与理论声学峰位高度吻合，为平坦宇宙几何提供了关键观测依据。",
+          "subtitle": "精确锁定第一声学峰位，验证大尺度平坦宇宙几何"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "section": "WMAP 2001–2009",
+      "template": "figure_focus",
+      "teacher_host": true,
+      "headline": "WMAP 卫星全天精密测绘（2001–2009）",
+      "subhead": "WILKINSON MICROWAVE ANISOTROPY PROBE · FIRST 2003 / FINAL ~2009",
+      "figure_asset": "img_1",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "全天高精度",
+          "title": "覆盖整个天球的精细纹理",
+          "desc": "2003 年发布首批成果、2009 年完成最终数据，将全天角分辨率推升至约 0.2°。",
+          "zoom": 1.12,
+          "focus_xy": [0.5, 0.5]
+        },
+        {
+          "badge": "精确宇宙学",
+          "title": "定量测定宇宙年龄与组分",
+          "desc": "高精度测量多个声学峰，使宇宙重子、暗物质与暗能量比例进入百分比精度时代。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "二零零一年发射的 WMAP 卫星实现了全天高精度测绘，二零零三年发布首批结果，二零零九年完成最终数据。",
+          "subtitle": "WMAP（2001–2009）：全天高精度微波背景测绘"
+        },
+        {
+          "narration": "全天清晰的多尺度涨落使天文学家得以精确测定宇宙年龄、重子与暗物质比例。",
+          "subtitle": "高精度多峰观测推动现代精确宇宙学建立"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "section": "Planck 2009–2013",
+      "template": "figure_focus",
+      "headline": "Planck 卫星全天超高分辨天图（2009–2013）",
+      "subhead": "PLANCK CMB MISSION · FINAL RESULTS ~2015–2018",
+      "figure_asset": "img_1",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "极限分辨率",
+          "title": "探测至 ℓ > 2000 阻尼尾",
+          "desc": "2009 至 2013 年全天观测、2015 至 2018 年陆续公布最终结果，清晰分辨七个以上声学峰。",
+          "zoom": 1.16,
+          "focus_xy": [0.5, 0.5]
+        },
+        {
+          "badge": "微开级灵敏度",
+          "title": "灵敏度达百万分之几开尔文",
+          "desc": "全天细密红蓝纹理完整呈现大尺度原初扰动与小尺度声学振荡。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "二零零九年至二零一三年运行的普朗克卫星进一步把分辨率与灵敏度推向新高度，并在二零一五年至二零一八年发布最终成果。",
+          "subtitle": "Planck（2009–2013，最终结果 ~2015–2018）：全天超高分辨率天图"
+        },
+        {
+          "narration": "它完整描绘了从全天大尺度到极小角尺度的温度起伏，将声学功率谱测至两千阶以上。",
+          "subtitle": "高灵敏度全天测绘将功率谱精确延展至 ℓ > 2000"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "section": "角功率谱公式",
+      "template": "formula_derivation",
+      "headline": "从天球温度场到角功率谱的数学表达",
+      "subhead": "SPHERICAL HARMONIC EXPANSION & ANGULAR POWER SPECTRUM C_ℓ",
+      "legend_title": "关键物理量定义",
+      "figure_asset": "img_1",
+      "symbols": [
+        {"label": "天球温度场", "expr": "T(θ, φ)"},
+        {"label": "球谐基函数", "expr": "Y_lm(θ, φ)"},
+        {"label": "展开系数", "expr": "a_lm"},
+        {"label": "角功率谱", "expr": "C_ℓ = <|a_lm|^2>"},
+        {"label": "对应角尺度", "expr": "θ ≈ 200 / ℓ (度)"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "第一步：展开",
+          "title": "将球面温度分布展开为球谐函数叠加",
+          "formula": "T(θ, φ)  =  Σ a_lm · Y_lm(θ, φ)"
+        },
+        {
+          "badge": "第二步：统计",
+          "title": "对同一多极矩 ℓ 的系数模方求系综平均",
+          "formula": "C_ℓ  =  < |a_lm|^2 >"
+        },
+        {
+          "badge": "第三步：标度",
+          "title": "横轴 ℓ 越大对应越精细的角尺度",
+          "formula": "θ  ≈  200 / ℓ   (ℓ = 200  →  1°)"
+        }
+      ],
+      "takeaway": "功率谱将二维复杂全天图压缩为一条一维指纹曲线，直接编码宇宙的物理参数",
+      "beats": [
+        {
+          "narration": "回到定量公式，首先把球面上的温度分布按球谐函数展开，得到每个模式的振幅系数 a_lm。",
+          "subtitle": "第一步：T(θ, φ) = Σ a_lm Y_lm(θ, φ) 球谐展开"
+        },
+        {
+          "narration": "再对同一多极矩 l 下各系数模方取平均得到角功率谱 C_l，横轴多极矩越大，对应的天区角尺度就越小。",
+          "subtitle": "第二步与第三步：C_ℓ = <|a_lm|^2>，且 θ ≈ 200 / ℓ 度"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "section": "功率谱物理起源",
+      "template": "dual_mapping",
+      "headline": "CMB 功率谱的物理机制拆解（Hu, Sugiyama & Silk 1997）",
+      "subhead": "LEFT: ASTRO-PH/9504057 DECOMPOSITION  ·  RIGHT: NATURE 386, 37 ENVELOPES",
+      "left_header": "左图（Astro-ph/9504057）：各物理贡献分解",
+      "right_header": "右图（Nature 1997）：包络线与振荡调制",
+      "rows": [
+        {
+          "left_title": "有效温度  Θ + Ψ（Effective Temp）",
+          "left_desc": "光子内禀温度涨落与引力势阱叠加，主导各阶声学主峰位置与高度",
+          "right_title": "势阱包络（Potential env.）",
+          "right_desc": "辐射主导期引力势衰减放大声学振荡振幅，随 ℓ 增大逐渐抬升"
+        },
+        {
+          "left_title": "声学速度（Acoustic Velocity）",
+          "left_desc": "流体振荡速度引起的多普勒频移，与温度项相位相差 90° 填补峰谷",
+          "right_title": "多普勒项与重子拖尾（Doppler & Drag）",
+          "right_desc": "重子惯性拖尾增强奇数压缩峰、压低偶数稀疏峰，形成奇偶峰高差"
+        },
+        {
+          "left_title": "扩散截断（Diffusion Cut off）",
+          "left_desc": "光子自由程扩散抹平极小尺度温度起伏（位于左图紫色虚线图例）",
+          "right_title": "阻尼包络（Damping env.）",
+          "right_desc": "Silk 扩散阻尼在 ℓ > ℓ_D 区间形成指数衰减外包络"
+        },
+        {
+          "left_title": "早期 / 晚期积分萨克斯-沃尔夫效应",
+          "left_desc": "Early ISW 与 Late ISW 反映退耦后及暗能量主导期引力势随时间演化",
+          "right_title": "特征尺度标定（ℓ_ΛK, ℓ_eq, ℓ_A, ℓ_D）",
+          "right_desc": "四大特征多极矩分别敏感于曲率、暗能量、物质密度与重子密度"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "这张双图来自 Hu、Sugiyama 与 Silk 的经典综述。左图分解了有效温度、声学速度、早期和晚期积分萨克斯沃尔夫效应，以及小尺度的扩散截断。",
+          "subtitle": "左图分解：有效温度 Θ+Ψ、声学速度、Early/Late ISW 与 Diffusion Cut off"
+        },
+        {
+          "narration": "右图则从包络线视角展示势阱包络、重子拖尾造成的奇偶峰高差、多普勒项，以及 Silk 扩散导致的阻尼包络。",
+          "subtitle": "右图包络：Potential env.、Drag（奇偶峰高差）、Doppler 与 Damping env."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "section": "宇宙学参数灵敏度",
+      "template": "figure_focus",
+      "teacher_host": true,
+      "headline": "宇宙学参数如何移动声学峰位与大尺度平台",
+      "subhead": "HU, SUGIYAMA & SILK · PARAMETER SENSITIVITY OF THE CMB SPECTRUM",
+      "figure_asset": "img_1",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "几何与曲率",
+          "title": "曲率 Ω_0 决定声学峰水平位移",
+          "desc": "开放宇宙（Ω_0 < 1）使整个声学峰系向更高多极矩（更小角尺度）显著右移。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.30, 0.04, 0.94, 0.58]
+        },
+        {
+          "badge": "重子与暗能量",
+          "title": "Ω_B h^2 调峰高，Ω_Λ 改大尺度 Late ISW",
+          "desc": "调节重子密度可改变奇偶声学峰相对高度，暗能量 Ω_Λ 与曲率则影响低 ℓ 区域的 Late ISW 抬升。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.14, 0.25, 0.42, 0.58]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "最后看宇宙学参数对整条功率谱的控制作用。空间曲率改变声学峰在横轴上的整体位置，开放宇宙会让峰位向更大 l 移动。",
+          "subtitle": "空间曲率（Open / Ω_0 = 1）控制声学峰系在横轴的整体位移"
+        },
+        {
+          "narration": "调节重子密度、总物质密度或暗能量，则会系统改变声学峰高度比例，并影响大尺度上的晚期积分 Sachs Wolfe 效应。",
+          "subtitle": "重子密度 Ω_B h^2 调制峰高比例，暗能量 Ω_Λ 改变低 ℓ 晚期 Sachs-Wolfe 效应"
+        }
+      ]
+    }
+  ]
+}

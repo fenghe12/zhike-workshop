@@ -1,0 +1,845 @@
+[
+  {
+    "slide_num": 1,
+    "title_text": "Interactive Graphics",
+    "has_native_timing": false,
+    "step_count": 4,
+    "cue_count": 1,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 14.91,
+      "cue_checks": [
+        {
+          "cue_id": "s01_c01",
+          "primitive": "clean_underline",
+          "painted_px": 1659,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_01/slide_01_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_01/slide_01_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_01/slide_01_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_01/slide_01_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 2,
+    "title_text": "Additional Methods for GLine",
+    "has_native_timing": true,
+    "step_count": 6,
+    "cue_count": 6,
+    "retries_used": 2,
+    "initial_programmatic_violations": [
+      "hard_gate_cue_non_target_ink_overlap:s02_c06:0.085>0.045"
+    ],
+    "initial_vlm_defects": [],
+    "repair_actions": [
+      "retry1:s02_c06:tighten_pad_2px_opacity_0.40",
+      "retry2:s02_c06:downgrade_hairline_frame_to_safe_bar"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 41.0,
+      "cue_checks": [
+        {
+          "cue_id": "s02_c01",
+          "primitive": "multiply_highlight",
+          "painted_px": 97445,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s02_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 67937,
+          "non_target_ink_overlap_ratio": 0.0158,
+          "target_sharpness_retention": 0.9343
+        },
+        {
+          "cue_id": "s02_c03",
+          "primitive": "multiply_highlight",
+          "painted_px": 27144,
+          "non_target_ink_overlap_ratio": 0.0205,
+          "target_sharpness_retention": 0.9358
+        },
+        {
+          "cue_id": "s02_c04",
+          "primitive": "multiply_highlight",
+          "painted_px": 29039,
+          "non_target_ink_overlap_ratio": 0.0049,
+          "target_sharpness_retention": 0.9332
+        },
+        {
+          "cue_id": "s02_c05",
+          "primitive": "multiply_highlight",
+          "painted_px": 26251,
+          "non_target_ink_overlap_ratio": 0.0114,
+          "target_sharpness_retention": 0.9342
+        },
+        {
+          "cue_id": "s02_c06",
+          "primitive": "safe_bar",
+          "painted_px": 97644,
+          "non_target_ink_overlap_ratio": 0.0034,
+          "target_sharpness_retention": 0.9909
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0205,
+      "min_target_sharpness_retention": 0.9332,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "s02_c06:hairline_frame->safe_bar"
+    ],
+    "status": "degraded_passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_02/slide_02_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_02/slide_02_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_02/slide_02_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_02/slide_02_audit_try2.jpg"
+    }
+  },
+  {
+    "slide_num": 3,
+    "title_text": "The JavaScript Event Model",
+    "has_native_timing": true,
+    "step_count": 3,
+    "cue_count": 4,
+    "retries_used": 2,
+    "initial_programmatic_violations": [
+      "hard_gate_cue_non_target_ink_overlap:s03_c04:0.076>0.045"
+    ],
+    "initial_vlm_defects": [],
+    "repair_actions": [
+      "retry1:s03_c04:tighten_pad_2px_opacity_0.40",
+      "retry2:s03_c04:downgrade_multiply_highlight_to_safe_bar"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 29.24,
+      "cue_checks": [
+        {
+          "cue_id": "s03_c01",
+          "primitive": "clean_underline",
+          "painted_px": 0,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s03_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 126426,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9359
+        },
+        {
+          "cue_id": "s03_c03",
+          "primitive": "clean_underline",
+          "painted_px": 6757,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s03_c04",
+          "primitive": "safe_bar",
+          "painted_px": 977892,
+          "non_target_ink_overlap_ratio": 0.076,
+          "target_sharpness_retention": 0.9731
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.076,
+      "min_target_sharpness_retention": 0.9359,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [
+      "hard_gate_cue_non_target_ink_overlap:s03_c04:0.076>0.045"
+    ],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "s03_c04:multiply_highlight->safe_bar"
+    ],
+    "status": "unresolved_failed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_03/slide_03_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_03/slide_03_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_03/slide_03_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_03/slide_03_audit_try2.jpg"
+    }
+  },
+  {
+    "slide_num": 4,
+    "title_text": "First-Class Functions",
+    "has_native_timing": true,
+    "step_count": 3,
+    "cue_count": 4,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 23.8,
+      "cue_checks": [
+        {
+          "cue_id": "s04_c01",
+          "primitive": "clean_underline",
+          "painted_px": 0,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s04_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 194035,
+          "non_target_ink_overlap_ratio": 0.0005,
+          "target_sharpness_retention": 0.9359
+        },
+        {
+          "cue_id": "s04_c03",
+          "primitive": "clean_underline",
+          "painted_px": 141464,
+          "non_target_ink_overlap_ratio": 0.0007,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s04_c04",
+          "primitive": "multiply_highlight",
+          "painted_px": 160740,
+          "non_target_ink_overlap_ratio": 0.0006,
+          "target_sharpness_retention": 0.9281
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0007,
+      "min_target_sharpness_retention": 0.9281,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_04/slide_04_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_04/slide_04_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_04/slide_04_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_04/slide_04_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 5,
+    "title_text": "Declaring Functions using Assignment",
+    "has_native_timing": false,
+    "step_count": 5,
+    "cue_count": 3,
+    "retries_used": 2,
+    "initial_programmatic_violations": [
+      "hard_gate_cue_non_target_ink_overlap:s05_c01:0.126>0.045",
+      "hard_gate_cue_non_target_ink_overlap:s05_c02:0.110>0.045"
+    ],
+    "initial_vlm_defects": [],
+    "repair_actions": [
+      "retry1:s05_c01:tighten_pad_2px_opacity_0.40",
+      "retry1:s05_c02:tighten_pad_2px_opacity_0.40",
+      "retry2:s05_c01:downgrade_hairline_frame_to_safe_bar",
+      "retry2:s05_c02:downgrade_hairline_frame_to_safe_bar"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 20.46,
+      "cue_checks": [
+        {
+          "cue_id": "s05_c01",
+          "primitive": "safe_bar",
+          "painted_px": 131065,
+          "non_target_ink_overlap_ratio": 0.0193,
+          "target_sharpness_retention": 0.9774
+        },
+        {
+          "cue_id": "s05_c02",
+          "primitive": "safe_bar",
+          "painted_px": 154771,
+          "non_target_ink_overlap_ratio": 0.016,
+          "target_sharpness_retention": 0.9774
+        },
+        {
+          "cue_id": "s05_c03",
+          "primitive": "clean_underline",
+          "painted_px": 126543,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9249
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0193,
+      "min_target_sharpness_retention": 0.9249,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "s05_c01:hairline_frame->safe_bar",
+      "s05_c02:hairline_frame->safe_bar"
+    ],
+    "status": "degraded_passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_05/slide_05_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_05/slide_05_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_05/slide_05_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_05/slide_05_audit_try2.jpg"
+    }
+  },
+  {
+    "slide_num": 6,
+    "title_text": "Closures",
+    "has_native_timing": true,
+    "step_count": 3,
+    "cue_count": 3,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 27.04,
+      "cue_checks": [
+        {
+          "cue_id": "s06_c01",
+          "primitive": "multiply_highlight",
+          "painted_px": 408645,
+          "non_target_ink_overlap_ratio": 0.0002,
+          "target_sharpness_retention": 0.9359
+        },
+        {
+          "cue_id": "s06_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 388539,
+          "non_target_ink_overlap_ratio": 0.0002,
+          "target_sharpness_retention": 0.9359
+        },
+        {
+          "cue_id": "s06_c03",
+          "primitive": "clean_underline",
+          "painted_px": 358507,
+          "non_target_ink_overlap_ratio": 0.0002,
+          "target_sharpness_retention": 0.991
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0002,
+      "min_target_sharpness_retention": 0.9359,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_06/slide_06_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_06/slide_06_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_06/slide_06_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_06/slide_06_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 7,
+    "title_text": "A Simple Interactive Example",
+    "has_native_timing": true,
+    "step_count": 2,
+    "cue_count": 5,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 32.02,
+      "cue_checks": [
+        {
+          "cue_id": "s07_c01",
+          "primitive": "multiply_highlight",
+          "painted_px": 68538,
+          "non_target_ink_overlap_ratio": 0.0009,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s07_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 66669,
+          "non_target_ink_overlap_ratio": 0.001,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s07_c03",
+          "primitive": "multiply_highlight",
+          "painted_px": 64654,
+          "non_target_ink_overlap_ratio": 0.0011,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s07_c04",
+          "primitive": "multiply_highlight",
+          "painted_px": 145737,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9341
+        },
+        {
+          "cue_id": "s07_c05",
+          "primitive": "clean_underline",
+          "painted_px": 31096,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9988
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0011,
+      "min_target_sharpness_retention": 0.9341,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_07/slide_07_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_07/slide_07_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_07/slide_07_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_07/slide_07_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 8,
+    "title_text": "Registering an Event Listener",
+    "has_native_timing": true,
+    "step_count": 1,
+    "cue_count": 4,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 21.54,
+      "cue_checks": [
+        {
+          "cue_id": "s08_c01",
+          "primitive": "multiply_highlight",
+          "painted_px": 34669,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s08_c02",
+          "primitive": "clean_underline",
+          "painted_px": 6532,
+          "non_target_ink_overlap_ratio": 0.0273,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s08_c03",
+          "primitive": "multiply_highlight",
+          "painted_px": 153930,
+          "non_target_ink_overlap_ratio": 0.0107,
+          "target_sharpness_retention": 0.9402
+        },
+        {
+          "cue_id": "s08_c04",
+          "primitive": "multiply_highlight",
+          "painted_px": 148009,
+          "non_target_ink_overlap_ratio": 0.0111,
+          "target_sharpness_retention": 0.9402
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0273,
+      "min_target_sharpness_retention": 0.9402,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_08/slide_08_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_08/slide_08_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_08/slide_08_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_08/slide_08_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 9,
+    "title_text": "Callback Functions",
+    "has_native_timing": true,
+    "step_count": 2,
+    "cue_count": 4,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 21.54,
+      "cue_checks": [
+        {
+          "cue_id": "s09_c01",
+          "primitive": "clean_underline",
+          "painted_px": 93585,
+          "non_target_ink_overlap_ratio": 0.0007,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s09_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 227784,
+          "non_target_ink_overlap_ratio": 0.0003,
+          "target_sharpness_retention": 0.9358
+        },
+        {
+          "cue_id": "s09_c03",
+          "primitive": "multiply_highlight",
+          "painted_px": 221999,
+          "non_target_ink_overlap_ratio": 0.0004,
+          "target_sharpness_retention": 0.9359
+        },
+        {
+          "cue_id": "s09_c04",
+          "primitive": "clean_underline",
+          "painted_px": 168205,
+          "non_target_ink_overlap_ratio": 0.0004,
+          "target_sharpness_retention": 0.9902
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0007,
+      "min_target_sharpness_retention": 0.9358,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_09/slide_09_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_09/slide_09_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_09/slide_09_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_09/slide_09_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 10,
+    "title_text": "Mouse Events",
+    "has_native_timing": true,
+    "step_count": 2,
+    "cue_count": 5,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 32.82,
+      "cue_checks": [
+        {
+          "cue_id": "s10_c01",
+          "primitive": "multiply_highlight",
+          "painted_px": 96145,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s10_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 84484,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s10_c03",
+          "primitive": "multiply_highlight",
+          "painted_px": 105168,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s10_c04",
+          "primitive": "clean_underline",
+          "painted_px": 6803,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s10_c05",
+          "primitive": "multiply_highlight",
+          "painted_px": 123539,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9359
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9359,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_10/slide_10_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_10/slide_10_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_10/slide_10_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_10/slide_10_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 11,
+    "title_text": "A Simple Line-Drawing Program",
+    "has_native_timing": true,
+    "step_count": 5,
+    "cue_count": 3,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 38.54,
+      "cue_checks": [
+        {
+          "cue_id": "s11_c01",
+          "primitive": "multiply_highlight",
+          "painted_px": 53813,
+          "non_target_ink_overlap_ratio": 0.0022,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s11_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 83784,
+          "non_target_ink_overlap_ratio": 0.0015,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s11_c03",
+          "primitive": "multiply_highlight",
+          "painted_px": 71141,
+          "non_target_ink_overlap_ratio": 0.002,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0022,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_11/slide_11_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_11/slide_11_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_11/slide_11_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_11/slide_11_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 12,
+    "title_text": "Simulating the DrawLines Program",
+    "has_native_timing": true,
+    "step_count": 6,
+    "cue_count": 4,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 39.24,
+      "cue_checks": [
+        {
+          "cue_id": "s12_c01",
+          "primitive": "multiply_highlight",
+          "painted_px": 58008,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9359
+        },
+        {
+          "cue_id": "s12_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 228391,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9295
+        },
+        {
+          "cue_id": "s12_c03",
+          "primitive": "clean_underline",
+          "painted_px": 129204,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9935
+        },
+        {
+          "cue_id": "s12_c04",
+          "primitive": "hairline_frame",
+          "painted_px": 153333,
+          "non_target_ink_overlap_ratio": 0.0004,
+          "target_sharpness_retention": 0.9994
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0004,
+      "min_target_sharpness_retention": 0.9295,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "animMotion_simplified_to_fly_entrance"
+    ],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_12/slide_12_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_12/slide_12_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_12/slide_12_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_12/slide_12_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 13,
+    "title_text": "The End",
+    "has_native_timing": false,
+    "step_count": 0,
+    "cue_count": 0,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "breathing_release_end_ssim": 1.0,
+      "empty_reveal_steps": [],
+      "cue_checks": [],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {},
+      "note": "vlm_disabled_offline_unit_test"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_13/slide_13_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_13/slide_13_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_13/slide_13_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/01_stanford_interactive_graphics/slides_rendered/slide_13/slide_13_audit_try0.jpg"
+    }
+  }
+]

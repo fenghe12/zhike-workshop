@@ -1,0 +1,26 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "01_stanford_interactive_graphics__slide_12_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Full 45.08s 1920x1080 clip audited frame-by-frame and across all spoken sentences. All 7 progressive bullet reveals, DrawLines canvas animations, and bottom subtitles stay within <=0.12s of spoken narration (intro 0.00-5.60s; bullets at 5.80s, 10.17s, 13.50s, 20.33s, 26.33s, 32.00s, 39.00s). All 5 visual cues—pale green-yellow highlighters on Line 1 (7.17-10.00s), Line 2 (10.60-13.40s), Line 3 (14.00-20.17s), and Line 7 (40.30-44.50s), plus a blue underline under Line 6 (32.60-38.90s)—appear only after their target text reaches full opacity, align cleanly to the exact spoken line without touching descenders (4px clearance under Line 6), and clear without flicker. Subtitle pill sits 84px below the DrawLines window with zero clipping, red dots, thick boxes, or background flicker.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 12
+      }
+    ],
+    "clips_audited": 1,
+    "clips_passed": 1,
+    "course_name": "01_stanford_interactive_graphics",
+    "course_summary": "Audited 1 clip (slide 12, fullscreen) for course 01_stanford_interactive_graphics: 1/1 passed with all 6 QA dimensions scored 0 and no defects detected."
+  }
+]

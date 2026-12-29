@@ -1,0 +1,44 @@
+[
+  {
+    "student_id": "prob_novice",
+    "math_level": "novice",
+    "label_zh": "入门学生",
+    "mastery": {
+      "conditional_prob": 0.3,
+      "base_rate": 0.2,
+      "bayes_ratio": 0.15
+    },
+    "misconceptions": [
+      "把敏感度 95% 直接当作患病概率 95%"
+    ],
+    "question_style": "偏好树状频数拆解与百分比展示"
+  },
+  {
+    "student_id": "prob_intermediate",
+    "math_level": "intermediate",
+    "label_zh": "中等学生",
+    "mastery": {
+      "conditional_prob": 0.74,
+      "base_rate": 0.52,
+      "bayes_ratio": 0.48
+    },
+    "misconceptions": [
+      "低估低先验场景下假阳性总量"
+    ],
+    "question_style": "关注分子分母两项权重对比"
+  },
+  {
+    "student_id": "prob_advanced",
+    "math_level": "advanced",
+    "label_zh": "进阶学生",
+    "mastery": {
+      "conditional_prob": 0.93,
+      "base_rate": 0.87,
+      "bayes_ratio": 0.84
+    },
+    "misconceptions": [
+      "忽略贝叶斯更新的非线性放大特性"
+    ],
+    "question_style": "追问先验翻倍与后验变化幅度关系"
+  }
+]

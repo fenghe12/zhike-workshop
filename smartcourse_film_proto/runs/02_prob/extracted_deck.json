@@ -1,0 +1,1914 @@
+{
+  "pptx_path": "/Users/Apple/Documents/New project/SmartCourse-RealSlides-20261227/PPTX-8/02-prob-05-conditional.pptx",
+  "filename": "02-prob-05-conditional.pptx",
+  "total_orig_slides": 62,
+  "hidden_slides_filtered": [
+    36
+  ],
+  "visible_slide_count": 61,
+  "recommended_theme": "math_obsidian",
+  "recommended_theme_name": "曜石金箔（数学与形式逻辑）",
+  "slides": [
+    {
+      "visible_page": 1,
+      "orig_page": 1,
+      "title": "Conditional Probability",
+      "texts": [
+        "CSE 312 23Su",
+        "Lecture 5",
+        "https://xkcd.com/795/"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/embedded_images/s01_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.3064,
+            0.0246,
+            0.6911,
+            0.6435
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-01.png"
+    },
+    {
+      "visible_page": 2,
+      "orig_page": 2,
+      "title": "Announcements",
+      "texts": [
+        "HW1 is due tonight (11:59pm)",
+        "HW2 will be released later today"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-02.png"
+    },
+    {
+      "visible_page": 3,
+      "orig_page": 3,
+      "title": "Where Are We?",
+      "texts": [
+        "Last time:",
+        "Probability",
+        "Sample Space and Events",
+        "Probability Axioms",
+        "Uniform Probability Space",
+        "More Examples",
+        "Birthday Paradox",
+        "Today:",
+        "Conditional Probability",
+        "Bayes Theorem",
+        "Law of Total Probability"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-03.png"
+    },
+    {
+      "visible_page": 4,
+      "orig_page": 4,
+      "title": "Recap",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-04.png"
+    },
+    {
+      "visible_page": 5,
+      "orig_page": 5,
+      "title": "Conditional Probabilities",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-05.png"
+    },
+    {
+      "visible_page": 6,
+      "orig_page": 6,
+      "title": "Conditioning",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-06.png"
+    },
+    {
+      "visible_page": 7,
+      "orig_page": 7,
+      "title": "Conditioning",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-07.png"
+    },
+    {
+      "visible_page": 8,
+      "orig_page": 8,
+      "title": "Conditioning",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-08.png"
+    },
+    {
+      "visible_page": 9,
+      "orig_page": 9,
+      "title": "Conditional Probability",
+      "texts": [
+        "Conditional Probability"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-09.png"
+    },
+    {
+      "visible_page": 10,
+      "orig_page": 10,
+      "title": "Conditioning…",
+      "texts": [
+        "D2=1",
+        "D2=2",
+        "D2=3",
+        "D2=4",
+        "D2=5",
+        "D2=6",
+        "D1=1",
+        "(1,1)",
+        "(1,2)",
+        "(1,3)",
+        "(1,4)",
+        "(1,5)",
+        "(1.6)",
+        "D1=2",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(2,4)",
+        "(2,5)",
+        "(2,6)",
+        "D1=3",
+        "(3,1)",
+        "(3,2)",
+        "(3,3)",
+        "(3,4)",
+        "(3,5)",
+        "(3,6)",
+        "D1=4",
+        "(4,1)",
+        "(4,2)",
+        "(4,3)",
+        "(4,4)",
+        "(4,5)",
+        "(4,6)",
+        "D1=5",
+        "(5,1)",
+        "(5,2)",
+        "(5,3)",
+        "(5,4)",
+        "(5,5)",
+        "(5,6)",
+        "D1=6",
+        "(6,1)",
+        "(6,2)",
+        "(6,3)",
+        "(6,4)",
+        "(6,5)",
+        "(6,6)"
+      ],
+      "tables": [
+        [
+          [
+            "",
+            "D2=1",
+            "D2=2",
+            "D2=3",
+            "D2=4",
+            "D2=5",
+            "D2=6"
+          ],
+          [
+            "D1=1",
+            "(1,1)",
+            "(1,2)",
+            "(1,3)",
+            "(1,4)",
+            "(1,5)",
+            "(1.6)"
+          ],
+          [
+            "D1=2",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(2,4)",
+            "(2,5)",
+            "(2,6)"
+          ],
+          [
+            "D1=3",
+            "(3,1)",
+            "(3,2)",
+            "(3,3)",
+            "(3,4)",
+            "(3,5)",
+            "(3,6)"
+          ],
+          [
+            "D1=4",
+            "(4,1)",
+            "(4,2)",
+            "(4,3)",
+            "(4,4)",
+            "(4,5)",
+            "(4,6)"
+          ],
+          [
+            "D1=5",
+            "(5,1)",
+            "(5,2)",
+            "(5,3)",
+            "(5,4)",
+            "(5,5)",
+            "(5,6)"
+          ],
+          [
+            "D1=6",
+            "(6,1)",
+            "(6,2)",
+            "(6,3)",
+            "(6,4)",
+            "(6,5)",
+            "(6,6)"
+          ]
+        ]
+      ],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-10.png"
+    },
+    {
+      "visible_page": 11,
+      "orig_page": 11,
+      "title": "Conditioning…",
+      "texts": [
+        "D2=1",
+        "D2=2",
+        "D2=3",
+        "D2=4",
+        "D2=5",
+        "D2=6",
+        "D1=1",
+        "(1,1)",
+        "(1,2)",
+        "(1,3)",
+        "(1,4)",
+        "(1,5)",
+        "(1.6)",
+        "D1=2",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(2,4)",
+        "(2,5)",
+        "(2,6)",
+        "D1=3",
+        "(3,1)",
+        "(3,2)",
+        "(3,3)",
+        "(3,4)",
+        "(3,5)",
+        "(3,6)",
+        "D1=4",
+        "(4,1)",
+        "(4,2)",
+        "(4,3)",
+        "(4,4)",
+        "(4,5)",
+        "(4,6)",
+        "D1=5",
+        "(5,1)",
+        "(5,2)",
+        "(5,3)",
+        "(5,4)",
+        "(5,5)",
+        "(5,6)",
+        "D1=6",
+        "(6,1)",
+        "(6,2)",
+        "(6,3)",
+        "(6,4)",
+        "(6,5)",
+        "(6,6)"
+      ],
+      "tables": [
+        [
+          [
+            "",
+            "D2=1",
+            "D2=2",
+            "D2=3",
+            "D2=4",
+            "D2=5",
+            "D2=6"
+          ],
+          [
+            "D1=1",
+            "(1,1)",
+            "(1,2)",
+            "(1,3)",
+            "(1,4)",
+            "(1,5)",
+            "(1.6)"
+          ],
+          [
+            "D1=2",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(2,4)",
+            "(2,5)",
+            "(2,6)"
+          ],
+          [
+            "D1=3",
+            "(3,1)",
+            "(3,2)",
+            "(3,3)",
+            "(3,4)",
+            "(3,5)",
+            "(3,6)"
+          ],
+          [
+            "D1=4",
+            "(4,1)",
+            "(4,2)",
+            "(4,3)",
+            "(4,4)",
+            "(4,5)",
+            "(4,6)"
+          ],
+          [
+            "D1=5",
+            "(5,1)",
+            "(5,2)",
+            "(5,3)",
+            "(5,4)",
+            "(5,5)",
+            "(5,6)"
+          ],
+          [
+            "D1=6",
+            "(6,1)",
+            "(6,2)",
+            "(6,3)",
+            "(6,4)",
+            "(6,5)",
+            "(6,6)"
+          ]
+        ]
+      ],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-11.png"
+    },
+    {
+      "visible_page": 12,
+      "orig_page": 12,
+      "title": "Conditioning…",
+      "texts": [
+        "D2=1",
+        "D2=2",
+        "D2=3",
+        "D2=4",
+        "D2=5",
+        "D2=6",
+        "D1=1",
+        "(1,1)",
+        "(1,2)",
+        "(1,3)",
+        "(1,4)",
+        "(1,5)",
+        "(1.6)",
+        "D1=2",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(2,4)",
+        "(2,5)",
+        "(2,6)",
+        "D1=3",
+        "(3,1)",
+        "(3,2)",
+        "(3,3)",
+        "(3,4)",
+        "(3,5)",
+        "(3,6)",
+        "D1=4",
+        "(4,1)",
+        "(4,2)",
+        "(4,3)",
+        "(4,4)",
+        "(4,5)",
+        "(4,6)",
+        "D1=5",
+        "(5,1)",
+        "(5,2)",
+        "(5,3)",
+        "(5,4)",
+        "(5,5)",
+        "(5,6)",
+        "D1=6",
+        "(6,1)",
+        "(6,2)",
+        "(6,3)",
+        "(6,4)",
+        "(6,5)",
+        "(6,6)"
+      ],
+      "tables": [
+        [
+          [
+            "",
+            "D2=1",
+            "D2=2",
+            "D2=3",
+            "D2=4",
+            "D2=5",
+            "D2=6"
+          ],
+          [
+            "D1=1",
+            "(1,1)",
+            "(1,2)",
+            "(1,3)",
+            "(1,4)",
+            "(1,5)",
+            "(1.6)"
+          ],
+          [
+            "D1=2",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(2,4)",
+            "(2,5)",
+            "(2,6)"
+          ],
+          [
+            "D1=3",
+            "(3,1)",
+            "(3,2)",
+            "(3,3)",
+            "(3,4)",
+            "(3,5)",
+            "(3,6)"
+          ],
+          [
+            "D1=4",
+            "(4,1)",
+            "(4,2)",
+            "(4,3)",
+            "(4,4)",
+            "(4,5)",
+            "(4,6)"
+          ],
+          [
+            "D1=5",
+            "(5,1)",
+            "(5,2)",
+            "(5,3)",
+            "(5,4)",
+            "(5,5)",
+            "(5,6)"
+          ],
+          [
+            "D1=6",
+            "(6,1)",
+            "(6,2)",
+            "(6,3)",
+            "(6,4)",
+            "(6,5)",
+            "(6,6)"
+          ]
+        ]
+      ],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-12.png"
+    },
+    {
+      "visible_page": 13,
+      "orig_page": 13,
+      "title": "Conditioning…",
+      "texts": [
+        "D2=1",
+        "D2=2",
+        "D2=3",
+        "D2=4",
+        "D2=5",
+        "D2=6",
+        "D1=1",
+        "(1,1)",
+        "(1,2)",
+        "(1,3)",
+        "(1,4)",
+        "(1,5)",
+        "(1.6)",
+        "D1=2",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(2,4)",
+        "(2,5)",
+        "(2,6)",
+        "D1=3",
+        "(3,1)",
+        "(3,2)",
+        "(3,3)",
+        "(3,4)",
+        "(3,5)",
+        "(3,6)",
+        "D1=4",
+        "(4,1)",
+        "(4,2)",
+        "(4,3)",
+        "(4,4)",
+        "(4,5)",
+        "(4,6)",
+        "D1=5",
+        "(5,1)",
+        "(5,2)",
+        "(5,3)",
+        "(5,4)",
+        "(5,5)",
+        "(5,6)",
+        "D1=6",
+        "(6,1)",
+        "(6,2)",
+        "(6,3)",
+        "(6,4)",
+        "(6,5)",
+        "(6,6)"
+      ],
+      "tables": [
+        [
+          [
+            "",
+            "D2=1",
+            "D2=2",
+            "D2=3",
+            "D2=4",
+            "D2=5",
+            "D2=6"
+          ],
+          [
+            "D1=1",
+            "(1,1)",
+            "(1,2)",
+            "(1,3)",
+            "(1,4)",
+            "(1,5)",
+            "(1.6)"
+          ],
+          [
+            "D1=2",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(2,4)",
+            "(2,5)",
+            "(2,6)"
+          ],
+          [
+            "D1=3",
+            "(3,1)",
+            "(3,2)",
+            "(3,3)",
+            "(3,4)",
+            "(3,5)",
+            "(3,6)"
+          ],
+          [
+            "D1=4",
+            "(4,1)",
+            "(4,2)",
+            "(4,3)",
+            "(4,4)",
+            "(4,5)",
+            "(4,6)"
+          ],
+          [
+            "D1=5",
+            "(5,1)",
+            "(5,2)",
+            "(5,3)",
+            "(5,4)",
+            "(5,5)",
+            "(5,6)"
+          ],
+          [
+            "D1=6",
+            "(6,1)",
+            "(6,2)",
+            "(6,3)",
+            "(6,4)",
+            "(6,5)",
+            "(6,6)"
+          ]
+        ]
+      ],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-13.png"
+    },
+    {
+      "visible_page": 14,
+      "orig_page": 14,
+      "title": "Conditioning…",
+      "texts": [
+        "D2=1",
+        "D2=2",
+        "D2=3",
+        "D2=4",
+        "D2=5",
+        "D2=6",
+        "D1=1",
+        "(1,1)",
+        "(1,2)",
+        "(1,3)",
+        "(1,4)",
+        "(1,5)",
+        "(1.6)",
+        "D1=2",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(2,4)",
+        "(2,5)",
+        "(2,6)",
+        "D1=3",
+        "(3,1)",
+        "(3,2)",
+        "(3,3)",
+        "(3,4)",
+        "(3,5)",
+        "(3,6)",
+        "D1=4",
+        "(4,1)",
+        "(4,2)",
+        "(4,3)",
+        "(4,4)",
+        "(4,5)",
+        "(4,6)",
+        "D1=5",
+        "(5,1)",
+        "(5,2)",
+        "(5,3)",
+        "(5,4)",
+        "(5,5)",
+        "(5,6)",
+        "D1=6",
+        "(6,1)",
+        "(6,2)",
+        "(6,3)",
+        "(6,4)",
+        "(6,5)",
+        "(6,6)"
+      ],
+      "tables": [
+        [
+          [
+            "",
+            "D2=1",
+            "D2=2",
+            "D2=3",
+            "D2=4",
+            "D2=5",
+            "D2=6"
+          ],
+          [
+            "D1=1",
+            "(1,1)",
+            "(1,2)",
+            "(1,3)",
+            "(1,4)",
+            "(1,5)",
+            "(1.6)"
+          ],
+          [
+            "D1=2",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(2,4)",
+            "(2,5)",
+            "(2,6)"
+          ],
+          [
+            "D1=3",
+            "(3,1)",
+            "(3,2)",
+            "(3,3)",
+            "(3,4)",
+            "(3,5)",
+            "(3,6)"
+          ],
+          [
+            "D1=4",
+            "(4,1)",
+            "(4,2)",
+            "(4,3)",
+            "(4,4)",
+            "(4,5)",
+            "(4,6)"
+          ],
+          [
+            "D1=5",
+            "(5,1)",
+            "(5,2)",
+            "(5,3)",
+            "(5,4)",
+            "(5,5)",
+            "(5,6)"
+          ],
+          [
+            "D1=6",
+            "(6,1)",
+            "(6,2)",
+            "(6,3)",
+            "(6,4)",
+            "(6,5)",
+            "(6,6)"
+          ]
+        ]
+      ],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-14.png"
+    },
+    {
+      "visible_page": 15,
+      "orig_page": 15,
+      "title": "Conditioning Practice",
+      "texts": [
+        "D2=1",
+        "D2=2",
+        "D2=3",
+        "D2=4",
+        "D2=5",
+        "D2=6",
+        "D1=1",
+        "(1,1)",
+        "(1,2)",
+        "(1,3)",
+        "(1,4)",
+        "(1,5)",
+        "(1.6)",
+        "D1=2",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(2,4)",
+        "(2,5)",
+        "(2,6)",
+        "D1=3",
+        "(3,1)",
+        "(3,2)",
+        "(3,3)",
+        "(3,4)",
+        "(3,5)",
+        "(3,6)",
+        "D1=4",
+        "(4,1)",
+        "(4,2)",
+        "(4,3)",
+        "(4,4)",
+        "(4,5)",
+        "(4,6)",
+        "D1=5",
+        "(5,1)",
+        "(5,2)",
+        "(5,3)",
+        "(5,4)",
+        "(5,5)",
+        "(5,6)",
+        "D1=6",
+        "(6,1)",
+        "(6,2)",
+        "(6,3)",
+        "(6,4)",
+        "(6,5)",
+        "(6,6)",
+        "Work on this with the people around you! PollEv.com/jolie312"
+      ],
+      "tables": [
+        [
+          [
+            "",
+            "D2=1",
+            "D2=2",
+            "D2=3",
+            "D2=4",
+            "D2=5",
+            "D2=6"
+          ],
+          [
+            "D1=1",
+            "(1,1)",
+            "(1,2)",
+            "(1,3)",
+            "(1,4)",
+            "(1,5)",
+            "(1.6)"
+          ],
+          [
+            "D1=2",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(2,4)",
+            "(2,5)",
+            "(2,6)"
+          ],
+          [
+            "D1=3",
+            "(3,1)",
+            "(3,2)",
+            "(3,3)",
+            "(3,4)",
+            "(3,5)",
+            "(3,6)"
+          ],
+          [
+            "D1=4",
+            "(4,1)",
+            "(4,2)",
+            "(4,3)",
+            "(4,4)",
+            "(4,5)",
+            "(4,6)"
+          ],
+          [
+            "D1=5",
+            "(5,1)",
+            "(5,2)",
+            "(5,3)",
+            "(5,4)",
+            "(5,5)",
+            "(5,6)"
+          ],
+          [
+            "D1=6",
+            "(6,1)",
+            "(6,2)",
+            "(6,3)",
+            "(6,4)",
+            "(6,5)",
+            "(6,6)"
+          ]
+        ]
+      ],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-15.png"
+    },
+    {
+      "visible_page": 16,
+      "orig_page": 16,
+      "title": "Conditioning Practice",
+      "texts": [
+        "D2=1",
+        "D2=2",
+        "D2=3",
+        "D2=4",
+        "D2=5",
+        "D2=6",
+        "D1=1",
+        "(1,1)",
+        "(1,2)",
+        "(1,3)",
+        "(1,4)",
+        "(1,5)",
+        "(1.6)",
+        "D1=2",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(2,4)",
+        "(2,5)",
+        "(2,6)",
+        "D1=3",
+        "(3,1)",
+        "(3,2)",
+        "(3,3)",
+        "(3,4)",
+        "(3,5)",
+        "(3,6)",
+        "D1=4",
+        "(4,1)",
+        "(4,2)",
+        "(4,3)",
+        "(4,4)",
+        "(4,5)",
+        "(4,6)",
+        "D1=5",
+        "(5,1)",
+        "(5,2)",
+        "(5,3)",
+        "(5,4)",
+        "(5,5)",
+        "(5,6)",
+        "D1=6",
+        "(6,1)",
+        "(6,2)",
+        "(6,3)",
+        "(6,4)",
+        "(6,5)",
+        "(6,6)"
+      ],
+      "tables": [
+        [
+          [
+            "",
+            "D2=1",
+            "D2=2",
+            "D2=3",
+            "D2=4",
+            "D2=5",
+            "D2=6"
+          ],
+          [
+            "D1=1",
+            "(1,1)",
+            "(1,2)",
+            "(1,3)",
+            "(1,4)",
+            "(1,5)",
+            "(1.6)"
+          ],
+          [
+            "D1=2",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(2,4)",
+            "(2,5)",
+            "(2,6)"
+          ],
+          [
+            "D1=3",
+            "(3,1)",
+            "(3,2)",
+            "(3,3)",
+            "(3,4)",
+            "(3,5)",
+            "(3,6)"
+          ],
+          [
+            "D1=4",
+            "(4,1)",
+            "(4,2)",
+            "(4,3)",
+            "(4,4)",
+            "(4,5)",
+            "(4,6)"
+          ],
+          [
+            "D1=5",
+            "(5,1)",
+            "(5,2)",
+            "(5,3)",
+            "(5,4)",
+            "(5,5)",
+            "(5,6)"
+          ],
+          [
+            "D1=6",
+            "(6,1)",
+            "(6,2)",
+            "(6,3)",
+            "(6,4)",
+            "(6,5)",
+            "(6,6)"
+          ]
+        ]
+      ],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-16.png"
+    },
+    {
+      "visible_page": 17,
+      "orig_page": 17,
+      "title": "Conditioning Practice",
+      "texts": [
+        "D2=1",
+        "D2=2",
+        "D2=3",
+        "D2=4",
+        "D2=5",
+        "D2=6",
+        "D1=1",
+        "(1,1)",
+        "(1,2)",
+        "(1,3)",
+        "(1,4)",
+        "(1,5)",
+        "(1.6)",
+        "D1=2",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(2,4)",
+        "(2,5)",
+        "(2,6)",
+        "D1=3",
+        "(3,1)",
+        "(3,2)",
+        "(3,3)",
+        "(3,4)",
+        "(3,5)",
+        "(3,6)",
+        "D1=4",
+        "(4,1)",
+        "(4,2)",
+        "(4,3)",
+        "(4,4)",
+        "(4,5)",
+        "(4,6)",
+        "D1=5",
+        "(5,1)",
+        "(5,2)",
+        "(5,3)",
+        "(5,4)",
+        "(5,5)",
+        "(5,6)",
+        "D1=6",
+        "(6,1)",
+        "(6,2)",
+        "(6,3)",
+        "(6,4)",
+        "(6,5)",
+        "(6,6)"
+      ],
+      "tables": [
+        [
+          [
+            "",
+            "D2=1",
+            "D2=2",
+            "D2=3",
+            "D2=4",
+            "D2=5",
+            "D2=6"
+          ],
+          [
+            "D1=1",
+            "(1,1)",
+            "(1,2)",
+            "(1,3)",
+            "(1,4)",
+            "(1,5)",
+            "(1.6)"
+          ],
+          [
+            "D1=2",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(2,4)",
+            "(2,5)",
+            "(2,6)"
+          ],
+          [
+            "D1=3",
+            "(3,1)",
+            "(3,2)",
+            "(3,3)",
+            "(3,4)",
+            "(3,5)",
+            "(3,6)"
+          ],
+          [
+            "D1=4",
+            "(4,1)",
+            "(4,2)",
+            "(4,3)",
+            "(4,4)",
+            "(4,5)",
+            "(4,6)"
+          ],
+          [
+            "D1=5",
+            "(5,1)",
+            "(5,2)",
+            "(5,3)",
+            "(5,4)",
+            "(5,5)",
+            "(5,6)"
+          ],
+          [
+            "D1=6",
+            "(6,1)",
+            "(6,2)",
+            "(6,3)",
+            "(6,4)",
+            "(6,5)",
+            "(6,6)"
+          ]
+        ]
+      ],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-17.png"
+    },
+    {
+      "visible_page": 18,
+      "orig_page": 18,
+      "title": "Conditioning Practice",
+      "texts": [
+        "D2=1",
+        "D2=2",
+        "D2=3",
+        "D2=4",
+        "D2=5",
+        "D2=6",
+        "D1=1",
+        "(1,1)",
+        "(1,2)",
+        "(1,3)",
+        "(1,4)",
+        "(1,5)",
+        "(1.6)",
+        "D1=2",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(2,4)",
+        "(2,5)",
+        "(2,6)",
+        "D1=3",
+        "(3,1)",
+        "(3,2)",
+        "(3,3)",
+        "(3,4)",
+        "(3,5)",
+        "(3,6)",
+        "D1=4",
+        "(4,1)",
+        "(4,2)",
+        "(4,3)",
+        "(4,4)",
+        "(4,5)",
+        "(4,6)",
+        "D1=5",
+        "(5,1)",
+        "(5,2)",
+        "(5,3)",
+        "(5,4)",
+        "(5,5)",
+        "(5,6)",
+        "D1=6",
+        "(6,1)",
+        "(6,2)",
+        "(6,3)",
+        "(6,4)",
+        "(6,5)",
+        "(6,6)"
+      ],
+      "tables": [
+        [
+          [
+            "",
+            "D2=1",
+            "D2=2",
+            "D2=3",
+            "D2=4",
+            "D2=5",
+            "D2=6"
+          ],
+          [
+            "D1=1",
+            "(1,1)",
+            "(1,2)",
+            "(1,3)",
+            "(1,4)",
+            "(1,5)",
+            "(1.6)"
+          ],
+          [
+            "D1=2",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(2,4)",
+            "(2,5)",
+            "(2,6)"
+          ],
+          [
+            "D1=3",
+            "(3,1)",
+            "(3,2)",
+            "(3,3)",
+            "(3,4)",
+            "(3,5)",
+            "(3,6)"
+          ],
+          [
+            "D1=4",
+            "(4,1)",
+            "(4,2)",
+            "(4,3)",
+            "(4,4)",
+            "(4,5)",
+            "(4,6)"
+          ],
+          [
+            "D1=5",
+            "(5,1)",
+            "(5,2)",
+            "(5,3)",
+            "(5,4)",
+            "(5,5)",
+            "(5,6)"
+          ],
+          [
+            "D1=6",
+            "(6,1)",
+            "(6,2)",
+            "(6,3)",
+            "(6,4)",
+            "(6,5)",
+            "(6,6)"
+          ]
+        ]
+      ],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-18.png"
+    },
+    {
+      "visible_page": 19,
+      "orig_page": 19,
+      "title": "Conditioning Practice",
+      "texts": [
+        "D2=1",
+        "D2=2",
+        "D2=3",
+        "D2=4",
+        "D2=5",
+        "D2=6",
+        "D1=1",
+        "(1,1)",
+        "(1,2)",
+        "(1,3)",
+        "(1,4)",
+        "(1,5)",
+        "(1.6)",
+        "D1=2",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(2,4)",
+        "(2,5)",
+        "(2,6)",
+        "D1=3",
+        "(3,1)",
+        "(3,2)",
+        "(3,3)",
+        "(3,4)",
+        "(3,5)",
+        "(3,6)",
+        "D1=4",
+        "(4,1)",
+        "(4,2)",
+        "(4,3)",
+        "(4,4)",
+        "(4,5)",
+        "(4,6)",
+        "D1=5",
+        "(5,1)",
+        "(5,2)",
+        "(5,3)",
+        "(5,4)",
+        "(5,5)",
+        "(5,6)",
+        "D1=6",
+        "(6,1)",
+        "(6,2)",
+        "(6,3)",
+        "(6,4)",
+        "(6,5)",
+        "(6,6)"
+      ],
+      "tables": [
+        [
+          [
+            "",
+            "D2=1",
+            "D2=2",
+            "D2=3",
+            "D2=4",
+            "D2=5",
+            "D2=6"
+          ],
+          [
+            "D1=1",
+            "(1,1)",
+            "(1,2)",
+            "(1,3)",
+            "(1,4)",
+            "(1,5)",
+            "(1.6)"
+          ],
+          [
+            "D1=2",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(2,4)",
+            "(2,5)",
+            "(2,6)"
+          ],
+          [
+            "D1=3",
+            "(3,1)",
+            "(3,2)",
+            "(3,3)",
+            "(3,4)",
+            "(3,5)",
+            "(3,6)"
+          ],
+          [
+            "D1=4",
+            "(4,1)",
+            "(4,2)",
+            "(4,3)",
+            "(4,4)",
+            "(4,5)",
+            "(4,6)"
+          ],
+          [
+            "D1=5",
+            "(5,1)",
+            "(5,2)",
+            "(5,3)",
+            "(5,4)",
+            "(5,5)",
+            "(5,6)"
+          ],
+          [
+            "D1=6",
+            "(6,1)",
+            "(6,2)",
+            "(6,3)",
+            "(6,4)",
+            "(6,5)",
+            "(6,6)"
+          ]
+        ]
+      ],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-19.png"
+    },
+    {
+      "visible_page": 20,
+      "orig_page": 20,
+      "title": "Direction Matters?",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-20.png"
+    },
+    {
+      "visible_page": 21,
+      "orig_page": 21,
+      "title": "Direction Matters",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-21.png"
+    },
+    {
+      "visible_page": 22,
+      "orig_page": 22,
+      "title": "Wonka Bars🍫",
+      "texts": [
+        "Example working with conditional probabilities"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-22.png"
+    },
+    {
+      "visible_page": 23,
+      "orig_page": 23,
+      "title": "Wonka Bars",
+      "texts": [
+        "Willy Wonka has placed golden tickets on 0.1% of his Wonka Bars.",
+        "You want to get a golden ticket. You could buy a 1000-or-so of the bars until you find one, but that’s expensive…you’ve got a better idea!",
+        "You have a test – a very precise scale you’ve bought.",
+        "If the bar you weigh does have a golden ticket, the scale will alert you 99.9% of the time.",
+        "If the bar you weigh does not have a golden ticket, the scale will (falsely) alert you only 1% of the time.",
+        "If you pick up a bar and it alerts, what is the probability you have a golden ticket?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-23.png"
+    },
+    {
+      "visible_page": 24,
+      "orig_page": 24,
+      "title": "Willy Wonka",
+      "texts": [
+        "Willy Wonka has placed golden tickets on 0.1% of his Wonka Bars.",
+        "If the bar you weigh does have a golden ticket, the scale will alert you 99.9% of the time.",
+        "If the bar you weigh does not have a golden ticket, the scale will (falsely) alert you only 1% of the time.",
+        "If you pick up a bar and it alerts, what is the probability you have a golden ticket?",
+        "Which do you think is closest to the right answer?",
+        "0.1%",
+        "10%",
+        "50%",
+        "99%",
+        "99.9%",
+        "PollEv.com/jolie312"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-24.png"
+    },
+    {
+      "visible_page": 25,
+      "orig_page": 25,
+      "title": "Conditioning",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-25.png"
+    },
+    {
+      "visible_page": 26,
+      "orig_page": 26,
+      "title": "Conditioning",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-26.png"
+    },
+    {
+      "visible_page": 27,
+      "orig_page": 27,
+      "title": "Conditioning",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-27.png"
+    },
+    {
+      "visible_page": 28,
+      "orig_page": 28,
+      "title": "Conditioning",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-28.png"
+    },
+    {
+      "visible_page": 29,
+      "orig_page": 29,
+      "title": "Reversing the Conditioning",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-29.png"
+    },
+    {
+      "visible_page": 30,
+      "orig_page": 30,
+      "title": "Bayes’ Rule",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-30.png"
+    },
+    {
+      "visible_page": 31,
+      "orig_page": 31,
+      "title": "Bayes’ Rule",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-31.png"
+    },
+    {
+      "visible_page": 32,
+      "orig_page": 32,
+      "title": "Bayes’ Rule",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-32.png"
+    },
+    {
+      "visible_page": 33,
+      "orig_page": 33,
+      "title": "",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-33.png"
+    },
+    {
+      "visible_page": 34,
+      "orig_page": 34,
+      "title": "",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-34.png"
+    },
+    {
+      "visible_page": 35,
+      "orig_page": 35,
+      "title": "(detour) Law of Total Probability",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-35.png"
+    },
+    {
+      "visible_page": 36,
+      "orig_page": 37,
+      "title": "Partitions of a sample space",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-36.png"
+    },
+    {
+      "visible_page": 37,
+      "orig_page": 38,
+      "title": "Law of Total Probability",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-37.png"
+    },
+    {
+      "visible_page": 38,
+      "orig_page": 39,
+      "title": "Law of Total Probability",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-38.png"
+    },
+    {
+      "visible_page": 39,
+      "orig_page": 40,
+      "title": "Law of Total Probability",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-39.png"
+    },
+    {
+      "visible_page": 40,
+      "orig_page": 41,
+      "title": "Law of Total Probability",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-40.png"
+    },
+    {
+      "visible_page": 41,
+      "orig_page": 42,
+      "title": "Law of Total Probability",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-41.png"
+    },
+    {
+      "visible_page": 42,
+      "orig_page": 43,
+      "title": "Law of Total Probability (more formally)",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-42.png"
+    },
+    {
+      "visible_page": 43,
+      "orig_page": 44,
+      "title": "Law of Total Probability",
+      "texts": [
+        "To generalize…",
+        "Law of Total Probability"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-43.png"
+    },
+    {
+      "visible_page": 44,
+      "orig_page": 45,
+      "title": "Back to the Wonka Bars!🍫",
+      "texts": [
+        "Now that we’ve totally forgotten why we needed this rule…"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-44.png"
+    },
+    {
+      "visible_page": 45,
+      "orig_page": 46,
+      "title": "Wonka Bars",
+      "texts": [
+        "Willy Wonka has placed golden tickets on 0.1% of his Wonka Bars.",
+        "You want to get a golden ticket. You could buy a 1000-or-so of the bars until you find one, but that’s expensive…you’ve got a better idea!",
+        "You have a test – a very precise scale you’ve bought.",
+        "If the bar you weigh does have a golden ticket, the scale will alert you 99.9% of the time.",
+        "If the bar you weigh does not have a golden ticket, the scale will (falsely) alert you only 1% of the time.",
+        "If you pick up a bar and it alerts, what is the probability you have a golden ticket?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-45.png"
+    },
+    {
+      "visible_page": 46,
+      "orig_page": 47,
+      "title": "Conditioning",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-46.png"
+    },
+    {
+      "visible_page": 47,
+      "orig_page": 48,
+      "title": "Bayes’ Rule",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-47.png"
+    },
+    {
+      "visible_page": 48,
+      "orig_page": 49,
+      "title": "",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-48.png"
+    },
+    {
+      "visible_page": 49,
+      "orig_page": 50,
+      "title": "",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-49.png"
+    },
+    {
+      "visible_page": 50,
+      "orig_page": 51,
+      "title": "Wait a minute…",
+      "texts": [
+        "> Golden tickets on 0.1% of his Wonka Bars.",
+        "> If the bar you weigh does have a golden ticket, the scale will alert you 99.9% of the time.",
+        "> If the bar you weigh does not have a golden ticket, the scale will (falsely) alert you only 1% of the time.",
+        "If you pick up a bar and it alerts, what is the probability you have a golden ticket?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-50.png"
+    },
+    {
+      "visible_page": 51,
+      "orig_page": 52,
+      "title": "Visually",
+      "texts": [
+        "Gold bar is the one (true) golden ticket bar.",
+        "True positive",
+        "Purple bars don’t have a ticket, tested negative.",
+        "True negative",
+        "Red bars don’t have a ticket, tested positive.",
+        "False positive",
+        "The test is, in a sense, doing really well.",
+        "It’s almost always right (only red is incorrect)",
+        "The problem is it’s also the case that the correct answer is almost always “no.”"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-51.png"
+    },
+    {
+      "visible_page": 52,
+      "orig_page": 53,
+      "title": "Updating Your Intuition",
+      "texts": [
+        "Take 1: The test is actually good and has VASTLY increased our belief that there IS a golden ticket when you get a positive result.",
+        "If we told you “your job is to find a Wonka Bar with a golden ticket” without the test, you have 1/1000 chance, with the test, you have (about) a 1/11 chance. That’s (almost) 100 times better!",
+        "This is actually a huge improvement!",
+        "> Golden tickets on 0.1% of his Wonka Bars.",
+        "> If the bar you weigh does have a golden ticket, the scale will alert you 99.9% of the time.",
+        "> If the bar you weigh does not have a golden ticket, the scale will (falsely) alert you only 1% of the time.",
+        "If you pick up a bar and it alerts, what is the probability you have a golden ticket?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/embedded_images/s52_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0563,
+            0.3994,
+            0.0941,
+            0.4665
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-52.png"
+    },
+    {
+      "visible_page": 53,
+      "orig_page": 54,
+      "title": "Updating Your Intuition",
+      "texts": [
+        "Take 2: Humans are really bad at intuitively understanding very large or very small numbers.",
+        "When I hear “99% chance”, “99.9% chance”, “99.99% chance” they all go into my brain as “well that’s basically guaranteed” And then I forget how many 9’s there actually were.",
+        "But the number of 9s matters because they end up “cancelling” with the “number of 9’s” in the population that’s truly negative.",
+        "> Golden tickets on 0.1% of his Wonka Bars.",
+        "> If the bar you weigh does have a golden ticket, the scale will alert you 99.9% of the time.",
+        "> If the bar you weigh does not have a golden ticket, the scale will (falsely) alert you only 1% of the time.",
+        "If you pick up a bar and it alerts, what is the probability you have a golden ticket?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/embedded_images/s53_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0563,
+            0.3854,
+            0.0941,
+            0.4525
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-53.png"
+    },
+    {
+      "visible_page": 54,
+      "orig_page": 55,
+      "title": "Updating Your Intuition",
+      "texts": [
+        "> Golden tickets on 0.1% of his Wonka Bars.",
+        "> If the bar you weigh does have a golden ticket, the scale will alert you 99.9% of the time.",
+        "> If the bar you weigh does not have a golden ticket, the scale will (falsely) alert you only 1% of the time.",
+        "If you pick up a bar and it alerts, what is the probability you have a golden ticket?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/embedded_images/s54_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0563,
+            0.393,
+            0.0941,
+            0.4601
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-54.png"
+    },
+    {
+      "visible_page": 55,
+      "orig_page": 56,
+      "title": "The Technical Stuff",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-55.png"
+    },
+    {
+      "visible_page": 56,
+      "orig_page": 57,
+      "title": "Proof of Bayes’ Rule",
+      "texts": [
+        "Bayes’ Rule"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-56.png"
+    },
+    {
+      "visible_page": 57,
+      "orig_page": 58,
+      "title": "A Technical Note",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-57.png"
+    },
+    {
+      "visible_page": 58,
+      "orig_page": 59,
+      "title": "A Technical Note",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-58.png"
+    },
+    {
+      "visible_page": 59,
+      "orig_page": 60,
+      "title": "An Example",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-59.png"
+    },
+    {
+      "visible_page": 60,
+      "orig_page": 61,
+      "title": "A Quick Technical Remark",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-60.png"
+    },
+    {
+      "visible_page": 61,
+      "orig_page": 62,
+      "title": "Summary + Tips",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/02_prob/slide_pngs/page-61.png"
+    }
+  ]
+}

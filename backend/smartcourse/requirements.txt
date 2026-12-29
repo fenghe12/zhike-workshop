@@ -1,0 +1,3 @@
+# Shared business API and media-processing dependencies.
+# Model inference environments are documented separately in recovery requirements.
+-r ../../requirements/backend-local.txt

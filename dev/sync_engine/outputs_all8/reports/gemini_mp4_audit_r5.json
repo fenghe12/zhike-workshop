@@ -1,0 +1,170 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "01_stanford_interactive_graphics__slide_07_fullscreen.mp4",
+        "defects": [
+          "[av_sync_drift=2] 00:05.79-00:07.08: Sentence 2 narration (\"程序入口，先创建图形窗口对象 gw...\") begins at 00:05.79 (with \"程序入口\" spoken during 00:05.79-00:06.46), but the bottom subtitle stays stuck on Sentence 1 (\"我们先看教材中的第一个交互式完整示例，叫做 DrawDots 画点程序。\") until 00:07.08 (~1.29s late), and the outer spotlight plus yellow highlight on `let gw = GWindow(GWINDOW_WIDTH, GWINDOW_HEIGHT);` do not start until 00:08.25.",
+          "[transition_or_flicker_glitch=2] 00:25.88-00:27.38: When moving focus from the code-box spotlight (00:08.25-00:25.88) to the lower-bullets spotlight (00:27.17-00:38.42), the outer dimmed spotlight turns completely off to full bright cyan (00:25.88-00:26.08), flashes bright for ~1.1s (00:26.08-00:27.17), and abruptly re-darkens at 00:27.17-00:27.38, producing a noticeable full-screen spotlight flicker."
+        ],
+        "is_studio_vidu": false,
+        "note": "38.96s 1080p clip. Visual quality, text sharpness, cue line targeting, and subtitle clearance are clean (all 5 code/bullet highlights target the exact lines/paragraphs with zero text or subtitle occlusion, and every highlight starts after its text is revealed). Minor note (empty_or_premature_cue=1): during 00:27.17-00:31.75, the lower bright spotlight cutout already covers the blank cyan area below Bullet 2 ~4.5s before Bullet 3 reveals at 00:31.75, though Bullet 3's green highlight properly waits until 00:33.08. Fails QA due to the ~1.29s Sentence 2 subtitle/cue-onset sync lag (00:05.79-00:07.08) and the 1.1s full-screen outer-spotlight bright flash between the code box and Bullet 2 (00:25.88-00:27.38).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 1,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 7
+      },
+      {
+        "clip_file": "01_stanford_interactive_graphics__slide_12_fullscreen.mp4",
+        "defects": [
+          "[av_sync_drift=2] 00:13.62-00:14.79: Sentence 3 narration (\"随后，mousedownAction 响应这个事件...\") begins at 00:13.62 (\"随后，\" spoken 00:13.62-00:14.04) and reaches \"mousedownAction\" at 00:14.42, while Sentence 2's subtitle and Bullet 1's green highlight linger until 00:14.75-00:14.79 and Bullet 3 does not fade in until 00:14.75-00:14.85 (~1.17s late from sentence onset, 0.37s after \"mousedownAction\" starts).",
+          "[av_sync_drift=2] 00:06.15-00:12.92: Bullet 2 (`Depressing the mouse button generates a \"mousedown\" event.`) and the `mouse down` canvas starburst reveal at 00:06.15-00:06.30, ~3.9s before the narration reaches the `mousedown` clause at 00:10.21 while still explaining `addEventListener` (00:05.88-00:09.58)."
+        ],
+        "is_studio_vidu": false,
+        "note": "45.08s 1080p clip. Visual quality, underline/highlight clarity, descender clearance on Bullet 6's blue underline (00:32.83-00:39.00), subtitle spacing below the DrawLines window, post-reveal cue timing, and transition smoothness (no spotlight flicker) are all clean. Minor note (misaligned_cue=1): during Sentence 2, the green highlight stays only on Bullet 1 (`addEventListener`) even while the second clause explains Bullet 2 (`mousedown`, 00:10.21-00:12.92) and lingers until 00:14.75 because of the Sentence 3 boundary lag (Bullets 4 and 5 rely on canvas animations with no text cue). Fails QA due to the ~1.17s late Sentence 3 subtitle/reveal switch at 00:13.62-00:14.79 and the 3.9s early reveal of Bullet 2 plus the `mouse down` graphic at 00:06.15-00:06.30.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 12
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "01_stanford_interactive_graphics",
+    "course_summary": "Audited 2 fullscreen clips (Slides 7 and 12) for 01_stanford_interactive_graphics; 0/2 passed. Visual rendering, typography, cue alignment, underline/subtitle clearance, and post-reveal cue timing are clean on both slides, with zero text or subtitle occlusion and zero layout corruption. However, both clips exhibit noticeable A/V sync drift on a sentence boundary (Slide 7 Sentence 2 subtitle/cue lag of ~1.29s at 00:05.79-00:07.08; Slide 12 Sentence 3 subtitle/Bullet 3 reveal lag of ~1.17s at 00:13.62-00:14.79 plus 3.9s early Bullet 2/mousedown reveal at 00:06.15-00:06.30), and Slide 7 also has a noticeable 1.1s full-screen outer-spotlight bright flash/flicker when shifting from the code box to Bullet 2 at 00:25.88-00:27.38."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "02_uw_conditional_prob_ch1__slide_11_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean pass overall across all 5 spoken sentences (31.17s, 1920x1080, 24fps). Audio, subtitles, progressive reveals, and visual cues stay tightly aligned: 6x6 table wipes in (00:00.00-00:00.25) followed by table spotlight and thin blue hairline frame at 00:01.25; outer spotlight holds steadily through Sentence 2 while yellow highlights sweep onto (1,3), (2,2), and (3,1) at 00:07.42; Let A/B/C wipes in cleanly (00:12.46-00:12.58) with spotlight and yellow highlights on Lines 1-2 only (Events A and B, correctly excluding Event C) at 00:13.71; P(A|B) wipes in (00:18.58-00:18.67) with spotlight and yellow highlight at 00:19.83-00:24.63; closing transition sentence (00:24.67-00:31.17) stays clean on full white with no unwanted cues. Zero text or subtitle occlusion (>120px margin between table bottom and subtitle pill). Minor acceptable visual artifact (transition_or_flicker_glitch=1): on P(A|B) cue entry (00:19.83-00:19.88, 2 frames / 83ms) and exit (00:24.58-00:24.63, 2 frames / 83ms), a brief blue underline briefly renders before snapping to/from the yellow highlighter bar.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 11
+      }
+    ],
+    "clips_audited": 1,
+    "clips_passed": 1,
+    "course_name": "02_uw_conditional_prob_ch1",
+    "course_summary": "Audited 1/1 clip (slide 11 fullscreen, 31.17s) for course 02_uw_conditional_prob_ch1; 1/1 passed. Audio-visual synchronization, progressive reveal pacing, cue targeting (table, cells (1,3)/(2,2)/(3,1), Event A/B lines, P(A|B)), subtitle placement, and transition-sentence suppression are all clean (scores 0 across 5 dimensions). One minor acceptable transition artifact (score 1) was observed on P(A|B): a 2-frame (83ms) blue underline appears at 00:19.83-00:19.88 on cue entry and 00:24.58-00:24.63 on cue exit before/after the yellow highlighter bar."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "05_oregon_cis441_graphics__slide_11_fullscreen.mp4",
+        "defects": [
+          "00:22.4-00:23.1: Outer spotlight dim drops completely from dimmed gray to full bright white (peak white 00:22.6-00:22.85, holding white ~0.25s after the Image space wipe finishes) and immediately re-dims to gray, causing a noticeable full-screen bright flash between Camera space text and Image space cube spotlights.",
+          "00:37.5-00:38.2: Second identical outer spotlight flicker where the outer dim fades completely to bright white (peak white 00:37.7-00:38.0) and immediately re-dims to gray between Image space text and Screen space text spotlights.",
+          "00:45.2-00:45.9: Third identical outer spotlight flicker where the outer dim fades completely to bright white (peak white 00:45.4-00:45.7) and immediately re-dims to gray between Screen space text and Device space text spotlights."
+        ],
+        "is_studio_vidu": false,
+        "note": "Narration, subtitles, progressive reveals, and cue targeting (World space underline at 00:01.1-00:08.5 plus 6 spotlight cues for Camera diagram/text, Image cube/text, Screen text, and Device text) stay aligned across all 52.3s with zero text/subtitle occlusion and zero premature cues; non-reveal spotlight switches at 00:15.0 and 00:29.8 hold the outer dim steady smoothly. Fails transition_or_flicker_glitch=2 due to three repeated ~0.65s full-screen gray-to-white-to-gray outer spotlight flickers at 00:22.4-00:23.1, 00:37.5-00:38.2, and 00:45.2-00:45.9. Minor acceptable cosmetic note (visual_quality_and_cropping=1): on bottom-row spotlights (00:30-00:52), the soft white outer halo clips along the 4:3 slide canvas boundary, while the hairline frames and all text stay intact.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 11
+      }
+    ],
+    "clips_audited": 1,
+    "clips_passed": 0,
+    "course_name": "05_oregon_cis441_graphics",
+    "course_summary": "Audited 1 clip (slide 11) for 05_oregon_cis441_graphics: 0/1 passed. Slide 11 has accurate AV sync, clean cue alignment, and zero text or subtitle occlusion, but fails transition_or_flicker_glitch (score 2) because the outer spotlight dimming repeatedly drops out to full bright white and immediately re-dims (~0.65s full-screen flashes) at three progressive-reveal transitions (00:22.4-00:23.1, 00:37.5-00:38.2, and 00:45.2-00:45.9)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "07_texas_black_holes__slide_06_fullscreen.mp4",
+        "defects": [
+          "[00:37.00-00:37.54] Outer spotlight flicker: between the bottom conclusion spotlight and the Einstein portrait spotlight, the outer dimming completely lifts to full bright red for 0.33s (00:37.12-00:37.42, 8 frames) and immediately snaps dark again.",
+          "[00:42.46-00:43.04] Outer spotlight flicker: between the Einstein portrait spotlight and the Lynden-Bell portrait spotlight, the outer dimming again lifts completely to full bright red for 0.33s (00:42.58-00:42.88, 8 frames) and immediately snaps dark again."
+        ],
+        "is_studio_vidu": false,
+        "note": "Audio, subtitles, cue targeting, portrait framing, and underline placement are clean across all 7 sentences with zero text/subtitle occlusion and zero premature cues on blank air. Three upcoming text items (1% efficiency bullet at 00:06.5, rapid brightness bullet at 00:14.0, and Lynden-Bell quote body at 00:21.1) pre-reveal one sentence ahead of narration, which is minor since active cues still target the spoken line accurately. Failed due to two rapid 0.33s full-screen outer-spotlight dim-bright-dim flickers at 00:37.00-00:37.54 and 00:42.46-00:43.04 during consecutive spotlighted portrait reveals.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 6
+      },
+      {
+        "clip_file": "07_texas_black_holes__slide_12_fullscreen.mp4",
+        "defects": [
+          "[00:24.04-00:25.54] Outer spotlight flash/flicker: while outer dimming stayed smoothly continuous across the earlier transitions (00:08.2 and 00:17.1), it drops completely off to full bright sky-blue/white for 1.12s (00:24.25-00:25.33) during the red text reveal and immediately slams back dark at 00:25.38.",
+          "[00:38.96-00:40.50] Outer spotlight flash/flicker: outer dimming drops completely off to full bright sky-blue/white again for 1.12s (00:39.21-00:40.29) when the 'Now' label reveals and immediately slams back dark at 00:40.33."
+        ],
+        "is_studio_vidu": false,
+        "note": "All 6 sentences have accurate cue targeting (Y-axis, yellow peak, X-axis, both red conclusion paragraphs, and 'Now' arrow), clean subtitle spacing, and zero premature cues on blank air. Minor acceptable points: a ~1.25s cue entry delay after transitions on sentences 4-6, and the thin blue peak-spotlight right hairline crossing the low curve tail near t=4.3 Gyr without blurring or obscuring numbers. Failed because the continuous outer spotlight dimming breaks twice with glaring 1.12s full-screen bright flashes at 00:24.04-00:25.54 and 00:38.96-00:40.50 across progressive reveals.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 12
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "07_texas_black_holes",
+    "course_summary": "Audited both rendered fullscreen clips for course 07_texas_black_holes (slides 6 and 12): 0/2 passed. Both clips show clean cue targeting, crisp rendering, no text or subtitle occlusion, and no premature cues on blank air, but both fail transition_or_flicker_glitch (score 2) because the outer spotlight dimming repeatedly drops completely off and snaps back dark across progressive reveals between consecutive spotlighted sentences (two 0.33s dim-bright-dim flickers on slide 6 at 00:37.00-00:37.54 and 00:42.46-00:43.04; two glaring 1.12s full-screen bright flashes on slide 12 at 00:24.04-00:25.54 and 00:38.96-00:40.50)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "08_bio_grain_rselected__slide_02_fullscreen.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean 38.0s fullscreen slide (1920x1080, 24fps) with accurate AV sync, progressive reveals, and crisp visual cues across all 5 spoken segments: (1) 00:00.0-00:06.1 overview with smooth fade-in and no cues; (2) 00:06.4-00:14.5 'Red-tailed Hawk' wipes in at 00:06.4-00:06.6 followed cleanly by the upper spotlight and pale-blue hairline frame at 00:06.9-00:07.1; (3) 00:14.9-00:22.1 'Carolina Wren' wipes in at 00:14.8-00:15.0 followed by the lower spotlight and hairline frame at 00:15.3-00:15.5; (4) 00:22.4-00:29.8 'Hostetler and Holling 2000' (00:22.5-00:22.7) and the two-line English caption (00:22.8-00:23.1) reveal cleanly before the lower spotlight and yellow highlighters sweep in at 00:23.7-00:23.9; (5) 00:30.2-00:38.0 concluding sentence smoothly fades out cues at 00:30.1-00:30.3 and holds the clean full slide with no unwanted cues. Minor acceptable note (transition_or_flicker_glitch=1): at 00:14.8-00:15.5, shifting between the two adjacent diagram spotlights fades the outer dim mask fully to white for ~0.29s (00:15.00-00:15.25) during/after the 'Carolina Wren' wipe-in before re-dimming, producing a slight brief dip-to-white pulse (smooth 0.17-0.21s ramps, not a harsh glitch). Separate audio-only observation outside the 6 visual/sync rubric items: the TTS voice mispronounces the rare character 𫛭 (kuang) in 红尾𫛭 inconsistently at ~00:07, ~00:17 (sounds like 鱼), and ~00:27 (sounds like 他/它).",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 2
+      }
+    ],
+    "clips_audited": 1,
+    "clips_passed": 1,
+    "course_name": "08_bio_grain_rselected",
+    "course_summary": "Audited 1/1 clip for course 08_bio_grain_rselected (slide 2 fullscreen); 1/1 passed. All progressive reveals, spotlights, hairline frames, yellow text highlighters, and bottom subtitles are well-aligned, unoccluded, and visually clean (scores 0 across 5 dimensions). Only minor acceptable visual note is a brief ~0.29s dip-to-white gap (00:15.00-00:15.25) when transitioning the outer spotlight from Red-tailed Hawk to Carolina Wren (transition_or_flicker_glitch=1). Non-blocking TTS audio note: the rare character 𫛭 in 红尾𫛭 is mispronounced inconsistently at ~00:07, ~00:17, and ~00:27."
+  }
+]

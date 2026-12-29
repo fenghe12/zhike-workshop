@@ -1,0 +1,292 @@
+{
+  "course_slug": "06_astro_cosmos",
+  "theme_id": "cosmos_indigo",
+  "theme_name": "深空星穹靛蓝（天文与宇宙学）",
+  "use_vidu": true,
+  "with_bumpers": true,
+  "intro_dur_s": 3.2,
+  "outro_dur_s": 3.5,
+  "slides_dur_s": 174.91,
+  "total_dur_s": 181.61,
+  "host_slides": 3,
+  "slides": [
+    {
+      "page": 1,
+      "start_s": 0.0,
+      "end_s": 15.79,
+      "dur_s": 15.79,
+      "beat_times": [
+        [
+          0.3,
+          7.62
+        ],
+        [
+          7.9,
+          15.34
+        ]
+      ],
+      "beat_texts": [
+        "COBE（1992++）：首次测得早期宇宙微波背景温度各向异性",
+        "红蓝斑块记录了早期宇宙原始密度扰动的空间分布"
+      ]
+    },
+    {
+      "page": 2,
+      "start_s": 15.79,
+      "end_s": 38.22,
+      "dur_s": 22.43,
+      "beat_times": [
+        [
+          0.3,
+          9.9
+        ],
+        [
+          10.18,
+          21.98
+        ]
+      ],
+      "beat_texts": [
+        "球谐函数将全天球面温度场按不同空间尺度分解为正交模态",
+        "多极矩 ℓ 决定角尺度精细度，方位数 m 决定经纬分布形态"
+      ]
+    },
+    {
+      "page": 3,
+      "start_s": 38.22,
+      "end_s": 62.13,
+      "dur_s": 23.91,
+      "beat_times": [
+        [
+          0.3,
+          9.14
+        ],
+        [
+          9.42,
+          23.46
+        ]
+      ],
+      "beat_texts": [
+        "功率谱纵轴为均方温度涨落 D_ℓ，角尺度满足 θ ≈ 200 / ℓ 度",
+        "第一声学主峰位于 ℓ ≈ 200（θ ≈ 1°），随后出现次级谐波峰与阻尼尾"
+      ]
+    },
+    {
+      "page": 4,
+      "start_s": 62.13,
+      "end_s": 78.04,
+      "dur_s": 15.91,
+      "beat_times": [
+        [
+          0.3,
+          8.94
+        ],
+        [
+          9.22,
+          15.46
+        ]
+      ],
+      "beat_texts": [
+        "Boomerang（2000）：高分辨率局域天图清晰呈现 1° 尺度温度斑块",
+        "精确锁定第一声学峰位，验证大尺度平坦宇宙几何"
+      ]
+    },
+    {
+      "page": 5,
+      "start_s": 78.04,
+      "end_s": 94.99,
+      "dur_s": 16.95,
+      "beat_times": [
+        [
+          0.3,
+          9.62
+        ],
+        [
+          9.9,
+          16.5
+        ]
+      ],
+      "beat_texts": [
+        "WMAP（2001–2009）：全天高精度微波背景测绘",
+        "高精度多峰观测推动现代精确宇宙学建立"
+      ]
+    },
+    {
+      "page": 6,
+      "start_s": 94.99,
+      "end_s": 114.06,
+      "dur_s": 19.07,
+      "beat_times": [
+        [
+          0.3,
+          10.94
+        ],
+        [
+          11.22,
+          18.62
+        ]
+      ],
+      "beat_texts": [
+        "Planck（2009–2013，最终结果 ~2015–2018）：全天超高分辨率天图",
+        "高灵敏度全天测绘将功率谱精确延展至 ℓ > 2000"
+      ]
+    },
+    {
+      "page": 7,
+      "start_s": 114.06,
+      "end_s": 130.97,
+      "dur_s": 16.91,
+      "beat_times": [
+        [
+          0.3,
+          7.82
+        ],
+        [
+          8.1,
+          16.46
+        ]
+      ],
+      "beat_texts": [
+        "第一步：T(θ, φ) = Σ a_lm Y_lm(θ, φ) 球谐展开",
+        "第二步与第三步：C_ℓ = <|a_lm|^2>，且 θ ≈ 200 / ℓ 度"
+      ]
+    },
+    {
+      "page": 8,
+      "start_s": 130.97,
+      "end_s": 153.44,
+      "dur_s": 22.47,
+      "beat_times": [
+        [
+          0.3,
+          12.5
+        ],
+        [
+          12.78,
+          22.02
+        ]
+      ],
+      "beat_texts": [
+        "左图分解：有效温度 Θ+Ψ、声学速度、Early/Late ISW 与 Diffusion Cut off",
+        "右图包络：Potential env.、Drag（奇偶峰高差）、Doppler 与 Damping env."
+      ]
+    },
+    {
+      "page": 9,
+      "start_s": 153.44,
+      "end_s": 174.91,
+      "dur_s": 21.47,
+      "beat_times": [
+        [
+          0.3,
+          11.5
+        ],
+        [
+          11.78,
+          21.02
+        ]
+      ],
+      "beat_texts": [
+        "空间曲率（Open / Ω_0 = 1）控制声学峰系在横轴的整体位移",
+        "重子密度 Ω_B h^2 调制峰高比例，暗能量 Ω_Λ 改变低 ℓ 晚期 Sachs-Wolfe 效应"
+      ]
+    }
+  ],
+  "verify_report": [
+    {
+      "page": 1,
+      "template": "hero_cover",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s01_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s01_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s01_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 12.84,
+      "vidu_frames": 384
+    },
+    {
+      "page": 2,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/astro06_p02_spherical_harmonics.py",
+      "motion_diff_12": 5.245,
+      "motion_diff_23": 3.854,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s02_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s02_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s02_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 3,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/astro06_p03_acoustic_spectrum.py",
+      "motion_diff_12": 1.976,
+      "motion_diff_23": 1.316,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s03_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s03_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s03_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 4,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s04_b00_5.9s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s04_b01_13.3s.png"
+      ]
+    },
+    {
+      "page": 5,
+      "template": "figure_focus",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s05_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s05_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s05_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 11.04,
+      "vidu_frames": 408
+    },
+    {
+      "page": 6,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s06_b00_7.2s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s06_b01_16.0s.png"
+      ]
+    },
+    {
+      "page": 7,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s07_b00_5.2s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s07_b01_13.5s.png"
+      ]
+    },
+    {
+      "page": 8,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s08_b00_8.2s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s08_b01_18.8s.png"
+      ]
+    },
+    {
+      "page": 9,
+      "template": "figure_focus",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s09_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s09_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/06_astro/out_vidu/verify_frames/s09_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 9.57,
+      "vidu_frames": 515
+    }
+  ]
+}

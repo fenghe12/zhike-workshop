@@ -1,0 +1,439 @@
+{
+  "chapter_id": "05_algorithms",
+  "domain": "algorithms",
+  "title_zh": "算法基础：0/1 背包动态规划状态转移表与反例",
+  "source_pptx": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/05_algorithms/source_deck.pptx",
+  "source_slide_index": 1,
+  "reference_slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/05_algorithms/reference_slide.png",
+  "style_spec_path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/05_algorithms/style_spec.json",
+  "initial_theta": {
+    "weights": [
+      1,
+      3,
+      4
+    ],
+    "values": [
+      15,
+      20,
+      30
+    ],
+    "capacity": 4
+  },
+  "params_schema": {
+    "weights": {
+      "type": "list[int]",
+      "range": [
+        1,
+        10
+      ]
+    },
+    "values": {
+      "type": "list[int]",
+      "range": [
+        1,
+        100
+      ]
+    },
+    "capacity": {
+      "type": "int",
+      "range": [
+        2,
+        10
+      ]
+    }
+  },
+  "predicates": [
+    "item_last_selected",
+    "capacity_fully_used",
+    "dp_beats_greedy",
+    "multi_item_combo"
+  ],
+  "turns": [
+    {
+      "turn_idx": 1,
+      "question": "把背包容量 W 从 4 提高到 5，状态表最后一行和最优总价值 dp[3][5] 怎么更新？",
+      "delta_theta": {
+        "capacity": 5
+      },
+      "expected_action": "modify_parameter",
+      "expected_focus_cell": "left_mid",
+      "expected_delta_d_keys": [
+        "capacity",
+        "chosen_items",
+        "chosen_weight",
+        "dp_final",
+        "dp_row_last",
+        "dp_table",
+        "greedy_value"
+      ],
+      "expected_delta_r_keys": [
+        "item_last_selected"
+      ],
+      "visual_element_bindings": {
+        "dp_table": [
+          "capacity",
+          "dp_final",
+          "dp_mid_cell",
+          "dp_cell_half"
+        ],
+        "greedy_compare": [
+          "dp_final",
+          "greedy_value",
+          "dp_vs_greedy_gap"
+        ],
+        "trace_panel": [
+          "chosen_items",
+          "chosen_weight"
+        ]
+      },
+      "key_numeric_keys": [
+        "capacity",
+        "dp_final",
+        "dp_mid_cell",
+        "greedy_value"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "在背包容量 W=5 下，最优总价值 dp[3][5] 是多少？",
+          "options": [
+            "45",
+            "43",
+            "48",
+            "35"
+          ],
+          "ground_truth_answer": "45",
+          "target_misconception": "状态转移时误用当前行 dp[i][c-w] 变成完全背包",
+          "numeric_refs": [
+            5.0,
+            45.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "回溯最优方案（选中物品编号 [1, 3]），第 3 号物品是否进入最优解？",
+          "options": [
+            "选中",
+            "不选",
+            "仅取一半",
+            "取决于遍历顺序"
+          ],
+          "ground_truth_answer": "选中",
+          "target_misconception": "只看单个物品价值最高就误以为必选",
+          "numeric_refs": [
+            3.0,
+            45.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "若容量缩减为 W=2，查表得 dp[3][2] 为多少（贪心参考值为 45）？",
+          "options": [
+            "15",
+            "45",
+            "16",
+            "14"
+          ],
+          "ground_truth_answer": "15",
+          "target_misconception": "误认为容量减半会导致最优价值简单减半",
+          "numeric_refs": [
+            2.0,
+            15.0,
+            45.0
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "capacity": 5.0,
+        "dp_final": 45.0,
+        "dp_mid_cell": 35.0,
+        "greedy_value": 45.0
+      },
+      "verified_preview_r": {
+        "item_last_selected": true,
+        "capacity_fully_used": true,
+        "dp_beats_greedy": false,
+        "multi_item_combo": true
+      }
+    },
+    {
+      "turn_idx": 2,
+      "question": "把物品重量改为 [1, 3, 4]、价值改为 [12, 24, 28]、容量保持 4，为什么按性价比贪心不如 DP？",
+      "delta_theta": {
+        "weights": [
+          1,
+          3,
+          4
+        ],
+        "values": [
+          12,
+          24,
+          28
+        ],
+        "capacity": 4
+      },
+      "expected_action": "show_counterexample",
+      "expected_focus_cell": "left_top",
+      "expected_delta_d_keys": [
+        "capacity",
+        "chosen_items",
+        "chosen_weight",
+        "dp_cell_half",
+        "dp_final",
+        "dp_mid_cell",
+        "dp_row_last",
+        "dp_table",
+        "greedy_value"
+      ],
+      "expected_delta_r_keys": [
+        "item_last_selected"
+      ],
+      "visual_element_bindings": {
+        "dp_table": [
+          "capacity",
+          "dp_final",
+          "dp_mid_cell",
+          "dp_cell_half"
+        ],
+        "greedy_compare": [
+          "dp_final",
+          "greedy_value",
+          "dp_vs_greedy_gap"
+        ],
+        "trace_panel": [
+          "chosen_items",
+          "chosen_weight"
+        ]
+      },
+      "key_numeric_keys": [
+        "capacity",
+        "dp_final",
+        "greedy_value",
+        "dp_vs_greedy_gap"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "在背包容量 W=4 下，最优总价值 dp[3][4] 是多少？",
+          "options": [
+            "36",
+            "34",
+            "39",
+            "41"
+          ],
+          "ground_truth_answer": "36",
+          "target_misconception": "状态转移时误用当前行 dp[i][c-w] 变成完全背包",
+          "numeric_refs": [
+            4.0,
+            36.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "回溯最优方案（选中物品编号 [1, 2]），第 3 号物品是否进入最优解？",
+          "options": [
+            "选中",
+            "不选",
+            "仅取一半",
+            "取决于遍历顺序"
+          ],
+          "ground_truth_answer": "不选",
+          "target_misconception": "只看单个物品价值最高就误以为必选",
+          "numeric_refs": [
+            3.0,
+            36.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "若容量缩减为 W=2，查表得 dp[3][2] 为多少（贪心参考值为 36）？",
+          "options": [
+            "12",
+            "36",
+            "13",
+            "11"
+          ],
+          "ground_truth_answer": "12",
+          "target_misconception": "误认为容量减半会导致最优价值简单减半",
+          "numeric_refs": [
+            2.0,
+            12.0,
+            36.0
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "capacity": 4.0,
+        "dp_final": 36.0,
+        "greedy_value": 36.0,
+        "dp_vs_greedy_gap": 0.0
+      },
+      "verified_preview_r": {
+        "item_last_selected": false,
+        "capacity_fully_used": true,
+        "dp_beats_greedy": false,
+        "multi_item_combo": true
+      }
+    },
+    {
+      "turn_idx": 3,
+      "question": "若第 3 件物品价值涨到 40（容量仍为 4），回溯最优组合会改为单选第 3 件吗？",
+      "delta_theta": {
+        "values": [
+          12,
+          24,
+          40
+        ]
+      },
+      "expected_action": "check_understanding",
+      "expected_focus_cell": "left_bottom",
+      "expected_delta_d_keys": [
+        "chosen_items",
+        "dp_final",
+        "dp_row_last",
+        "dp_table",
+        "dp_vs_greedy_gap"
+      ],
+      "expected_delta_r_keys": [
+        "dp_beats_greedy",
+        "item_last_selected",
+        "multi_item_combo"
+      ],
+      "visual_element_bindings": {
+        "dp_table": [
+          "capacity",
+          "dp_final",
+          "dp_mid_cell",
+          "dp_cell_half"
+        ],
+        "greedy_compare": [
+          "dp_final",
+          "greedy_value",
+          "dp_vs_greedy_gap"
+        ],
+        "trace_panel": [
+          "chosen_items",
+          "chosen_weight"
+        ]
+      },
+      "key_numeric_keys": [
+        "capacity",
+        "dp_final",
+        "dp_mid_cell",
+        "dp_cell_half",
+        "greedy_value"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "在背包容量 W=4 下，最优总价值 dp[3][4] 是多少？",
+          "options": [
+            "40",
+            "38",
+            "43",
+            "36"
+          ],
+          "ground_truth_answer": "40",
+          "target_misconception": "状态转移时误用当前行 dp[i][c-w] 变成完全背包",
+          "numeric_refs": [
+            4.0,
+            40.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "回溯最优方案（选中物品编号 [3]），第 3 号物品是否进入最优解？",
+          "options": [
+            "选中",
+            "不选",
+            "仅取一半",
+            "取决于遍历顺序"
+          ],
+          "ground_truth_answer": "选中",
+          "target_misconception": "只看单个物品价值最高就误以为必选",
+          "numeric_refs": [
+            3.0,
+            40.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "若容量缩减为 W=2，查表得 dp[3][2] 为多少（贪心参考值为 36）？",
+          "options": [
+            "12",
+            "40",
+            "13",
+            "11"
+          ],
+          "ground_truth_answer": "12",
+          "target_misconception": "误认为容量减半会导致最优价值简单减半",
+          "numeric_refs": [
+            2.0,
+            12.0,
+            36.0
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "capacity": 4.0,
+        "dp_final": 40.0,
+        "dp_mid_cell": 36.0,
+        "dp_cell_half": 12.0,
+        "greedy_value": 36.0
+      },
+      "verified_preview_r": {
+        "item_last_selected": true,
+        "capacity_fully_used": true,
+        "dp_beats_greedy": true,
+        "multi_item_combo": false
+      }
+    }
+  ],
+  "student_profiles": [
+    {
+      "student_id": "alg_novice",
+      "math_level": "novice",
+      "label_zh": "入门学生",
+      "mastery": {
+        "dp_state_def": 0.28,
+        "transition_prev_row": 0.2,
+        "backtrack_path": 0.15
+      },
+      "misconceptions": [
+        "只看单件价值最高做决定",
+        "混淆 0/1 背包与完全背包"
+      ],
+      "question_style": "需要逐格展示两个候选值比较"
+    },
+    {
+      "student_id": "alg_intermediate",
+      "math_level": "intermediate",
+      "label_zh": "中等学生",
+      "mastery": {
+        "dp_state_def": 0.72,
+        "transition_prev_row": 0.6,
+        "backtrack_path": 0.5
+      },
+      "misconceptions": [
+        "对性价比贪心反例缺乏直觉"
+      ],
+      "question_style": "注重表格差分高亮与反例对比"
+    },
+    {
+      "student_id": "alg_advanced",
+      "math_level": "advanced",
+      "label_zh": "进阶学生",
+      "mastery": {
+        "dp_state_def": 0.92,
+        "transition_prev_row": 0.88,
+        "backtrack_path": 0.84
+      },
+      "misconceptions": [
+        "处理临界容量时易漏查表项"
+      ],
+      "question_style": "追问贪心与动态规划差距来源"
+    }
+  ],
+  "verifier_id": "alg_dp_knapsack",
+  "notes": "Standalone themed PPTX generated by build_benchmarks.py"
+}

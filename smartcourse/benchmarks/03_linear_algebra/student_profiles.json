@@ -1,0 +1,45 @@
+[
+  {
+    "student_id": "la_novice",
+    "math_level": "novice",
+    "label_zh": "入门学生",
+    "mastery": {
+      "row_col_dot": 0.32,
+      "determinant_geo": 0.22,
+      "rank_concept": 0.18
+    },
+    "misconceptions": [
+      "将矩阵乘法误作逐项相乘",
+      "不理解负行列式的含义"
+    ],
+    "question_style": "需要矩阵格子高亮与逐项乘加展开"
+  },
+  {
+    "student_id": "la_intermediate",
+    "math_level": "intermediate",
+    "label_zh": "中等学生",
+    "mastery": {
+      "row_col_dot": 0.76,
+      "determinant_geo": 0.58,
+      "rank_concept": 0.5
+    },
+    "misconceptions": [
+      "忽略奇异矩阵造成的维数降阶"
+    ],
+    "question_style": "侧重几何图形与代数式同步对照"
+  },
+  {
+    "student_id": "la_advanced",
+    "math_level": "advanced",
+    "label_zh": "进阶学生",
+    "mastery": {
+      "row_col_dot": 0.95,
+      "determinant_geo": 0.86,
+      "rank_concept": 0.85
+    },
+    "misconceptions": [
+      "易混淆左乘与右乘复合顺序"
+    ],
+    "question_style": "关注乘积行列式与不可逆退化机制"
+  }
+]

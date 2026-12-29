@@ -1,0 +1,605 @@
+[
+  {
+    "slide_num": 1,
+    "title_text": "Cosmic Background Explorer (COBE), 1992++",
+    "has_native_timing": false,
+    "step_count": 2,
+    "cue_count": 3,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 16.84,
+      "cue_checks": [
+        {
+          "cue_id": "s01_c01",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 0.0
+        },
+        {
+          "cue_id": "s01_c02",
+          "primitive": "clean_underline",
+          "painted_px": 5825,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0093
+        },
+        {
+          "cue_id": "s01_c03",
+          "primitive": "clean_underline",
+          "painted_px": 3910,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9996
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9996,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "画面展示清晰，视觉提示（soft_focus_zoom）与讲稿提及的COBE卫星观测数据完全匹配。右下渲染图与原图对比无文字遮挡、错位或重叠现象，整体质量良好。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_01/slide_01_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_01/slide_01_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_01/slide_01_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_01/slide_01_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 2,
+    "title_text": "Slide 2",
+    "has_native_timing": false,
+    "step_count": 1,
+    "cue_count": 1,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 0.34,
+      "cue_checks": [
+        {
+          "cue_id": "s02_c01",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 0.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示（soft_focus_zoom）正确框选了包含球谐函数不同阶数(l)和方位角模数(m)标签的图像区域，与讲稿内容完全对应。画面清晰，无遮挡、错位或杂乱现象。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_02/slide_02_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_02/slide_02_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_02/slide_02_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_02/slide_02_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 3,
+    "title_text": "Qualitatively: Mean-squared temperature fluctuation on angular scale 200/l degre",
+    "has_native_timing": false,
+    "step_count": 3,
+    "cue_count": 3,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 12.147,
+      "cue_checks": [
+        {
+          "cue_id": "s03_c01",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 0.0
+        },
+        {
+          "cue_id": "s03_c02",
+          "primitive": "clean_underline",
+          "painted_px": 2420,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s03_c03",
+          "primitive": "clean_underline",
+          "painted_px": 2300,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示（soft_focus_zoom）正确聚焦于图表中的核心公式区域，该区域定义了角度功率谱的数学表达。虽然讲稿提及横轴，但强调定义公式符合关键词逻辑，且画面清晰无遮挡或错位，质量良好。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_03/slide_03_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_03/slide_03_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_03/slide_03_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_03/slide_03_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 4,
+    "title_text": "Boomerang Balloon CMB Map, 2000",
+    "has_native_timing": false,
+    "step_count": 5,
+    "cue_count": 5,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 21.34,
+      "cue_checks": [
+        {
+          "cue_id": "s04_c01",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 0.0
+        },
+        {
+          "cue_id": "s04_c02",
+          "primitive": "clean_underline",
+          "painted_px": 2920,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0031
+        },
+        {
+          "cue_id": "s04_c03",
+          "primitive": "clean_underline",
+          "painted_px": 2300,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9994
+        },
+        {
+          "cue_id": "s04_c04",
+          "primitive": "clean_underline",
+          "painted_px": 3105,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s04_c05",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 0.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9994,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示与讲稿内容完全匹配，soft_focus_zoom效果仅针对图像背景进行了模糊处理以突出前景，未遮挡任何文字或关键数据，无排版错位或重叠问题。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_04/slide_04_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_04/slide_04_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_04/slide_04_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_04/slide_04_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 5,
+    "title_text": "Wilkinson Microwave Anisotropy Probe (WMAP), 2001-2010First results 2003, ”Final",
+    "has_native_timing": false,
+    "step_count": 2,
+    "cue_count": 3,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 6.04,
+      "cue_checks": [
+        {
+          "cue_id": "s05_c01",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 0.0
+        },
+        {
+          "cue_id": "s05_c02",
+          "primitive": "clean_underline",
+          "painted_px": 5100,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9998
+        },
+        {
+          "cue_id": "s05_c03",
+          "primitive": "clean_underline",
+          "painted_px": 3385,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9998
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9998,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "画面完全正常。视觉提示（soft_focus_zoom）正确聚焦于全天图区域，与讲稿内容高度匹配；未对底部的文字说明造成遮挡或模糊，左右对比无异常错位或重叠。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_05/slide_05_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_05/slide_05_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_05/slide_05_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_05/slide_05_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 6,
+    "title_text": "Planck CMB mission, 2009-2013 [“Final” results ~ 2018]",
+    "has_native_timing": false,
+    "step_count": 2,
+    "cue_count": 3,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 11.74,
+      "cue_checks": [
+        {
+          "cue_id": "s06_c01",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 0.0
+        },
+        {
+          "cue_id": "s06_c02",
+          "primitive": "clean_underline",
+          "painted_px": 4765,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9994
+        },
+        {
+          "cue_id": "s06_c03",
+          "primitive": "multiply_highlight",
+          "painted_px": 48186,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9079
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9079,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "画面展示清晰，右下渲染图与左下原图对比无明显错位或遮挡。soft_focus_zoom视觉提示虽未直接作用于文字，但有效聚焦了讲稿中提到的宇宙微波背景全天图细节，图文匹配度高，无质量缺陷。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_06/slide_06_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_06/slide_06_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_06/slide_06_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_06/slide_06_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 7,
+    "title_text": "Qualitatively: Mean-squared temperature fluctuation on angular scale 200/l degre",
+    "has_native_timing": false,
+    "step_count": 3,
+    "cue_count": 4,
+    "retries_used": 2,
+    "initial_programmatic_violations": [
+      "hard_gate_cue_target_sharpness_drop:s07_c02:0.000<0.80"
+    ],
+    "initial_vlm_defects": [],
+    "repair_actions": [
+      "retry1:s07_c01:switch_soft_focus_zoom_to_clean_underline",
+      "retry2:s07_c01:downgrade_clean_underline_to_safe_bar",
+      "retry2:s07_c02:downgrade_clean_underline_to_safe_bar",
+      "retry2:s07_c03:downgrade_clean_underline_to_safe_bar",
+      "retry2:s07_c04:downgrade_clean_underline_to_safe_bar"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 10.06,
+      "cue_checks": [
+        {
+          "cue_id": "s07_c01",
+          "primitive": "safe_bar",
+          "painted_px": 878,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s07_c02",
+          "primitive": "safe_bar",
+          "painted_px": 968,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.0
+        },
+        {
+          "cue_id": "s07_c03",
+          "primitive": "safe_bar",
+          "painted_px": 900,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s07_c04",
+          "primitive": "safe_bar",
+          "painted_px": 920,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [
+      "hard_gate_cue_target_sharpness_drop:s07_c02:0.000<0.80"
+    ],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示（青色下划线）位置恰当，位于公式下方空白处，既无遮挡文字也无偏位。渲染图与原图对比清晰，无任何元素错位或重叠。虽然讲稿提及的是横轴，但强调图表核心的角功率谱公式符合教学逻辑，视听内容匹配良好。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "s07_c01:clean_underline->safe_bar",
+      "s07_c02:clean_underline->safe_bar",
+      "s07_c03:clean_underline->safe_bar",
+      "s07_c04:clean_underline->safe_bar"
+    ],
+    "status": "unresolved_failed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_07/slide_07_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_07/slide_07_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_07/slide_07_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_07/slide_07_audit_try2.jpg"
+    }
+  },
+  {
+    "slide_num": 8,
+    "title_text": "Hu, Sugiyama, & Silk Astro-ph/9504057",
+    "has_native_timing": false,
+    "step_count": 4,
+    "cue_count": 4,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 24.66,
+      "cue_checks": [
+        {
+          "cue_id": "s08_c01",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 0.0
+        },
+        {
+          "cue_id": "s08_c02",
+          "primitive": "clean_underline",
+          "painted_px": 1895,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9992
+        },
+        {
+          "cue_id": "s08_c03",
+          "primitive": "multiply_highlight",
+          "painted_px": 27944,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9678
+        },
+        {
+          "cue_id": "s08_c04",
+          "primitive": "clean_underline",
+          "painted_px": 2545,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9995
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9678,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "画面清晰展示了论文图表，视觉提示（soft_focus_zoom）正确聚焦于图表区域，与讲稿中提到的‘两幅图表’和‘经典论文’内容完全匹配。未发现偏位、遮挡、元素错位或杂乱等问题。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_08/slide_08_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_08/slide_08_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_08/slide_08_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_08/slide_08_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 9,
+    "title_text": "Hu, Sugiyama, & Silk Astro-ph/9504057",
+    "has_native_timing": false,
+    "step_count": 2,
+    "cue_count": 4,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 2.745,
+      "cue_checks": [
+        {
+          "cue_id": "s09_c01",
+          "primitive": "clean_underline",
+          "painted_px": 4850,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0024
+        },
+        {
+          "cue_id": "s09_c02",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 0.0
+        },
+        {
+          "cue_id": "s09_c03",
+          "primitive": "clean_underline",
+          "painted_px": 4850,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0024
+        },
+        {
+          "cue_id": "s09_c04",
+          "primitive": "multiply_highlight",
+          "painted_px": 56096,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9552
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9552,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示准确聚焦于讲稿中提到的黑色粗线（总功率谱）及其显著的声学峰结构，无偏位、遮挡或图文不符现象。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_09/slide_09_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_09/slide_09_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_09/slide_09_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/02_berkeley_astro_cmb/slides_rendered/slide_09/slide_09_audit_try0.jpg"
+    }
+  }
+]

@@ -1,0 +1,478 @@
+{
+  "chapter_id": "03_linear_algebra",
+  "domain": "linear_algebra",
+  "title_zh": "线性代数：2×2 矩阵乘法与线性变换几何作用",
+  "source_pptx": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/03_linear_algebra/source_deck.pptx",
+  "source_slide_index": 1,
+  "reference_slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/03_linear_algebra/reference_slide.png",
+  "style_spec_path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/03_linear_algebra/style_spec.json",
+  "initial_theta": {
+    "A": [
+      [
+        1.2,
+        0.5
+      ],
+      [
+        0.8,
+        1.5
+      ]
+    ],
+    "B": [
+      [
+        2.0,
+        1.0
+      ],
+      [
+        0.0,
+        3.0
+      ]
+    ]
+  },
+  "params_schema": {
+    "A": {
+      "type": "matrix_2x2",
+      "range": [
+        -4.0,
+        4.0
+      ]
+    },
+    "B": {
+      "type": "matrix_2x2",
+      "range": [
+        -4.0,
+        4.0
+      ]
+    }
+  },
+  "predicates": [
+    "is_singular_a",
+    "is_invertible_a",
+    "orientation_a",
+    "rank_drop"
+  ],
+  "turns": [
+    {
+      "turn_idx": 1,
+      "question": "把矩阵 A 改为 [[1.0, 2.0], [0.5, 1.0]]，乘积矩阵 C 和 det(A) 怎样变化，为何面积塌缩为零？",
+      "delta_theta": {
+        "A": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            0.5,
+            1.0
+          ]
+        ]
+      },
+      "expected_action": "show_counterexample",
+      "expected_focus_cell": "left_mid",
+      "expected_delta_d_keys": [
+        "area_scale_a",
+        "c00",
+        "c01",
+        "c10",
+        "c11",
+        "det_a",
+        "det_c",
+        "matrix_c",
+        "rank_a",
+        "trace_a"
+      ],
+      "expected_delta_r_keys": [
+        "is_invertible_a",
+        "is_singular_a",
+        "orientation_a",
+        "rank_drop"
+      ],
+      "visual_element_bindings": {
+        "matmul_table": [
+          "c00",
+          "c01",
+          "c10",
+          "c11"
+        ],
+        "transform_plot": [
+          "det_a",
+          "area_scale_a",
+          "rank_a"
+        ],
+        "formula_panel": [
+          "det_a",
+          "det_b",
+          "det_c"
+        ]
+      },
+      "key_numeric_keys": [
+        "c00",
+        "c01",
+        "c10",
+        "c11",
+        "det_a",
+        "det_c"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "计算矩阵乘积 C = A·B 的右上角元素 C₀₁ 是多少？",
+          "options": [
+            "7.0",
+            "2.0",
+            "2.5",
+            "8.0"
+          ],
+          "ground_truth_answer": "7.0",
+          "target_misconception": "把矩阵乘法误当作逐元素相乘",
+          "numeric_refs": [
+            7.0,
+            2.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "当前 det(A)=0.0，矩阵 A 对二维单位正方形面积的几何作用属于哪一类？",
+          "options": [
+            "保持方向",
+            "翻转方向",
+            "面积塌缩为 0（不可逆）",
+            "必然旋转 90°"
+          ],
+          "ground_truth_answer": "面积塌缩为 0（不可逆）",
+          "target_misconception": "无法将行列式正负和零值对应到几何变换",
+          "numeric_refs": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "已知 det(A)=0.0、det(B)=6.0，且将向量 [1,1]ᵀ 左乘 A 得到什么？",
+          "options": [
+            "[3.0, 1.5]ᵀ",
+            "[1.5, 3.0]ᵀ",
+            "[1.0, 1.0]ᵀ",
+            "[0.0, 6.0]ᵀ"
+          ],
+          "ground_truth_answer": "[3.0, 1.5]ᵀ",
+          "target_misconception": "混淆矩阵左乘与转置或只取对角线",
+          "numeric_refs": [
+            3.0,
+            1.5,
+            0.0,
+            6.0
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "c00": 2.0,
+        "c01": 7.0,
+        "c10": 1.0,
+        "c11": 3.5,
+        "det_a": 0.0,
+        "det_c": 0.0
+      },
+      "verified_preview_r": {
+        "is_singular_a": true,
+        "is_invertible_a": false,
+        "orientation_a": "collapsed",
+        "rank_drop": true
+      }
+    },
+    {
+      "turn_idx": 2,
+      "question": "把 A 改为反射矩阵 [[1.0, 0.0], [0.0, -1.0]]，几何方向和乘积 C 会怎么变？",
+      "delta_theta": {
+        "A": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0
+          ]
+        ]
+      },
+      "expected_action": "modify_parameter",
+      "expected_focus_cell": "left_top",
+      "expected_delta_d_keys": [
+        "area_scale_a",
+        "c01",
+        "c10",
+        "c11",
+        "det_a",
+        "det_c",
+        "matrix_c",
+        "rank_a",
+        "trace_a"
+      ],
+      "expected_delta_r_keys": [
+        "is_invertible_a",
+        "is_singular_a",
+        "orientation_a",
+        "rank_drop"
+      ],
+      "visual_element_bindings": {
+        "matmul_table": [
+          "c00",
+          "c01",
+          "c10",
+          "c11"
+        ],
+        "transform_plot": [
+          "det_a",
+          "area_scale_a",
+          "rank_a"
+        ],
+        "formula_panel": [
+          "det_a",
+          "det_b",
+          "det_c"
+        ]
+      },
+      "key_numeric_keys": [
+        "c00",
+        "c01",
+        "c10",
+        "c11",
+        "det_a",
+        "det_c"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "计算矩阵乘积 C = A·B 的右上角元素 C₀₁ 是多少？",
+          "options": [
+            "1.0",
+            "0.0",
+            "2.0",
+            "3.0"
+          ],
+          "ground_truth_answer": "1.0",
+          "target_misconception": "把矩阵乘法误当作逐元素相乘",
+          "numeric_refs": [
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "当前 det(A)=-1.0，矩阵 A 对二维单位正方形面积的几何作用属于哪一类？",
+          "options": [
+            "保持方向",
+            "翻转方向",
+            "面积塌缩为 0（不可逆）",
+            "必然旋转 90°"
+          ],
+          "ground_truth_answer": "翻转方向",
+          "target_misconception": "无法将行列式正负和零值对应到几何变换",
+          "numeric_refs": [
+            -1.0,
+            1.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "已知 det(A)=-1.0、det(B)=6.0，且将向量 [1,1]ᵀ 左乘 A 得到什么？",
+          "options": [
+            "[1.0, -1.0]ᵀ",
+            "[-1.0, 1.0]ᵀ",
+            "[-1.0, 6.0]ᵀ",
+            "[2.0, -1.0]ᵀ"
+          ],
+          "ground_truth_answer": "[1.0, -1.0]ᵀ",
+          "target_misconception": "混淆矩阵左乘与转置或只取对角线",
+          "numeric_refs": [
+            1.0,
+            -1.0,
+            -1.0,
+            6.0
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "c00": 2.0,
+        "c01": 1.0,
+        "c10": 0.0,
+        "c11": -3.0,
+        "det_a": -1.0,
+        "det_c": -6.0
+      },
+      "verified_preview_r": {
+        "is_singular_a": false,
+        "is_invertible_a": true,
+        "orientation_a": "reversed",
+        "rank_drop": false
+      }
+    },
+    {
+      "turn_idx": 3,
+      "question": "将 B 替换为剪切矩阵 [[1.0, 1.5], [0.0, 1.0]] 后，验证 det(C) 是否仍等于 det(A)·det(B)。",
+      "delta_theta": {
+        "B": [
+          [
+            1.0,
+            1.5
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "expected_action": "compare_results",
+      "expected_focus_cell": "left_bottom",
+      "expected_delta_d_keys": [
+        "c00",
+        "c01",
+        "c11",
+        "det_b",
+        "det_c",
+        "matrix_c"
+      ],
+      "expected_delta_r_keys": [],
+      "visual_element_bindings": {
+        "matmul_table": [
+          "c00",
+          "c01",
+          "c10",
+          "c11"
+        ],
+        "transform_plot": [
+          "det_a",
+          "area_scale_a",
+          "rank_a"
+        ],
+        "formula_panel": [
+          "det_a",
+          "det_b",
+          "det_c"
+        ]
+      },
+      "key_numeric_keys": [
+        "c00",
+        "c01",
+        "c10",
+        "c11",
+        "det_a",
+        "det_b",
+        "det_c"
+      ],
+      "teach_quiz_templates": [
+        {
+          "category": "concept",
+          "question": "计算矩阵乘积 C = A·B 的右上角元素 C₀₁ 是多少？",
+          "options": [
+            "1.5",
+            "0.0",
+            "1.0",
+            "2.5"
+          ],
+          "ground_truth_answer": "1.5",
+          "target_misconception": "把矩阵乘法误当作逐元素相乘",
+          "numeric_refs": [
+            1.5,
+            1.0
+          ]
+        },
+        {
+          "category": "counterfactual_prediction",
+          "question": "当前 det(A)=-1.0，矩阵 A 对二维单位正方形面积的几何作用属于哪一类？",
+          "options": [
+            "保持方向",
+            "翻转方向",
+            "面积塌缩为 0（不可逆）",
+            "必然旋转 90°"
+          ],
+          "ground_truth_answer": "翻转方向",
+          "target_misconception": "无法将行列式正负和零值对应到几何变换",
+          "numeric_refs": [
+            -1.0,
+            1.0
+          ]
+        },
+        {
+          "category": "transfer",
+          "question": "已知 det(A)=-1.0、det(B)=1.0，且将向量 [1,1]ᵀ 左乘 A 得到什么？",
+          "options": [
+            "[1.0, -1.0]ᵀ",
+            "[-1.0, 1.0]ᵀ",
+            "[2.0, -1.0]ᵀ",
+            "[1.0, 0.0]ᵀ"
+          ],
+          "ground_truth_answer": "[1.0, -1.0]ᵀ",
+          "target_misconception": "混淆矩阵左乘与转置或只取对角线",
+          "numeric_refs": [
+            1.0,
+            -1.0,
+            -1.0,
+            1.0
+          ]
+        }
+      ],
+      "verified_preview_d": {
+        "c00": 1.0,
+        "c01": 1.5,
+        "c10": 0.0,
+        "c11": -1.0,
+        "det_a": -1.0,
+        "det_b": 1.0,
+        "det_c": -1.0
+      },
+      "verified_preview_r": {
+        "is_singular_a": false,
+        "is_invertible_a": true,
+        "orientation_a": "reversed",
+        "rank_drop": false
+      }
+    }
+  ],
+  "student_profiles": [
+    {
+      "student_id": "la_novice",
+      "math_level": "novice",
+      "label_zh": "入门学生",
+      "mastery": {
+        "row_col_dot": 0.32,
+        "determinant_geo": 0.22,
+        "rank_concept": 0.18
+      },
+      "misconceptions": [
+        "将矩阵乘法误作逐项相乘",
+        "不理解负行列式的含义"
+      ],
+      "question_style": "需要矩阵格子高亮与逐项乘加展开"
+    },
+    {
+      "student_id": "la_intermediate",
+      "math_level": "intermediate",
+      "label_zh": "中等学生",
+      "mastery": {
+        "row_col_dot": 0.76,
+        "determinant_geo": 0.58,
+        "rank_concept": 0.5
+      },
+      "misconceptions": [
+        "忽略奇异矩阵造成的维数降阶"
+      ],
+      "question_style": "侧重几何图形与代数式同步对照"
+    },
+    {
+      "student_id": "la_advanced",
+      "math_level": "advanced",
+      "label_zh": "进阶学生",
+      "mastery": {
+        "row_col_dot": 0.95,
+        "determinant_geo": 0.86,
+        "rank_concept": 0.85
+      },
+      "misconceptions": [
+        "易混淆左乘与右乘复合顺序"
+      ],
+      "question_style": "关注乘积行列式与不可逆退化机制"
+    }
+  ],
+  "verifier_id": "la_matmul_2x2",
+  "notes": "Standalone themed PPTX generated by build_benchmarks.py"
+}

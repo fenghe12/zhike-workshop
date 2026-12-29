@@ -1,0 +1,290 @@
+[
+  {
+    "id": 0,
+    "code": "S0",
+    "category": "listen_interact",
+    "name_zh": "自然流动双手交流",
+    "visual_zh": "双手在腰胸之间自然交替张开与轻收，伴随轻微点头和肩部放松起伏，像真人上课说话一样有节奏地流动",
+    "when_to_use": "常规讲解、承上启下自然交流",
+    "prompt": "She speaks naturally and warmly like a real university lecturer, using fluid conversational hand gestures between waist and mid-chest height with soft open fingers, subtly alternating hands as she emphasizes phrases, shifting weight slightly with natural blinking and gentle head nods. Her hands flow smoothly up and back down between thoughts, never frozen and never glued to her sides."
+  },
+  {
+    "id": 1,
+    "code": "S1",
+    "category": "listen_interact",
+    "name_zh": "闭嘴微笑倾听",
+    "visual_zh": "双唇完全闭合、不说话，自然眨眼呼吸并轻微点头，双手放松放在身侧或腰前",
+    "when_to_use": "学生提问期间闭嘴倾听、不说话",
+    "prompt": "She listens attentively and warmly with her mouth completely closed and zero lip movement. Natural breathing, a brief blink, slight attentive head tilt and a gentle nod. Hands resting comfortably near her waist and sides. No talking."
+  },
+  {
+    "id": 2,
+    "code": "S2",
+    "category": "listen_interact",
+    "name_zh": "温和点头回应",
+    "visual_zh": "轻点头微笑，双臂自然垂放在身侧并带极小幅度的自然放松动作，用于平滑承接提问",
+    "when_to_use": "学生提问结束瞬间温和承接",
+    "prompt": "She keeps her shoulders relaxed with arms resting gently near her sides and waist, giving a warm polite nod and natural smile while speaking calmly toward the viewer, with only very light relaxed wrist movement below chest height. Smooth natural breathing, no exaggerated arm spreading."
+  },
+  {
+    "id": 3,
+    "code": "S3",
+    "category": "listen_interact",
+    "name_zh": "轻思索短停顿",
+    "visual_zh": "头部微歪、目光短暂斜看，一手轻松抬近锁骨下方整理思路后再自然放下",
+    "when_to_use": "回答复杂问题前的思考缓冲",
+    "prompt": "She pauses thoughtfully with a gentle composed expression, tilts her head slightly, briefly lifts one relaxed hand near her upper chest as if organizing a thought, then glances warmly back to the viewer while letting her hand drift down."
+  },
+  {
+    "id": 4,
+    "code": "S4",
+    "category": "listen_interact",
+    "name_zh": "启发式提问引导",
+    "visual_zh": "眉梢轻扬微笑，右手掌心向上轻松朝镜头前伸出邀请思考，说完自然收回",
+    "when_to_use": "向学生抛出引导性反问",
+    "prompt": "She lifts her eyebrows softly with an engaging inquisitive smile and extends her relaxed right hand palm-up toward the viewer as if inviting the class to think, then fluidly brings her hand back down toward her waist."
+  },
+  {
+    "id": 5,
+    "code": "S5",
+    "category": "listen_interact",
+    "name_zh": "温暖肯定回应",
+    "visual_zh": "面带微笑点头肯定，双手从腰间轻柔抬起至胸前下方展开示意鼓励，再柔和落下",
+    "when_to_use": "肯定学生观察准确或鼓励继续思考",
+    "prompt": "She smiles warmly with an affirming nod, smoothly raising both relaxed open hands gently in front of her waist and lower chest in an encouraging gesture before letting them flow comfortably back down."
+  },
+  {
+    "id": 6,
+    "code": "S6",
+    "category": "screen_guide",
+    "name_zh": "自然侧看并示意左侧大屏",
+    "visual_zh": "转头看左侧屏幕，右手自然抬到腰胸高度朝左侧图表轻指一拍，随后边转回镜头边柔和落下",
+    "when_to_use": "引导视线看左侧大屏主图或主要图表",
+    "prompt": "She turns her head briefly toward the left screen, smoothly lifts her right hand to mid-torso height with relaxed open fingers to gesture toward the chart on the left, then turns warmly back toward the viewer while softly lowering her hand back to conversational height. Natural continuous motion."
+  },
+  {
+    "id": 7,
+    "code": "S7",
+    "category": "screen_guide",
+    "name_zh": "微抬头示意上方公式",
+    "visual_zh": "目光上移看向屏幕顶部公式区，右手自然抬至肩前上方轻指公式后流畅回落",
+    "when_to_use": "引导看左侧大屏顶部公式栏或标题",
+    "prompt": "She glances briefly up toward the top formula area of the left screen, smoothly raises her right hand near shoulder level with relaxed fingers to point it out, then lowers her arm fluidly back down while smiling at the viewer."
+  },
+  {
+    "id": 8,
+    "code": "S8",
+    "category": "screen_guide",
+    "name_zh": "低位轻扫示意表格",
+    "visual_zh": "目光略向左下看，右手在腰部高度向左侧下方轻扫展示数据表或结果行后自然回落",
+    "when_to_use": "引导看左侧大屏下方数据表或结果行",
+    "prompt": "She glances down briefly toward the lower left side of the screen and sweeps her relaxed right open palm smoothly at waist height to draw attention to the results row, then returns naturally to face the camera."
+  },
+  {
+    "id": 9,
+    "code": "S9",
+    "category": "screen_guide",
+    "name_zh": "右手横扫描绘趋势",
+    "visual_zh": "短暂侧目看屏幕，右手在胸前下方平稳划出一道横向弧线表现曲线走势，随即柔和放下",
+    "when_to_use": "讲解坐标轴曲线变化或横轴推进",
+    "prompt": "She looks briefly toward the left screen and moves her right hand in a smooth relaxed horizontal arc across her lower chest to trace a trend along the graph, then lowers her hand back down naturally as she continues talking."
+  },
+  {
+    "id": 10,
+    "code": "S10",
+    "category": "screen_guide",
+    "name_zh": "微侧身双手引介板书",
+    "visual_zh": "肩膀略微转向左侧屏幕约十五度，顺势轻展掌心展示整页板书，再转回正面微笑交流",
+    "when_to_use": "板书展开完毕，请学生整体浏览页面",
+    "prompt": "She pivots her shoulders slightly toward the left screen and opens her relaxed hands softly toward the board as if welcoming the class to view the full diagram, then smoothly turns back toward the viewer with flowing natural posture."
+  },
+  {
+    "id": 11,
+    "code": "S11",
+    "category": "screen_guide",
+    "name_zh": "收回视线正面交流归纳",
+    "visual_zh": "目光从左侧转回正前方镜头，双手在腰胸之间做轻松流畅的收束交流手势并自然点头",
+    "when_to_use": "看完大屏后把注意力拉回口头归纳",
+    "prompt": "She brings her gaze warmly back from the left screen to the camera, squares her shoulders comfortably, and speaks with gentle flowing conversational hand motion near waist and lower chest height, making natural subtle nods."
+  },
+  {
+    "id": 12,
+    "code": "S12",
+    "category": "compare_structure",
+    "name_zh": "双手左右交替对比",
+    "visual_zh": "双手抬到腰胸前，先轻托左边再轻托右边交替示意两个概念，肩膀随之微动，动作舒展连贯",
+    "when_to_use": "左右并排对比两个概念、方法或曲线",
+    "prompt": "She speaks clearly while moving her relaxed open hands alternately left and right in front of her lower chest to compare two distinct ideas side by side, with fluid shoulder motion and soft natural drops between clauses."
+  },
+  {
+    "id": 13,
+    "code": "S13",
+    "category": "compare_structure",
+    "name_zh": "双手轻抬交替权衡",
+    "visual_zh": "双手掌心微朝上，像天平一样轻微一高一低交替示意取舍关系，随后流畅回落",
+    "when_to_use": "讲解偏差与方差权衡、步长取舍",
+    "prompt": "She speaks thoughtfully while gently alternating raising one relaxed palm-up hand slightly as the other dips, like balancing a scale to explain a trade-off, then smoothly relaxes her hands back toward her waist."
+  },
+  {
+    "id": 14,
+    "code": "S14",
+    "category": "compare_structure",
+    "name_zh": "双手由内向外展开",
+    "visual_zh": "双手先在体前靠拢，再顺着讲解柔和向两侧拉开示意拆解或扩展，随后轻松落下",
+    "when_to_use": "讲解概念拆解、特征扩展或网络展开",
+    "prompt": "She brings both relaxed hands comfortably near her center torso and smoothly opens them outward to illustrate unfolding or breaking a concept into parts, then lets them drop naturally while speaking."
+  },
+  {
+    "id": 15,
+    "code": "S15",
+    "category": "compare_structure",
+    "name_zh": "双手由外向内汇聚",
+    "visual_zh": "双手从两侧自然向体前中央柔和收拢，示意合并、求和或结果汇总",
+    "when_to_use": "讲解矩阵求和、多特征加权合并",
+    "prompt": "She starts with both relaxed hands gently apart and smoothly draws them inward toward center waist height to show combining multiple inputs into one unified output, then softens back into easy conversational posture."
+  },
+  {
+    "id": 16,
+    "code": "S16",
+    "category": "compare_structure",
+    "name_zh": "轻举右手示意第一点",
+    "visual_zh": "右手轻松抬至胸前下方轻点一下引出第一点，随后自然落回腰间继续讲解",
+    "when_to_use": "分点讲解引出第 1 条理由或步骤",
+    "prompt": "She nods slightly and smoothly lifts her relaxed right hand near lower chest height to mark a first key point while speaking clearly, then naturally lowers her hand back down to conversational level."
+  },
+  {
+    "id": 17,
+    "code": "S17",
+    "category": "compare_structure",
+    "name_zh": "轻手势递进第二点",
+    "visual_zh": "右手顺势再抬起一拍示意第二条要点，配以柔和点头，说完流畅回落",
+    "when_to_use": "分点讲解引出第 2 条理由或步骤",
+    "prompt": "She raises her relaxed right hand briefly at lower chest height with a gentle nod to transition to a second point, keeping shoulders loose and lowering her hand naturally afterward."
+  },
+  {
+    "id": 18,
+    "code": "S18",
+    "category": "compare_structure",
+    "name_zh": "三拍节奏逐层推进",
+    "visual_zh": "右手从左向右做两到三下轻松有弹性的空气轻拍，体现步骤递进关系",
+    "when_to_use": "讲解多步流程、前向计算顺序",
+    "prompt": "She uses her relaxed open right hand to make two or three smooth sequential rhythmic beats from left to right near waist-to-chest height to pace a step-by-step flow, dropping smoothly between phrases."
+  },
+  {
+    "id": 19,
+    "code": "S19",
+    "category": "math_intuition",
+    "name_zh": "斜向上升描绘增长",
+    "visual_zh": "右手从腰间柔和斜向上抬起画出增长斜线，随后自然放下",
+    "when_to_use": "讲解误差攀升、数值增长或发散放大",
+    "prompt": "She smoothly glides her relaxed right hand along a gentle upward diagonal path from waist toward chest level to illustrate rising error or growth, then relaxes it comfortably back down."
+  },
+  {
+    "id": 20,
+    "code": "S20",
+    "category": "math_intuition",
+    "name_zh": "斜向下降描绘滑落",
+    "visual_zh": "右手从胸前下方沿顺畅斜坡向下引导至腰间，表现误差下降靠近谷底",
+    "when_to_use": "讲解损失函数下降、梯度下降靠近谷底",
+    "prompt": "She guides her relaxed right hand smoothly along a gentle downward slope from chest level toward her waist to depict loss descending smoothly toward a minimum, then lets her hand rest easily."
+  },
+  {
+    "id": 21,
+    "code": "S21",
+    "category": "math_intuition",
+    "name_zh": "横向轻摆描绘震荡",
+    "visual_zh": "一手在胸前下方小幅左右来回轻摆两下示意跨谷反弹，随即柔和落下",
+    "when_to_use": "讲解学习率过大导致来回跨越谷底震荡",
+    "prompt": "She moves one relaxed hand gently back and forth horizontally twice near waist height to illustrate parameter oscillation across a valley, then naturally lowers her arm while speaking smoothly."
+  },
+  {
+    "id": 22,
+    "code": "S22",
+    "category": "math_intuition",
+    "name_zh": "轻巧手势示意微步",
+    "visual_zh": "右手在体前轻松比出小幅微调动作，说明极小步长或精细变化，随后自然放下",
+    "when_to_use": "讲解极小学习率或精细参数微调",
+    "prompt": "She briefly brings her relaxed right hand near lower chest level showing a delicate small-step adjustment, smiling warmly before letting her hand drift smoothly back down."
+  },
+  {
+    "id": 23,
+    "code": "S23",
+    "category": "math_intuition",
+    "name_zh": "适度打开说明批量",
+    "visual_zh": "双手顺势向体侧轻松舒展约与肩同宽，表现批量矩阵同时计算多组样本，随即自然收拢",
+    "when_to_use": "讲解批量矩阵一次处理多组样本",
+    "prompt": "She opens both relaxed hands smoothly outward to roughly shoulder width near waist height to illustrate batch processing across multiple samples, then brings them comfortably back down."
+  },
+  {
+    "id": 24,
+    "code": "S24",
+    "category": "math_intuition",
+    "name_zh": "上下分层示意结构",
+    "visual_zh": "两手在体前轻松一上一下错开轻拍，表现网络分层或矩阵行列维度",
+    "when_to_use": "讲解模型层级结构、特征堆叠或矩阵维度",
+    "prompt": "She gestures fluidly with both relaxed palms stacked briefly at two gentle heights near her waist and lower chest to depict layered structure, smoothly lowering them as she finishes the phrase."
+  },
+  {
+    "id": 25,
+    "code": "S25",
+    "category": "emphasis_logic",
+    "name_zh": "流畅单手节奏强调",
+    "visual_zh": "随关键名词自然抬起一只手在胸前下方轻点强调，同时配合眼神和点头，说完顺势放回",
+    "when_to_use": "强调关键公式、关键名词或重要数值",
+    "prompt": "She speaks with lively calm poise, fluidly lifting one relaxed open hand to lower chest height on emphasized keywords and letting it drift comfortably back toward her waist between beats, with expressive eyes and gentle head nods."
+  },
+  {
+    "id": 26,
+    "code": "S26",
+    "category": "emphasis_logic",
+    "name_zh": "双手轻合稳重定调",
+    "visual_zh": "讲到重点结论时双手在腰胸前轻松向中间靠拢轻拍一下，随即柔和松开落回两侧",
+    "when_to_use": "给出核心原理解释或总结关键要点",
+    "prompt": "She speaks steadily with engaging eye contact, smoothly bringing both relaxed hands forward near waist-to-chest height for one calm decisive conversational beat on the main takeaway, then easing them comfortably back apart and downward."
+  },
+  {
+    "id": 27,
+    "code": "S27",
+    "category": "emphasis_logic",
+    "name_zh": "温和提醒避开误区",
+    "visual_zh": "配合轻微摇头或郑重点头，右手在腰胸前做柔和的轻摆提醒动作后立刻放松放下，不长时间立掌",
+    "when_to_use": "提醒学生避开过拟合、发散等常见误区",
+    "prompt": "She gives a polite thoughtful nod and makes a soft brief cautioning gesture with her relaxed right hand at waist height while warning about a common pitfall, then smoothly drops her hand back down naturally without holding a stiff palm."
+  },
+  {
+    "id": 28,
+    "code": "S28",
+    "category": "emphasis_logic",
+    "name_zh": "轻柔翻腕引导转折",
+    "visual_zh": "头部微偏，右手手腕轻松翻转掌心向上引出转折观点，随即自然回到交流姿势",
+    "when_to_use": "句意转折、换角度分析或引出反例",
+    "prompt": "She subtly tilts her head and smoothly turns her relaxed right palm upward at waist height to mark a shift in perspective, then flows effortlessly back into natural speaking posture."
+  },
+  {
+    "id": 29,
+    "code": "S29",
+    "category": "open_close",
+    "name_zh": "温和舒展开场欢迎",
+    "visual_zh": "微笑迎向镜头，双手在腰前轻松舒展微开一拍以建立亲和感，然后柔和回落",
+    "when_to_use": "课程或新问答开场破题",
+    "prompt": "She stands with an upright relaxed posture, greets the viewer warmly with a genuine smile and a fluid low-waist welcoming sweep of her open hands, then lets her arms relax comfortably down."
+  },
+  {
+    "id": 30,
+    "code": "S30",
+    "category": "open_close",
+    "name_zh": "轻盈引导过渡下节",
+    "visual_zh": "微笑着右手在腰间轻柔向前顺势一引，平滑衔接下一部分内容",
+    "when_to_use": "从原理讲解自然过渡到代码或下一问",
+    "prompt": "She smiles gently and sweeps her relaxed right hand lightly forward at waist height to guide the class smoothly into the next topic, then naturally lowers her arm."
+  },
+  {
+    "id": 31,
+    "code": "S31",
+    "category": "open_close",
+    "name_zh": "自然收尾双臂垂落",
+    "visual_zh": "面带温和笑容做完最后一下轻柔手势后，顺势将双臂完全放松垂落回身体两侧，嘴唇轻合收尾",
+    "when_to_use": "回答末尾放松收手，与下一题平滑衔接",
+    "prompt": "She concludes warmly with a gentle reassuring smile and soft nod, smoothly finishing her last light conversational motion and letting both arms relax completely down to rest naturally at her sides in a calm neutral posture."
+  }
+]

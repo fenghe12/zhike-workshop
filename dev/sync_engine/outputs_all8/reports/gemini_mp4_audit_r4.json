@@ -1,0 +1,184 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "01_stanford_interactive_graphics__slide_07_fullscreen.mp4",
+        "defects": [
+          "[00:14-00:19] misaligned_cue: Yellow multiply_highlight highlights only line 1 of the 3-line GOval(...) constructor call ('let dot = GOval(e.getX() - DOT_SIZE / 2,'), truncating mid-statement at the trailing comma and omitting continuation lines 2-3 ('e.getY() - DOT_SIZE / 2,' and 'DOT_SIZE, DOT_SIZE);') as well as 'dot.setFilled(true);' referenced by narration ('生成一个实心圆点')."
+        ],
+        "is_studio_vidu": false,
+        "note": "Audio, progressive reveals (Bullets 2-3 at 00:26 and 00:32), keyword-aligned highlights, bottom subtitle band clearance, and smooth end-of-clip spotlight release (00:38.4-00:38.9) are clean. Fails on misaligned_cue (score 2) because the 00:14-00:19 code highlight truncates the 3-line GOval(...) call after line 1. Minor (score 1 empty_or_premature_cue): at 00:26-00:31 the outer spotlight covers the full combined 2-bullet textbox (y=719..965), illuminating ~122px of blank space below Bullet 2 before Bullet 3 reveals at 00:32.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 1,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 7
+      },
+      {
+        "clip_file": "01_stanford_interactive_graphics__slide_12_fullscreen.mp4",
+        "defects": [
+          "[00:32-00:39] misaligned_cue / empty_or_premature_cue: Outer spotlight cutout on Bullet 6 (text y=502..541) balloons vertically to y=469..697, illuminating ~110px of empty space reserved for unrevealed Bullet 7 and bleeding 47px into the DrawLines window (y=650..697), slicing horizontally across the window so only its macOS title bar is bright while the canvas below is dimmed gray.",
+          "[00:39-00:44] misaligned_cue: Outer spotlight cutout on Bullet 7 (text y=567..605) extends down to y=696, again bleeding 46px across the DrawLines window title bar while dimming the active drawing canvas where the second diagonal line appears.",
+          "[00:21-00:44] misaligned_cue: Outer spotlight dims the active DrawLines simulation canvas throughout Sentences 4-7 while live simulation steps (drag starburst stack, line extension, line placement, second diagonal line) animate inside that canvas.",
+          "[00:21] transition_or_flicker_glitch: Outer spotlight dimming is completely off across Bullets 1-3 (00:06-00:20) and then abruptly turns on at 00:21 for Bullet 4 despite identical bullet-list plus canvas layout.",
+          "[00:08-00:20] visual_quality_and_cropping: Inside the DrawLines window yellow starburst, the wrapped text 'mouse' / 'down' overflows outside the circle boundary on the left and collides with the left triangular ray border.",
+          "[00:26-00:39] visual_quality_and_cropping: Two mouse cursors render simultaneously at both endpoints (left and right) of the single horizontal line in the DrawLines window until both vanish at 00:39."
+        ],
+        "is_studio_vidu": false,
+        "note": "All inner highlights and the 00:33-00:39 Apple Pencil blue underline (3px cleanly below descenders, zero contact) wait >=175ms after reveals, bottom subtitle clearance is clean, and end spotlight release (00:44.6-00:45.1) reaches full brightness. Minor av_sync_drift (score 1): Bullet 2 and the mousedown starburst reveal at 00:08 (~2.4s before the second spoken clause at 00:10). Fails on multiple clear defects: bloated Bullet 6-7 outer spotlight cutouts bleeding across the DrawLines title bar and illuminating unrevealed Bullet 7 space (00:32-00:44), dimming the active DrawLines canvas across 00:21-00:44, abrupt mid-list spotlight activation at 00:21, starburst 'mouse/down' text overflow (00:08-00:20), and duplicate cursors on the horizontal line (00:26-00:39).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 2,
+          "misaligned_cue": 3,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 12
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "01_stanford_interactive_graphics",
+    "course_summary": "Audited 2 rendered fullscreen clips for 01_stanford_interactive_graphics (slides 7 and 12); 0 of 2 passed. Slide 7 fails on misaligned_cue (score 2) because the 00:14-00:19 code highlight truncates the 3-line GOval(...) constructor call after line 1 (with a minor oversized outer spotlight over unrevealed Bullet 3 space at 00:26-00:31). Slide 12 fails across misaligned_cue (score 3), empty_or_premature_cue (score 2), transition_or_flicker_glitch (score 2), and visual_quality_and_cropping (score 2) due to oversized Bullet 6-7 spotlight cutouts slicing into the DrawLines window title bar and lighting blank space below Bullet 6 (00:32-00:44), dimming the active DrawLines simulation canvas after an abrupt mid-list spotlight onset at 00:21, starburst 'mouse/down' text overflow (00:08-00:20), and duplicate mouse cursors on the horizontal line (00:26-00:39). Both clips have clean subtitle clearance, zero descender contact on underlines, valid >=100ms reveal-to-cue delays, and smooth end-of-clip full-bright spotlight release."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "02_uw_conditional_prob_ch1__slide_11_fullscreen.mp4",
+        "defects": [
+          "[00:07-00:12] misaligned_cue: While narrating only the three green-boxed diagonal cells (1,3), (2,2), and (3,1) ('绿框正好框住 (1,3)、(2,2) 和 (3,1) 这三个单元格'), the blue hairline_frame draws a single 3x3 rectangle over (1,1)-(3,3), erroneously enclosing 6 non-matching cells ((1,1), (1,2), (2,1), (2,3), (3,2), (3,3), sums != 4); its top edge also enters the cyan D2=1..3 header row and its bottom edge protrudes ~19px into row 4 (D1=4).",
+          "[00:13-00:18] misaligned_cue: While narrating only Event B and Event A ('这三个结果构成了条件事件 B，而事件 A 要求红骰子 D1 的点数等于 5'), the translucent yellow multiply_highlight covers the entire 3-line left text block, erroneously highlighting the unmentioned third line 'Let C be \"the blue die is 3\"'."
+        ],
+        "is_studio_vidu": false,
+        "note": "A/V sync, reveal pacing (>1s gap before cue activation), spotlight transitions, P(A|B) highlight (00:19-00:24), closing full-bright release (00:24-00:31), original PPTX preservation, and bottom subtitle band (y=1016..1056, 131px below table) are clean. Fails on misaligned_cue (score 2) due to two over-broad cues: the 3x3 rectangular hairline_frame at 00:07-00:12 boxing 6 wrong cells along with the 3 diagonal green-boxed cells (and grazing the existing green borders / entering header and row-4 padding), and the 3-line multiply_highlight at 00:13-00:18 highlighting the unmentioned 'Let C' line alongside A and B.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 11
+      }
+    ],
+    "clips_audited": 1,
+    "clips_passed": 0,
+    "course_name": "02_uw_conditional_prob_ch1",
+    "course_summary": "0/1 clips passed QA for 02_uw_conditional_prob_ch1. Slide 11 has clean A/V sync, smooth progressive reveals and spotlight transitions, crisp uncropped PPTX rendering, and clean subtitle placement, but fails on misaligned_cue (score 2) due to two over-broad highlights: (1) at 00:07-00:12, a single 3x3 blue hairline_frame encloses 6 non-matching cells in addition to the three narrated diagonal cells (1,3), (2,2), and (3,1) while protruding slightly into the cyan header and row 4; (2) at 00:13-00:18, the yellow multiply_highlight covers all three lines including the unmentioned 'Let C be \"the blue die is 3\"' line when narration only discusses Event B and Event A."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "05_oregon_cis441_graphics__slide_11_fullscreen.mp4",
+        "defects": [
+          "00:22 (00:22.42-00:22.67) [empty_or_premature_cue]: Spotlight glow appears on empty blank lower-left space at 00:22.42 before the Image space reveal starts (00:22.46), and both the spotlight and blue hairline frame brighten around the 3D cube while the group's horizontal divider/diagonal arrow wipe is still finishing (completes at 00:22.67), violating the >=100ms post-reveal delay.",
+          "00:37-00:38 (00:37.54-00:37.75) [empty_or_premature_cue]: Screen space spotlight activates on blank space at 00:37.54, and during 00:37.58-00:37.71 both the bright spotlight box and blue hairline frame visibly render over the empty unrevealed right half while 'Screen space / All viewable objects within' is still wiping left-to-right (reveal completes at 00:37.75).",
+          "00:45 (00:45.25-00:45.46) [empty_or_premature_cue]: Device space spotlight begins fading in over the ~98%-blank area at 00:45.25, and during 00:45.29-00:45.42 both the spotlight glow and full blue hairline frame render over the empty unrevealed right half while 'All viewable objects within / 0<=x<=width, 0 <=y<=height' is still mid-wipe (reveal completes at 00:45.46).",
+          "00:45-00:52 (00:45.33-00:51.95) [misaligned_cue]: Device space hairline frame (x=1196..1619 around text x=1240..1610) has lopsided left padding (44px left vs 9px right) that crosses 16px past the PPTX vertical column divider (x=1212..1214) into the Screen space column, so the vertical divider slices through the top and bottom blue borders inside the frame and causes a 19px horizontal border overlap with the Screen space frame during the 00:45.29-00:45.54 cross-fade. At 00:38-00:45, the Screen space frame left edge (x=792) also sits directly on top of the Image/Screen column divider (x=792..795)."
+        ],
+        "is_studio_vidu": false,
+        "note": "Failed strict QA despite clean AV synchronization (00:00-00:52.29), uncropped 4:3 PPTX preservation, zero text/descender/subtitle occlusion, and smooth final spotlight release (00:51.75-00:52.25). Primary defects: (1) 3 of 4 progressive reveals (Image space at 00:22, Screen space at 00:37, Device space at 00:45) trigger spotlight/hairline-frame cross-fades immediately onto blank or mid-wipe space instead of waiting >=100ms after reveal completion (only Camera space at 00:08 waits cleanly until 00:08.92); (2) the Device space hairline frame (00:45-00:52) overshoots left across the PPTX vertical divider into the Screen space column (and briefly overlaps the Screen space frame during 00:45.29-00:45.54). Minor visual artifact noted (score 1): the outer white spotlight Gaussian feather is sharply clipped flat at the 4:3 slide canvas edges (y=991 on Image/Screen/Device space during 00:30-00:52, and x=1620 on Device space during 00:45-00:52).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 2,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 11
+      }
+    ],
+    "clips_audited": 1,
+    "clips_passed": 0,
+    "course_name": "05_oregon_cis441_graphics",
+    "course_summary": "Audited 1 clip (slide 11, 52.29s) for 05_oregon_cis441_graphics; 0/1 passed. Audio narration, subtitles, and semantic cue targeting stay aligned with zero text or subtitle occlusion, and the final dimming releases smoothly at 00:51.75-00:52.25. However, the clip fails on two noticeable defects: (1) premature spotlight and hairline-frame activation on blank/mid-wipe areas during 3 consecutive reveals (00:22.42-00:22.67 Image space, 00:37.54-00:37.75 Screen space, 00:45.25-00:45.46 Device space), and (2) the Device space hairline frame (00:45-00:52) extending 16px left across the vertical PPTX column divider into the Screen space column (also colliding with the Screen space frame during the 00:45 cross-fade). Minor spotlight feather clipping at the 4:3 slide canvas boundary (y=991 and x=1620) was also observed during 00:30-00:52."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "07_texas_black_holes__slide_06_fullscreen.mp4",
+        "defects": [
+          "00:36.96-00:37.33 (transition_or_flicker_glitch, visual_quality_and_cropping): When Einstein's portrait reveals, a large dark-maroon/near-black opaque rectangle (x~382..1435, y~248..455) containing both Einstein and a duplicate copy of the already-visible 'Via E = mc^2, this energy \"weighs\" 10 million Suns.' bullet fades and floats in over the existing text (which had already revealed at 00:06.54). During 00:36.96-00:37.21 (e.g. 00:37.04), this produces pronounced vertical double-ghosting on the 'Via E = mc^2...' line (the '=' sign visibly splits into three horizontal bars) and permanently darkens the middle band around 'Via E = mc^2' and Einstein from 00:37 through the final full-bright frame at 00:50.00.",
+          "00:37.08-00:37.38 (empty_or_premature_cue): The hairline_frame around Einstein's portrait begins drawing at 00:37.08 while the portrait reveal (00:36.96-00:37.42) is still ~50% incomplete, violating the >=100ms post-reveal guard.",
+          "00:42.50-00:42.83 (empty_or_premature_cue): The hairline_frame around Donald Lynden-Bell's portrait begins drawing at 00:42.50 and reaches near-full opacity by 00:42.63 while the portrait reveal (00:42.46-00:42.83) is still visibly mid-fade-in, violating the >=100ms post-reveal guard.",
+          "00:42.70-00:49.58 (misaligned_cue, minor): The right vertical edge of Lynden-Bell's hairline_frame sits flush on the right pixel border of the portrait photo (0px padding vs ~12px padding on top, left, and bottom)."
+        ],
+        "is_studio_vidu": false,
+        "note": "Sentences 1-5 (00:00-00:36.9) render cleanly with well-placed highlights, a descender-clear curved underline on 'Via E = mc^2' (00:08-00:14), clean subtitle clearance, and >1.0s post-reveal cue delays (minor note: consecutive bullets reveal in pairs ~7s ahead of when the second bullet is spoken, and outer spotlight dimming only turns on starting at 00:30.08). However, the final two portrait reveals fail QA due to (1) a severe reveal/compositing glitch at 00:36.96-00:37.33 where an opaque dark-maroon box re-reveals and vertically double-ghosts the already-visible 'Via E = mc^2' line alongside Einstein and leaves a dark rectangular band permanently across the slide, and (2) premature hairline_frame activation mid-reveal on both Einstein (00:37.08) and Lynden-Bell (00:42.50).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 2,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 3,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 6
+      },
+      {
+        "clip_file": "07_texas_black_holes__slide_12_fullscreen.mp4",
+        "defects": [
+          "00:33.04-00:39.08 (misaligned_cue): During Sentence 5 ('既然昔日类星体如今大多已经熄火，沉寂的黑洞引擎理应就藏在许多邻近星系中央。'), the yellow multiply_highlight targets only the single final line ('in many nearby galaxies.') of the 5-line sentence ('Since almost all quasars / have now switched off, / dead quasar engines / should be hiding / in many nearby galaxies.'), truncating the first 4 lines mid-sentence even though the narration covers the entire 5-line sentence.",
+          "00:08.25-00:17.20 (misaligned_cue, minor): During Sentence 2 ('在宇宙诞生二十到三十亿年时，曲线冲上黄色高耸尖峰'), the figure_module_lightup box around the yellow peak stops along the horizontal axis line, leaving the adjacent X-axis tick labels '2' and '4' dimmed immediately below the box."
+        ],
+        "is_studio_vidu": false,
+        "note": "Audio-visual sync, progressive reveals, post-reveal cue delays (>=125ms at 00:00.46, >0.9s at 00:25.38 and 00:40.33), smooth spotlight transitions, full-bright end release (00:47.63-00:48.13), subtitle clearance, and image quality are all clean. However, the clip fails QA on misaligned_cue due to a clear mid-sentence truncation at 00:33.04-00:39.08 where the yellow highlight covers only the last 1 of 5 lines ('in many nearby galaxies.') of the second red paragraph.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 3,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 12
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "07_texas_black_holes",
+    "course_summary": "Audited 2 rendered MP4 clips for 07_texas_black_holes; 0 of 2 passed strict QA. Slide 6 fails due to a severe reveal/compositing glitch at 00:36.96-00:37.33 (an opaque dark-maroon rectangle floats in over the already-displayed 'Via E = mc^2' bullet alongside Einstein, causing vertical double-ghosting during reveal and leaving a permanent dark rectangular patch) and premature hairline_frame activation mid-reveal on both Einstein (00:37.08) and Donald Lynden-Bell (00:42.50). Slide 12 is otherwise visually and temporally clean but fails due to severe cue truncation at 00:33.04-00:39.08 where the yellow multiply_highlight covers only the final line ('in many nearby galaxies.') of a 5-line sentence spoken in full."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "08_bio_grain_rselected__slide_02_fullscreen.mp4",
+        "defects": [
+          "00:22-00:24 (00:22.44-00:24.32) [transition_or_flicker_glitch / av_sync_drift]: Outer spotlight and blue hairline frame linger for ~1.9s on the previous Sentence 3 Carolina Wren module after Sentence 4 ('霍斯特勒与霍林在2000年的研究指出，鹪鹩与红尾鵟各自响应着尺度依赖的景观结构。') starts and 'Hostetler and Holling 2000' reveals at 00:22.44.",
+          "00:22-00:30 (00:22.44-00:30.00) [misaligned_cue]: Newly revealed citation 'Hostetler and Holling 2000' (00:22.44) sits dimmed outside the spotlight throughout Sentence 4 even while narration explicitly opens with '霍斯特勒与霍林在2000年的研究指出' (00:22.41-00:25.56); during 00:22.44-00:24.32 the active spotlight highlights the unrelated Carolina Wren module, and from 00:24.56-00:30.00 only the bottom two-line caption is spotlighted and highlighted.",
+          "00:24 (00:24.32-00:24.48) [empty_or_premature_cue]: Outer spotlight cutout activates across the full width of the bottom caption box while 'Representation of scale-dependent landscape / structures responded to by a wren and a hawk.' is still mid-wipe (~35%-75% revealed), lighting up blank empty space ahead of the wiping text before reveal finishes at 00:24.48 (inner yellow multiply_highlight waits cleanly until 00:24.72).",
+          "00:14-00:15 (00:14.76-00:14.92) [empty_or_premature_cue]: Outer spotlight cross-fade begins lighting up the lower Carolina Wren module at 00:14.76 over blank space before the 'Carolina Wren' label starts (00:14.80) and finishes (00:14.92) wiping in (inner blue hairline frame waits cleanly until 00:15.16)."
+        ],
+        "is_studio_vidu": false,
+        "note": "Slide 2 (38.0s) preserves the original PPTX diagram uncropped with clean layout, crisp Chinese subtitles (no tofu or occlusion), accurate figure_module_lightup coverage of both the Red-tailed Hawk (00:07-00:14) and Carolina Wren (00:15-00:22) modules including all adjacent diagram labels, clean full-line yellow multiply_highlight on the bottom two-line caption (00:24.7-00:30.0), and smooth release to full-bright clean framing on Sentence 5 (00:30-00:38). It fails QA due to the ~1.9s spotlight/frame lingering on Carolina Wren into Sentence 4 (00:22.44-00:24.32), leaving 'Hostetler and Holling 2000' dimmed outside any cue during Sentence 4, and premature outer spotlight activation during the reveal wipes at 00:14.76-00:14.92 and 00:24.32-00:24.48. Additional audio note: TTS mispronounces the character '鵟' inconsistently at 00:07, 00:17, and 00:27.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 2,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 3,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 2
+      }
+    ],
+    "clips_audited": 1,
+    "clips_passed": 0,
+    "course_name": "08_bio_grain_rselected",
+    "course_summary": "Audited 1 clip (slide 2, 0 passed, 1 failed). Visual preservation, subtitle clearance, and steady-state cue geometry on the two bird modules and bottom two-line caption are clean, but Sentence 4 exhibits a ~1.9s lingering spotlight and hairline frame on the previous Carolina Wren module (00:22.44-00:24.32), omits the newly revealed 'Hostetler and Holling 2000' citation from spotlighting while it is spoken, and triggers outer spotlight cross-fades prematurely over blank space during reveal wipes at 00:14.76-00:14.92 and 00:24.32-00:24.48."
+  }
+]

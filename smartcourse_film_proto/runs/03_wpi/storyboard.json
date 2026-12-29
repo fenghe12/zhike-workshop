@@ -1,0 +1,1674 @@
+{
+  "course_slug": "03_wpi_editorial",
+  "course_tag": "数据呈现",
+  "course_code": "IMGD 2905 / WPI",
+  "theme_id": "editorial_coral",
+  "slides": [
+    {
+      "page": 1,
+      "section": "数据呈现导学",
+      "template": "hero_cover",
+      "teacher_host": true,
+      "kicker": "WORCESTER POLYTECHNIC INSTITUTE  ·  IMGD 2905  ·  CHAPTER 2",
+      "headline": "Presenting Data\n数据呈现与图表设计",
+      "subhead": "从变量类型选图、图表准则优化到识破视觉误导",
+      "tagline": "为每类数据匹配清晰图表，用最少墨水传递最大信息量",
+      "figure_asset": "img_1",
+      "chips": [
+        {
+          "title": "图表类型选型",
+          "desc": "覆盖分类、数值及游戏遥测可视化"
+        },
+        {
+          "title": "优秀图表准则",
+          "desc": "降低阅读负担、减墨降噪与逐项核验"
+        },
+        {
+          "title": "常见错误与误导",
+          "desc": "识别非零起点、断轴与图形面积失真"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "欢迎学习伍斯特理工学院游戏分析第二章，数据呈现与图表设计，把原始数据转化为清晰图表。",
+          "subtitle": "WPI IMGD 2905 第二章：Presenting Data 数据呈现与图表设计"
+        },
+        {
+          "narration": "本章分为三大模块：先认识常用与游戏分析图表，再掌握设计准则，最后剖析常见错误与视觉误导。",
+          "subtitle": "课程主线：图表类型选型 → 优秀图表准则 → 常见错误与误导剖析"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "课程目录",
+      "template": "flow_pipeline",
+      "teacher_host": true,
+      "headline": "本章学习路线：三步掌握数据呈现",
+      "subhead": "OUTLINE  ·  TYPES OF CHARTS (NEXT) → GUIDELINES → COMMON MISTAKES",
+      "steps": [
+        {
+          "node": "图表类型",
+          "sub": "Types of Charts",
+          "caption": "即将进入：分类图表、数值图表与游戏行为分析图"
+        },
+        {
+          "node": "设计准则",
+          "sub": "Guidelines",
+          "caption": "降低读者理解成本、最大化信息量与信息墨水比"
+        },
+        {
+          "node": "常见错误",
+          "sub": "Common Mistakes",
+          "caption": "警惕多轴堆砌、非零坐标起点与面积比例失真"
+        }
+      ],
+      "takeaway": "先选对图表形式，再用设计准则反复打磨，最后排查常见视觉误区",
+      "beats": [
+        {
+          "narration": "先看整体目录：我们将依次学习各类图表选型、优秀图表设计准则，以及日常常见错误与误导案例。",
+          "subtitle": "本章路线：图表类型（本节先讲）→ 图表设计准则 → 常见错误与误导"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "section": "变量类型分类",
+      "template": "comparison_matrix",
+      "headline": "选对图表的起点：区分变量类型",
+      "subhead": "“RIGHT” CHART DEPENDS ON VARIABLE TYPE · QUALITATIVE VS QUANTITATIVE",
+      "columns": [
+        {
+          "title": "定性有序变量",
+          "metric": "Ordered",
+          "items": [
+            "属于分类变量（Qualitative），具有明确等级顺序",
+            "示例：游戏段位青铜、白银、黄金（Bronze → Gold）",
+            "制图时应保留自然先后次序"
+          ]
+        },
+        {
+          "title": "定性无序变量",
+          "metric": "Unordered",
+          "items": [
+            "属于分类变量，仅代表不同类别或状态",
+            "示例：场上位置或英雄职责（辅助、坦克、打野）",
+            "适合按频数高低排序展示"
+          ]
+        },
+        {
+          "title": "定量离散变量",
+          "metric": "Discrete",
+          "items": [
+            "属于数值变量（Quantitative），取可数整数值",
+            "示例：赛季进球数、购买皮肤数量",
+            "常通过频数分布表或柱形直方图呈现"
+          ]
+        },
+        {
+          "title": "定量连续变量",
+          "metric": "Continuous",
+          "items": [
+            "属于数值变量，可在区间内连续取值",
+            "示例：移动速度、击杀死亡比、胜率百分比",
+            "适合直方图、累积分布图或散点图"
+          ]
+        }
+      ],
+      "takeaway": "先判断变量属于定性分类还是定量数值，再进一步细分有序无序或离散连续，才能选对图表",
+      "beats": [
+        {
+          "narration": "选对图表取决于变量类型：定性分类变量分为有序和无序两类，定量数值变量分为离散与连续两类。",
+          "subtitle": "变量分类树：定性（有序 / 无序）与定量（离散 / 连续）决定图表选型"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "section": "分类：柱状图",
+      "template": "figure_focus",
+      "headline": "分类数据：柱状图（Bar Chart）",
+      "subhead": "CATEGORICAL: BAR CHART · EXER-WALLS VS PAYWALLS IN MOBILE GAMES",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "长度编码",
+          "title": "矩形长度直观表示频数或数值",
+          "desc": "相比纯数字表格更便于横向对比大小；柱子既可竖直排布，也可转为横向条形图。",
+          "zoom": 1.04,
+          "focus_xy": [0.5, 0.58]
+        },
+        {
+          "badge": "手游案例",
+          "title": "付费墙金额与步行替代时长",
+          "desc": "付费墙从 0.25 美元升至 20 美元时，玩家愿意用步行解锁的平均时长从约 11 分钟升至近 39 分钟。",
+          "zoom": 1.04,
+          "focus_xy": [0.5, 0.58]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "柱状图用矩形长度对比数值，比纯表格更直观。如图中手游研究，付费墙越高，玩家愿意步行的替代时长越长。",
+          "subtitle": "柱状图用柱长直观对比数值：付费墙越高，玩家愿意步行的替代时长越长"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "section": "分类：帕累托图",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/wpi03_p05_pareto_chart.py",
+      "headline": "分类数据：帕累托图（Pareto Chart）",
+      "subhead": "BAR CHART SORTED MOST TO LEAST FREQUENT + CUMULATIVE PERCENTAGE LINE",
+      "beats": [
+        {
+          "narration": "帕累托图把频数柱子按从高到低降序排列，同时在右轴叠加一条从零升到百分之百的累计百分比折线。",
+          "subtitle": "帕累托图 = 降序频数柱状图 + 累计百分比折线（双纵轴组合图）"
+        },
+        {
+          "narration": "当累计曲线跨过百分之八十参考线，排在前三的关键少数一目了然；表格中用美元符号锁定总和即可算出累计值。",
+          "subtitle": "聚焦前 3 类贡献 80% 的关键少数；Excel 用 D$2:D$12 锁定范围求累计占比"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "section": "分类：饼图",
+      "template": "figure_focus",
+      "headline": "分类数据：饼图（Pie Chart）",
+      "subhead": "CATEGORICAL: PIE CHART · TEAM FORTRESS 2 PLAYING FREQUENCY",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "部分与整体",
+          "title": "扇形面积展示各类别占比",
+          "desc": "军团要塞二调查中，从未玩过占 50%，很少玩占 28.6%，一眼即可看清整体构成比例。",
+          "zoom": 1.03,
+          "focus_xy": [0.55, 0.54]
+        },
+        {
+          "badge": "适用限制",
+          "title": "切片宜少，跨饼对比困难",
+          "desc": "人眼难以精准量化扇形角度差异，因此饼图仅适合类别很少的场景，也尽量避免并排对比多个饼图。",
+          "zoom": 1.03,
+          "focus_xy": [0.55, 0.54]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "饼图用扇形面积表示各类别占整体的比例，如图中军团要塞二游玩频率。因人眼难精读角度，切片宜少且忌跨饼比较。",
+          "subtitle": "饼图展示部分占整体比例：切片越少越清晰，难以精确比较多个饼图"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "section": "交叉分类表",
+      "template": "figure_focus",
+      "headline": "分类数据：交叉分类表（Cross-Classification）",
+      "subhead": "MULTI-COLUMN CONTINGENCY TABLE FOR 2+ CATEGORICAL VARIABLES",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "多维联动",
+          "title": "同时呈现两个以上分类变量",
+          "desc": "表中按年级与是否住校交叉统计 388 名学生：大一住校 100 人，大四则降至仅 1 人住校。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.54]
+        },
+        {
+          "badge": "透视实操",
+          "title": "Excel 数据透视图快速生成",
+          "desc": "在成绩表 grades.xlsx 中选中专业与等级两列，插入透视图并分别拖入坐标轴与数值区域即可汇总。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.54]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "交叉分类表可同时统计两个以上分类变量。示例按年级与是否住校交叉汇总，能清晰看出高年级住校人数骤降。",
+          "subtitle": "交叉分类表：同时汇总多维分类计数与占比（年级 × 住校状态示例）"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "section": "数值：频数分布",
+      "template": "comparison_matrix",
+      "headline": "数值数据：频数分布表（Frequency Distribution）",
+      "subhead": "GROUPING NUMERIC VALUES INTO EQUAL BINS · CHAMPION SKINS SURVEY",
+      "columns": [
+        {
+          "title": "原始调查样本",
+          "metric": "n = 20",
+          "items": [
+            "调查玩家用点券购买英雄皮肤的数量",
+            "原始记录：1, 2, 1, 0, 3, 4, 0, 1, 1, 1, 2, 2, 3, 2, 3, 2, 1, 4, 0, 0",
+            "零散数字难以直接看出集中区间"
+          ]
+        },
+        {
+          "title": "分组频数与占比",
+          "metric": "0 – 4 款",
+          "items": [
+            "0 款：4 人（20%） · 1 款：6 人（30%）",
+            "2 款：5 人（25%） · 3 款：3 人（15%）",
+            "4 款：2 人（10%），峰值集中在 1 至 2 款"
+          ]
+        },
+        {
+          "title": "经验分箱参考",
+          "metric": "等宽分组",
+          "items": [
+            "≤ 100 个数据点：建议划分 7–10 组",
+            "101–200 个数据点：建议划分 11–15 组",
+            "200+ 数据点：建议 13–20 组，两端极端值可开口"
+          ]
+        }
+      ],
+      "takeaway": "频数分布把零散数值归入等宽区间并统计频次与占比，组数过多会降低可读性",
+      "beats": [
+        {
+          "narration": "数值数据可先按等宽区间统计频数分布。如图中皮肤购买调查，分组后峰值一目了然，样本越多分箱数也应相应增加。",
+          "subtitle": "频数分布：按样本量选择合适组数（≤100 点用 7–10 组，200+ 用 13–20 组）"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "section": "累积分布图",
+      "template": "figure_focus",
+      "headline": "数值数据：累积分布图（Cumulative Distribution）",
+      "subhead": "CDF SHOWING PROPORTION AT OR BELOW EACH VALUE · LOL PATCH CHANGES",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "分布全貌",
+          "title": "一眼读取最小值、中位数与最大值",
+          "desc": "纵轴表示取值小于等于横轴的累计比例，对应纵轴 0.5 处即可直接读出各组数据的中位数。",
+          "zoom": 1.04,
+          "focus_xy": [0.60, 0.50]
+        },
+        {
+          "badge": "多线对比",
+          "title": "英雄联盟补丁改动量对比",
+          "desc": "缺陷修复与视觉改动曲线陡峭（大多低于 20 项），玩法改动曲线平缓延伸至近百项，差异立现。",
+          "zoom": 1.04,
+          "focus_xy": [0.60, 0.50]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "累积分布图显示小于等于某值的累计占比，便于直读最值与中位数。图中英雄联盟补丁可见玩法改动远多于修复。",
+          "subtitle": "累积分布图（CDF）：直观读出最值与中位数，对比多组数据分布形态"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "section": "数值：直方图",
+      "template": "figure_focus",
+      "headline": "数值数据：直方图（Histogram）",
+      "subhead": "BAR CHART FOR GROUPED NUMERICAL RANGES · NO GAPS BETWEEN ADJACENT BARS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "核心区别",
+          "title": "相邻柱体紧密相连表示连续区间",
+          "desc": "分类柱状图柱间留有明显空隙；直方图横轴为连续数值区间，因此相邻柱子紧贴无间隔。",
+          "zoom": 1.02,
+          "focus_xy": [0.5, 0.52]
+        },
+        {
+          "badge": "电竞实例",
+          "title": "职业选手年龄与对局时长分布",
+          "desc": "右上显示职业选手年龄集中在二十岁左右；左下对局时长在二十分钟投降节点出现显著尖峰。",
+          "zoom": 1.02,
+          "focus_xy": [0.5, 0.52]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "直方图呈现连续数值分组，相邻柱子紧贴无间隙。图中清晰展现了职业选手年龄峰值及二十分钟投降时长尖峰。",
+          "subtitle": "直方图用于连续数值区间（柱间无隙）：年龄分布峰值与 20 分钟投降尖峰"
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "section": "茎叶图",
+      "template": "formula_derivation",
+      "headline": "轻量手绘直方图：茎叶图（Stem and Leaf）",
+      "subhead": "“HISTOGRAM-LITE” FOR QUICK ANALYSIS WITHOUT SOFTWARE",
+      "legend_title": "16 个考试成绩茎叶排列",
+      "symbols": [
+        {"label": "90 分段", "expr": "9 | 6 5 9"},
+        {"label": "80 分段", "expr": "8 | 1 2 7 2 8 5"},
+        {"label": "70 分段", "expr": "7 | 5 2"},
+        {"label": "60 / 50", "expr": "6 | 6   ·   5 | 1 5 0"},
+        {"label": "40 / 30", "expr": "4 | (空) ·  3 | 4"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "拆分茎与叶",
+          "title": "十位数字列作左侧“茎”，个位数字依次排为右侧“叶”",
+          "formula": "成绩 81, 82, 87, 82, 88, 85  →  8 | 1 2 7 2 8 5"
+        },
+        {
+          "badge": "保留原始值",
+          "title": "横向叶长呈现分布轮廓，同时完整保留每一个精确原始分数",
+          "formula": "无需绘图软件即可纸笔快速洞察集中区间（80 分段最多）"
+        }
+      ],
+      "takeaway": "茎叶图相当于无需软件即可手绘的轻量直方图，兼顾分布形态与原始数值精度",
+      "beats": [
+        {
+          "narration": "没有软件时可用茎叶图手绘轻量直方图。将成绩十位列为茎、个位排成叶，既显八十分段集中，又完整保留原始数值。",
+          "subtitle": "茎叶图：十位为茎、个位为叶，纸笔即可兼顾分布形状与精确数值"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "section": "时间序列图",
+      "template": "figure_focus",
+      "headline": "数值数据：时间序列图（Time Series Plot）",
+      "subhead": "ASSOCIATE DATA WITH PROPORTIONALLY SPACED DATES",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "等距时间轴",
+          "title": "横轴日期必须按实际间隔成比例排布",
+          "desc": "右上 1993 至 2010 年曲线追踪了多款主流游戏发售期间，美国暴力犯罪率持续走低的长期走势。",
+          "zoom": 1.02,
+          "focus_xy": [0.5, 0.54]
+        },
+        {
+          "badge": "周期波动",
+          "title": "清晰揭示年度季节性规律",
+          "desc": "左下 2007 至 2011 年游戏销量月度曲线每年十一、十二月准时跃升，精准体现假日消费旺季。",
+          "zoom": 1.02,
+          "focus_xy": [0.5, 0.54]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "时间序列图按等比例日期排布横轴。右上展示犯罪率随年份下降的长期趋势，左下则直观呈现游戏销量的年底假日高峰。",
+          "subtitle": "时间序列图：横轴日期等比例排布，清晰揭示长期趋势与季节周期"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "section": "散点图",
+      "template": "figure_focus",
+      "headline": "数值数据：散点图（Scatter Plot）",
+      "subhead": "TWO NUMERICAL VARIABLES ON X & Y AXES TO REVEAL RELATIONSHIPS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "双变量关系",
+          "title": "每条轴映射一个数值变量",
+          "desc": "右上显示学习时长与测验成绩呈正相关；主图展示 OnLive 云游戏服务器数量与请求失败率的关系。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.55]
+        },
+        {
+          "badge": "建模前哨",
+          "title": "发现非线性拐点，指导后续建模",
+          "desc": "服务器在 20 至 30 台区间内失败率从近 100% 断崖式降至 10% 以下，40 台以上趋近于零。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.55]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "散点图在两轴分别映射数值变量以揭示关联规律。主图显示云游戏服务器增至二十到三十台时，失败率陡降，便于建模。",
+          "subtitle": "散点图揭示双数值变量关联与非线性拐点（OnLive 服务器失败率案例）"
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "section": "雷达图",
+      "template": "figure_focus",
+      "headline": "多维对比：雷达图（Radar / Kiviat Plot）",
+      "subhead": "LOL NA TEAMS GOLD DISTRIBUTION ACROSS 5 ROLES VS LEAGUE AVERAGE",
+      "figure_asset": "img_1",
+      "figure_bg": "#181a1f",
+      "callouts": [
+        {
+          "badge": "多轴星形",
+          "title": "又称星形图或基维亚特图",
+          "desc": "将上单、打野、中单、射手与辅助五个维度的经济占比放射展开，便于快速识别整体轮廓差异。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.5]
+        },
+        {
+          "badge": "战队风格",
+          "title": "蓝框战队轮廓对照橙框联盟均值",
+          "desc": "例如 DIG 与 GV 明显向上单倾斜，而 TIP 与 TL 则向中下路或辅助展开，一眼读出战术重心。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "雷达图又称星形图，适合多维度快速轮廓对比。图中北美战队五路经济分布叠在橙色均值上，各队战术偏好一目了然。",
+          "subtitle": "雷达图（星形图）：将战队五路经济分布叠加在均值轮廓上快速对比"
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "section": "更多图表家族",
+      "template": "concept_cards",
+      "headline": "远不止于此：丰富的扩展图表体系",
+      "subhead": "MANY MORE CHARTS · USE COMMON CHARTS WHEN EFFECTIVE, LEARN OTHERS AS NEEDED",
+      "anchor_badge": "选型策略",
+      "anchor_title": "常见优先，按需拓展",
+      "anchor_summary": "数据可视化领域还存在数十种专业图表。日常沟通若基础图表已能清晰达意，直接选用即可；遇到特殊业务问题时再按需学习专用图。",
+      "cards": [
+        {
+          "tag": "分布与多维",
+          "title": "气泡图、小提琴图与极坐标图",
+          "desc": "Bubble、Violin、Polar 与树状图（Tree），适合叠加第三维大小、密度分布或层级结构。"
+        },
+        {
+          "tag": "金融与进度",
+          "title": "瀑布图、K 线图、甘特图与 PERT 图",
+          "desc": "Waterfall、Candlestick、Kagi、Gantt 与 Pert，分别服务于增减拆解、行情波动与项目排期。"
+        },
+        {
+          "tag": "工程与专科",
+          "title": "史密斯圆图、列线图与语音元音图",
+          "desc": "Smith、Nomogram、Skyline、Vowel、Nolan 与 Natal，服务于射频工程、医学速算等垂直学科。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "除基础图表外，还有气泡图、小提琴图、瀑布图、甘特图等诸多专业图。常用图足够清晰就优先使用，特殊场景再按需拓展。",
+          "subtitle": "扩展图表原则：基础图表够清晰即优先使用，特定领域按需拓展专用图表"
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "section": "游戏分析图表",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "游戏数据可视化专章（Game Analytics Charts）",
+      "subhead": "WALLNER & KRIGLSTEIN (2015) · INTRODUCTION TO GAMEPLAY DATA VISUALIZATION",
+      "anchor_badge": "专题来源",
+      "anchor_title": "玩法遥测可视化三维度",
+      "anchor_summary": "基于 Wallner 与 Kriglstein 的游戏研究方法综述，游戏场景中的空间与行为遥测数据常围绕三大核心问题展开可视化。",
+      "cards": [
+        {
+          "tag": "维度 01",
+          "title": "玩家决策选择（Player Choices）",
+          "desc": "例如塔防建造兵种或装备搭配比例，常将饼图直接锚定到具体地图地块上。"
+        },
+        {
+          "tag": "维度 02",
+          "title": "活动空间密度（Density of Activities）",
+          "desc": "例如玩家停留、阵亡或任务失败的高频区域，常用地图热力图定位关卡瓶颈。"
+        },
+        {
+          "tag": "维度 03",
+          "title": "关卡移动与状态转移（Movement & Behavior）",
+          "desc": "通过轨迹叠加、区域转移矩阵与节点连线图，完整还原玩家探索路径与卡关位置。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "接下来进入游戏分析图表专题。玩法遥测可视化主要围绕三个核心维度展开：玩家选择偏好、活动空间密度以及关卡移动路径。",
+          "subtitle": "游戏遥测可视化三维度：玩家选择、活动空间密度、关卡移动与行为路径"
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "section": "玩家选择：空间饼图",
+      "template": "figure_focus",
+      "headline": "玩家选择可视化：地图叠加饼图",
+      "subhead": "PLAYER CHOICES – SPATIAL PIE CHARTS ON TOWER DEFENSE LOTS (KAYALI ET AL., 2014)",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "双通道编码",
+          "title": "颜色表类型，半径表建造总量",
+          "desc": "在塔防地图每个建筑地块上放置饼图：扇区颜色区分防御塔种类，圆半径反映该地块建塔次数。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.52]
+        },
+        {
+          "badge": "关卡洞察",
+          "title": "快速锁定热门点位与偏好组合",
+          "desc": "地图中下部通道旁的饼图明显更大且以红蓝为主，说明该区域是玩家最核心的防御布防带。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.52]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "塔防地图把饼图直接放到每个建筑地块上：扇区颜色表示防御塔类型比例，圆半径对应建造总量，热门防线一目了然。",
+          "subtitle": "空间饼图：地块饼图颜色表示防御塔类型比例，半径反映建造频次"
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "section": "玩家位置：热力图一",
+      "template": "figure_focus",
+      "headline": "玩家位置可视化：地图热力图（1/2）",
+      "subhead": "HEAT MAPS · TF2 GOLDRUSH DEATHS & TOWER DEFENSE COIN COLLECTION",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "阵亡热点",
+          "title": "左图：军团要塞二 Goldrush 阵亡密度",
+          "desc": "蓝绿过渡到橙红标示高频阵亡区域，右侧狭窄拐角处的亮红斑块暴露出火力高度集中的瓶颈点。",
+          "zoom": 1.02,
+          "focus_xy": [0.5, 0.52]
+        },
+        {
+          "badge": "资源走廊",
+          "title": "右图：塔防掉落金币拾取热区",
+          "desc": "绿色至红色高密条带清晰勾勒出敌人被集中击杀与玩家拾取金币的主要路线。",
+          "zoom": 1.02,
+          "focus_xy": [0.5, 0.52]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "地图热力图用冷暖色标示活动密度。左图高亮了军团要塞二的高频阵亡热点，右图则刻画出塔防玩家拾取金币的主走廊。",
+          "subtitle": "地图热力图：暖色高亮定位阵亡冲突区（左）与资源拾取主通道（右）"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "section": "玩家位置：热力图二",
+      "template": "figure_focus",
+      "headline": "玩家位置可视化：刺客信条关卡调优（2/2）",
+      "subhead": "ASSASSIN’S CREED TELEMETRY · PLAYTESTER FAILURE HOTSPOTS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "测试遥测",
+          "title": "精准标注测试玩家任务失败坐标",
+          "desc": "将大量内部测试人员的失败位置映射到城墙俯视地图上，绿点稀疏、黄橙红点代表高频受挫区。",
+          "zoom": 1.03,
+          "focus_xy": [0.46, 0.54]
+        },
+        {
+          "badge": "数据驱动调优",
+          "title": "针对红色热点直接下调关卡难度",
+          "desc": "热力图直接指导关卡设计师优化障碍布置与守卫巡逻，把数据洞察转化为更顺畅的玩家体验。",
+          "zoom": 1.03,
+          "focus_xy": [0.46, 0.54]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "刺客信条开发团队把测试人员的失败坐标画成热力图，迅速定位红色高难区域并针对性下调难度，直接改善关卡体验。",
+          "subtitle": "刺客信条遥测热力图：定位测试失败红区，针对性降低局部关卡难度"
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "section": "表格热力图",
+      "template": "figure_focus",
+      "headline": "热力图同样适用于数据表格",
+      "subhead": "HEAT MAP FOR TABLES VIA EXCEL CONDITIONAL FORMATTING",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "色阶编码",
+          "title": "用红黄绿底色凸显高低极值",
+          "desc": "2014 至 2016 年月度销售表中，深红立即标出低谷月份（如 520、521），深绿突出高峰月份（近千）。",
+          "zoom": 1.04,
+          "focus_xy": [0.48, 0.52]
+        },
+        {
+          "badge": "低门槛技巧",
+          "title": "Excel 条件格式一键生成",
+          "desc": "既保留每个单元格的精确数值，又赋予读者扫视整张表即可发现跨年趋势的视觉能力。",
+          "zoom": 1.04,
+          "focus_xy": [0.48, 0.52]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "热力图也能直接用在数值表格上。用条件格式给销量表添上红黄绿色阶，无需逐行心算即可一眼扫出红色低谷与绿色高峰。",
+          "subtitle": "表格热力图：借助色阶在保留精确数字的同时瞬间突显高低极值"
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "section": "玩家移动：轨迹图",
+      "template": "figure_focus",
+      "headline": "玩家移动可视化：关卡轨迹与多维着色（1/2）",
+      "subhead": "INFINITE MARIO PATH VISUALIZATIONS COUPLED WITH COLOR CODING",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "空间轨迹",
+          "title": "还原平台跳跃路线与落地簇集",
+          "desc": "在横版关卡背景上绘制多名玩家的连续移动弧线，直观暴露起跳点、陷落坑洞与高频绕行路段。",
+          "zoom": 1.03,
+          "focus_xy": [0.60, 0.50]
+        },
+        {
+          "badge": "三层语义着色",
+          "title": "技能水平、角色状态与皮肤电生理信号",
+          "desc": "上层颜色编码玩家熟练度，中层表示角色所处状态，下层红黄渐变映射皮肤电反应揭示紧张时刻。",
+          "zoom": 1.03,
+          "focus_xy": [0.60, 0.50]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "在横版关卡中叠加玩家跳跃轨迹，并分别用颜色编码熟练度、角色状态和皮肤电生理紧张度，能让路径与情绪同步显现。",
+          "subtitle": "移动轨迹着色（Infinite Mario）：叠加熟练度、角色状态与生理紧张度"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "section": "玩家移动：流向矩阵",
+      "template": "figure_focus",
+      "headline": "玩家移动可视化：区域流向与转移矩阵（2/2）",
+      "subhead": "WORLD OF WARCRAFT OUTLAND · GEOGRAPHIC FLOW MAP VS TRANSITION MATRIX",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "左图：空间流向",
+          "title": "沙塔斯城成为外域核心交通枢纽",
+          "desc": "地图上圆点大小与连线直观展示地理拓扑，但跨区箭头高度交叉，难以精读任意两区之间的流量。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.52]
+        },
+        {
+          "badge": "右图：转移矩阵",
+          "title": "单元格深浅精准编码 1–233 跨区人次",
+          "desc": "把起点与终点排成行列矩阵并用蓝色深浅着色，彻底消除连线遮挡，清晰凸显各区域进出频次。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.52]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "魔兽世界外域的跨区移动图中，左侧地图箭头相互遮挡，右侧改用蓝色深浅编码的转移矩阵，彻底消除交叉并突出枢纽。",
+          "subtitle": "跨区移动双视图：地图流向保留空间感，转移矩阵消除连线重叠"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "section": "玩家行为：节点图",
+      "template": "figure_focus",
+      "headline": "玩家行为可视化：状态转移节点连线图",
+      "subhead": "NODE-LINK BEHAVIOR GRAPH · PUZZLE GAME DOGEOMETRY (WALLNER & KRIGLSTEIN)",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "状态图谱",
+          "title": "节点代表解谜局面，边宽代表经过人数",
+          "desc": "在修路解谜游戏 DOGeometry 中，橙色大圆是初始局面，粗箭头标出大多数玩家走过的主流思路。",
+          "zoom": 1.03,
+          "focus_xy": [0.55, 0.50]
+        },
+        {
+          "badge": "卡关诊断",
+          "title": "一眼发现探索分支与反复回环死胡同",
+          "desc": "外围细碎分支和回环箭头直观显示出玩家在哪里反复试错或卡住，便于优化谜题引导提示。",
+          "zoom": 1.03,
+          "focus_xy": [0.55, 0.50]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "解谜行为可用节点连线图呈现：节点代表局面，连线粗细代表经过人数，主流通关路径和玩家反复卡关的分支一眼可见。",
+          "subtitle": "节点连线行为图：节点表局面、边宽表流量，直观定位探索分支与卡关点"
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "section": "设计准则导言",
+      "template": "figure_focus",
+      "teacher_host": true,
+      "headline": "第二部分：优秀图表设计准则",
+      "subhead": "OUTLINE · GUIDELINES FOR CHARTS (NEXT) · XKCD #833 LABEL YOUR AXES",
+      "figure_asset": "img_1",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "设计理念",
+          "title": "图表设计属于实践艺术，重在经验积累",
+          "desc": "图表类型部分已完成；接下来的设计准则并非僵化教条，多看多练就能凭直觉分辨优劣。",
+          "zoom": 1.02,
+          "focus_xy": [0.5, 0.5]
+        },
+        {
+          "badge": "经典漫画",
+          "title": "xkcd #833：不标坐标轴的图表毫无说服力",
+          "desc": "漫画调侃道：一张没有标明坐标轴含义的“感情走势图”，反而让人觉得对方连基本图表规范都做不好。",
+          "zoom": 1.02,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "现在进入第二部分：图表设计准则。图表设计属于重经验的实践艺术，正如这幅漫画所调侃的，不标坐标轴的图毫无说服力。",
+          "subtitle": "进入第二部分：优秀图表设计准则（xkcd #833：务必清晰标注坐标轴）"
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "section": "准则一：最低负担",
+      "template": "dual_mapping",
+      "teacher_host": true,
+      "headline": "优秀图表准则（1/5）：最小化读者阅读负担",
+      "subhead": "REQUIRE MINIMUM EFFORT FROM READER · PERHAPS THE MOST IMPORTANT METRIC",
+      "left_header": "图例框查找（Legend Box · 负担较高）",
+      "right_header": "曲线旁直接标注（Direct Labeling · 负担更低）",
+      "rows": [
+        {
+          "left_title": "视线频繁往返查表",
+          "left_desc": "读者先看虚线、点划线与实线样式，再抬头回图例框核对 a、b、c 对应关系",
+          "right_title": "视线一步到位直读",
+          "right_desc": "把 a、b、c 标签直接紧贴每条曲线末端，消除额外记忆与视线跳转"
+        },
+        {
+          "left_title": "占用绘图区角落空间",
+          "left_desc": "独立图例框容易遮挡数据趋势，线型越多时辨认出错概率越高",
+          "right_title": "天然释放画面空白",
+          "right_desc": "省去冗余图例边框，整体版面更清爽，曲线数量适中时优先采用"
+        },
+        {
+          "left_title": "双图二选一评判标准",
+          "left_desc": "面对展示相同数据的两张候选图表时，如何客观决定保留哪一张？",
+          "right_title": "把读者理解成本作为首要标尺",
+          "right_desc": "哪张图让读者花更少精力就能准确读懂核心结论，就优先选用哪一张"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "首要准则是最小化读者阅读负担。相比视线来回查表的独立图例框，把标签直接写在曲线旁边更省力、一眼即懂。",
+          "subtitle": "准则 1/5：降低读者理解负担为首要指标，优先采用直接标注取代图例框"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "section": "准则二：信息充分",
+      "template": "figure_focus",
+      "headline": "优秀图表准则（2/5）：最大化图表自明信息量",
+      "subhead": "MAXIMIZE INFORMATION · MAKE CHARTS SELF-SUFFICIENT WITH CLEAR LABELS & UNITS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "语义明确",
+          "title": "用具体关键词与完整单位取代模糊代号",
+          "desc": "写“Gold IV”取代“Player A”，写“每日对局数”与“游戏时长（秒）”，让坐标轴自带清晰语境。",
+          "zoom": 1.03,
+          "focus_xy": [0.55, 0.54]
+        },
+        {
+          "badge": "独立可读",
+          "title": "配齐刻度标签、数据值标签与图注",
+          "desc": "补充完整图注或独立标题（例如“游戏时长与玩家总时长熟练度关系”），脱离正文也能一眼读懂。",
+          "zoom": 1.03,
+          "focus_xy": [0.55, 0.54]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "第二条准则是最大化信息量并实现自明：用具体名称取代代号，坐标轴标清度量单位，并配上清晰图注，离开正文也能读懂。",
+          "subtitle": "准则 2/5：使用具体关键词、完整单位与说明性图注，实现图表自明"
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "section": "准则三：减少墨水",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/wpi03_p27_data_ink_ratio.py",
+      "headline": "优秀图表准则（3/5）：减少冗余墨水，提升信息墨水比",
+      "subhead": "MINIMIZE INK (1 OF 2) · MAXIMIZE INFORMATION-TO-INK RATIO & VISUAL CLARITY",
+      "beats": [
+        {
+          "narration": "第三条准则是减少冗余墨水。逐层剥离深色底纹、外框、密集网格与虚假三维阴影后，右侧信息墨水比从百分之三十二升至九十二。",
+          "subtitle": "准则 3/5：剥离底纹、密网与 3D 阴影，信息墨水比由 32% 升至 92%"
+        },
+        {
+          "narration": "同组数据也应选更省墨易读的视角：正如右下角对比，把运行率改画为停机率，既大幅减少墨水面积，又让节点差异一眼可见。",
+          "subtitle": "同数据优选：用停机率（Downtime = 1 − Uptime）取代运行率，差距立现"
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "section": "减墨提纯实践",
+      "template": "flow_pipeline",
+      "headline": "减墨实践：通过“做减法”提升图表清晰度",
+      "subhead": "MINIMIZE INK (2 OF 2) · DARKHORSE ANALYTICS “REMOVE TO IMPROVE”",
+      "steps": [
+        {
+          "node": "去除背景框",
+          "sub": "Strip Frames",
+          "caption": "清除深色画布底纹与多层装饰外边框"
+        },
+        {
+          "node": "精简网格线",
+          "sub": "Drop Grids",
+          "caption": "仅在必须精读数值时保留极淡辅助线"
+        },
+        {
+          "node": "移除图例框",
+          "sub": "Direct Labels",
+          "caption": "把系列文字与关键数值直接贴近数据绘制"
+        },
+        {
+          "node": "聚焦主信号",
+          "sub": "Highlight Data",
+          "caption": "淡化次要元素，用对比色突出核心结论"
+        }
+      ],
+      "takeaway": "好图表常是删出来的：逐一移除不承载新信息的装饰墨水，让数据本身成为视觉焦点",
+      "beats": [
+        {
+          "narration": "经典案例“以删促优”给出了减墨四步法：去除背景外框、精简网格线、用直接标注取代图例，最后用重点色突出核心信号。",
+          "subtitle": "“以删促优”四步法：去底框 → 简网格 → 直标注 → 突出核心数据"
+        }
+      ]
+    },
+    {
+      "page": 29,
+      "section": "准则四：遵循惯例",
+      "template": "figure_focus",
+      "headline": "优秀图表准则（4/5）：遵循普遍接受的制图惯例",
+      "subhead": "USE COMMONLY ACCEPTED PRACTICES · PRESENT WHAT READERS EXPECT",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "视觉预期",
+          "title": "原点在 (0,0)，自变量放横轴、因变量放纵轴",
+          "desc": "横轴默认线性等距递增（从左到右），纵轴自下而上递增；破例虽被允许，但会显著增加读者理解成本。",
+          "zoom": 1.03,
+          "focus_xy": [0.52, 0.50]
+        },
+        {
+          "badge": "房价示例",
+          "title": "截断纵轴让 2.5% 微涨看似暴涨三倍",
+          "desc": "右侧房价图把纵轴从 0 起算，还原 1998 年 8 万英镑到 1999 年 8.2 万英镑的温和变化，避免视觉夸张。",
+          "zoom": 1.03,
+          "focus_xy": [0.52, 0.50]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "第四条准则是遵循制图惯例，如零点起算、自变量放横轴且等距递增。右侧房价对比显示，破例截断纵轴会夸大微小涨幅。",
+          "subtitle": "准则 4/5：遵守零起点、自变量横轴与等距递增等惯例，谨慎破例"
+        }
+      ]
+    },
+    {
+      "page": 30,
+      "section": "准则五：避免歧义",
+      "template": "figure_focus",
+      "headline": "优秀图表准则（5/5）：消除视觉歧义",
+      "subhead": "AVOID AMBIGUITY · ORTHOGONAL 2D AXES, ORIGIN, CLEAR LABELS & SINGLE Y-AXIS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "杜绝 3D 透视",
+          "title": "直角平面坐标远胜倾斜三维柱图",
+          "desc": "右上 3D 柱图透视倾斜让 1995 年柱体视觉膨胀，甚至遮挡后方数值；改用右下平面直角图立见 1995 与 1997 持平。",
+          "zoom": 1.03,
+          "focus_xy": [0.54, 0.52]
+        },
+        {
+          "badge": "明确要素",
+          "title": "标出原点、区分各柱且坚持单纵轴",
+          "desc": "明确标注每条曲线或柱体对应含义，尽量不在同一张图上强行叠加多个不同量纲的纵轴变量。",
+          "zoom": 1.03,
+          "focus_xy": [0.54, 0.52]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "第五条准则是避免歧义：坚持垂直相交的平面直角坐标、标明原点并使用单纵轴。倾斜三维柱图会扭曲高度，二维平面最清晰。",
+          "subtitle": "准则 5/5：坚持平面直角坐标、明确原点与单纵轴，杜绝 3D 透视扭曲"
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "section": "图表核查清单",
+      "template": "comparison_matrix",
+      "headline": "优秀图表逐项核查清单（Raj Jain Box 10.1）",
+      "subhead": "CHECKLIST FOR GOOD CHARTS · FIVE DIMENSIONS FOR QUALITY AUDIT",
+      "columns": [
+        {
+          "title": "坐标轴与刻度",
+          "metric": "Axes & Scale",
+          "items": [
+            "双轴均有简洁自明标签与度量单位",
+            "范围与分度恰当、左到右下到上连续递增",
+            "多图比较使用统一标尺，柱序有逻辑"
+          ]
+        },
+        {
+          "title": "曲线与图例",
+          "metric": "Lines & Legend",
+          "items": [
+            "曲线数量精简可控，符号样式清晰可辨",
+            "每条曲线均有清晰标注或简洁图例",
+            "图例位置合理，不遮挡任何数据点"
+          ]
+        },
+        {
+          "title": "信息与波动",
+          "metric": "Information",
+          "items": [
+            "纵轴含随机性时标出误差棒等离散度指标",
+            "仅在读数必需时保留网格线，否则果断移除",
+            "所选变量组合比替代方案携带更多信息"
+          ]
+        },
+        {
+          "title": "整体自洽性",
+          "metric": "Overall",
+          "items": [
+            "整张图确实为读者增添有效信息",
+            "已删净不影响信息传达的多余曲线与文字",
+            "标题与图注二选一，且在正文中引用讲解"
+          ]
+        }
+      ],
+      "takeaway": "定稿前按坐标轴、曲线图例、波动信息与整体自洽四大维度逐条自检",
+      "beats": [
+        {
+          "narration": "这份经典核查清单从坐标轴刻度、曲线图例、误差棒与网格，以及整体自洽四个维度，帮助我们在定稿前逐条自检。",
+          "subtitle": "好图表核查清单：坐标轴刻度、曲线图例、误差网格、整体自洽四维把关"
+        }
+      ]
+    },
+    {
+      "page": 32,
+      "section": "图表讲述公式",
+      "template": "flow_pipeline",
+      "headline": "在报告与演讲中介绍图表的三步公式",
+      "subhead": "DESCRIBING A CHART IN REPORT & PRESENTATION · 3-STEP FORMULA",
+      "steps": [
+        {
+          "node": "先讲坐标轴",
+          "sub": "Describe Axes",
+          "caption": "例：横轴表示游戏开始后的经过时间，单位为秒"
+        },
+        {
+          "node": "再讲数据组",
+          "sub": "Data & Trends",
+          "caption": "例：蓝色散点代表玩家完成迷宫的平均耗时"
+        },
+        {
+          "node": "最后亮结论",
+          "sub": "Provide Message",
+          "caption": "例：注意红柱明显高于蓝柱，说明新方案耗时更长"
+        }
+      ],
+      "takeaway": "听众第一次看到你的图表，必须按“坐标轴 → 数据系列 → 核心观点”循序引导",
+      "beats": [
+        {
+          "narration": "在报告和演讲里介绍图表也有三步公式：先交代横纵坐标轴和单位，再说明各数据系列含义，最后点明核心比较结论。",
+          "subtitle": "图表讲述三步法：先说坐标轴与单位 → 再说明数据系列 → 最后点出核心观点"
+        }
+      ]
+    },
+    {
+      "page": 33,
+      "section": "准则部分小结",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "优秀图表设计准则小结",
+      "subhead": "GUIDELINES SUMMARY · ITERATIVE CRAFT & EXPLICIT AUDIENCE GUIDANCE",
+      "anchor_badge": "核心目标",
+      "anchor_title": "准确、简洁、清晰、合乎逻辑",
+      "anchor_summary": "每张图都值得对照清单逐项检验；清单中回答“是”的条目越多通常效果越好，少数有意识的破例必须有充分设计理由。",
+      "cards": [
+        {
+          "tag": "要点 01",
+          "title": "以清单促打磨，允许多轮试错",
+          "desc": "实践中很难一次成图，往往需要多次调整标尺、布局与配色才能得到最清晰的定稿。"
+        },
+        {
+          "tag": "要点 02",
+          "title": "牢记原则属于艺术，破例须有据",
+          "desc": "若某种非常规排布确实比默认规则更易理解，可以主动采用，但务必明确其合理理由。"
+        },
+        {
+          "tag": "要点 03",
+          "title": "务必配以文字或口头引导说明",
+          "desc": "读者与听众此前从未见过这张图，必须主动介绍坐标含义与关注重点，切勿裸图放飞。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "总结准则部分：每张图都应对照清单多轮打磨，力求准确简洁；牢记观众初次见图，必须配以清晰的文字或口头引导。",
+          "subtitle": "准则小结：清单自检 + 多轮迭代打磨 + 主动配以文字或口头引导"
+        }
+      ]
+    },
+    {
+      "page": 34,
+      "section": "常见错误导言",
+      "template": "flow_pipeline",
+      "teacher_host": true,
+      "headline": "第三部分：常见制图错误与误导图表",
+      "subhead": "OUTLINE · COMMON MISTAKES & MISLEADING CHARTS (NEXT)",
+      "steps": [
+        {
+          "node": "图表类型",
+          "sub": "已完成 ✓",
+          "caption": "掌握定性、定量与游戏遥测可视化选型"
+        },
+        {
+          "node": "设计准则",
+          "sub": "已完成 ✓",
+          "caption": "掌握低负担、高信息墨水比与核查清单"
+        },
+        {
+          "node": "常见错误",
+          "sub": "即将进入 →",
+          "caption": "逐一剖析六大制图通病与八类视觉误导陷阱"
+        }
+      ],
+      "takeaway": "接下来结合真实反例，学会排查日常六大常见错误并识别各类视觉误导手法",
+      "beats": [
+        {
+          "narration": "前两部分已经完成，现在进入第三部分：先梳理六大常见制图通病，再逐一拆解极具迷惑性的误导图表案例。",
+          "subtitle": "进入第三部分：六大常见制图错误 → 经典视觉误导图表剖析"
+        }
+      ]
+    },
+    {
+      "page": 35,
+      "section": "错误一：元素过多",
+      "template": "comparison_matrix",
+      "headline": "常见错误（1/6）：单图塞入过多备选项",
+      "subhead": "PRESENTING TOO MANY ALTERNATIVES ON ONE CHART · SHORT-TERM MEMORY LIMIT (5–7)",
+      "columns": [
+        {
+          "title": "折线图上限",
+          "metric": "≥ 6 条过多",
+          "items": [
+            "线条彼此交叉纠缠，难以追踪走势",
+            "人脑短时记忆容量约在 5 到 7 项之间",
+            "建议拆分为多张小图或聚焦关键曲线"
+          ]
+        },
+        {
+          "title": "柱状图上限",
+          "metric": "≥ 10 根过多",
+          "items": [
+            "柱体过密导致横轴标签拥挤难辨",
+            "信息过载使重点对比被淹没",
+            "可合并尾部小项或筛选核心组别"
+          ]
+        },
+        {
+          "title": "饼图上限",
+          "metric": "≥ 8 块过多",
+          "items": [
+            "细碎扇区角度接近，几乎无法比较",
+            "标签引线容易交错混乱",
+            "类别较多时改用降序条形图更清晰"
+          ]
+        },
+        {
+          "title": "直方图分箱",
+          "metric": "单组 < 5 过细",
+          "items": [
+            "每个柱内样本不足 5 个时随机起伏剧烈",
+            "曲线毛刺过多，掩盖真实总体分布",
+            "应适度加宽箱距以保证平滑稳健"
+          ]
+        }
+      ],
+      "takeaway": "受限于人类短时记忆 5 至 7 项的容量，单张图承载的对比元素切忌贪多求全",
+      "beats": [
+        {
+          "narration": "错误一是在单图塞入过多元素：受限于五到七项短时记忆，折线超六条、柱超十根或饼超八块，可读性都会大降。",
+          "subtitle": "错误 1/6：单图信息超载（折线 ≥6、柱 ≥10、饼 ≥8、直方图单组 <5）"
+        }
+      ]
+    },
+    {
+      "page": 36,
+      "section": "错误二：多纵轴混排",
+      "template": "figure_focus",
+      "headline": "常见错误（2/6）：单图强塞多个纵轴变量",
+      "subhead": "PRESENTING MANY Y-VARIABLES ON A SINGLE CHART · BETTER TO SEPARATE",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "阅读陷阱",
+          "title": "三条量纲各异的曲线挤在同一画框",
+          "desc": "图中把积分、每秒金币与补刀数三个纵轴强行叠放，读者必须反复辨认哪条线对应哪侧刻度。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.56]
+        },
+        {
+          "badge": "取舍原则",
+          "title": "优先分图展示；版面受限时宁删勿乱",
+          "desc": "期刊论文虽有篇幅约束，但与其强行拼凑造成歧义，不如拆分独立子图或直接删减次要指标。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.56]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "错误二是把积分、金币与补刀数多个纵轴强塞进一张图。这样极易混淆对应关系，应拆成分图，篇幅紧张时宁删勿乱。",
+          "subtitle": "错误 2/6：单图叠放多条不同单位纵轴极易混淆，应拆图或精简指标"
+        }
+      ]
+    },
+    {
+      "page": 37,
+      "section": "错误三：滥用符号",
+      "template": "dual_mapping",
+      "headline": "常见错误（3/6）：用抽象符号代替直白文字",
+      "subhead": "USING SYMBOLS IN PLACE OF TEXT · SAVES WRITER SECONDS, WASTES READER TIME",
+      "left_header": "抽象符号标注（晦涩难读）",
+      "right_header": "直白文字标注（一目了然）",
+      "rows": [
+        {
+          "left_title": "横轴仅标希腊字母  α",
+          "left_desc": "读者必须反复翻回正文查找 α 的定义，稍不留神就会直接跳过图表",
+          "right_title": "Player arrival rate（玩家到达率）",
+          "right_desc": "直接写明物理或业务含义，零查表成本即可读懂横轴变量"
+        },
+        {
+          "left_title": "纵轴仅标希腊字母  β",
+          "left_desc": "作者省了几秒打字时间，却把理解阻力转嫁给了每一位审稿人与读者",
+          "right_title": "Game launch rate（游戏启动率）",
+          "right_desc": "含义自明，离开正文独立截图也能准确传递实验结果"
+        },
+        {
+          "left_title": "曲线仅标  Y=1 / Y=3 / Y=5",
+          "left_desc": "缺少单位与变量名，数字 1、3、5 脱离上下文毫无信息量",
+          "right_title": "1 game/sec · 3 games/sec · 5 games/sec",
+          "right_desc": "补全完整数值与单位，三条曲线代表的不同负载条件瞬间清晰"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "错误三是在图上只标阿尔法、贝塔等抽象符号，迫使读者翻正文查定义甚至直接跳过；改用直白文字和单位清晰得多。",
+          "subtitle": "错误 3/6：用直白文字与单位（如 Player arrival rate）取代晦涩符号"
+        }
+      ]
+    },
+    {
+      "page": 38,
+      "section": "错误四：冗余干扰",
+      "template": "figure_focus",
+      "headline": "常见错误（4/6）：在图表中堆砌无关信息",
+      "subhead": "PLACING EXTRANEOUS INFORMATION ON CHART · BREAD PRICES 1848 & 2011",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "喧宾夺主",
+          "title": "过多标签与双套坐标轴严重分散注意力",
+          "desc": "图中把 1848 年欧洲与 2011 年中东两套麦价涨幅强行叠在同一散点图中，地名密集重叠难以辨认。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.62]
+        },
+        {
+          "badge": "克制原则",
+          "title": "只保留服务于核心观点的必要层级",
+          "desc": "不需要精确读数就关闭网格线；若只需展示平均用户趋势，就不要把每位个体的噪点全部铺满画面。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.62]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "错误四是在图中堆砌无关信息。如这张两世纪粮价散点图地名重重叠叠，无助于传达观点的网格与个体细节都应精简。",
+          "subtitle": "错误 4/6：冗余标签、双套坐标与不必要明细会掩盖图表核心观点"
+        }
+      ]
+    },
+    {
+      "page": 39,
+      "section": "错误五：刻度不当",
+      "template": "figure_focus",
+      "headline": "常见错误（5/6）：盲从软件自动坐标刻度",
+      "subhead": "SELECTING SCALE RANGES IMPROPERLY · ALMOST ALWAYS OVERRIDE AUTO DEFAULTS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "默认缺陷",
+          "title": "自动标尺常把数据挤在角落或贴在轴线上",
+          "desc": "如右图 “Not like this...” 所示，离群点或默认留白会压缩主体区域，也会造成刻度过密或过疏。",
+          "zoom": 1.03,
+          "focus_xy": [0.54, 0.54]
+        },
+        {
+          "badge": "实操铁律",
+          "title": "自动刻度只作初稿，实战中几乎总需手动微调",
+          "desc": "对照左图 “Like this...”，合理设定上下界与刻度间距，让主体数据舒展饱满且端点不与轴线重合。",
+          "zoom": 1.03,
+          "focus_xy": [0.54, 0.54]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "错误五是直接照搬软件自动刻度。自动范围常受离群点影响把主体挤到一角，实战作图几乎总需要手动调整上下界与刻度。",
+          "subtitle": "错误 5/6：软件自动刻度常压缩数据主体，实战中应主动手动微调范围"
+        }
+      ]
+    },
+    {
+      "page": 40,
+      "section": "错误六：误用折线",
+      "template": "figure_focus",
+      "headline": "常见错误（6/6）：对无序分类误用折线图",
+      "subhead": "USING LINE CHART INSTEAD OF COLUMN CHART FOR DISCRETE CATEGORIES",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "错误语义",
+          "title": "折线连段隐含“两点之间可连续插值”",
+          "desc": "图中把打野、上单、中单与辅助用绿色折线相连，但不同英雄位置之间根本不存在线性过渡或中间态。",
+          "zoom": 1.03,
+          "focus_xy": [0.50, 0.58]
+        },
+        {
+          "badge": "正确改法",
+          "title": "独立无序分类一律选用柱状图",
+          "desc": "当横轴各点之间没有连续插值意义时，用各自独立的柱体呈现数值，才能避免虚构走势趋势。",
+          "zoom": 1.03,
+          "focus_xy": [0.50, 0.58]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "错误六是对离散分类误用折线图。连线暗示中间可以插值，而打野、上单等无序英雄位置并无线性关系，应改用柱状图。",
+          "subtitle": "错误 6/6：折线隐含连续插值意义，无序分类数据应改用柱状图"
+        }
+      ]
+    },
+    {
+      "page": 41,
+      "section": "误导图表导言",
+      "template": "figure_focus",
+      "teacher_host": true,
+      "headline": "警惕视觉操纵：误导性图表剖析",
+      "subhead": "MISLEADING CHARTS · DARRELL HUFF “HOW TO LIE WITH STATISTICS”",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "经典警示",
+          "title": "《统计数字会撒谎》与统计素养名言",
+          "desc": "赫·乔·威尔斯曾预言：统计思维有朝一日会像读写能力一样，成为合格公民的必备素养。",
+          "zoom": 1.02,
+          "focus_xy": [0.5, 0.52]
+        },
+        {
+          "badge": "攻防双视角",
+          "title": "既避免无意误导，也练就识破歪曲的火眼",
+          "desc": "下面将逐一拆解截断零点、双曲线渲染、隐去离散度、按高缩放与断轴等常见视觉误导手法。",
+          "zoom": 1.02,
+          "focus_xy": [0.5, 0.52]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "接着剖析更具迷惑性的误导图表。正如名著《统计数字会撒谎》所警示，具备统计识图素养才能防止误导并看穿视觉操纵。",
+          "subtitle": "《统计数字会撒谎》：掌握识图素养，防范无意歪曲并识破视觉操纵"
+        }
+      ]
+    },
+    {
+      "page": 42,
+      "section": "误导：非零起点一",
+      "template": "figure_focus",
+      "headline": "误导手法：用非零起点任意放大或压扁差距（1/3）",
+      "subhead": "NON-ZERO ORIGINS TO EMPHASIZE · SAME DATA, OPPOSITE VISUAL IMPRESSION",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "左图：过度放大",
+          "title": "纵轴截取 2600–2610 制造巨大悬殊",
+          "desc": "把微小差值拉满整张纵轴高度，让 MINE 看起来远胜 YOURS，实际相对差距不足千分之四。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.56]
+        },
+        {
+          "badge": "右图：过度压扁",
+          "title": "纵轴拉高到 5200 又把差异抹平",
+          "desc": "相反，若把纵轴上限无故拉大到两倍，原本可能存在的趋势会被压成几乎重合的两条横线。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.56]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "移动原点和量程能随意操控观感：左图截取两千六百窄带把微差极度放大，右图把上限拉到五千二百又把差异彻底压平。",
+          "subtitle": "非零起点与量程操纵：截取窄区间过度放大（左）或拉大上限刻意压扁（右）"
+        }
+      ]
+    },
+    {
+      "page": 43,
+      "section": "误导：非零起点二",
+      "template": "figure_focus",
+      "headline": "历史名例：1938 年《邓氏评论》双图对比（2/3）",
+      "subhead": "DUN’S REVIEW, 1938 · “GOVT. PAY ROLLS UP!” VS “GOVT. PAY ROLLS STABLE!”",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "截断版本",
+          "title": "左图宣称“政府薪资飙升！”",
+          "desc": "纵轴只截取 1950 万至 2000 万美元窄带，1937 年年底的轻微回升被拉伸成陡峭冲天的尖峰。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.54]
+        },
+        {
+          "badge": "零点还原",
+          "title": "右图还原“政府薪资保持平稳！”",
+          "desc": "将纵轴恢复为 0 至 3000 万美元完整刻度后，同一组数据瞬间化作平缓横线，情绪渲染荡然无存。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.54]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "一九三八年《邓氏评论》给出经典双图：同一组政府薪资数据，左图截断纵轴看似冲天暴涨，右图补回零点立刻显出平稳。",
+          "subtitle": "1938 年《邓氏评论》：同一组薪资数据因是否从零起算呈现截然相反观感"
+        }
+      ]
+    },
+    {
+      "page": 44,
+      "section": "三四比例法则",
+      "template": "formula_derivation",
+      "headline": "校准坐标比例：四分之三法则（3/3）",
+      "subhead": "THREE-QUARTERS RULE · BALANCING ORIGIN AT (0,0) WITH READABLE SLOPE",
+      "legend_title": "比例校准关键参数",
+      "symbols": [
+        {"label": "坐标原点", "expr": "(0, 0) 保留零起点"},
+        {"label": "最大纵高", "expr": "H_max（最高点垂直高度）"},
+        {"label": "最大横距", "expr": "W_max（最右点水平距离）"},
+        {"label": "比例下限", "expr": "H_max ≥ 0.75 × W_max"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "守住零点",
+          "title": "保持横纵坐标交汇于零点，杜绝截断夸大",
+          "formula": "Origin  =  (0,  0)"
+        },
+        {
+          "badge": "校准高宽",
+          "title": "调节纵轴上限，使最高点纵高至少为最右点横距的四分之三",
+          "formula": "H_max  ≥  (3 / 4)  ×  W_max"
+        }
+      ],
+      "takeaway": "兼顾零起点与四分之三法则，既避免非零截断夸大，也防止纵轴拉得过高把趋势压平",
+      "beats": [
+        {
+          "narration": "为了兼顾零起点与清晰斜率，可遵循四分之三法则：原点固定在零零，令最高点垂直高度至少占最右点横距的四分之三。",
+          "subtitle": "四分之三法则：保留 (0,0) 原点，并令最高点纵高 H_max ≥ 3/4 × W_max"
+        }
+      ]
+    },
+    {
+      "page": 45,
+      "section": "误导：双重叠加图",
+      "template": "figure_focus",
+      "headline": "误导手法：关联指标“双重冲击”叠加图",
+      "subhead": "USING DOUBLE-WHAMMY GRAPH · REDUNDANT CORRELATED CURVES",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "重复渲染",
+          "title": "响应时间与有效吞吐量互为关联预测",
+          "desc": "用户数增加时响应时间上升、有效吞吐量下降，两者本质由同一系统负载机制联动决定。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.56]
+        },
+        {
+          "badge": "精简建议",
+          "title": "已知其一即可推知其二，只画一条即可",
+          "desc": "刻意把两条强相关曲线画成交叉剪刀形虽具视觉冲击，但并未增加新信息量，单指标呈现更客观。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.56]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "把响应时间和吞吐量两条高度关联的曲线叠在一张图上，虽然看似制造双倍冲击，但知一可知二，只画一条更客观简洁。",
+          "subtitle": "双重叠加图：强相关指标彼此可预测，单曲线表达比重复渲染更客观"
+        }
+      ]
+    },
+    {
+      "page": 46,
+      "section": "误导：隐去离散度",
+      "template": "figure_focus",
+      "headline": "误导手法：只画均值而隐去数据离散度",
+      "subhead": "PLOTTING QUANTITIES WITHOUT MEASURE OF SPREAD · MEAN ALONE IS NOT ENOUGH",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "左图：隐瞒波动",
+          "title": "仅画均值线制造“明显领先”假象",
+          "desc": "面对含随机波动的实验数据时，单看两条均值线会误以为 MINE 全面稳定高于 YOURS。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.58]
+        },
+        {
+          "badge": "右图：完整呈现",
+          "title": "补上离散区间后发现两者大面积重叠",
+          "desc": "画出上下波动范围或误差棒即可发现两组数据区间高度交错，均值差未必具备统计显著性。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.58]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "含随机波动的数据不能只画均值。左图看似稳定领先，右图补全上下离散范围后便暴露出两组数据实际高度重叠。",
+          "subtitle": "必须呈现离散度：补全波动区间或误差棒，防止把重叠数据误判为显著领先"
+        }
+      ]
+    },
+    {
+      "page": 47,
+      "section": "误导：按高缩放图标",
+      "template": "figure_focus",
+      "headline": "误导手法：象形图按高度等比缩放扭曲面积",
+      "subhead": "PICTOGRAMS SCALED BY HEIGHT · DOUBLING HEIGHT QUADRUPLES AREA",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "平方放大陷阱",
+          "title": "数值翻倍时高宽同乘二导致面积变四倍",
+          "desc": "人眼天然通过图形面积感知大小；左图把矩形高宽同时放大至两倍，把两倍差距夸张成四倍视觉冲击。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.58]
+        },
+        {
+          "badge": "面积校准",
+          "title": "缩放二维图标务必按面积比例换算",
+          "desc": "右图按面积控制比例（两倍数值对应高宽各放大约 1.41 倍，或保持等宽仅拉高），还原真实倍数感。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.58]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "人眼靠面积感知象形图大小。数值翻倍时若高宽同乘二，面积会变成四倍；如右图严格按面积比例缩放才能还原真实倍数。",
+          "subtitle": "象形图缩放原则：高宽同翻倍会使面积变 4 倍，务必按面积比例缩放"
+        }
+      ]
+    },
+    {
+      "page": 48,
+      "section": "误导：直方图箱宽",
+      "template": "figure_focus",
+      "headline": "误导手法：直方图分箱宽度选择不当",
+      "subhead": "INAPPROPRIATE CELL SIZE IN HISTOGRAM · SAME DATA LOOKS NORMAL OR EXPONENTIAL",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "同数据双面孔",
+          "title": "五组细箱呈对称正态，两组粗箱呈递减形态",
+          "desc": "左侧按步长 2 划分呈中间高两头低的对称分布；右侧粗暴合并为 0–6 与 6–10 两组，瞬间看似指数递减。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.58]
+        },
+        {
+          "badge": "调箱原则",
+          "title": "箱宽过粗掩盖细节，过细又丢失平滑度",
+          "desc": "找到恰当箱宽通常需要多次尝试，切勿仅凭一次默认分组就对底层分布类型下定论。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.58]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "同一份数据在直方图中选不同箱宽会判若两图：左图五组呈对称正态，右图合并为两组竟看似指数递减，务必多试分箱。",
+          "subtitle": "直方图箱宽敏感性：相同数据在不同分箱下可呈“正态”或“指数”截然不同形态"
+        }
+      ]
+    },
+    {
+      "page": 49,
+      "section": "误导：柱图断轴",
+      "template": "figure_focus",
+      "headline": "误导手法：在柱状图中使用断裂坐标轴",
+      "subhead": "BROKEN SCALES IN COLUMN CHARTS · 1953 COLLIER’S NEWSPAPER AD",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "断轴夸张",
+          "title": "拦腰截断柱体把微差放大成悬殊领先",
+          "desc": "和“非零起点”原理相通，在柱身中段插入省略断口后，微不足道的差距会显得高出好几倍。",
+          "zoom": 1.03,
+          "focus_xy": [0.52, 0.58]
+        },
+        {
+          "badge": "广告实证",
+          "title": "1953 年杂志发行量广告：3.2% 涨幅看似五倍",
+          "desc": "右下广告从 0 直接跳至 310 万，320.5 万相对 310.5 万仅增长约 3.2%，柱高却被拉长近五倍。",
+          "zoom": 1.03,
+          "focus_xy": [0.52, 0.58]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "柱状图拦腰断轴与非零起点如出一辙。右下杂志广告从零直接跳到三百一十万，使百分之三点二的微涨显得高出近五倍。",
+          "subtitle": "断轴误导（1953 杂志广告）：跳过 0–310 万让 3.2% 涨幅看似高出近 5 倍"
+        }
+      ]
+    },
+    {
+      "page": 50,
+      "section": "误导：图形花招一",
+      "template": "figure_focus",
+      "headline": "图形花招（1/2）：不规则酒杯引发的视觉错觉",
+      "subhead": "PICTORIAL GAMES · AUSTRALIAN WINE EXPORTS TO THE U.S. (1989–1997)",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "容器失真",
+          "title": "弧形杯壁使液面面积与数值非线性对应",
+          "desc": "酒杯底部窄、中部宽，1.04 到 6.77 百万加仑的液面填充面积远超真实线性比例，暗中放大增幅。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.58]
+        },
+        {
+          "badge": "时间不等距",
+          "title": "横轴年份间隔暗藏缩水（3 年、3 年、2 年）",
+          "desc": "1989、1992、1995 与 1997 等间距排列，进一步扭曲了出口增速的直观斜率。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.58]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "来看商业图形花招：这幅红酒出口图用弧形酒杯盛液面，杯壁上宽下窄扭曲了面积比例，末尾年份还缩短间隔夸大涨势。",
+          "subtitle": "图形花招 1/2：弧形酒杯扭曲面积比例，叠加不等距年份暗中放大增幅"
+        }
+      ]
+    },
+    {
+      "page": 51,
+      "section": "图形花招与总结",
+      "template": "figure_focus",
+      "teacher_host": true,
+      "headline": "图形花招（2/2）：葡萄藤曲线与全章总结",
+      "subhead": "PICTORIAL GAMES · GRAPEVINE ACREAGE CHART & CHAPTER 2 WRAP-UP",
+      "figure_asset": "slide_png",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "三重误导",
+          "title": "非零基线、缺失纵轴刻度与不等时间间距",
+          "desc": "葡萄种植面积从约 13.5 万增至 24.3 万英亩，装饰藤蔓配合截断零点与缩短末尾间隔，令涨幅显得格外陡峭。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.58]
+        },
+        {
+          "badge": "全章收束",
+          "title": "选对图、少冗余、守规范，让数据清晰发声",
+          "desc": "掌握图表选型、减墨提纯与误导识别三大能力，才能在游戏分析与日常汇报中做出高水准可视化。",
+          "zoom": 1.03,
+          "focus_xy": [0.5, 0.58]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "最后一例用葡萄藤画曲线，省去零点与纵轴刻度并缩短末尾跨度。全章完结，愿大家始终选对图表、精简墨水、守住规范。",
+          "subtitle": "图形花招 2/2 与总结：警惕装饰图遮蔽刻度与零点，坚持清晰规范呈现数据"
+        }
+      ]
+    }
+  ]
+}

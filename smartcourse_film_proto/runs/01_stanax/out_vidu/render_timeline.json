@@ -1,0 +1,403 @@
+{
+  "course_slug": "01_stanax_tech",
+  "theme_id": "tech_cyan",
+  "theme_name": "深海科技青蓝（计算机与工程）",
+  "use_vidu": true,
+  "with_bumpers": true,
+  "intro_dur_s": 3.2,
+  "outro_dur_s": 3.5,
+  "slides_dur_s": 227.91,
+  "total_dur_s": 234.61,
+  "host_slides": 3,
+  "slides": [
+    {
+      "page": 1,
+      "start_s": 0.0,
+      "end_s": 18.03,
+      "dur_s": 18.03,
+      "beat_times": [
+        [
+          0.3,
+          9.22
+        ],
+        [
+          9.5,
+          17.58
+        ]
+      ],
+      "beat_texts": [
+        "斯坦福 CS 106AX：Interactive Graphics 交互式图形编程导学",
+        "核心主线：事件驱动 → 一等函数与闭包 → DrawDots / DrawLines 实战"
+      ]
+    },
+    {
+      "page": 2,
+      "start_s": 18.03,
+      "end_s": 33.9,
+      "dur_s": 15.87,
+      "beat_times": [
+        [
+          0.3,
+          7.66
+        ],
+        [
+          7.94,
+          15.42
+        ]
+      ],
+      "beat_texts": [
+        "GLine 扩展方法：支持动态读取与修改线段的起点和终点坐标",
+        "setEndPoint(x, y) 是实现橡皮筋拖拽画线的关键接口"
+      ]
+    },
+    {
+      "page": 3,
+      "start_s": 33.9,
+      "end_s": 48.93,
+      "dur_s": 15.03,
+      "beat_times": [
+        [
+          0.3,
+          6.02
+        ],
+        [
+          6.3,
+          14.58
+        ]
+      ],
+      "beat_texts": [
+        "用户输入（鼠标点击、按键）发生时间异步，采用事件驱动模型",
+        "用户动作 → 生成事件对象 → 自动触发监听函数 → 更新图形窗口"
+      ]
+    },
+    {
+      "page": 4,
+      "start_s": 48.93,
+      "end_s": 65.6,
+      "dur_s": 16.67,
+      "beat_times": [
+        [
+          0.3,
+          7.46
+        ],
+        [
+          7.74,
+          16.22
+        ]
+      ],
+      "beat_texts": [
+        "一等函数（First-Class Functions）：函数可以像普通数据值一样操作",
+        "三大核心能力：赋值给变量、作为参数传递、作为函数返回值"
+      ]
+    },
+    {
+      "page": 5,
+      "start_s": 65.6,
+      "end_s": 80.39,
+      "dur_s": 14.79,
+      "beat_times": [
+        [
+          0.3,
+          5.94
+        ],
+        [
+          6.22,
+          14.34
+        ]
+      ],
+      "beat_texts": [
+        "传统 function 定义本质是函数赋值声明的简写形式",
+        "赋值语法：let fn = function(e) { ... }; （声明语句末尾需加分号）"
+      ]
+    },
+    {
+      "page": 6,
+      "start_s": 80.39,
+      "end_s": 101.82,
+      "dur_s": 21.43,
+      "beat_times": [
+        [
+          0.3,
+          8.5
+        ],
+        [
+          8.78,
+          20.98
+        ]
+      ],
+      "beat_texts": [
+        "将回调函数声明为外层函数的局部变量，构成闭包基础",
+        "闭包（Closure）= 函数定义 + 外层栈帧局部变量环境"
+      ]
+    },
+    {
+      "page": 7,
+      "start_s": 101.82,
+      "end_s": 122.57,
+      "dur_s": 20.75,
+      "beat_times": [
+        [
+          0.3,
+          9.7
+        ],
+        [
+          9.98,
+          20.3
+        ]
+      ],
+      "beat_texts": [
+        "DrawDots.js 核心：定义 clickAction(e) 在鼠标点击处生成圆点",
+        "每次点击通过 Closure 捕获的 gw 调用 gw.add(dot) 实时绘点"
+      ]
+    },
+    {
+      "page": 8,
+      "start_s": 122.57,
+      "end_s": 140.28,
+      "dur_s": 17.71,
+      "beat_times": [
+        [
+          0.3,
+          8.74
+        ],
+        [
+          9.02,
+          17.26
+        ]
+      ],
+      "beat_texts": [
+        "注册语句：gw.addEventListener(\"click\", clickAction);",
+        "登记监听后，窗口在每次鼠标单击时自动触发 clickAction"
+      ]
+    },
+    {
+      "page": 9,
+      "start_s": 140.28,
+      "end_s": 155.71,
+      "dur_s": 15.43,
+      "beat_times": [
+        [
+          0.3,
+          8.66
+        ],
+        [
+          8.94,
+          14.98
+        ]
+      ],
+      "beat_texts": [
+        "回调函数（Callback）：事件触发时由系统自动调用并传入参数 e",
+        "核心方法：e.getX() 与 e.getY() 返回鼠标事件的精确坐标"
+      ]
+    },
+    {
+      "page": 10,
+      "start_s": 155.71,
+      "end_s": 174.94,
+      "dur_s": 19.23,
+      "beat_times": [
+        [
+          0.3,
+          8.46
+        ],
+        [
+          8.74,
+          18.78
+        ]
+      ],
+      "beat_texts": [
+        "六种鼠标事件：click、dblclk、mousedown、mouseup、mousemove、drag",
+        "一次单击依次触发 mousedown → mouseup → click，仅监听类型生效"
+      ]
+    },
+    {
+      "page": 11,
+      "start_s": 174.94,
+      "end_s": 193.73,
+      "dur_s": 18.79,
+      "beat_times": [
+        [
+          0.3,
+          7.38
+        ],
+        [
+          7.66,
+          18.34
+        ]
+      ],
+      "beat_texts": [
+        "DrawLines() 在共同外层声明 gw 与共享变量 line",
+        "mousedown 创建零长 GLine，drag 持续调用 line.setEndPoint 更新终点"
+      ]
+    },
+    {
+      "page": 12,
+      "start_s": 193.73,
+      "end_s": 216.04,
+      "dur_s": 22.31,
+      "beat_times": [
+        [
+          0.3,
+          12.18
+        ],
+        [
+          12.46,
+          21.86
+        ]
+      ],
+      "beat_texts": [
+        "模拟过程：注册监听 → mousedown 建零长线 → drag 橡皮筋实时拉伸",
+        "mouseup 结束拖拽并固定线条，重复操作即可绘制多条新线段"
+      ]
+    },
+    {
+      "page": 13,
+      "start_s": 216.04,
+      "end_s": 227.91,
+      "dur_s": 11.87,
+      "beat_times": [
+        [
+          0.3,
+          11.42
+        ]
+      ],
+      "beat_texts": [
+        "本节总结：事件监听 + 一等函数 + 闭包 = 实时交互图形程序"
+      ]
+    }
+  ],
+  "verify_report": [
+    {
+      "page": 1,
+      "template": "hero_cover",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s01_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s01_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s01_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 12.26,
+      "vidu_frames": 443
+    },
+    {
+      "page": 2,
+      "template": "figure_focus",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s02_b00_5.1s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s02_b01_12.8s.png"
+      ]
+    },
+    {
+      "page": 3,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s03_b00_4.0s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s03_b01_11.7s.png"
+      ]
+    },
+    {
+      "page": 4,
+      "template": "concept_cards",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s04_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s04_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s04_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 10.43,
+      "vidu_frames": 408
+    },
+    {
+      "page": 5,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s05_b00_4.0s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s05_b01_11.5s.png"
+      ]
+    },
+    {
+      "page": 6,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s06_b00_5.6s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s06_b01_16.7s.png"
+      ]
+    },
+    {
+      "page": 7,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/cs01_p07_drawdots_closure.py",
+      "motion_diff_12": 2.763,
+      "motion_diff_23": 4.399,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s07_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s07_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s07_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 8,
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s08_b00_5.8s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s08_b01_14.4s.png"
+      ]
+    },
+    {
+      "page": 9,
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s09_b00_5.7s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s09_b01_12.9s.png"
+      ]
+    },
+    {
+      "page": 10,
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s10_b00_5.6s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s10_b01_15.3s.png"
+      ]
+    },
+    {
+      "page": 11,
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s11_b00_4.9s.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s11_b01_14.6s.png"
+      ]
+    },
+    {
+      "page": 12,
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/cs01_p12_drawlines_sim.py",
+      "motion_diff_12": 18.522,
+      "motion_diff_23": 18.409,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s12_mech_22pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s12_mech_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s12_mech_85pct.png"
+      ]
+    },
+    {
+      "page": 13,
+      "template": "hero_cover",
+      "teacher_host": true,
+      "frames": [
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s13_vidu_20pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s13_vidu_55pct.png",
+        "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/out_vidu/verify_frames/s13_vidu_85pct.png"
+      ],
+      "vidu_motion_mean": 9.57,
+      "vidu_frames": 288
+    }
+  ]
+}

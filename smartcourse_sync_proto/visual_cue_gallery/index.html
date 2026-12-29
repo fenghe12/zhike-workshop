@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>视觉提示截图参考</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 24px 64px;
+      background: #111418;
+      color: #eef1f5;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .wrap { max-width: 1400px; margin: 0 auto; }
+    h1 {
+      margin: 0 0 28px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .group {
+      margin-bottom: 42px;
+    }
+    .group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #262c36;
+      flex-wrap: wrap;
+    }
+    .group-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .group-head a {
+      color: #7ab3ff;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .group-head a:hover { text-decoration: underline; }
+    .note {
+      font-size: 12.5px;
+      color: #9aa5b5;
+      margin-left: 8px;
+      font-weight: 400;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    figure {
+      margin: 0;
+      background: #181c23;
+      border: 1px solid #262c36;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+      background: #fff;
+    }
+    figure img.dark-bg { background: #000; }
+    figcaption {
+      padding: 7px 10px;
+      font-size: 12px;
+      color: #b4becc;
+    }
+    video {
+      width: 100%;
+      max-height: 440px;
+      display: block;
+      margin-top: 12px;
+      background: #000;
+      border-radius: 10px;
+      border: 1px solid #262c36;
+    }
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #0a0c10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lb.open { display: flex; }
+    .lb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>视觉提示（Visual Cue）参考截图</h1>
+
+    <!-- 1. AutoLectures -->
+    <section class="group">
+      <div class="group-head">
+        <h2>1. AutoLectures <span class="note">细红框对齐配音时间</span></h2>
+        <a href="https://arxiv.org/abs/2505.02966" target="_blank" rel="noopener">arXiv:2505.02966 ↗</a>
+      </div>
+      <div class="grid-2">
+        <figure>
+          <img src="assets/crops/autolectures_slide1.png" alt="AutoLectures 21:11-21:15 红框" />
+          <figcaption>21:11–21:15 · 红框锁定误差项</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/crops/autolectures_slide2.png" alt="AutoLectures 23:00-23:03 红框" />
+          <figcaption>23:00–23:03 · 红框切到下方公式</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Paper2Video -->
+    <section class="group">
+      <div class="group-head">
+        <h2>2. Paper2Video / PaperTalker <span class="note">移动红色光标 + 头像</span></h2>
+        <a href="https://showlab.github.io/Paper2Video/" target="_blank" rel="noopener">官方演示页 ↗</a>
+      </div>
+      <div class="grid-3">
+        <figure>
+          <img src="assets/paper2video/papertalker_100_f2.jpg" alt="PaperTalker #100 红光标" />
+          <figcaption>#100 · 红色三角光标</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/paper2video/hinton_f2.jpg" alt="PaperTalker Hinton 红光标" />
+          <figcaption>Hinton 示例 · 红光标压字</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/paper2video/vis.png" alt="Paper2Video 四方法对比" />
+          <figcaption>Human / Veo3 / PresentAgent / PaperTalker 对比</figcaption>
+        </figure>
+      </div>
+      <video controls preload="metadata" poster="assets/paper2video/papertalker_100_poster.jpg">
+        <source src="assets/paper2video/papertalker_100.mp4" type="video/mp4" />
+      </video>
+    </section>
+
+    <!-- 3. PresentAgent-2 -->
+    <section class="group">
+      <div class="group-head">
+        <h2>3. PresentAgent-2 <span class="note">纯整页排版（无高亮/光标）</span></h2>
+        <a href="https://aigeeksgroup.github.io/PresentAgent-2/" target="_blank" rel="noopener">官方演示页 ↗</a>
+      </div>
+      <div class="grid-2">
+        <figure>
+          <img src="assets/presentagent/autosdf_f2.jpg" alt="PresentAgent-2 0:35" />
+          <figcaption>AutoSDF · 0:35</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/presentagent/autosdf_f3.jpg" alt="PresentAgent-2 1:10" />
+          <figcaption>AutoSDF · 1:10</figcaption>
+        </figure>
+      </div>
+      <video controls preload="metadata" poster="assets/presentagent/autosdf_poster.jpg">
+        <source src="assets/presentagent/autosdf_demo.mp4" type="video/mp4" />
+      </video>
+    </section>
+
+    <!-- 4. DynamicSlide -->
+    <section class="group">
+      <div class="group-head">
+        <h2>4. DynamicSlide <span class="note">已讲 / 当前红框 / 未讲模糊</span></h2>
+        <a href="assets/dynamicslide/uist2018_poster.png" target="_blank" rel="noopener">原版大图海报 ↗</a>
+      </div>
+      <div class="grid-3">
+        <figure>
+          <img src="assets/crops/dynamicslide_3states.png" alt="DynamicSlide 三态" />
+          <figcaption>Past / Current / Upcoming（模糊）</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/crops/dynamicslide_mapping.png" alt="DynamicSlide 条目连线时间戳" />
+          <figcaption>条目 ↔ 讲稿时间戳连线</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/crops/dynamicslide_fig1.png" alt="DynamicSlide 四种模式" />
+          <figcaption>NONE / HIDE / BLUR / POINTER</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. 3Blue1Brown -->
+    <section class="group">
+      <div class="group-head">
+        <h2>5. 3Blue1Brown <span class="note">同色绑定 + 灰框聚焦 + 动画联动</span></h2>
+        <a href="https://www.3blue1brown.com/lessons/fourier-series" target="_blank" rel="noopener">原课页面 ↗</a>
+      </div>
+      <div class="grid-2">
+        <figure>
+          <img class="dark-bg" src="assets/3b1b/constant_2_edit.jpg" alt="3Blue1Brown 聚焦频率 1" />
+          <figcaption>框选频率 1（e^{2πit}）联动下方旋转箭头</figcaption>
+        </figure>
+        <figure>
+          <img class="dark-bg" src="assets/3b1b/constant_3_edit.jpg" alt="3Blue1Brown 聚焦频率 -1" />
+          <figcaption>框切到频率 -1（同色标记）</figcaption>
+        </figure>
+        <figure>
+          <img class="dark-bg" src="assets/3b1b/infinite_1.jpeg" alt="3Blue1Brown 多项同色对应" />
+          <figcaption>分母 1 / 3 / 5 / 7 与波形颜色一一对应</figcaption>
+        </figure>
+        <figure>
+          <img class="dark-bg" src="assets/3b1b/heat_2.jpeg" alt="3Blue1Brown 3D 波动图" />
+          <figcaption>三维曲线高低区间青/黄双色着色</figcaption>
+        </figure>
+      </div>
+      <video controls preload="metadata" poster="assets/3b1b/constant_2_edit.jpg">
+        <source src="assets/3b1b/complex_1.mp4" type="video/mp4" />
+      </video>
+    </section>
+
+    <!-- 6. Khan Academy -->
+    <section class="group">
+      <div class="group-head">
+        <h2>6. Khan Academy <span class="note">暗底分色手写 + 箭头圈选</span></h2>
+        <a href="https://www.youtube.com/watch?v=0T0QrHO56qg" target="_blank" rel="noopener">YouTube 原片 ↗</a>
+      </div>
+      <div class="grid-2">
+        <figure>
+          <img class="dark-bg" src="assets/khan/blackboard_1280x720.jpg" alt="Khan Academy 真实电子黑板截图" />
+          <figcaption>Wikimedia 公开 1280×720 黑板截图（分色对应 + 手画箭头圈选）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7. StatQuest -->
+    <section class="group">
+      <div class="group-head">
+        <h2>7. StatQuest <span class="note">非当前项变灰 + 红框聚焦 + 弯箭头引导（B 站实帧）</span></h2>
+        <a href="https://www.bilibili.com/video/BV1Pr4y1e7A5?p=18" target="_blank" rel="noopener">B 站原视频（P18 贝叶斯）↗</a>
+      </div>
+      <div class="grid-2">
+        <figure>
+          <img src="assets/statquest/statquest_bayes_0825.png" alt="StatQuest 08:25 变灰加红框加弯箭头" />
+          <figcaption>P18 · 08:25 · 其余项压灰 + 红框锁定分子 + 红色弯箭头</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/statquest/statquest_bayes_1238.png" alt="StatQuest 12:38 双红框对比加双箭头" />
+          <figcaption>P18 · 12:38 · 双红框对比 + 双箭头指向 + 其余项变灰</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <div class="lb" id="lb"><img id="lb-img" alt="" /></div>
+  <script>
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lb-img');
+    document.querySelectorAll('figure img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  </script>
+</body>
+</html>

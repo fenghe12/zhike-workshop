@@ -2,9 +2,57 @@
 from __future__ import annotations
 
 import re
-from langdetect import DetectorFactory, LangDetectException, detect_langs
+try:
+    from langdetect import DetectorFactory, LangDetectException, detect_langs
+    DetectorFactory.seed = 0
+    _HAS_LANGDETECT = True
+except ImportError:  # pragma: no cover - deterministic fallback when langdetect wheel is absent
+    _HAS_LANGDETECT = False
 
-DetectorFactory.seed = 0
+    class LangDetectException(Exception):  # type: ignore[no-redef]
+        pass
+
+    class _LangProb:
+        def __init__(self, lang: str, prob: float):
+            self.lang = lang
+            self.prob = prob
+
+    _STOPWORDS = {
+        'en': {'the', 'and', 'for', 'that', 'this', 'with', 'from', 'are', 'is', 'of', 'to', 'in', 'about', 'can', 'will'},
+        'de': {'der', 'die', 'das', 'und', 'ist', 'ein', 'eine', 'nicht', 'mit', 'für', 'von', 'zu', 'den', 'im', 'auf'},
+        'fr': {'le', 'la', 'les', 'des', 'et', 'est', 'une', 'pour', 'dans', 'que', 'avec', 'sur', 'pas', 'nous', 'vous'},
+        'es': {'el', 'la', 'los', 'las', 'de', 'que', 'en', 'un', 'una', 'por', 'para', 'con', 'es', 'del', 'como'},
+    }
+
+    def detect_langs(text: str):  # type: ignore[no-redef]
+        han = len(re.findall(r'[\u4e00-\u9fff]', text))
+        kana = len(re.findall(r'[\u3040-\u30ff]', text))
+        hangul = len(re.findall(r'[\uac00-\ud7af]', text))
+        cyrillic = len(re.findall(r'[\u0400-\u04ff]', text))
+        latin = len(re.findall(r'[A-Za-zÀ-ÿ]', text))
+        total = max(1, han + kana + hangul + cyrillic + latin)
+        if kana >= 2:
+            return [_LangProb('ja', 0.99)]
+        if hangul / total >= 0.25:
+            return [_LangProb('ko', 0.99)]
+        if cyrillic / total >= 0.35:
+            return [_LangProb('ru', 0.99)]
+        if han / total >= 0.35:
+            return [_LangProb('zh-cn', 0.99)]
+        words = re.findall(r"[a-zà-ÿ']+", text.lower())
+        scores = {lang: sum(1 for w in words if w in sw) for lang, sw in _STOPWORDS.items()}
+        if re.search(r'[äöüß]', text.lower()):
+            scores['de'] += 3
+        if re.search(r'[éèêçàùœ]', text.lower()):
+            scores['fr'] += 3
+        if re.search(r'[ñ¿¡áíóú]', text.lower()):
+            scores['es'] += 3
+        best_lang, best_score = max(scores.items(), key=lambda kv: kv[1])
+        total_score = sum(scores.values())
+        if best_score == 0:
+            return [_LangProb('en', 0.60)]
+        prob = min(0.99, 0.65 + 0.34 * (best_score / max(1, total_score)))
+        return [_LangProb(best_lang, prob)]
 TARGETS = {
     'simplified chinese': {'zh-cn', 'zh-tw'}, 'chinese': {'zh-cn', 'zh-tw'},
     'english': {'en'}, 'japanese': {'ja'}, 'korean': {'ko'},

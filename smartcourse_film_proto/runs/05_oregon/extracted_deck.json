@@ -1,0 +1,3227 @@
+{
+  "pptx_path": "/Users/Apple/Documents/New project/SmartCourse-RealSlides-20261227/PPTX-8/05-oregon-CIS441_Lec5_S21.pptx",
+  "filename": "05-oregon-CIS441_Lec5_S21.pptx",
+  "total_orig_slides": 141,
+  "hidden_slides_filtered": [],
+  "visible_slide_count": 141,
+  "recommended_theme": "tech_cyan",
+  "recommended_theme_name": "深海科技青蓝（计算机与工程）",
+  "slides": [
+    {
+      "visible_page": 1,
+      "orig_page": 1,
+      "title": "Hank Childs, University of Oregon",
+      "texts": [
+        "April 20, 2021",
+        "CIS 441/541: Intro to Computer GraphicsLecture 5: Cameras & Matrices, Project 1E"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s01_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.2712,
+            0.1625,
+            0.725,
+            0.7674
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s01_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.7568,
+            0.4292,
+            0.9568,
+            0.6958
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s01_img3.png",
+          "ext": "png",
+          "norm_box": [
+            0.0425,
+            0.1625,
+            0.2425,
+            0.4292
+          ]
+        },
+        {
+          "asset_key": "img_4",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s01_img4.png",
+          "ext": "png",
+          "norm_box": [
+            0.7569,
+            0.1625,
+            0.9569,
+            0.4292
+          ]
+        },
+        {
+          "asset_key": "img_5",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s01_img5.png",
+          "ext": "png",
+          "norm_box": [
+            0.1226,
+            0.6699,
+            0.4226,
+            0.8699
+          ]
+        },
+        {
+          "asset_key": "img_6",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s01_img6.png",
+          "ext": "png",
+          "norm_box": [
+            0.0425,
+            0.4292,
+            0.2427,
+            0.6688
+          ]
+        },
+        {
+          "asset_key": "img_7",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s01_img7.png",
+          "ext": "png",
+          "norm_box": [
+            0.1486,
+            0.2902,
+            0.4515,
+            0.5681
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-001.png"
+    },
+    {
+      "visible_page": 2,
+      "orig_page": 2,
+      "title": "Midway Experience",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s02_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0,
+            0.1796,
+            1.0,
+            0.8176
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-002.png"
+    },
+    {
+      "visible_page": 3,
+      "orig_page": 3,
+      "title": "Proposed Change to Syllabus/Quiz Structure",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s03_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0,
+            0.2503,
+            1.0,
+            0.8186
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-003.png"
+    },
+    {
+      "visible_page": 4,
+      "orig_page": 4,
+      "title": "Thursday’s Lecture – Asynchronous (sort of)",
+      "texts": [
+        "Links are posted on class webpages to YouTube videos",
+        "These lectures are from last offering, but I rewatched them and they are still applicable",
+        "WARNING: the 1E overview video has the wrong due date – April 27th, 2021, not Feb 6th, 2019.",
+        "IMPORTANT: group discussion at 9am on Thursday"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-004.png"
+    },
+    {
+      "visible_page": 5,
+      "orig_page": 5,
+      "title": "So What Do We Do On Thursday?",
+      "texts": [
+        "Watch YouTube videos before Thursday’s class",
+        "Call in at 9am on Thursday",
+        "Group discussion of any questions on cameras"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-005.png"
+    },
+    {
+      "visible_page": 6,
+      "orig_page": 6,
+      "title": "Class Plan",
+      "texts": [
+        "Abhishek and I are working hard on preparing Project 2 (OpenGL)",
+        "Projects will start coming faster",
+        "Want there to time to do great final projects",
+        "1E, 1F: simpler coding, harder concepts"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-006.png"
+    },
+    {
+      "visible_page": 7,
+      "orig_page": 7,
+      "title": "Current Plan (1/2)",
+      "texts": [
+        "Week",
+        "Sun",
+        "Mon",
+        "Tues",
+        "Weds",
+        "Thurs",
+        "Fri",
+        "Sat",
+        "4",
+        "Lec5,",
+        "1E assigned",
+        "1D due",
+        "Lec 6 (async / group chat)",
+        "5",
+        "Lec 7 (shading),",
+        "1F assigned,",
+        "1E due",
+        "Lec 8 (GL), 2A assigned",
+        "6",
+        "1F due",
+        "Lec 9 (GL),",
+        "2B assigned",
+        "Discussion of final projects / Quiz 3",
+        "2A due",
+        "7",
+        "Lec 11 – ray tracing",
+        "More discussion of final projects (?)",
+        "2B due"
+      ],
+      "tables": [
+        [
+          [
+            "Week",
+            "Sun",
+            "Mon",
+            "Tues",
+            "Weds",
+            "Thurs",
+            "Fri",
+            "Sat"
+          ],
+          [
+            "4",
+            "",
+            "",
+            "Lec5, 1E assigned",
+            "1D due",
+            "Lec 6 (async / group chat)",
+            "",
+            ""
+          ],
+          [
+            "5",
+            "",
+            "",
+            "Lec 7 (shading),  1F assigned,  1E due",
+            "",
+            "Lec 8 (GL), 2A assigned",
+            "",
+            ""
+          ],
+          [
+            "6",
+            "",
+            "1F due",
+            "Lec 9 (GL),  2B assigned",
+            "",
+            "Discussion of final projects / Quiz 3",
+            "",
+            "2A due"
+          ],
+          [
+            "7",
+            "",
+            "",
+            "Lec 11 – ray tracing",
+            "",
+            "More discussion of final projects (?)",
+            "2B due",
+            ""
+          ]
+        ]
+      ],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-007.png"
+    },
+    {
+      "visible_page": 8,
+      "orig_page": 8,
+      "title": "Current Plan (2/2)",
+      "texts": [
+        "Weeks 8-10  you work on final projects",
+        "Lectures will be on misc. topics in graphics, esp. in support of final projects",
+        "Quiz 3 (Week 6): likely on matrices",
+        "Quiz 4 (Week 8): likely on GL",
+        "Quiz 5 (Week 10): likely on topics in final weeks"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-008.png"
+    },
+    {
+      "visible_page": 9,
+      "orig_page": 9,
+      "title": "Week 4 Office Hours",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s09_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0,
+            0.1782,
+            1.0,
+            0.8536
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-009.png"
+    },
+    {
+      "visible_page": 10,
+      "orig_page": 10,
+      "title": "Cameras and Matrices",
+      "texts": [
+        "Note: I will be am repeating some of this content next this week."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-010.png"
+    },
+    {
+      "visible_page": 11,
+      "orig_page": 11,
+      "title": "Our goal",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "Image space:",
+        "All viewable objects within",
+        "-1 <= x,y,z <= +1",
+        "x",
+        "y",
+        "z",
+        "Screen space:",
+        "All viewable objects within",
+        "-1 <= x, y <= +1",
+        "Device space:",
+        "All viewable objects within",
+        "0<=x<=width, 0 <=y<=height"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-011.png"
+    },
+    {
+      "visible_page": 12,
+      "orig_page": 12,
+      "title": "MATH!",
+      "texts": [
+        "Concepts coming:",
+        "Spaces",
+        "Basis",
+        "Coordinates",
+        "Frames",
+        "Matrices"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-012.png"
+    },
+    {
+      "visible_page": 13,
+      "orig_page": 13,
+      "title": "MATH!",
+      "texts": [
+        "Concepts coming:",
+        "Spaces",
+        "Basis",
+        "Coordinates",
+        "Frames",
+        "Matrices"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-013.png"
+    },
+    {
+      "visible_page": 14,
+      "orig_page": 14,
+      "title": "Space",
+      "texts": [
+        "A “space” is a set of points",
+        "Many types of spaces"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-014.png"
+    },
+    {
+      "visible_page": 15,
+      "orig_page": 15,
+      "title": "Here is a space ‘S’:the points in the blue shape",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-015.png"
+    },
+    {
+      "visible_page": 16,
+      "orig_page": 16,
+      "title": "We can pick an arbitrary point in S and call it our “origin.”",
+      "texts": [
+        "O"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-016.png"
+    },
+    {
+      "visible_page": 17,
+      "orig_page": 17,
+      "title": "Consider two directions, D1 and D2.",
+      "texts": [
+        "O",
+        "D1",
+        "D2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-017.png"
+    },
+    {
+      "visible_page": 18,
+      "orig_page": 18,
+      "title": "Imagine you live at “O” and you want to get to “X.”  Can you do it?",
+      "texts": [
+        "O",
+        "D1",
+        "D2",
+        "Rules (chess):",
+        "Bishop can only move diagonally",
+        "Rooks can only move in straight lines",
+        "Rules (this space):",
+        "You can only move in direction D1 or D2",
+        "X"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-018.png"
+    },
+    {
+      "visible_page": 19,
+      "orig_page": 19,
+      "title": "Imagine you live at “O” and you want to get to “X.”  Can you do it?",
+      "texts": [
+        "O",
+        "D1",
+        "D2",
+        "Rules (chess):",
+        "Bishop can only move diagonally",
+        "Rooks can only move in straight lines",
+        "Rules (this space):",
+        "You can only move in direction D1 or D2",
+        "X"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-019.png"
+    },
+    {
+      "visible_page": 20,
+      "orig_page": 20,
+      "title": "Imagine you live at “O” and you want to get to “X.”  Can you do it?",
+      "texts": [
+        "O",
+        "D1",
+        "D2",
+        "Rules (chess):",
+        "Bishop can only move diagonally",
+        "Rooks can only move in straight lines",
+        "Rules (this space):",
+        "You can only move in direction D1 or D2",
+        "X"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-020.png"
+    },
+    {
+      "visible_page": 21,
+      "orig_page": 21,
+      "title": "Imagine you live at “O” and you want to get to “X.”  Can you do it?",
+      "texts": [
+        "O",
+        "D1",
+        "D2",
+        "Rules (chess):",
+        "Bishop can only move diagonally",
+        "Rooks can only move in straight lines",
+        "Rules (this space):",
+        "You can only move in direction D1 or D2",
+        "X"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-021.png"
+    },
+    {
+      "visible_page": 22,
+      "orig_page": 22,
+      "title": "Imagine you live at “O” and you want to get to “X2.”  Can you do it?",
+      "texts": [
+        "O",
+        "D1",
+        "D2",
+        "Rules (chess):",
+        "Bishop can only move diagonally",
+        "Rooks can only move in straight lines",
+        "Rules (this space):",
+        "You can only move in direction D1 or D2",
+        "X2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-022.png"
+    },
+    {
+      "visible_page": 23,
+      "orig_page": 23,
+      "title": "Imagine you live at “O” and you want to get to “X2.”  Can you do it?",
+      "texts": [
+        "O",
+        "D1",
+        "D2",
+        "Rules (chess):",
+        "Bishop can only move diagonally",
+        "Rooks can only move in straight lines",
+        "Rules (this space):",
+        "You can only move in direction D1 or D2",
+        "X2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-023.png"
+    },
+    {
+      "visible_page": 24,
+      "orig_page": 24,
+      "title": "Imagine you live at “O” and you want to get to “X3.”  Can you do it?",
+      "texts": [
+        "O",
+        "D1",
+        "D2",
+        "Rules (chess):",
+        "Bishop can only move diagonally",
+        "Rooks can only move in straight lines",
+        "Rules (this space):",
+        "You can only move in direction D1 or D2",
+        "X3"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-024.png"
+    },
+    {
+      "visible_page": 25,
+      "orig_page": 25,
+      "title": "Imagine you live at “O” and you want to get to “X4.”  Can you do it?",
+      "texts": [
+        "O",
+        "D1",
+        "D2",
+        "Rules (chess):",
+        "Bishop can only move diagonally",
+        "Rooks can only move in straight lines",
+        "Rules (this space):",
+        "You can only move in direction D1 or D2",
+        "X4"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-025.png"
+    },
+    {
+      "visible_page": 26,
+      "orig_page": 26,
+      "title": "Imagine you live at “O” and you want to get to “X4.”  Can you do it?",
+      "texts": [
+        "O",
+        "D1",
+        "D2",
+        "Rules (chess):",
+        "Bishop can only move diagonally",
+        "Rooks can only move in straight lines",
+        "Rules (this space):",
+        "You can only move in direction D1 or D2",
+        "X4"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-026.png"
+    },
+    {
+      "visible_page": 27,
+      "orig_page": 27,
+      "title": "Conventions!",
+      "texts": [
+        "Let (a, b) mean:",
+        "The number of steps ‘a’ in direction D1",
+        "The number of steps ‘b’ in direction D2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-027.png"
+    },
+    {
+      "visible_page": 28,
+      "orig_page": 28,
+      "title": "Where is (-3, 2)?",
+      "texts": [
+        "O",
+        "D1",
+        "D2",
+        "Rules (chess):",
+        "Bishop can only move diagonally",
+        "Rooks can only move in straight lines",
+        "Rules (this space):",
+        "You can only move in direction D1 or D2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-028.png"
+    },
+    {
+      "visible_page": 29,
+      "orig_page": 29,
+      "title": "MATH!",
+      "texts": [
+        "Concepts coming:",
+        "Spaces",
+        "Basis",
+        "Coordinates",
+        "Frames",
+        "Matrices"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-029.png"
+    },
+    {
+      "visible_page": 30,
+      "orig_page": 30,
+      "title": "A basis",
+      "texts": [
+        "Paraphrasing Wikipedia:",
+        "Let B = { D1, D2 } (a set of two vectors, D1 & D2)",
+        "Let S be our Shape",
+        "B is a basis for S if every element of S can be written as a unique linear combination of elements of B.",
+        "The coefficients of this linear combination are referred to as components or coordinates on B of the vector.",
+        "The elements of a basis are called basis vectors."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-030.png"
+    },
+    {
+      "visible_page": 31,
+      "orig_page": 31,
+      "title": "Why unique?",
+      "texts": [
+        "D1",
+        "D2",
+        "D3",
+        "Let (a, b, c) mean:",
+        "The number of steps ‘a’ in direction D1",
+        "The number of steps ‘b’ in direction D2",
+        "The number of steps ‘c’ in direction D3",
+        "Then there is more than one way to get to some point X in S, i.e.,",
+        "(a1, b1, c1) = X    and",
+        "(a2, b2, c2) = X"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-031.png"
+    },
+    {
+      "visible_page": 32,
+      "orig_page": 32,
+      "title": "What does it mean to form a basis?",
+      "texts": [
+        "For any vector v, there are unique coordinates (c1, …, cn) such that",
+        "v = c1*v1 + c2*v2 + … + cn*vn",
+        "Consider some point P.",
+        "This point is relative to some origin O",
+        "There is a vector v such that O+v = P",
+        "We know we can construct v using a combination of vi’s",
+        "Therefore we can represent P using the coordinates (c1, c2, …, cn)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-032.png"
+    },
+    {
+      "visible_page": 33,
+      "orig_page": 33,
+      "title": "A basis",
+      "texts": [
+        "Paraphrasing Wikipedia:",
+        "Let B = { D1, D2 } (a set of two vectors, D1 & D2)",
+        "Let S be our Shape",
+        "B is a basis for S if every element of S can be written as a unique linear combination of elements of B.",
+        "The coefficients of this linear combination are referred to as components or coordinates on B of the vector.",
+        "The elements of a basis are called basis vectors."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-033.png"
+    },
+    {
+      "visible_page": 34,
+      "orig_page": 34,
+      "title": "Most common basis",
+      "texts": [
+        "D1 = X-axis   (i.e., (1,0,0)-(0,0,0))",
+        "D2 = Y-axis   (i.e., (0,1,0)-(0,0,0))",
+        "D3 = Z-axis   (i.e., (0,0,1)-(0,0,0))",
+        "Then the coordinate (2, -3, 5) means",
+        "2 units along X-axis",
+        "-3 units along Y-axis",
+        "5 units along Z-axis"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-034.png"
+    },
+    {
+      "visible_page": 35,
+      "orig_page": 35,
+      "title": "But we could have other bases",
+      "texts": [
+        "Instead of “basis 1” (B1)",
+        "D1 = X-axis   (i.e., (1,0,0)-(0,0,0))",
+        "D2 = Y-axis   (i.e., (0,1,0)-(0,0,0))",
+        "D3 = Z-axis   (i.e., (0,0,1)-(0,0,0))",
+        "Use “basis 2” (B2)",
+        "D1 = Y-axis   (i.e., (0,1,0)-(0,0,0))",
+        "D2 = X-axis   (i.e., (1,0,0)-(0,0,0))",
+        "D3 = Z-axis   (i.e., (0,0,1)-(0,0,0))",
+        "Then (a,b,c) in B1 is the same as (b,a,c) in B2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-035.png"
+    },
+    {
+      "visible_page": 36,
+      "orig_page": 36,
+      "title": "MATH!",
+      "texts": [
+        "Concepts coming:",
+        "Spaces",
+        "Basis",
+        "Coordinates",
+        "Frames",
+        "Matrices"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-036.png"
+    },
+    {
+      "visible_page": 37,
+      "orig_page": 37,
+      "title": "Frames",
+      "texts": [
+        "Frame:",
+        "A way to place a coordinate system into a specific location in a space",
+        "Basis + reference coordinate (“the origin”)",
+        "Cartesian example: (3,4,6)",
+        "It is assumed that we are speaking in reference to the origin location (0,0,0)."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-037.png"
+    },
+    {
+      "visible_page": 38,
+      "orig_page": 38,
+      "title": "Example of Frames",
+      "texts": [
+        "Frame F = (v1, v2, O)",
+        "v1 = (0, -1)",
+        "v2 = (1, 0)",
+        "O = (3, 4)",
+        "What are F’s coordinates for the point (6, 6)?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-038.png"
+    },
+    {
+      "visible_page": 39,
+      "orig_page": 39,
+      "title": "Example of Frames",
+      "texts": [
+        "Frame F = (v1, v2, O)",
+        "v1 = (0, -1)",
+        "v2 = (1, 0)",
+        "O = (3, 4)",
+        "What are F’s coordinates for the point (6, 6)?",
+        "Answer: (-2, 3)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-039.png"
+    },
+    {
+      "visible_page": 40,
+      "orig_page": 40,
+      "title": "Each box is a frame, and each arrow converts to the next frame",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "Image space:",
+        "All viewable objects within",
+        "-1 <= x,y,z <= +1",
+        "x",
+        "y",
+        "z",
+        "Screen space:",
+        "All viewable objects within",
+        "-1 <= x, y <= +1",
+        "Device space:",
+        "All viewable objects within",
+        "0<=x<=width, 0 <=y<=height"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-040.png"
+    },
+    {
+      "visible_page": 41,
+      "orig_page": 41,
+      "title": "Context",
+      "texts": [
+        "Models stored in “world space” frame",
+        "Pick an origin, store all points relative to that origin",
+        "We have been rasterizing in “device space” frame",
+        "Our goal: transform from world space to device space",
+        "We will do this using matrix multiplications",
+        "Multiply point by matrix to convert coordinates from one frame into coordinates in another frame"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-041.png"
+    },
+    {
+      "visible_page": 42,
+      "orig_page": 42,
+      "title": "(x1,y1,z1)  P1",
+      "texts": [
+        "(x2,y2,z2)  P2",
+        "(x3,y3,z3)  P3",
+        "(1    0    0)",
+        "(x1    y1     z1)   X (0    1    0)   =    (x+dx    y+dy    1)",
+        "(dx  dy   1)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-042.png"
+    },
+    {
+      "visible_page": 43,
+      "orig_page": 43,
+      "title": "But wait! There’s more…",
+      "texts": [
+        "And matrices also useful for more than frame-to-frame conversions.",
+        "So let’s get comfy with matrices (next time)."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s43_img1.tiff",
+          "ext": "tiff",
+          "norm_box": [
+            0.2744,
+            0.587,
+            0.7049,
+            0.8889
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-043.png"
+    },
+    {
+      "visible_page": 44,
+      "orig_page": 44,
+      "title": "THIS IS WHERE WE STOPPED LAST TIME",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-044.png"
+    },
+    {
+      "visible_page": 45,
+      "orig_page": 45,
+      "title": "Matrix",
+      "texts": [
+        "Defined: a rectangular array of numbers (usually) arranged in rows and columns",
+        "Example",
+        "2D matrix",
+        "“two by three” (two rows, three columns)",
+        "[3    4    8]",
+        "[-1 9.2 12]"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-045.png"
+    },
+    {
+      "visible_page": 46,
+      "orig_page": 46,
+      "title": "Matrix: wikipedia picture",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s46_img1.tiff",
+          "ext": "tiff",
+          "norm_box": [
+            0.1353,
+            0.2424,
+            0.8087,
+            1.0
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-046.png"
+    },
+    {
+      "visible_page": 47,
+      "orig_page": 47,
+      "title": "Matrix",
+      "texts": [
+        "What do you do with matrices?",
+        "Lots of things",
+        "Transpose, invert, add, subtract",
+        "But most of all: multiply!"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-047.png"
+    },
+    {
+      "visible_page": 48,
+      "orig_page": 48,
+      "title": "Multiplying two 2x2 matrices",
+      "texts": [
+        "(a   b)        (e    f)          (a*e+b*g     a*f+b*h)",
+        "(c   d)  X  (g    h)   =   (c*e+d*g      c*f+d*h)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-048.png"
+    },
+    {
+      "visible_page": 49,
+      "orig_page": 49,
+      "title": "Multiplying two 2x2 matrices",
+      "texts": [
+        "(a   b)        (e    f)          (a*e+b*g     a*f+b*h)",
+        "X  (g    h)   =",
+        "One usage for matrices:",
+        "Let (a, b) be the coordinates of a point",
+        "Then the 2x2 matrix can transform (a,b) to a",
+        "new location – (a*e+b*g, a*f+b*h)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-049.png"
+    },
+    {
+      "visible_page": 50,
+      "orig_page": 50,
+      "title": "Identity Matrix",
+      "texts": [
+        "(a   b)        (1    0)          (a    b)",
+        "X  (0    1)   ="
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-050.png"
+    },
+    {
+      "visible_page": 51,
+      "orig_page": 51,
+      "title": "(a   b)        (2    0)          (2a    b)",
+      "texts": [
+        "X  (0    1)   =",
+        "(a,b)",
+        "(2a,b)",
+        "Scale in X, not in Y"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-051.png"
+    },
+    {
+      "visible_page": 52,
+      "orig_page": 52,
+      "title": "(a   b)        (s    0)          (sa    tb)",
+      "texts": [
+        "X  (0    t)   =",
+        "Scale in both dimensions",
+        "(a,b)",
+        "(sa,tb)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-052.png"
+    },
+    {
+      "visible_page": 53,
+      "orig_page": 53,
+      "title": "(a   b)        (0   -1)          (b    -a)",
+      "texts": [
+        "X  (1    0)   =",
+        "Rotate 90 degrees clockwise",
+        "(a,b)",
+        "(b,-a)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-053.png"
+    },
+    {
+      "visible_page": 54,
+      "orig_page": 54,
+      "title": "(a   b)        (0     1)          (-b    a)",
+      "texts": [
+        "X  (-1    0)   =",
+        "Rotate 90 degrees counter-clockwise",
+        "(a,b)",
+        "(-b, a)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-054.png"
+    },
+    {
+      "visible_page": 55,
+      "orig_page": 55,
+      "title": "(a   b)        (cos(Ω)  -sin(Ω))          (cos(Ω)*a + sin(Ω)*b,",
+      "texts": [
+        "-sin(Ω)*a +cos(Ω)*b)",
+        "X  (sin(Ω)    cos(Ω))   =",
+        "Rotate “Ω” degrees counter-clockwise",
+        "(x,y)",
+        "(x’, y’)",
+        "Ω"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-055.png"
+    },
+    {
+      "visible_page": 56,
+      "orig_page": 56,
+      "title": "Combining transformations",
+      "texts": [
+        "How do we rotate by 90 degrees clockwise and then scale X by 2?",
+        "Answer: multiply by matrix that multiplies by 90 degrees clockwise, then multiple by matrix that scales X by 2.",
+        "But can we do this efficiently?",
+        "(0   -1)           (2    0)          (0     -1)",
+        "(1   0)  X  (0    1)   =     (2      0)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-056.png"
+    },
+    {
+      "visible_page": 57,
+      "orig_page": 57,
+      "title": "Combining transformations",
+      "texts": [
+        "How do we scale X by 2 and then rotate by 90 degrees clockwise?",
+        "Answer: multiply by matrix that scales X by 2, then multiply by matrix that rotates 90 degrees clockwise.",
+        "(2   0)          (0   -1)          (0     -2)",
+        "(0   1)  X  (1    0)   =   (1      0)",
+        "Rotate then scale",
+        "Order matters!!",
+        "(0   -1)           (2    0)          (0     -1)",
+        "(1   0)  X  (0    1)   =     (2      0)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-057.png"
+    },
+    {
+      "visible_page": 58,
+      "orig_page": 58,
+      "title": "Translations",
+      "texts": [
+        "Translation is harder:",
+        "(a)           (c)          (a+c)",
+        "(b)  +   (d)   =   (b+d)",
+        "But this doesn’t fit our nice matrix multiply model…",
+        "What to do??"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-058.png"
+    },
+    {
+      "visible_page": 59,
+      "orig_page": 59,
+      "title": "Homogeneous Coordinates",
+      "texts": [
+        "(1   0    0)",
+        "(x    y     1)   X   (0   1    0)   =    (x       y      1)",
+        "(0   0    1)",
+        "Add an extra dimension.",
+        "A math trick … don’t overthink it."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-059.png"
+    },
+    {
+      "visible_page": 60,
+      "orig_page": 60,
+      "title": "Homogeneous Coordinates",
+      "texts": [
+        "Translation",
+        "We can now fit translation into",
+        "our matrix multiplication system.",
+        "(1    0    0)",
+        "(x    y     1)   X   (0    1    0)   =    (x+dx    y+dy    1)",
+        "(dx  dy   1)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-060.png"
+    },
+    {
+      "visible_page": 61,
+      "orig_page": 61,
+      "title": "Graphics",
+      "texts": [
+        "Two really important operations:",
+        "Transform from one frame to another",
+        "Transform geometry (rotate, translate, etc)",
+        "Both can be done with matrix operations",
+        "In both cases, need homogeneous coordinates",
+        "Much of graphics is accomplished via 4x4 matrices",
+        "And: you can compose the matrices and do bunches of things at once (EFFICIENCY)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-061.png"
+    },
+    {
+      "visible_page": 62,
+      "orig_page": 62,
+      "title": "",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s62_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.067,
+            0.0131,
+            0.3826,
+            0.9536
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s62_img2.tiff",
+          "ext": "tiff",
+          "norm_box": [
+            0.4344,
+            0.2698,
+            0.6802,
+            0.6143
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s62_img3.tiff",
+          "ext": "tiff",
+          "norm_box": [
+            0.6802,
+            0.5998,
+            0.9455,
+            0.9442
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-062.png"
+    },
+    {
+      "visible_page": 63,
+      "orig_page": 63,
+      "title": "3dfx Voodoo (source: wikipedia)",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s63_img1.tiff",
+          "ext": "tiff",
+          "norm_box": [
+            0.1592,
+            0.2556,
+            0.8478,
+            0.9232
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-063.png"
+    },
+    {
+      "visible_page": 64,
+      "orig_page": 64,
+      "title": "Early GPUs",
+      "texts": [
+        "Special hardware to do 4x4 matrix operations",
+        "A lot of them (in parallel)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-064.png"
+    },
+    {
+      "visible_page": 65,
+      "orig_page": 65,
+      "title": "GPUs now",
+      "texts": [
+        "Many, many, many cores",
+        "Each code less powerful than typical CPU core"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-065.png"
+    },
+    {
+      "visible_page": 66,
+      "orig_page": 66,
+      "title": "STOP HERE – rest on YouTube",
+      "texts": [
+        "Look as a class"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-066.png"
+    },
+    {
+      "visible_page": 67,
+      "orig_page": 67,
+      "title": "Our goal",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "Image space:",
+        "All viewable objects within",
+        "-1 <= x,y,z <= +1",
+        "x",
+        "y",
+        "z",
+        "Screen space:",
+        "All viewable objects within",
+        "-1 <= x, y <= +1",
+        "Device space:",
+        "All viewable objects within",
+        "0<=x<=width, 0 <=y<=height"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-067.png"
+    },
+    {
+      "visible_page": 68,
+      "orig_page": 68,
+      "title": "World Space",
+      "texts": [
+        "World Space is the space defined by the user’s coordinate system.",
+        "This space contains the portion of the scene that is transformed into image space by the camera transform.",
+        "Many of the spaces have “bounds”, meaning limits on where the space is valid",
+        "With world space 2 options:",
+        "No bounds",
+        "User specifies the bound"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-068.png"
+    },
+    {
+      "visible_page": 69,
+      "orig_page": 69,
+      "title": "Our goal",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "Image space:",
+        "All viewable objects within",
+        "-1 <= x,y,z <= +1",
+        "x",
+        "y",
+        "z",
+        "Screen space:",
+        "All viewable objects within",
+        "-1 <= x, y <= +1",
+        "Device space:",
+        "All viewable objects within",
+        "0<=x<=width, 0 <=y<=height",
+        "Camera Transform"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-069.png"
+    },
+    {
+      "visible_page": 70,
+      "orig_page": 70,
+      "title": "Our goal",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "Image space:",
+        "All viewable objects within",
+        "-1 <= x,y,z <= +1",
+        "x",
+        "y",
+        "z",
+        "Screen space:",
+        "All viewable objects within",
+        "-1 <= x, y <= +1",
+        "Device space:",
+        "All viewable objects within",
+        "0<=x<=width, 0 <=y<=height"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-070.png"
+    },
+    {
+      "visible_page": 71,
+      "orig_page": 71,
+      "title": "How do we specify a camera?",
+      "texts": [
+        "The “viewing pyramid” or",
+        "“view frustum”.",
+        "Frustum: In geometry, a frustum (plural: frusta or frustums) is the portion of a solid (normally a cone or pyramid) that lies between two parallel planes cutting it."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s71_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0327,
+            0.2658,
+            0.5966,
+            0.851
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s71_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.6212,
+            0.6427,
+            0.9834,
+            0.9562
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-071.png"
+    },
+    {
+      "visible_page": 72,
+      "orig_page": 72,
+      "title": "What is the up axis?",
+      "texts": [
+        "Up axis is the direction from the base of your nose to your forehead",
+        "Up"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s72_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.3267,
+            0.4326,
+            0.5737,
+            0.9266
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-072.png"
+    },
+    {
+      "visible_page": 73,
+      "orig_page": 73,
+      "title": "What is the up axis?",
+      "texts": [
+        "Up axis is the direction from the base of your nose to your forehead",
+        "Up",
+        "+",
+        "="
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s73_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.25,
+            0.5061,
+            0.497,
+            1.0
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s73_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.2882,
+            0.3956,
+            0.5842,
+            0.7902
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s73_img3.png",
+          "ext": "png",
+          "norm_box": [
+            0.7039,
+            0.3956,
+            1.0,
+            0.7902
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-073.png"
+    },
+    {
+      "visible_page": 74,
+      "orig_page": 74,
+      "title": "What is the up axis?",
+      "texts": [
+        "Up axis is the direction from the base of your nose to your forehead",
+        "(if you lie down while watching TV, the screen is sideways)",
+        "Up",
+        "+",
+        "="
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s74_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.25,
+            0.5061,
+            0.497,
+            1.0
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s74_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.2882,
+            0.3956,
+            0.5842,
+            0.7902
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s74_img3.png",
+          "ext": "png",
+          "norm_box": [
+            0.7039,
+            0.3956,
+            1.0,
+            0.7902
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-074.png"
+    },
+    {
+      "visible_page": 75,
+      "orig_page": 75,
+      "title": "Image Space Diagram",
+      "texts": [
+        "Up"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s75_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.158,
+            0.2004,
+            0.8293,
+            0.897
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-075.png"
+    },
+    {
+      "visible_page": 76,
+      "orig_page": 76,
+      "title": "Our goal",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "Image space:",
+        "All viewable objects within",
+        "-1 <= x,y,z <= +1",
+        "x",
+        "y",
+        "z",
+        "Screen space:",
+        "All viewable objects within",
+        "-1 <= x, y <= +1",
+        "Device space:",
+        "All viewable objects within",
+        "0<=x<=width, 0 <=y<=height",
+        "View Transform"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-076.png"
+    },
+    {
+      "visible_page": 77,
+      "orig_page": 77,
+      "title": "Our goal",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "Image space:",
+        "All viewable objects within",
+        "-1 <= x,y,z <= +1",
+        "x",
+        "y",
+        "z",
+        "Screen space:",
+        "All viewable objects within",
+        "-1 <= x, y <= +1",
+        "Device space:",
+        "All viewable objects within",
+        "0<=x<=width, 0 <=y<=height"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-077.png"
+    },
+    {
+      "visible_page": 78,
+      "orig_page": 78,
+      "title": "Image Space",
+      "texts": [
+        "Image Space is the three-dimensional coordinate system that contains screen space.",
+        "It is the space where the camera transformation directs its output.",
+        "The bounds of Image Space are 3-dimensional cube.",
+        "{(x,y,z) : −1≤x≤1,−1≤y≤1, −1≤z≤1}",
+        "(or −1≤z≤0)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-078.png"
+    },
+    {
+      "visible_page": 79,
+      "orig_page": 79,
+      "title": "Image Space Diagram",
+      "texts": [
+        "Up",
+        "X=1",
+        "X = -1",
+        "Y=1",
+        "Y = -1",
+        "Z=1",
+        "Z = -1"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s79_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.158,
+            0.2004,
+            0.8293,
+            0.897
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-079.png"
+    },
+    {
+      "visible_page": 80,
+      "orig_page": 80,
+      "title": "Our goal",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "Image space:",
+        "All viewable objects within",
+        "-1 <= x,y,z <= +1",
+        "x",
+        "y",
+        "z",
+        "Screen space:",
+        "All viewable objects within",
+        "-1 <= x, y <= +1",
+        "Device space:",
+        "All viewable objects within",
+        "0<=x<=width, 0 <=y<=height"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-080.png"
+    },
+    {
+      "visible_page": 81,
+      "orig_page": 81,
+      "title": "Screen Space",
+      "texts": [
+        "Screen Space is the intersection of the xy-plane with Image Space.",
+        "Points in image space are mapped into screen space by projecting via a parallel projection, onto the plane z = 0 .",
+        "Example:",
+        "a point (0, 0, z) in image space will project to the center of the display screen"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-081.png"
+    },
+    {
+      "visible_page": 82,
+      "orig_page": 82,
+      "title": "Screen Space Diagram",
+      "texts": [
+        "X",
+        "-1",
+        "+1",
+        "Y",
+        "-1",
+        "+1"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s82_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.3224,
+            0.2915,
+            0.6986,
+            0.793
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-082.png"
+    },
+    {
+      "visible_page": 83,
+      "orig_page": 83,
+      "title": "Our goal",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "Image space:",
+        "All viewable objects within",
+        "-1 <= x,y,z <= +1",
+        "x",
+        "y",
+        "z",
+        "Screen space:",
+        "All viewable objects within",
+        "-1 <= x, y <= +1",
+        "Device space:",
+        "All viewable objects within",
+        "0<=x<=width, 0 <=y<=height"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-083.png"
+    },
+    {
+      "visible_page": 84,
+      "orig_page": 84,
+      "title": "Device Space",
+      "texts": [
+        "Device Space is the lowest level coordinate system and is the closest to the hardware coordinate systems of the device itself.",
+        "Device space is usually defined to be the n × m array of pixels that represent the area of the screen.",
+        "A coordinate system is imposed on this space by labeling the lower-left-hand corner of the array as (0,0), with each pixel having unit length and width."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-084.png"
+    },
+    {
+      "visible_page": 85,
+      "orig_page": 85,
+      "title": "Device Space Example",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s85_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0354,
+            0.2232,
+            0.9818,
+            1.0241
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-085.png"
+    },
+    {
+      "visible_page": 86,
+      "orig_page": 86,
+      "title": "Device Space With Depth Information",
+      "texts": [
+        "Extends Device Space to three dimensions by adding z-coordinate of image space.",
+        "Coordinates are (x, y, z) with",
+        "0 ≤ x ≤ n",
+        "0 ≤ y ≤ m",
+        "z arbitrary (but typically -1 ≤ z ≤ +1 or",
+        "-1 ≤ z ≤ 0 )"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-086.png"
+    },
+    {
+      "visible_page": 87,
+      "orig_page": 87,
+      "title": "How do we transform?",
+      "texts": [
+        "For a camera C,",
+        "Calculate Camera Frame",
+        "From Camera Frame, calculate Camera Transform",
+        "Calculate View Transform",
+        "Calculate Device Transform",
+        "Compose 3 Matrices into 1 Matrix (M)",
+        "For each triangle T, apply M to each vertex of T, then apply rasterization/zbuffer",
+        "A",
+        "B",
+        "C"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s87_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.5149,
+            0.2333,
+            0.9793,
+            0.6352
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s87_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.5664,
+            0.6216,
+            0.9044,
+            0.9724
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-087.png"
+    },
+    {
+      "visible_page": 88,
+      "orig_page": 88,
+      "title": "Easiest Transform",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "Image space:",
+        "All viewable objects within",
+        "-1 <= x,y,z <= +1",
+        "x",
+        "y",
+        "z",
+        "Screen space:",
+        "All viewable objects within",
+        "-1 <= x, y <= +1",
+        "Device space:",
+        "All viewable objects within",
+        "0<=x<=width, 0 <=y<=height"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-088.png"
+    },
+    {
+      "visible_page": 89,
+      "orig_page": 89,
+      "title": "Image Space to Device Space",
+      "texts": [
+        "(x, y, z)  ( x’, y’, z’), where",
+        "x’ = n*(x+1)/2 = nx/2 + n/2",
+        "y’ = m*(y+1)/2 = my/2 + m/2",
+        "z’ = z = z",
+        "(for an n x m image)",
+        "Matrix:",
+        "(x    y    z    1)          (n/2      0       0     0)",
+        "x   (0      m/2       0     0)",
+        "(0        0      1      0)",
+        "(n/2  m/2   0     1)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-089.png"
+    },
+    {
+      "visible_page": 90,
+      "orig_page": 90,
+      "title": "More Math Prep",
+      "texts": [
+        "Note: Ken Joy’s graphics notes are fantastic",
+        "http://www.idav.ucdavis.edu/education/GraphicsNotes/homepage.html"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-090.png"
+    },
+    {
+      "visible_page": 91,
+      "orig_page": 91,
+      "title": "What is the norm of a vector?",
+      "texts": [
+        "The norm of a vector is its length",
+        "Denoted with || . ||",
+        "For a vector A = (A.x, A.y),",
+        "||A|| = sqrt(A.x*A.x+A.y*A.y)",
+        "Physical interpretation:",
+        "For 3D, ||A|| = sqrt(A.x*A.x+A.y*A.y+A.z*A.z)",
+        "(A.x,A.y)",
+        "||A||",
+        "y",
+        "x"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-091.png"
+    },
+    {
+      "visible_page": 92,
+      "orig_page": 92,
+      "title": "What does it means for a vector to be normalized?",
+      "texts": [
+        "The vector A is normalized if ||A|| = 1.",
+        "This is also called a unit vector.",
+        "To obtain a normalized vector, take A/||A||",
+        "Many of the operations we will discuss today will only work correctly with normalized vectors.",
+        "Example: A=(3,4,0).  Then:",
+        "||A|| = 5",
+        "A/||A|| = (0.6, 0.8, 0)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-092.png"
+    },
+    {
+      "visible_page": 93,
+      "orig_page": 93,
+      "title": "What is a dot product?",
+      "texts": [
+        "A.B = A.x*B.x + A.y*B.y",
+        "(or A.x*B.x + A.y*B.y + A.z*B.z)",
+        "Physical interpretation:",
+        "A.B = cos(α)*(||A||*||B||)",
+        "A = (A.x,A.y)",
+        "B = (B.x, B.y)",
+        "α"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-093.png"
+    },
+    {
+      "visible_page": 94,
+      "orig_page": 94,
+      "title": "What is the cross product?",
+      "texts": [
+        "AxB = (A.y*B.z - A.z*B.y,",
+        "B.x*A.z - A.x*B.z,",
+        "A.x*B.y - A.y*B.x)",
+        "What is the physical interpretation of a cross product?",
+        "Finds a vector perpendicular to both A and B."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-094.png"
+    },
+    {
+      "visible_page": 95,
+      "orig_page": 95,
+      "title": "Homogeneous Coordinates",
+      "texts": [
+        "Defined: a system of coordinates used in projective geometry, as Cartesian coordinates are used in Euclidean geometry",
+        "Primary uses:",
+        "4 × 4 matrices to represent general 3-dimensional transformations",
+        "it allows a simplified representation of mathematical functions – the rational form – in which rational polynomial functions can be simply represented",
+        "We only care about the first",
+        "I don’t really even know what the second use means"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-095.png"
+    },
+    {
+      "visible_page": 96,
+      "orig_page": 96,
+      "title": "Interpretation of Homogeneous Coordinates",
+      "texts": [
+        "4D points: (x, y, z, w)",
+        "Our typical frame: (x, y, z, 1)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-096.png"
+    },
+    {
+      "visible_page": 97,
+      "orig_page": 97,
+      "title": "Interpretation of Homogeneous Coordinates",
+      "texts": [
+        "4D points: (x, y, z, w)",
+        "Our typical frame: (x, y, z, 1)",
+        "Our typical frame in the context of 4D points",
+        "So how to treat points not along the w=1 line?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s97_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.162,
+            0.382,
+            0.8293,
+            0.9108
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-097.png"
+    },
+    {
+      "visible_page": 98,
+      "orig_page": 98,
+      "title": "Projecting back to w=1 line",
+      "texts": [
+        "Let P = (x, y, z, w) be a 4D point with w != 1",
+        "Goal: find P’ = (x’, y’, z’, 1) such P projects to P’",
+        "(We have to define what it means to project)",
+        "Idea for projection:",
+        "Draw line from P to origin.",
+        "If Q is along that line (and Q.w == 1), then Q is a projection of P"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-098.png"
+    },
+    {
+      "visible_page": 99,
+      "orig_page": 99,
+      "title": "Projecting back to w==1 line",
+      "texts": [
+        "Idea for projection:",
+        "Draw line from P to origin.",
+        "If Q is along that line (and Q.w == 1), then Q is a projection of P"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s99_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.2628,
+            0.2197,
+            0.9318,
+            0.7741
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-099.png"
+    },
+    {
+      "visible_page": 100,
+      "orig_page": 100,
+      "title": "So what is Q?",
+      "texts": [
+        "Similar triangles argument:",
+        "x’ = x/w",
+        "y’ = y/w",
+        "z’ = z/w"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s100_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.2313,
+            0.2385,
+            0.985,
+            0.9422
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-100.png"
+    },
+    {
+      "visible_page": 101,
+      "orig_page": 101,
+      "title": "Our goal",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "-Z",
+        "Need to construct a Camera Frame",
+        "Need to construct a matrix to transform points from Cartesian Frame to Camera Frame",
+        "Transform triangle by transforming its three vertices"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-101.png"
+    },
+    {
+      "visible_page": 102,
+      "orig_page": 102,
+      "title": "Basis pt 2 (more linear algebra-y this time)",
+      "texts": [
+        "Camera frame must be a basis:",
+        "Spans space … can get any point through a linear combination of basis vectors",
+        "Every member must be linearly independent",
+        " we didn’t talk about this much on Thursday.",
+        "linearly independent means that no basis vector can be represented via others",
+        "Repeat slide (coming up) shows linearly *dependent* vectors"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-102.png"
+    },
+    {
+      "visible_page": 103,
+      "orig_page": 103,
+      "title": "(REPEAT) Why unique?",
+      "texts": [
+        "D1",
+        "D2",
+        "D3",
+        "Let (a, b, c) mean:",
+        "The number of steps ‘a’ in direction D1",
+        "The number of steps ‘b’ in direction D2",
+        "The number of steps ‘c’ in direction D3",
+        "Then there is more than one way to get to some point X in S, i.e.,",
+        "(a1, b1, c1) = X    and",
+        "(a2, b2, c2) = X"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-103.png"
+    },
+    {
+      "visible_page": 104,
+      "orig_page": 104,
+      "title": "Camera frame construction",
+      "texts": [
+        "Must choose (u,v,w,O)",
+        "O = camera position",
+        "w = O-focus",
+        "Not “focus-O”, since we want to look down -Z",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "-Z"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s104_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.5357,
+            0.3439,
+            1.0,
+            0.7457
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-104.png"
+    },
+    {
+      "visible_page": 105,
+      "orig_page": 105,
+      "title": "Camera frame construction",
+      "texts": [
+        "Must choose (u,v,w,O)",
+        "O = camera position",
+        "w = O-focus",
+        "v = up",
+        "u = up x (O-focus)",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "-Z"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s105_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.5357,
+            0.3439,
+            1.0,
+            0.7457
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-105.png"
+    },
+    {
+      "visible_page": 106,
+      "orig_page": 106,
+      "title": "But wait … what if dot(v2,v3) != 0?",
+      "texts": [
+        "We can get around this with two cross products:",
+        "u = Up x (O-focus)",
+        "v = (O-focus) x u",
+        "O-focus",
+        "Up"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-106.png"
+    },
+    {
+      "visible_page": 107,
+      "orig_page": 107,
+      "title": "Camera frame summarized",
+      "texts": [
+        "O = camera position",
+        "u = Up x (O-focus)",
+        "v = (O-focus) x u",
+        "w = O-focus",
+        "Important note:          u, v, and w need to be normalized!"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s107_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.4964,
+            0.4279,
+            0.9852,
+            0.851
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-107.png"
+    },
+    {
+      "visible_page": 108,
+      "orig_page": 108,
+      "title": "Our goal",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "-Z",
+        "Need to construct a Camera Frame  ✔",
+        "Need to construct a matrix to transform points from Cartesian Frame to Camera Frame",
+        "Transform triangle by transforming its three vertices"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-108.png"
+    },
+    {
+      "visible_page": 109,
+      "orig_page": 109,
+      "title": "This Will Come Up Later",
+      "texts": [
+        "Consider the meaning of Cartesian coordinates (x,y,z):",
+        "[x  y  z 1][<1,0,0>]",
+        "[<0,1,0>]   = (x,y,z)",
+        "[<0,0,1>]",
+        "[(0,0,0)]"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-109.png"
+    },
+    {
+      "visible_page": 110,
+      "orig_page": 110,
+      "title": "The Two Frames of the Camera Transform",
+      "texts": [
+        "Our two frames:",
+        "Cartesian:",
+        "<1,0,0>",
+        "<0,1,0>",
+        "<0,0,1>",
+        "(0,0,0)",
+        "Camera:",
+        "u = up x (O-focus)",
+        "v = (O-focus) x u",
+        "w = (O-focus)",
+        "O"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-110.png"
+    },
+    {
+      "visible_page": 111,
+      "orig_page": 111,
+      "title": "The Two Frames of the Camera Transform",
+      "texts": [
+        "Our two frames:",
+        "Cartesian:",
+        "<1,0,0>",
+        "<0,1,0>",
+        "<0,0,1>",
+        "(0,0,0)",
+        "Camera:",
+        "u = up x (O-focus)",
+        "v = (O-focus) x u",
+        "w = (O-focus)",
+        "O",
+        "The “Camera Frame” is a Frame, so we can express any Cartesian vector as a combination of u, v, w."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-111.png"
+    },
+    {
+      "visible_page": 112,
+      "orig_page": 112,
+      "title": "Converting From Cartesian Frame To Camera Frame",
+      "texts": [
+        "The Cartesian vector <1,0,0> can be represented as some combination of the Camera Frame’s basis functions u, v, w:",
+        "<1,0,0> = e1,1 * u + e1,2 * v + e1,3 * w",
+        "So can the Cartesian vector <0,1,0>",
+        "<0,1,0> = e2,1 * u + e2,2 * v + e2,3 * w",
+        "So can the Cartesian vector <0,0,1>",
+        "<0,0,1> = e3,1 * u + e3,2 * v + e3,3 * w",
+        "So can the vector: Cartesian Frame origin – Camera Frame origin",
+        "(0,0,0) - O = e4,1 * u + e4,2 * v + e4,3 * w ",
+        "(0,0,0) = e4,1 * u + e4,2 * v + e4,3 * w + O"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-112.png"
+    },
+    {
+      "visible_page": 113,
+      "orig_page": 113,
+      "title": "Putting Our Equations Into Matrix Form",
+      "texts": [
+        "<1,0,0> = e1,1 * u + e1,2 * v + e1,3 * w",
+        "<0,1,0> = e2,1 * u + e2,2 * v + e2,3 * w",
+        "<0,0,1> = e3,1 * u + e3,2 * v + e3,3 * w",
+        "(0,0,0) = e4,1 * u + e4,2 * v + e4,3 * w + O",
+        "",
+        "[<1,0,0>]        [e1,1    e1,2    e1,3   0] [u]",
+        "[<0,1,0>]        [e2,1    e2,2    e2,3   0] [v]",
+        "[<0,0,1>]    =  [e3,1    e3,2    e3,3   0] [w]",
+        "(0,0,0)             [e4,1    e4,2    e4,3   1] [O]"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-113.png"
+    },
+    {
+      "visible_page": 114,
+      "orig_page": 114,
+      "title": "Here Comes The Trick…",
+      "texts": [
+        "Consider the meaning of Cartesian coordinates (x,y,z):",
+        "[x  y  z 1][<1,0,0>]",
+        "[<0,1,0>]   = (x,y,z)",
+        "[<0,0,1>]",
+        "[(0,0,0)]",
+        "But:",
+        "[<1,0,0>]        [e1,1    e1,2    e1,3   0] [u]",
+        "[<0,1,0>]        [e2,1    e2,2    e2,3   0] [v]",
+        "[<0,0,1>]    =  [e3,1    e3,2    e3,3   0] [w]",
+        "(0,0,0)             [e4,1    e4,2    e4,3   1] [O]"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-114.png"
+    },
+    {
+      "visible_page": 115,
+      "orig_page": 115,
+      "title": "Here Comes The Trick…",
+      "texts": [
+        "But:",
+        "[<1,0,0>]                     [e1,1    e1,2    e1,3   0] [u]",
+        "[x y z 1][<0,1,0>]        [x y z 1] [e2,1    e2,2    e2,3   0] [v]",
+        "[<0,0,1>]    =               [e3,1    e3,2    e3,3   0] [w]",
+        "[(0,0,0)]                        [e4,1    e4,2    e4,3   1] [O]",
+        "Coordinates of (x,y,z) with respect",
+        "to Cartesian frame.",
+        "Coordinates of (x,y,z) with respect",
+        "to Camera frame.",
+        "So this matrix is the camera transform!!"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-115.png"
+    },
+    {
+      "visible_page": 116,
+      "orig_page": 116,
+      "title": "And Cramer’s Rule Can Solve This, For Example…",
+      "texts": [
+        "(u == v1, v == v2, w == v3 from previous slide)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s116_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.0847,
+            0.2704,
+            0.9139,
+            0.9167
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-116.png"
+    },
+    {
+      "visible_page": 117,
+      "orig_page": 117,
+      "title": "Solving the Camera Transform",
+      "texts": [
+        "[e1,1    e1,2    e1,3   0]     [u.x  v.x  w.x  0]",
+        "[e2,1    e2,2    e2,3   0]     [u.y  v.y  w.y  0]",
+        "[e3,1    e3,2    e3,3   0] = [u.z   v.z  w.z  0]",
+        "[e4,1    e4,2    e4,3   1]     [u.t   v.t   w.t   1]",
+        "Where t = (0,0,0)-O",
+        "How do we know?: Cramer’s Rule + simplifications",
+        "Want to derive?:",
+        "http://www.idav.ucdavis.edu/education/\tGraphicsNotes/Camera-Transform/Camera-\tTransform.html"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-117.png"
+    },
+    {
+      "visible_page": 118,
+      "orig_page": 118,
+      "title": "Our goal",
+      "texts": [
+        "World space:",
+        "Triangles in native Cartesian coordinates",
+        "Camera located anywhere",
+        "O",
+        "Camera space:",
+        "Camera located at origin, looking down -Z",
+        "Triangle coordinates relative to camera frame",
+        "O",
+        "Image space:",
+        "All viewable objects within",
+        "-1 <= x,y,z <= +1",
+        "x",
+        "y",
+        "z",
+        "Screen space:",
+        "All viewable objects within",
+        "-1 <= x, y <= +1",
+        "Device space:",
+        "All viewable objects within",
+        "0<=x<=width, 0 <=y<=height",
+        "View Transform"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-118.png"
+    },
+    {
+      "visible_page": 119,
+      "orig_page": 119,
+      "title": "",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s119_img1.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.037,
+            0.398,
+            0.5039,
+            0.8694
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s119_img2.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.5206,
+            0.398,
+            0.9671,
+            0.8694
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-119.png"
+    },
+    {
+      "visible_page": 120,
+      "orig_page": 120,
+      "title": "View Transformation",
+      "texts": [
+        "w = +1",
+        "w = -1",
+        "v = -1",
+        "v = +1",
+        "The viewing transformation is not a combination of simple translations, rotations, scales or shears: it is more complex."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s120_img1.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.03,
+            0.3461,
+            0.4765,
+            0.8175
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-120.png"
+    },
+    {
+      "visible_page": 121,
+      "orig_page": 121,
+      "title": "Derivation of Viewing Transformation",
+      "texts": [
+        "I personally don’t think it is a good use of class time to derive this matrix.",
+        "Well derived at:",
+        "http://www.idav.ucdavis.edu/education/GraphicsNotes/Viewing-Transformation/Viewing-Transformation.html"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-121.png"
+    },
+    {
+      "visible_page": 122,
+      "orig_page": 122,
+      "title": "The View Transformation",
+      "texts": [
+        "Input parameters: (α, n, f)",
+        "Transforms view frustum to image space cube",
+        "View frustum: bounded by viewing pyramid and planes z=-n and z=-f",
+        "Image space cube: -1 <= u,v,w <= 1",
+        "Cotangent = 1/tangent",
+        "[cot(α/2)    0             0         0]",
+        "[0             cot(α/2)    0         0]",
+        "[0                0      (f+n)/(f-n)  -1]",
+        "[0                0        2fn/(f-n)   0]"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-122.png"
+    },
+    {
+      "visible_page": 123,
+      "orig_page": 123,
+      "title": "Let’s do an example",
+      "texts": [
+        "α=90",
+        "Input parameters: (α, n, f) = (90, 5, 10)",
+        "[cot(α/2)    0             0         0]",
+        "[0             cot(α/2)    0         0]",
+        "[0                0      (f+n)/(f-n)  -1]",
+        "[0                0        2fn/(f-n)   0]",
+        "n=5",
+        "f=10"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s123_img1.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.0289,
+            0.3141,
+            0.3231,
+            0.6247
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-123.png"
+    },
+    {
+      "visible_page": 124,
+      "orig_page": 124,
+      "title": "Let’s do an example",
+      "texts": [
+        "α=90",
+        "Input parameters: (α, n, f) = (90, 5, 10)",
+        "[1    0    0     0]",
+        "[0    1    0     0]",
+        "[0    0    3    -1]",
+        "[0    0   20   0]",
+        "n=5",
+        "f=10"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s124_img1.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.0289,
+            0.3141,
+            0.3231,
+            0.6247
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-124.png"
+    },
+    {
+      "visible_page": 125,
+      "orig_page": 125,
+      "title": "Let’s do an example",
+      "texts": [
+        "α=90",
+        "Input parameters: (α, n, f) = (90, 5, 10)",
+        "[1    0    0     0]",
+        "[0    1    0     0]",
+        "[0    0    3    -1]",
+        "[0    0   20   0]",
+        "n=5",
+        "f=10",
+        "Let’s multiply some points:",
+        "(0,7,-6,1)",
+        "(0,7,-8,1)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s125_img1.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.0289,
+            0.3141,
+            0.3231,
+            0.6247
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-125.png"
+    },
+    {
+      "visible_page": 126,
+      "orig_page": 126,
+      "title": "Let’s do an example",
+      "texts": [
+        "α=90",
+        "Input parameters: (α, n, f) = (90, 5, 10)",
+        "[1    0    0     0]",
+        "[0    1    0     0]",
+        "[0    0    3    -1]",
+        "[0    0   20   0]",
+        "n=5",
+        "f=10",
+        "Let’s multiply some points:",
+        "(0,7,-6,1) = (0,7,2,6) = (0, 1.16, 0.33)",
+        "(0,7,-8,1) = (0,7,-4,8) =  (0, 0.88, -0.5)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s126_img1.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.0289,
+            0.3141,
+            0.3231,
+            0.6247
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-126.png"
+    },
+    {
+      "visible_page": 127,
+      "orig_page": 127,
+      "title": "Let’s do an example",
+      "texts": [
+        "α=90",
+        "Input parameters: (α, n, f) = (90, 5, 10)",
+        "[1    0    0     0]",
+        "[0    1    0     0]",
+        "[0    0    3    -1]",
+        "[0    0   20   0]",
+        "n=5",
+        "f=10",
+        "More points:",
+        "(0,7,-4,1) = (0,7,8,4) = (0, 1.75, 2)",
+        "(0,7,-5,1) = (0,7,5,5) = (0, 1.4, 1)",
+        "(0,7,-6,1) = (0,7,2,6) = (0, 1.16, 0.33)",
+        "(0,7,-8,1) = (0,7,-4,8) =  (0, 0.88, -0.5)",
+        "(0,7,-10,1) = (0,7,-10,10) = (0, 0.7, -1)",
+        "(0,7,-11,1) = (0,7,-13,11) = (0, .63, -1.18)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s127_img1.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.0289,
+            0.3141,
+            0.3231,
+            0.6247
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-127.png"
+    },
+    {
+      "visible_page": 128,
+      "orig_page": 128,
+      "title": "View Transformation",
+      "texts": [
+        "w = +1",
+        "w = -1",
+        "v = -1",
+        "v = +1",
+        "The viewing transformation is not a combination of simple translations, rotations, scales or shears: it is more complex."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s128_img1.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.03,
+            0.3461,
+            0.4765,
+            0.8175
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-128.png"
+    },
+    {
+      "visible_page": 129,
+      "orig_page": 129,
+      "title": "View Transformation",
+      "texts": [
+        "w = +1",
+        "w = -1",
+        "v = +1",
+        "v = -1",
+        "(0,1.75, 2)",
+        "(0,0.88,-0.5)",
+        "(0,0.7,-1)",
+        "(0,0.63,-1.18)",
+        "(0,1.4, 1)",
+        "(0,1.16, 0.33)",
+        "Note there is a non-linear relationship in W (“Z”).",
+        "More points:",
+        "(0,7,-4,1) = (0,7,8,4) = (0, 1.75, 2)",
+        "(0,7,-5,1) = (0,7,5,5) = (0, 1.4, 1)",
+        "(0,7,-6,1) = (0,7,2,6) = (0, 1.16, 0.33)",
+        "(0,7,-8,1) = (0,7,-4,8) =  (0, 0.88, -0.5)",
+        "(0,7,-10,1) = (0,7,-10,10) = (0, 0.7, -1)",
+        "(0,7,-11,1) = (0,7,-13,11) = (0, .63, -1.18)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s129_img1.gif",
+          "ext": "gif",
+          "norm_box": [
+            0.03,
+            0.2238,
+            0.4765,
+            0.6953
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-129.png"
+    },
+    {
+      "visible_page": 130,
+      "orig_page": 130,
+      "title": "Putting It All Together",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-130.png"
+    },
+    {
+      "visible_page": 131,
+      "orig_page": 131,
+      "title": "How do we transform?",
+      "texts": [
+        "For a camera C,",
+        "Calculate Camera Frame",
+        "From Camera Frame, calculate Camera Transform",
+        "Calculate View Transform",
+        "Calculate Device Transform",
+        "Compose 3 Matrices into 1 Matrix (M)",
+        "For each triangle T, apply M to each vertex of T, then apply rasterization/zbuffer"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s131_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.5149,
+            0.2333,
+            0.9793,
+            0.6352
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s131_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.5664,
+            0.6216,
+            0.9044,
+            0.9724
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-131.png"
+    },
+    {
+      "visible_page": 132,
+      "orig_page": 132,
+      "title": "Project 1E",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-132.png"
+    },
+    {
+      "visible_page": 133,
+      "orig_page": 133,
+      "title": "Project #1E (6%), Due Tues April 27th",
+      "texts": [
+        "Goal: add arbitrary camera positions",
+        "Extend your project1D code",
+        "New: proj1e_geometry.vtk available on web (9MB), “reader1e.cxx”.",
+        "New: Matrix.cxx, Camera.cxx",
+        "No Cmake, project1E.cxx"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s133_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.4317,
+            0.616,
+            0.7072,
+            0.9833
+          ]
+        },
+        {
+          "asset_key": "img_2",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s133_img2.png",
+          "ext": "png",
+          "norm_box": [
+            0.7245,
+            0.6108,
+            1.0,
+            0.9781
+          ]
+        },
+        {
+          "asset_key": "img_3",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s133_img3.png",
+          "ext": "png",
+          "norm_box": [
+            0.4317,
+            0.225,
+            0.7072,
+            0.5923
+          ]
+        },
+        {
+          "asset_key": "img_4",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/embedded_images/s133_img4.png",
+          "ext": "png",
+          "norm_box": [
+            0.7245,
+            0.2276,
+            1.0,
+            0.5949
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-133.png"
+    },
+    {
+      "visible_page": 134,
+      "orig_page": 134,
+      "title": "Project #1E, expanded",
+      "texts": [
+        "Matrix.cxx: complete",
+        "Methods:",
+        "class Matrix",
+        "{",
+        "public:",
+        "double          A[4][4];",
+        "void            TransformPoint(const double *ptIn, double *ptOut);",
+        "static Matrix   ComposeMatrices(const Matrix &, const Matrix &);",
+        "void            Print(ostream &o);",
+        "};"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-134.png"
+    },
+    {
+      "visible_page": 135,
+      "orig_page": 135,
+      "title": "Project #1E, expanded",
+      "texts": [
+        "Camera.cxx: you work on this",
+        "class Camera",
+        "{",
+        "public:",
+        "double          near, far;",
+        "double          angle;",
+        "double          position[3];",
+        "double          focus[3];",
+        "double          up[3];",
+        "Matrix          ViewTransform(void) {;};",
+        "Matrix          CameraTransform(void) {;};",
+        "Matrix          DeviceTransform(void) {;};",
+        "// Will probably need something for calculating Camera Frame as well",
+        "};",
+        "Also: GetCamera(int frame, int nFrames)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-135.png"
+    },
+    {
+      "visible_page": 136,
+      "orig_page": 136,
+      "title": "Project #1E, deliverables",
+      "texts": [
+        "Same as usual, but times 4",
+        "4 images, corresponding to",
+        "GetCamera(0, 1000)",
+        "GetCamera(250,1000)",
+        "GetCamera(500,1000)",
+        "GetCamera(750,1000)",
+        "If you want:",
+        "Generate all thousand images, make a movie",
+        "Then you should wait for 1F.  Then we will have shading too."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-136.png"
+    },
+    {
+      "visible_page": 137,
+      "orig_page": 137,
+      "title": "Project #1E, game plan",
+      "texts": [
+        "vector<Triangle> t = GetTriangles();",
+        "AllocateScreen();",
+        "for (int i = 0 ; i < 4 ; i++)",
+        "{   int f = 250*i;",
+        "InitializeScreen();",
+        "Camera c = GetCamera(f, 1000);",
+        "TransformTrianglesToDeviceSpace(); // involves setting up and applying matrices",
+        "//… if you modify vector<Triangle> t,",
+        "// remember to undo it later",
+        "RenderTriangles();",
+        "SaveImage();",
+        "}"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-137.png"
+    },
+    {
+      "visible_page": 138,
+      "orig_page": 138,
+      "title": "Correct answers given for GetCamera(0, 1000)",
+      "texts": [
+        "Camera Frame: U = 0, 0.707107, -0.707107",
+        "Camera Frame: V = -0.816497, 0.408248, 0.408248",
+        "Camera Frame: W = 0.57735, 0.57735, 0.57735",
+        "Camera Frame: O = 40, 40, 40",
+        "Camera Transform",
+        "(0.0000000 -0.8164966 0.5773503 0.0000000)",
+        "(0.7071068 0.4082483 0.5773503 0.0000000)",
+        "(-0.7071068 0.4082483 0.5773503 0.0000000)",
+        "(0.0000000 0.0000000 -69.2820323 1.0000000)",
+        "View Transform",
+        "(3.7320508 0.0000000 0.0000000 0.0000000)",
+        "(0.0000000 3.7320508 0.0000000 0.0000000)",
+        "(0.0000000 0.0000000 1.0512821 -1.0000000)",
+        "(0.0000000 0.0000000 10.2564103 0.0000000)",
+        "Transformed 37.1132, 37.1132,37.1132, 1 to 0, 0,1",
+        "Transformed -75.4701, -75.4701,-75.4701, 1 to 0, 0,-1"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-138.png"
+    },
+    {
+      "visible_page": 139,
+      "orig_page": 139,
+      "title": "Project #1E pitfalls",
+      "texts": [
+        "All vertex multiplications use 4D points.  Make sure you send in 4D points for input and output, or you will get weird memory errors.",
+        "Make sure you divide by w."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-139.png"
+    },
+    {
+      "visible_page": 140,
+      "orig_page": 140,
+      "title": "Project #1E, pitfalls",
+      "texts": [
+        "People often get a matrix confused with its transpose.  Use the method Matrix::Print() to make sure the matrix you are setting up is what you think it should be.  Also, remember the points are left multiplied, not right multiplied.",
+        "Regarding multiple renderings:",
+        "Don’t forget to initialize the screen between each render",
+        "If you modify the triangle in place to render, don’t forget to switch it back at the end of the render"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-140.png"
+    },
+    {
+      "visible_page": 141,
+      "orig_page": 141,
+      "title": "Project #1F (8%), Due Monday May 3rd",
+      "texts": [
+        "Goal: add shading, movie"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/05_oregon/slide_pngs/page-141.png"
+    }
+  ]
+}

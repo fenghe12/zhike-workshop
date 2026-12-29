@@ -1,0 +1,2966 @@
+{
+  "slug": "03_wpi",
+  "course_slug": "03_wpi_editorial",
+  "total_slides": 51,
+  "total_sync_items": 116,
+  "vidu_clips_reused": 9,
+  "slides": [
+    {
+      "page": 1,
+      "dur_s": 17.87,
+      "release_start_s": 17.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "欢迎学习伍斯特理工学院游戏分析第二章，",
+          "start_s": 0.3,
+          "end_s": 4.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "数据呈现与图表设计，",
+          "start_s": 4.075,
+          "end_s": 6.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "把原始数据转化为清晰图表。",
+          "start_s": 6.0,
+          "end_s": 8.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "本章分为三大模块：",
+          "start_s": 8.78,
+          "end_s": 10.555,
+          "beat_idx": 1
+        },
+        {
+          "text": "先认识常用与游戏分析图表，",
+          "start_s": 10.555,
+          "end_s": 13.105,
+          "beat_idx": 1
+        },
+        {
+          "text": "再掌握设计准则，",
+          "start_s": 13.105,
+          "end_s": 14.655,
+          "beat_idx": 1
+        },
+        {
+          "text": "最后剖析常见错误与视觉误导。",
+          "start_s": 14.655,
+          "end_s": 17.42,
+          "beat_idx": 1
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 10.415,
+          "reveal_end_s": 10.755,
+          "has_cue": true,
+          "cue_start_s": 10.875,
+          "cue_end_s": 13.055,
+          "matched_clause": "先认识常用与游戏分析图表，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 12.965,
+          "reveal_end_s": 13.305,
+          "has_cue": true,
+          "cue_start_s": 13.425,
+          "cue_end_s": 14.605,
+          "matched_clause": "再掌握设计准则，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 14.515,
+          "reveal_end_s": 14.855,
+          "has_cue": true,
+          "cue_start_s": 14.975,
+          "cue_end_s": 17.2,
+          "matched_clause": "最后剖析常见错误与视觉误导。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 2,
+      "dur_s": 9.03,
+      "release_start_s": 8.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "先看整体目录：",
+          "start_s": 0.3,
+          "end_s": 1.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "我们将依次学习各类图表选型、",
+          "start_s": 1.6,
+          "end_s": 4.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "优秀图表设计准则，",
+          "start_s": 4.225,
+          "end_s": 5.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "以及日常常见错误与误导案例。",
+          "start_s": 5.9,
+          "end_s": 8.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.66,
+          "cue_end_s": 4.175,
+          "matched_clause": "我们将依次学习各类图表选型、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.085,
+          "reveal_end_s": 4.425,
+          "has_cue": true,
+          "cue_start_s": 4.545,
+          "cue_end_s": 5.85,
+          "matched_clause": "优秀图表设计准则，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 5.76,
+          "reveal_end_s": 6.1,
+          "has_cue": true,
+          "cue_start_s": 6.22,
+          "cue_end_s": 8.36,
+          "matched_clause": "以及日常常见错误与误导案例。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 3,
+      "dur_s": 10.07,
+      "release_start_s": 9.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "选对图表取决于变量类型：",
+          "start_s": 0.3,
+          "end_s": 2.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "定性分类变量分为有序",
+          "start_s": 2.85,
+          "end_s": 4.973,
+          "beat_idx": 0
+        },
+        {
+          "text": "和无序两类，",
+          "start_s": 4.973,
+          "end_s": 6.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "定量数值变量分为离散",
+          "start_s": 6.225,
+          "end_s": 8.36,
+          "beat_idx": 0
+        },
+        {
+          "text": "与连续两类。",
+          "start_s": 8.36,
+          "end_s": 9.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.91,
+          "cue_end_s": 4.923,
+          "matched_clause": "定性分类变量分为有序"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.833,
+          "reveal_end_s": 5.173,
+          "has_cue": true,
+          "cue_start_s": 5.293,
+          "cue_end_s": 6.175,
+          "matched_clause": "和无序两类，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.085,
+          "reveal_end_s": 6.425,
+          "has_cue": true,
+          "cue_start_s": 6.545,
+          "cue_end_s": 8.31,
+          "matched_clause": "定量数值变量分为离散"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 8.22,
+          "reveal_end_s": 8.56,
+          "has_cue": true,
+          "cue_start_s": 8.68,
+          "cue_end_s": 9.4,
+          "matched_clause": "与连续两类。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 4,
+      "dur_s": 9.55,
+      "release_start_s": 8.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "柱状图用矩形长度对比数值，",
+          "start_s": 0.3,
+          "end_s": 2.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "比纯表格更直观。",
+          "start_s": 2.575,
+          "end_s": 4.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "如图中手游研究，",
+          "start_s": 4.075,
+          "end_s": 5.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "付费墙越高，",
+          "start_s": 5.65,
+          "end_s": 6.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "玩家愿意步行的替代时长越长。",
+          "start_s": 6.65,
+          "end_s": 9.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.025,
+          "matched_clause": "柱状图用矩形长度对比数值，比纯表格更直观。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.935,
+          "reveal_end_s": 4.275,
+          "has_cue": true,
+          "cue_start_s": 4.395,
+          "cue_end_s": 8.88,
+          "matched_clause": "如图中手游研究，付费墙越高，玩家愿意步行的替代时长越长。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 5,
+      "dur_s": 18.43,
+      "release_start_s": 17.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "帕累托图把频数柱子按从高到低降序排列，",
+          "start_s": 0.3,
+          "end_s": 3.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "同时在右轴叠加一条从零升到百分之百的累计百分比折线。",
+          "start_s": 3.95,
+          "end_s": 8.86,
+          "beat_idx": 0
+        },
+        {
+          "text": "当累计曲线跨过百分之八十参考线，",
+          "start_s": 9.14,
+          "end_s": 12.115,
+          "beat_idx": 1
+        },
+        {
+          "text": "排在前三的关键少数一目了然；",
+          "start_s": 12.115,
+          "end_s": 14.44,
+          "beat_idx": 1
+        },
+        {
+          "text": "表格中用美元符号锁定总和即可算出累计值。",
+          "start_s": 14.44,
+          "end_s": 17.98,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    },
+    {
+      "page": 6,
+      "dur_s": 12.11,
+      "release_start_s": 11.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "饼图用扇形面积表示各类别占整体的比例，",
+          "start_s": 0.3,
+          "end_s": 4.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "如图中军团要塞二游玩频率。",
+          "start_s": 4.625,
+          "end_s": 7.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "因人眼难精读角度，",
+          "start_s": 7.3,
+          "end_s": 9.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "切片宜少且忌跨饼比较。",
+          "start_s": 9.275,
+          "end_s": 11.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.25,
+          "matched_clause": "饼图用扇形面积表示各类别占整体的比例，如图中军团要塞二游玩频率。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.16,
+          "reveal_end_s": 7.5,
+          "has_cue": true,
+          "cue_start_s": 7.62,
+          "cue_end_s": 11.44,
+          "matched_clause": "因人眼难精读角度，切片宜少且忌跨饼比较。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 7,
+      "dur_s": 9.27,
+      "release_start_s": 8.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "交叉分类表可同时统计两个以上分类变量。",
+          "start_s": 0.3,
+          "end_s": 3.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "示例按年级",
+          "start_s": 3.6,
+          "end_s": 4.472,
+          "beat_idx": 0
+        },
+        {
+          "text": "与是否住校交叉汇总，",
+          "start_s": 4.472,
+          "end_s": 6.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "能清晰看出高年级住校人数骤降。",
+          "start_s": 6.2,
+          "end_s": 8.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.6,
+          "matched_clause": "交叉分类表可同时统计两个以上分类变量。示例按年级与是否住校交叉汇总，能清晰看出高年级住校人数骤降。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 8,
+      "dur_s": 12.19,
+      "release_start_s": 11.57,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "数值数据可先按等宽区间统计频数分布。",
+          "start_s": 0.3,
+          "end_s": 4.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "如图中皮肤购买调查，",
+          "start_s": 4.3,
+          "end_s": 6.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "分组后峰值一目了然，",
+          "start_s": 6.475,
+          "end_s": 8.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "样本越多分箱数也应相应增加。",
+          "start_s": 8.65,
+          "end_s": 11.74,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.425,
+          "matched_clause": "数值数据可先按等宽区间统计频数分布。如图中皮肤购买调查，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.335,
+          "reveal_end_s": 6.675,
+          "has_cue": true,
+          "cue_start_s": 6.795,
+          "cue_end_s": 8.6,
+          "matched_clause": "分组后峰值一目了然，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 8.51,
+          "reveal_end_s": 8.85,
+          "has_cue": true,
+          "cue_start_s": 8.97,
+          "cue_end_s": 11.52,
+          "matched_clause": "样本越多分箱数也应相应增加。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 9,
+      "dur_s": 10.23,
+      "release_start_s": 9.61,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "累积分布图显示小于等于某值的累计占比，",
+          "start_s": 0.3,
+          "end_s": 3.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "便于直读最值与中位数。",
+          "start_s": 3.9,
+          "end_s": 5.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "图中英雄联盟补丁可见玩法改动远多于修复。",
+          "start_s": 5.975,
+          "end_s": 9.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.925,
+          "matched_clause": "累积分布图显示小于等于某值的累计占比，便于直读最值与中位数。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.835,
+          "reveal_end_s": 6.175,
+          "has_cue": true,
+          "cue_start_s": 6.295,
+          "cue_end_s": 9.56,
+          "matched_clause": "图中英雄联盟补丁可见玩法改动远多于修复。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 10,
+      "dur_s": 10.55,
+      "release_start_s": 9.93,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "直方图呈现连续数值分组，",
+          "start_s": 0.3,
+          "end_s": 2.7,
+          "beat_idx": 0
+        },
+        {
+          "text": "相邻柱子紧贴无间隙。",
+          "start_s": 2.7,
+          "end_s": 4.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "图中清晰展现了职业选手年龄峰值及二十分钟投降时长尖峰。",
+          "start_s": 4.675,
+          "end_s": 10.1,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.625,
+          "matched_clause": "直方图呈现连续数值分组，相邻柱子紧贴无间隙。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.535,
+          "reveal_end_s": 4.875,
+          "has_cue": true,
+          "cue_start_s": 4.995,
+          "cue_end_s": 9.88,
+          "matched_clause": "图中清晰展现了职业选手年龄峰值及二十分钟投降时长尖峰。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 11,
+      "dur_s": 11.43,
+      "release_start_s": 10.81,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "没有软件时可用茎叶图手绘轻量直方图。",
+          "start_s": 0.3,
+          "end_s": 4.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "将成绩十位列为茎、",
+          "start_s": 4.0,
+          "end_s": 5.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "个位排成叶，",
+          "start_s": 5.925,
+          "end_s": 7.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "既显八十分段集中，",
+          "start_s": 7.2,
+          "end_s": 9.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "又完整保留原始数值。",
+          "start_s": 9.05,
+          "end_s": 10.98,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.15,
+          "matched_clause": "没有软件时可用茎叶图手绘轻量直方图。将成绩十位列为茎、个位排成叶，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.06,
+          "reveal_end_s": 7.4,
+          "has_cue": true,
+          "cue_start_s": 7.52,
+          "cue_end_s": 10.76,
+          "matched_clause": "既显八十分段集中，又完整保留原始数值。"
+        }
+      ],
+      "symbol_links": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "page": 12,
+      "dur_s": 10.59,
+      "release_start_s": 9.97,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "时间序列图按等比例日期排布横轴。",
+          "start_s": 0.3,
+          "end_s": 3.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "右上展示犯罪率随年份下降的长期趋势，",
+          "start_s": 3.275,
+          "end_s": 6.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "左下则直观呈现游戏销量的年底假日高峰。",
+          "start_s": 6.6,
+          "end_s": 10.14,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.55,
+          "matched_clause": "时间序列图按等比例日期排布横轴。右上展示犯罪率随年份下降的长期趋势，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.46,
+          "reveal_end_s": 6.8,
+          "has_cue": true,
+          "cue_start_s": 6.92,
+          "cue_end_s": 9.92,
+          "matched_clause": "左下则直观呈现游戏销量的年底假日高峰。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 13,
+      "dur_s": 10.63,
+      "release_start_s": 10.01,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "散点图在两轴分别映射数值变量以揭示关联规律。",
+          "start_s": 0.3,
+          "end_s": 4.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "主图显示云游戏服务器增至二十到三十台时，",
+          "start_s": 4.425,
+          "end_s": 8.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "失败率陡降，",
+          "start_s": 8.075,
+          "end_s": 9.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "便于建模。",
+          "start_s": 9.25,
+          "end_s": 10.18,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.025,
+          "matched_clause": "散点图在两轴分别映射数值变量以揭示关联规律。主图显示云游戏服务器增至二十到三十台时，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.935,
+          "reveal_end_s": 8.275,
+          "has_cue": true,
+          "cue_start_s": 8.395,
+          "cue_end_s": 9.96,
+          "matched_clause": "失败率陡降，便于建模。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 14,
+      "dur_s": 10.35,
+      "release_start_s": 9.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "雷达图又称星形图，",
+          "start_s": 0.3,
+          "end_s": 1.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "适合多维度快速轮廓对比。",
+          "start_s": 1.95,
+          "end_s": 4.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "图中北美战队五路经济分布叠在橙色均值上，",
+          "start_s": 4.175,
+          "end_s": 7.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "各队战术偏好一目了然。",
+          "start_s": 7.875,
+          "end_s": 9.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 1.9,
+          "matched_clause": "雷达图又称星形图，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 1.81,
+          "reveal_end_s": 2.15,
+          "has_cue": true,
+          "cue_start_s": 2.27,
+          "cue_end_s": 9.68,
+          "matched_clause": "适合多维度快速轮廓对比。图中北美战队五路经济分布叠在橙色均值上，各队战术偏好一目了然。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 15,
+      "dur_s": 12.35,
+      "release_start_s": 11.73,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "除基础图表外，",
+          "start_s": 0.3,
+          "end_s": 1.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "还有气泡图、",
+          "start_s": 1.775,
+          "end_s": 3.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "小提琴图、",
+          "start_s": 3.0,
+          "end_s": 4.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "瀑布图、",
+          "start_s": 4.075,
+          "end_s": 4.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "甘特图等诸多专业图。",
+          "start_s": 4.875,
+          "end_s": 7.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "常用图足够清晰就优先使用，",
+          "start_s": 7.025,
+          "end_s": 9.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "特殊场景再按需拓展。",
+          "start_s": 9.775,
+          "end_s": 11.9,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.835,
+          "cue_end_s": 4.025,
+          "matched_clause": "还有气泡图、小提琴图、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.935,
+          "reveal_end_s": 4.275,
+          "has_cue": true,
+          "cue_start_s": 4.395,
+          "cue_end_s": 11.68,
+          "matched_clause": "瀑布图、甘特图等诸多专业图。常用图足够清晰就优先使用，特殊场景再按需拓展。"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.385,
+          "reveal_end_s": 4.725,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 16,
+      "dur_s": 11.51,
+      "release_start_s": 10.89,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "接下来进入游戏分析图表专题。",
+          "start_s": 0.3,
+          "end_s": 2.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "玩法遥测可视化主要围绕三个核心维度展开：",
+          "start_s": 2.95,
+          "end_s": 6.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "玩家选择偏好、",
+          "start_s": 6.85,
+          "end_s": 8.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "活动空间密度以",
+          "start_s": 8.225,
+          "end_s": 9.557,
+          "beat_idx": 0
+        },
+        {
+          "text": "及关卡移动路径。",
+          "start_s": 9.557,
+          "end_s": 11.06,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.01,
+          "cue_end_s": 8.175,
+          "matched_clause": "玩法遥测可视化主要围绕三个核心维度展开：玩家选择偏好、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.085,
+          "reveal_end_s": 8.425,
+          "has_cue": true,
+          "cue_start_s": 8.545,
+          "cue_end_s": 9.507,
+          "matched_clause": "活动空间密度以"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 9.417,
+          "reveal_end_s": 9.757,
+          "has_cue": true,
+          "cue_start_s": 9.877,
+          "cue_end_s": 10.84,
+          "matched_clause": "及关卡移动路径。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 17,
+      "dur_s": 10.87,
+      "release_start_s": 10.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "塔防地图把饼图直接放到每个建筑地块上：",
+          "start_s": 0.3,
+          "end_s": 4.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "扇区颜色表示防御塔类型比例，",
+          "start_s": 4.075,
+          "end_s": 6.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "圆半径对应建造总量，",
+          "start_s": 6.675,
+          "end_s": 8.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "热门防线一目了然。",
+          "start_s": 8.675,
+          "end_s": 10.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.625,
+          "matched_clause": "塔防地图把饼图直接放到每个建筑地块上：扇区颜色表示防御塔类型比例，圆半径对应建造总量，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.535,
+          "reveal_end_s": 8.875,
+          "has_cue": true,
+          "cue_start_s": 8.995,
+          "cue_end_s": 10.2,
+          "matched_clause": "热门防线一目了然。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 18,
+      "dur_s": 11.11,
+      "release_start_s": 10.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "地图热力图用冷暖色标示活动密度。",
+          "start_s": 0.3,
+          "end_s": 3.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "左图高亮了军团要塞二的高频阵亡热点，",
+          "start_s": 3.425,
+          "end_s": 6.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "右图则刻画出塔防玩家拾取金币的主走廊。",
+          "start_s": 6.95,
+          "end_s": 10.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 6.9,
+          "matched_clause": "地图热力图用冷暖色标示活动密度。左图高亮了军团要塞二的高频阵亡热点，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.81,
+          "reveal_end_s": 7.15,
+          "has_cue": true,
+          "cue_start_s": 7.27,
+          "cue_end_s": 10.44,
+          "matched_clause": "右图则刻画出塔防玩家拾取金币的主走廊。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 19,
+      "dur_s": 10.31,
+      "release_start_s": 9.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "刺客信条开发团队把测试人员的失败坐标画成热力图，",
+          "start_s": 0.3,
+          "end_s": 4.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "迅速定位红色高难区域并针对性下调难度，",
+          "start_s": 4.675,
+          "end_s": 8.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "直接改善关卡体验。",
+          "start_s": 8.225,
+          "end_s": 9.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.625,
+          "matched_clause": "刺客信条开发团队把测试人员的失败坐标画成热力图，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.535,
+          "reveal_end_s": 4.875,
+          "has_cue": true,
+          "cue_start_s": 4.995,
+          "cue_end_s": 9.64,
+          "matched_clause": "迅速定位红色高难区域并针对性下调难度，直接改善关卡体验。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 20,
+      "dur_s": 11.23,
+      "release_start_s": 10.61,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "热力图也能直接用在数值表格上。",
+          "start_s": 0.3,
+          "end_s": 3.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "用条件格式给销量表添上红黄绿色阶，",
+          "start_s": 3.2,
+          "end_s": 6.5,
+          "beat_idx": 0
+        },
+        {
+          "text": "无需逐行心算即可一眼扫出红色低谷与绿色高峰。",
+          "start_s": 6.5,
+          "end_s": 10.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 10.56,
+          "matched_clause": "热力图也能直接用在数值表格上。用条件格式给销量表添上红黄绿色阶，无需逐行心算即可一眼扫出红色低谷与绿色高峰。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 21,
+      "dur_s": 11.03,
+      "release_start_s": 10.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "在横版关卡中叠加玩家跳跃轨迹，",
+          "start_s": 0.3,
+          "end_s": 3.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "并分别用颜色编码熟练度、",
+          "start_s": 3.2,
+          "end_s": 5.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "角色状态和皮肤电生理紧张度，",
+          "start_s": 5.55,
+          "end_s": 8.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "能让路径与情绪同步显现。",
+          "start_s": 8.25,
+          "end_s": 10.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.15,
+          "matched_clause": "在横版关卡中叠加玩家跳跃轨迹，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.06,
+          "reveal_end_s": 3.4,
+          "has_cue": true,
+          "cue_start_s": 3.52,
+          "cue_end_s": 10.36,
+          "matched_clause": "并分别用颜色编码熟练度、角色状态和皮肤电生理紧张度，能让路径与情绪同步显现。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 22,
+      "dur_s": 11.27,
+      "release_start_s": 10.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "魔兽世界外域的跨区移动图中，",
+          "start_s": 0.3,
+          "end_s": 3.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "左侧地图箭头相互遮挡，",
+          "start_s": 3.05,
+          "end_s": 5.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "右侧改用蓝色深浅编码的转移矩阵，",
+          "start_s": 5.275,
+          "end_s": 8.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "彻底消除交叉并突出枢纽。",
+          "start_s": 8.375,
+          "end_s": 10.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.225,
+          "matched_clause": "魔兽世界外域的跨区移动图中，左侧地图箭头相互遮挡，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.135,
+          "reveal_end_s": 5.475,
+          "has_cue": true,
+          "cue_start_s": 5.595,
+          "cue_end_s": 10.6,
+          "matched_clause": "右侧改用蓝色深浅编码的转移矩阵，彻底消除交叉并突出枢纽。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 23,
+      "dur_s": 12.07,
+      "release_start_s": 11.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "解谜行为可用节点连线图呈现：",
+          "start_s": 0.3,
+          "end_s": 3.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "节点代表局面，",
+          "start_s": 3.3,
+          "end_s": 4.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "连线粗细代表经过人数，",
+          "start_s": 4.775,
+          "end_s": 7.125,
+          "beat_idx": 0
+        },
+        {
+          "text": "主流通关路径",
+          "start_s": 7.125,
+          "end_s": 8.415,
+          "beat_idx": 0
+        },
+        {
+          "text": "和玩家反复卡关的分支一眼可见。",
+          "start_s": 8.415,
+          "end_s": 11.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 8.365,
+          "matched_clause": "解谜行为可用节点连线图呈现：节点代表局面，连线粗细代表经过人数，主流通关路径"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.275,
+          "reveal_end_s": 8.615,
+          "has_cue": true,
+          "cue_start_s": 8.735,
+          "cue_end_s": 11.4,
+          "matched_clause": "和玩家反复卡关的分支一眼可见。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 24,
+      "dur_s": 10.87,
+      "release_start_s": 10.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "现在进入第二部分：",
+          "start_s": 0.3,
+          "end_s": 1.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "图表设计准则。",
+          "start_s": 1.85,
+          "end_s": 3.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "图表设计属于重经验的实践艺术，",
+          "start_s": 3.25,
+          "end_s": 6.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "正如这幅漫画所调侃的，",
+          "start_s": 6.0,
+          "end_s": 8.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "不标坐标轴的图毫无说服力。",
+          "start_s": 8.025,
+          "end_s": 10.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.95,
+          "matched_clause": "现在进入第二部分：图表设计准则。图表设计属于重经验的实践艺术，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.86,
+          "reveal_end_s": 6.2,
+          "has_cue": true,
+          "cue_start_s": 6.32,
+          "cue_end_s": 10.2,
+          "matched_clause": "正如这幅漫画所调侃的，不标坐标轴的图毫无说服力。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 25,
+      "dur_s": 9.71,
+      "release_start_s": 9.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "首要准则是最小化读者阅读负担。",
+          "start_s": 0.3,
+          "end_s": 3.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "相比视线来回查表的独立图例框，",
+          "start_s": 3.1,
+          "end_s": 5.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "把标签直接写在曲线旁边更省力、",
+          "start_s": 5.675,
+          "end_s": 8.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "一眼即懂。",
+          "start_s": 8.375,
+          "end_s": 9.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 9.04,
+          "matched_clause": "首要准则是最小化读者阅读负担。相比视线来回查表的独立图例框，把标签直接写在曲线旁边更省力、一眼即懂。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 26,
+      "dur_s": 11.87,
+      "release_start_s": 11.25,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第二条准则是最大化信息量并实现自明：",
+          "start_s": 0.3,
+          "end_s": 3.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "用具体名称取代代号，",
+          "start_s": 3.95,
+          "end_s": 5.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "坐标轴标清度量单位，",
+          "start_s": 5.975,
+          "end_s": 8.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "并配上清晰图注，",
+          "start_s": 8.0,
+          "end_s": 9.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "离开正文也能读懂。",
+          "start_s": 9.6,
+          "end_s": 11.42,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 4.01,
+          "cue_end_s": 7.95,
+          "matched_clause": "用具体名称取代代号，坐标轴标清度量单位，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.86,
+          "reveal_end_s": 8.2,
+          "has_cue": true,
+          "cue_start_s": 8.32,
+          "cue_end_s": 11.2,
+          "matched_clause": "并配上清晰图注，离开正文也能读懂。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 27,
+      "dur_s": 24.47,
+      "release_start_s": 23.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第三条准则是减少冗余墨水。",
+          "start_s": 0.3,
+          "end_s": 3.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "逐层剥离深色底纹、",
+          "start_s": 3.1,
+          "end_s": 5.025,
+          "beat_idx": 0
+        },
+        {
+          "text": "外框、",
+          "start_s": 5.025,
+          "end_s": 5.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "密集网格与虚假三维阴影后，",
+          "start_s": 5.65,
+          "end_s": 8.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "右侧信息墨水比从百分之三十二升至九十二。",
+          "start_s": 8.45,
+          "end_s": 12.78,
+          "beat_idx": 0
+        },
+        {
+          "text": "同组数据也应选更省墨易读的视角：",
+          "start_s": 13.06,
+          "end_s": 16.085,
+          "beat_idx": 1
+        },
+        {
+          "text": "正如右下角对比，",
+          "start_s": 16.085,
+          "end_s": 17.76,
+          "beat_idx": 1
+        },
+        {
+          "text": "把运行率改画为停机率，",
+          "start_s": 17.76,
+          "end_s": 19.91,
+          "beat_idx": 1
+        },
+        {
+          "text": "既大幅减少墨水面积，",
+          "start_s": 19.91,
+          "end_s": 21.86,
+          "beat_idx": 1
+        },
+        {
+          "text": "又让节点差异一眼可见。",
+          "start_s": 21.86,
+          "end_s": 24.02,
+          "beat_idx": 1
+        }
+      ],
+      "items": [],
+      "symbol_links": []
+    },
+    {
+      "page": 28,
+      "dur_s": 11.79,
+      "release_start_s": 11.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "经典案例“以删促优”给出了减墨四步法：",
+          "start_s": 0.3,
+          "end_s": 3.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "去除背景外框、",
+          "start_s": 3.925,
+          "end_s": 5.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "精简网格线、",
+          "start_s": 5.35,
+          "end_s": 6.575,
+          "beat_idx": 0
+        },
+        {
+          "text": "用直接标注取代图例，",
+          "start_s": 6.575,
+          "end_s": 8.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "最后用重点色突出核心信号。",
+          "start_s": 8.65,
+          "end_s": 11.34,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.985,
+          "cue_end_s": 5.3,
+          "matched_clause": "去除背景外框、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.21,
+          "reveal_end_s": 5.55,
+          "has_cue": true,
+          "cue_start_s": 5.67,
+          "cue_end_s": 6.525,
+          "matched_clause": "精简网格线、"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.435,
+          "reveal_end_s": 6.775,
+          "has_cue": true,
+          "cue_start_s": 6.895,
+          "cue_end_s": 8.6,
+          "matched_clause": "用直接标注取代图例，"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 8.51,
+          "reveal_end_s": 8.85,
+          "has_cue": true,
+          "cue_start_s": 8.97,
+          "cue_end_s": 11.12,
+          "matched_clause": "最后用重点色突出核心信号。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 29,
+      "dur_s": 11.23,
+      "release_start_s": 10.61,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第四条准则是遵循制图惯例，",
+          "start_s": 0.3,
+          "end_s": 2.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "如零点起算、",
+          "start_s": 2.825,
+          "end_s": 3.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "自变量放横轴且等距递增。",
+          "start_s": 3.975,
+          "end_s": 6.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "右侧房价对比显示，",
+          "start_s": 6.325,
+          "end_s": 8.0,
+          "beat_idx": 0
+        },
+        {
+          "text": "破例截断纵轴会夸大微小涨幅。",
+          "start_s": 8.0,
+          "end_s": 10.78,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.885,
+          "cue_end_s": 6.275,
+          "matched_clause": "如零点起算、自变量放横轴且等距递增。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.185,
+          "reveal_end_s": 6.525,
+          "has_cue": true,
+          "cue_start_s": 6.645,
+          "cue_end_s": 10.56,
+          "matched_clause": "右侧房价对比显示，破例截断纵轴会夸大微小涨幅。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 30,
+      "dur_s": 12.67,
+      "release_start_s": 12.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "第五条准则是避免歧义：",
+          "start_s": 0.3,
+          "end_s": 2.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "坚持垂直相交的平面直角坐标、",
+          "start_s": 2.65,
+          "end_s": 5.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "标明原点并使用单纵轴。",
+          "start_s": 5.425,
+          "end_s": 7.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "倾斜三维柱图会扭曲高度，",
+          "start_s": 7.975,
+          "end_s": 10.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "二维平面最清晰。",
+          "start_s": 10.525,
+          "end_s": 12.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.71,
+          "cue_end_s": 12.0,
+          "matched_clause": "坚持垂直相交的平面直角坐标、标明原点并使用单纵轴。倾斜三维柱图会扭曲高度，二维平面最清晰。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 31,
+      "dur_s": 11.19,
+      "release_start_s": 10.57,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "这份经典核查清单从坐标轴刻度、",
+          "start_s": 0.3,
+          "end_s": 3.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "曲线图例、",
+          "start_s": 3.375,
+          "end_s": 4.4,
+          "beat_idx": 0
+        },
+        {
+          "text": "误差棒与网格，",
+          "start_s": 4.4,
+          "end_s": 5.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "以及整体自洽四个维度，",
+          "start_s": 5.925,
+          "end_s": 8.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "帮助我们在定稿前逐条自检。",
+          "start_s": 8.075,
+          "end_s": 10.74,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.325,
+          "matched_clause": "这份经典核查清单从坐标轴刻度、"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.235,
+          "reveal_end_s": 3.575,
+          "has_cue": true,
+          "cue_start_s": 3.695,
+          "cue_end_s": 4.35,
+          "matched_clause": "曲线图例、"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 4.26,
+          "reveal_end_s": 4.6,
+          "has_cue": true,
+          "cue_start_s": 4.72,
+          "cue_end_s": 5.875,
+          "matched_clause": "误差棒与网格，"
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 5.785,
+          "reveal_end_s": 6.125,
+          "has_cue": true,
+          "cue_start_s": 6.245,
+          "cue_end_s": 10.52,
+          "matched_clause": "以及整体自洽四个维度，帮助我们在定稿前逐条自检。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 32,
+      "dur_s": 9.03,
+      "release_start_s": 8.41,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "在报告和演讲里介绍图表也有三步公式：",
+          "start_s": 0.3,
+          "end_s": 3.175,
+          "beat_idx": 0
+        },
+        {
+          "text": "先交代横纵坐标轴和单位，",
+          "start_s": 3.175,
+          "end_s": 5.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "再说明各数据系列含义，",
+          "start_s": 5.075,
+          "end_s": 6.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "最后点明核心比较结论。",
+          "start_s": 6.825,
+          "end_s": 8.58,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.235,
+          "cue_end_s": 5.025,
+          "matched_clause": "先交代横纵坐标轴和单位，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.935,
+          "reveal_end_s": 5.275,
+          "has_cue": true,
+          "cue_start_s": 5.395,
+          "cue_end_s": 6.775,
+          "matched_clause": "再说明各数据系列含义，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.685,
+          "reveal_end_s": 7.025,
+          "has_cue": true,
+          "cue_start_s": 7.145,
+          "cue_end_s": 8.36,
+          "matched_clause": "最后点明核心比较结论。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 33,
+      "dur_s": 10.07,
+      "release_start_s": 9.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "总结准则部分：",
+          "start_s": 0.3,
+          "end_s": 1.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "每张图都应对照清单多轮打磨，",
+          "start_s": 1.55,
+          "end_s": 4.05,
+          "beat_idx": 0
+        },
+        {
+          "text": "力求准确简洁；",
+          "start_s": 4.05,
+          "end_s": 5.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "牢记观众初次见图，",
+          "start_s": 5.325,
+          "end_s": 6.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "必须配以清晰的文字或口头引导。",
+          "start_s": 6.9,
+          "end_s": 9.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 1.61,
+          "cue_end_s": 5.275,
+          "matched_clause": "每张图都应对照清单多轮打磨，力求准确简洁；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.185,
+          "reveal_end_s": 5.525,
+          "has_cue": true,
+          "cue_start_s": 5.645,
+          "cue_end_s": 6.85,
+          "matched_clause": "牢记观众初次见图，"
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 6.76,
+          "reveal_end_s": 7.1,
+          "has_cue": true,
+          "cue_start_s": 7.22,
+          "cue_end_s": 9.4,
+          "matched_clause": "必须配以清晰的文字或口头引导。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 34,
+      "dur_s": 8.83,
+      "release_start_s": 8.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "前两部分已经完成，",
+          "start_s": 0.3,
+          "end_s": 1.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "现在进入第三部分：",
+          "start_s": 1.775,
+          "end_s": 3.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "先梳理六大常见制图通病，",
+          "start_s": 3.325,
+          "end_s": 5.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "再逐一拆解极具迷惑性的误导图表案例。",
+          "start_s": 5.35,
+          "end_s": 8.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 1.725,
+          "matched_clause": "前两部分已经完成，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.635,
+          "reveal_end_s": 1.975,
+          "has_cue": true,
+          "cue_start_s": 2.095,
+          "cue_end_s": 8.16,
+          "matched_clause": "现在进入第三部分：先梳理六大常见制图通病，再逐一拆解极具迷惑性的误导图表案例。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 35,
+      "dur_s": 10.71,
+      "release_start_s": 10.09,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "错误一是在单图塞入过多元素：",
+          "start_s": 0.3,
+          "end_s": 3.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "受限于五到七项短时记忆，",
+          "start_s": 3.1,
+          "end_s": 5.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "折线超六条、",
+          "start_s": 5.425,
+          "end_s": 6.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "柱超十根或饼超八块，",
+          "start_s": 6.675,
+          "end_s": 8.65,
+          "beat_idx": 0
+        },
+        {
+          "text": "可读性都会大降。",
+          "start_s": 8.65,
+          "end_s": 10.26,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 10.04,
+          "matched_clause": "错误一是在单图塞入过多元素：受限于五到七项短时记忆，折线超六条、柱超十根或饼超八块，可读性都会大降。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 1.06,
+          "reveal_end_s": 1.4,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 3,
+          "reveal_start_s": 1.51,
+          "reveal_end_s": 1.85,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 36,
+      "dur_s": 10.67,
+      "release_start_s": 10.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "错误二是把积分、",
+          "start_s": 0.3,
+          "end_s": 1.775,
+          "beat_idx": 0
+        },
+        {
+          "text": "金币与补刀数多个纵轴强塞进一张图。",
+          "start_s": 1.775,
+          "end_s": 5.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "这样极易混淆对应关系，",
+          "start_s": 5.075,
+          "end_s": 7.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "应拆成分图，",
+          "start_s": 7.075,
+          "end_s": 8.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "篇幅紧张时宁删勿乱。",
+          "start_s": 8.325,
+          "end_s": 10.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.025,
+          "matched_clause": "错误二是把积分、金币与补刀数多个纵轴强塞进一张图。这样极易混淆对应关系，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.935,
+          "reveal_end_s": 7.275,
+          "has_cue": true,
+          "cue_start_s": 7.395,
+          "cue_end_s": 10.0,
+          "matched_clause": "应拆成分图，篇幅紧张时宁删勿乱。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 37,
+      "dur_s": 11.11,
+      "release_start_s": 10.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "错误三是在图上只标阿尔法、",
+          "start_s": 0.3,
+          "end_s": 2.85,
+          "beat_idx": 0
+        },
+        {
+          "text": "贝塔等抽象符号，",
+          "start_s": 2.85,
+          "end_s": 4.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "迫使读者翻正文查定义甚至直接跳过；",
+          "start_s": 4.475,
+          "end_s": 7.875,
+          "beat_idx": 0
+        },
+        {
+          "text": "改用直白文字和单位清晰得多。",
+          "start_s": 7.875,
+          "end_s": 10.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 4.535,
+          "cue_end_s": 7.825,
+          "matched_clause": "迫使读者翻正文查定义甚至直接跳过；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.58,
+          "reveal_end_s": 0.92,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 2,
+          "reveal_start_s": 7.735,
+          "reveal_end_s": 8.075,
+          "has_cue": true,
+          "cue_start_s": 8.195,
+          "cue_end_s": 10.44,
+          "matched_clause": "改用直白文字和单位清晰得多。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 38,
+      "dur_s": 11.59,
+      "release_start_s": 10.97,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "错误四是在图中堆砌无关信息。",
+          "start_s": 0.3,
+          "end_s": 3.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "如这张两世纪粮价散点图地名重重叠叠，",
+          "start_s": 3.225,
+          "end_s": 6.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "无助于传达观点的网格与个体细节都应精简。",
+          "start_s": 6.975,
+          "end_s": 11.14,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.285,
+          "cue_end_s": 6.925,
+          "matched_clause": "如这张两世纪粮价散点图地名重重叠叠，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.835,
+          "reveal_end_s": 7.175,
+          "has_cue": true,
+          "cue_start_s": 7.295,
+          "cue_end_s": 10.92,
+          "matched_clause": "无助于传达观点的网格与个体细节都应精简。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 39,
+      "dur_s": 10.79,
+      "release_start_s": 10.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "错误五是直接照搬软件自动刻度。",
+          "start_s": 0.3,
+          "end_s": 3.075,
+          "beat_idx": 0
+        },
+        {
+          "text": "自动范围常受离群点影响把主体挤到一角，",
+          "start_s": 3.075,
+          "end_s": 6.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "实战作图几乎总需要手动调整上下界与刻度。",
+          "start_s": 6.625,
+          "end_s": 10.34,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.14,
+          "reveal_end_s": 0.48,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.48,
+          "reveal_end_s": 0.82,
+          "has_cue": true,
+          "cue_start_s": 0.94,
+          "cue_end_s": 10.12,
+          "matched_clause": "错误五是直接照搬软件自动刻度。自动范围常受离群点影响把主体挤到一角，实战作图几乎总需要手动调整上下界与刻度。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 40,
+      "dur_s": 11.27,
+      "release_start_s": 10.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "错误六是对离散分类误用折线图。",
+          "start_s": 0.3,
+          "end_s": 3.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "连线暗示中间可以插值，",
+          "start_s": 3.275,
+          "end_s": 5.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "而打野、",
+          "start_s": 5.45,
+          "end_s": 6.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "上单等无序英雄位置并无线性关系，",
+          "start_s": 6.25,
+          "end_s": 9.45,
+          "beat_idx": 0
+        },
+        {
+          "text": "应改用柱状图。",
+          "start_s": 9.45,
+          "end_s": 10.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 9.4,
+          "matched_clause": "错误六是对离散分类误用折线图。连线暗示中间可以插值，而打野、上单等无序英雄位置并无线性关系，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 9.31,
+          "reveal_end_s": 9.65,
+          "has_cue": true,
+          "cue_start_s": 9.77,
+          "cue_end_s": 10.6,
+          "matched_clause": "应改用柱状图。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 41,
+      "dur_s": 11.11,
+      "release_start_s": 10.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "接着剖析更具迷惑性的误导图表。",
+          "start_s": 0.3,
+          "end_s": 3.275,
+          "beat_idx": 0
+        },
+        {
+          "text": "正如名著《统计数字会撒谎》所警示，",
+          "start_s": 3.275,
+          "end_s": 6.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "具备统计识图素养才能防止误导并看穿视觉操纵。",
+          "start_s": 6.3,
+          "end_s": 10.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 10.44,
+          "matched_clause": "接着剖析更具迷惑性的误导图表。正如名著《统计数字会撒谎》所警示，具备统计识图素养才能防止误导并看穿视觉操纵。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 42,
+      "dur_s": 11.79,
+      "release_start_s": 11.17,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "移动原点和量程能随意操控观感：",
+          "start_s": 0.3,
+          "end_s": 3.425,
+          "beat_idx": 0
+        },
+        {
+          "text": "左图截取两千六百窄带把微差极度放大，",
+          "start_s": 3.425,
+          "end_s": 7.1,
+          "beat_idx": 0
+        },
+        {
+          "text": "右图把上限拉到五千二百又把差异彻底压平。",
+          "start_s": 7.1,
+          "end_s": 11.34,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.485,
+          "cue_end_s": 7.05,
+          "matched_clause": "左图截取两千六百窄带把微差极度放大，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 6.96,
+          "reveal_end_s": 7.3,
+          "has_cue": true,
+          "cue_start_s": 7.42,
+          "cue_end_s": 11.12,
+          "matched_clause": "右图把上限拉到五千二百又把差异彻底压平。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 43,
+      "dur_s": 11.31,
+      "release_start_s": 10.69,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "一九三八年《邓氏评论》给出经典双图：",
+          "start_s": 0.3,
+          "end_s": 3.6,
+          "beat_idx": 0
+        },
+        {
+          "text": "同一组政府薪资数据，",
+          "start_s": 3.6,
+          "end_s": 5.55,
+          "beat_idx": 0
+        },
+        {
+          "text": "左图截断纵轴看似冲天暴涨，",
+          "start_s": 5.55,
+          "end_s": 8.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "右图补回零点立刻显出平稳。",
+          "start_s": 8.25,
+          "end_s": 10.86,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 3.66,
+          "cue_end_s": 8.2,
+          "matched_clause": "同一组政府薪资数据，左图截断纵轴看似冲天暴涨，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.11,
+          "reveal_end_s": 8.45,
+          "has_cue": true,
+          "cue_start_s": 8.57,
+          "cue_end_s": 10.64,
+          "matched_clause": "右图补回零点立刻显出平稳。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 44,
+      "dur_s": 10.47,
+      "release_start_s": 9.85,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "为了兼顾零起点与清晰斜率，",
+          "start_s": 0.3,
+          "end_s": 2.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "可遵循四分之三法则：",
+          "start_s": 2.675,
+          "end_s": 4.525,
+          "beat_idx": 0
+        },
+        {
+          "text": "原点固定在零零，",
+          "start_s": 4.525,
+          "end_s": 5.975,
+          "beat_idx": 0
+        },
+        {
+          "text": "令最高点垂直高度至少占最右点横距的四分之三。",
+          "start_s": 5.975,
+          "end_s": 10.02,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.42,
+          "reveal_end_s": 0.76,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 2.535,
+          "reveal_end_s": 2.875,
+          "has_cue": true,
+          "cue_start_s": 2.995,
+          "cue_end_s": 9.8,
+          "matched_clause": "可遵循四分之三法则：原点固定在零零，令最高点垂直高度至少占最右点横距的四分之三。"
+        }
+      ],
+      "symbol_links": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "page": 45,
+      "dur_s": 11.83,
+      "release_start_s": 11.21,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "把响应时间",
+          "start_s": 0.3,
+          "end_s": 1.379,
+          "beat_idx": 0
+        },
+        {
+          "text": "和吞吐量两条高度关联的曲线叠在一张图上，",
+          "start_s": 1.379,
+          "end_s": 5.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "虽然看似制造双倍冲击，",
+          "start_s": 5.675,
+          "end_s": 7.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "但知一可知二，",
+          "start_s": 7.675,
+          "end_s": 9.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "只画一条更客观简洁。",
+          "start_s": 9.25,
+          "end_s": 11.38,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.625,
+          "matched_clause": "把响应时间和吞吐量两条高度关联的曲线叠在一张图上，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.535,
+          "reveal_end_s": 5.875,
+          "has_cue": true,
+          "cue_start_s": 5.995,
+          "cue_end_s": 11.16,
+          "matched_clause": "虽然看似制造双倍冲击，但知一可知二，只画一条更客观简洁。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 46,
+      "dur_s": 10.39,
+      "release_start_s": 9.77,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "含随机波动的数据不能只画均值。",
+          "start_s": 0.3,
+          "end_s": 3.2,
+          "beat_idx": 0
+        },
+        {
+          "text": "左图看似稳定领先，",
+          "start_s": 3.2,
+          "end_s": 4.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "右图补全上下离散范围后便暴露出两组数据实际高度重叠。",
+          "start_s": 4.925,
+          "end_s": 9.94,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 4.875,
+          "matched_clause": "含随机波动的数据不能只画均值。左图看似稳定领先，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 4.785,
+          "reveal_end_s": 5.125,
+          "has_cue": true,
+          "cue_start_s": 5.245,
+          "cue_end_s": 9.72,
+          "matched_clause": "右图补全上下离散范围后便暴露出两组数据实际高度重叠。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 47,
+      "dur_s": 12.27,
+      "release_start_s": 11.65,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "人眼靠面积感知象形图大小。",
+          "start_s": 0.3,
+          "end_s": 2.95,
+          "beat_idx": 0
+        },
+        {
+          "text": "数值翻倍时若高宽同乘二，",
+          "start_s": 2.95,
+          "end_s": 5.675,
+          "beat_idx": 0
+        },
+        {
+          "text": "面积会变成四倍；",
+          "start_s": 5.675,
+          "end_s": 7.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "如右图严格按面积比例缩放才能还原真实倍数。",
+          "start_s": 7.325,
+          "end_s": 11.82,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 7.275,
+          "matched_clause": "人眼靠面积感知象形图大小。数值翻倍时若高宽同乘二，面积会变成四倍；"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 7.185,
+          "reveal_end_s": 7.525,
+          "has_cue": true,
+          "cue_start_s": 7.645,
+          "cue_end_s": 11.6,
+          "matched_clause": "如右图严格按面积比例缩放才能还原真实倍数。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 48,
+      "dur_s": 11.07,
+      "release_start_s": 10.45,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "同一份数据在直方图中选不同箱宽会判若两图：",
+          "start_s": 0.3,
+          "end_s": 4.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "左图五组呈对称正态，",
+          "start_s": 4.475,
+          "end_s": 6.35,
+          "beat_idx": 0
+        },
+        {
+          "text": "右图合并为两组竟看似指数递减，",
+          "start_s": 6.35,
+          "end_s": 9.25,
+          "beat_idx": 0
+        },
+        {
+          "text": "务必多试分箱。",
+          "start_s": 9.25,
+          "end_s": 10.62,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 10.4,
+          "matched_clause": "同一份数据在直方图中选不同箱宽会判若两图：左图五组呈对称正态，右图合并为两组竟看似指数递减，务必多试分箱。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 0.61,
+          "reveal_end_s": 0.95,
+          "has_cue": false,
+          "cue_start_s": -1.0,
+          "cue_end_s": -1.0,
+          "matched_clause": ""
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 49,
+      "dur_s": 10.11,
+      "release_start_s": 9.49,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "柱状图拦腰断轴与非零起点如出一辙。",
+          "start_s": 0.3,
+          "end_s": 3.3,
+          "beat_idx": 0
+        },
+        {
+          "text": "右下杂志广告从零直接跳到三百一十万，",
+          "start_s": 3.3,
+          "end_s": 6.475,
+          "beat_idx": 0
+        },
+        {
+          "text": "使百分之三点二的微涨显得高出近五倍。",
+          "start_s": 6.475,
+          "end_s": 9.66,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 3.25,
+          "matched_clause": "柱状图拦腰断轴与非零起点如出一辙。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 3.16,
+          "reveal_end_s": 3.5,
+          "has_cue": true,
+          "cue_start_s": 3.62,
+          "cue_end_s": 9.44,
+          "matched_clause": "右下杂志广告从零直接跳到三百一十万，使百分之三点二的微涨显得高出近五倍。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 50,
+      "dur_s": 11.67,
+      "release_start_s": 11.05,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "来看商业图形花招：",
+          "start_s": 0.3,
+          "end_s": 2.225,
+          "beat_idx": 0
+        },
+        {
+          "text": "这幅红酒出口图用弧形酒杯盛液面，",
+          "start_s": 2.225,
+          "end_s": 5.375,
+          "beat_idx": 0
+        },
+        {
+          "text": "杯壁上宽下窄扭曲了面积比例，",
+          "start_s": 5.375,
+          "end_s": 8.325,
+          "beat_idx": 0
+        },
+        {
+          "text": "末尾年份还缩短间隔夸大涨势。",
+          "start_s": 8.325,
+          "end_s": 11.22,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 2.285,
+          "cue_end_s": 8.275,
+          "matched_clause": "这幅红酒出口图用弧形酒杯盛液面，杯壁上宽下窄扭曲了面积比例，"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 8.185,
+          "reveal_end_s": 8.525,
+          "has_cue": true,
+          "cue_start_s": 8.645,
+          "cue_end_s": 11.0,
+          "matched_clause": "末尾年份还缩短间隔夸大涨势。"
+        }
+      ],
+      "symbol_links": []
+    },
+    {
+      "page": 51,
+      "dur_s": 11.15,
+      "release_start_s": 10.53,
+      "release_dur_s": 0.62,
+      "clauses": [
+        {
+          "text": "最后一例用葡萄藤画曲线，",
+          "start_s": 0.3,
+          "end_s": 2.625,
+          "beat_idx": 0
+        },
+        {
+          "text": "省去零点与纵轴刻度并缩短末尾跨度。",
+          "start_s": 2.625,
+          "end_s": 5.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "全章完结，",
+          "start_s": 5.9,
+          "end_s": 6.925,
+          "beat_idx": 0
+        },
+        {
+          "text": "愿大家始终选对图表、",
+          "start_s": 6.925,
+          "end_s": 8.9,
+          "beat_idx": 0
+        },
+        {
+          "text": "精简墨水、",
+          "start_s": 8.9,
+          "end_s": 9.825,
+          "beat_idx": 0
+        },
+        {
+          "text": "守住规范。",
+          "start_s": 9.825,
+          "end_s": 10.7,
+          "beat_idx": 0
+        }
+      ],
+      "items": [
+        {
+          "idx": 0,
+          "reveal_start_s": 0.16,
+          "reveal_end_s": 0.5,
+          "has_cue": true,
+          "cue_start_s": 0.62,
+          "cue_end_s": 5.85,
+          "matched_clause": "最后一例用葡萄藤画曲线，省去零点与纵轴刻度并缩短末尾跨度。"
+        },
+        {
+          "idx": 1,
+          "reveal_start_s": 5.76,
+          "reveal_end_s": 6.1,
+          "has_cue": true,
+          "cue_start_s": 6.22,
+          "cue_end_s": 10.48,
+          "matched_clause": "全章完结，愿大家始终选对图表、精简墨水、守住规范。"
+        }
+      ],
+      "symbol_links": []
+    }
+  ]
+}

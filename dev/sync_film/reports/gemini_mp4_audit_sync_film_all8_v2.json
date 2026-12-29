@@ -1,0 +1,342 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "01_stanax__seg1_opening.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Clean visual pass across opening title (00:00-00:03), Slide 1 hero_cover with seamless Vidu S3 digital-human host and 3D curved screen (00:03-00:21), Slide 2 zero-cropped figure_focus panel (00:21-00:37), and Slide 3 flow_pipeline (00:37-00:42). Progressive reveals finish before multiply highlights and curved underlines draw; 1:1 crop confirms clean vertical clearance under 'setStartPoint 与 setEndPoint'; outer spotlight smoothly releases to 100% full-bright at 00:21.0-00:21.2 and 00:36.8-00:37.0 with zero flicker or dark boxes. Minor notes: (1) on Slide 3 at 00:41.2-00:41.6, Step 02 ('生成事件') reveals and highlights ~1s early while narration begins '因此，采用...'; (2) non-visual TTS pronunciation artifact at 00:32-00:34 where 'setEndPoint' is garbled in the spoken audio track while the subtitle and card remain aligned.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "01_stanax__seg2_templates.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean visual pass across Slide 5 formula_derivation (00:00-00:14.8), Slide 6 dual_mapping (00:14.8-00:36.2), and Slide 7 custom_mechanism DrawDots.js (00:36.2-00:40.0). Verified at 24fps and 1:1 crops: Slide 5 Card 2 fades in smoothly (00:06.04-00:06.50) before spotlight dimming and post-reveal multiply highlight/underline; blue curved underlines maintain clean clearance below parentheses, braces, semicolons, and Chinese glyphs on Slides 5 and 6; outer spotlight releases smoothly to 100% full-bright before transitions at 00:14.38-00:14.79 and 00:35.83-00:36.21 with zero flicker, dark boxes, or transition glitches. Minor pacing notes: on Slide 5, left-table Row 3 ('末尾分号') highlights together with Row 2 at 00:06.6 (~3.5s ahead of the semicolon sentence at 00:10, matching the combined subtitle); on Slide 6, Row 2 stays highlighted throughout 00:15.8-00:35.8 without stepping to Row 1 or Row 3, though Row 2's left and right cards cover all three spoken clauses.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 5
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 2,
+    "course_name": "01_stanax (01_stanax_tech)",
+    "course_summary": "Both audited clips (2/2) passed all 6 QA dimensions with scores <= 1. Visual rendering, zero-cropped figure_focus framing, Vidu S3 digital-human host compositing, progressive reveals, post-reveal multiply highlighter sweeps, underline clearances, outer spotlight releases (~0.4-0.5s full-bright prior to cross-dissolve), and interactive DrawDots.js code/canvas stepping are clean with zero occlusion, zero premature cues, and zero flicker/transition glitches. Only minor pacing nuances were noted (Slide 3 Step 02 ~1s early anticipation at 00:41; Slide 5 combined Row 2+3 grouping at 00:06.6; Slide 6 static Row 2 focus across 00:15.8-00:35.8), plus one non-visual TTS pronunciation garble of 'setEndPoint' on Slide 2 at 00:32-00:34."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "02_prob__seg1_opening.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Clean pass across intro (00:00-00:03), Slide 01 hero_cover with Vidu S3 host (00:03-00:26), Slide 02 concept_cards (00:26-00:36), and Slide 03 dual_mapping (00:36-00:42). Vidu host matting, gestures, and 3D curved screen are clean with no seams or ghosting. Tabs 01/02/03 on Slide 01, both cards on Slide 02, and both columns on Slide 03 align with narration; all highlights and curved underlines start strictly after reveals complete and clear lowercase descenders (verified at 2x 1080p zoom on Conditional Probability and Bayes Theorem); spotlight dims cleanly within card bounds and releases to 100% brightness ~0.5s before transitions.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "02_prob__seg2_templates.mp4",
+        "defects": [
+          "[00:10-00:18 Slide 11 av_sync_drift & misaligned_cue] Right panel remains blank for ~1.6s (00:10-00:11) while narration already states '用公式重算 P(A|B)，先在网格里...'; then at 00:17-00:18, while the narrator is still finishing '圈定条件事件B' (and the bottom banner still describes Step 1 Event B green boxes), the active cue prematurely dims Card 1 ('绿框锁定事件 B') and turns off the 6x6 grid spotlight to flash Card 2 ('待求目标 | 计算条件概率 P(A | B)') for only ~1.0s (00:17.2-00:18.2), even though Card 2's row-5 content is never spoken on Slide 11.",
+          "[00:19-00:26 Slide 12 misaligned_cue] On the figure_focus panel while Card 1 ('交集为空集，分母为 3 / 36') is active, the left-formula spotlight cutout extends too far right (~18px into the adjacent red table header column), drawing its glowing amber vertical border straight through the letter 'D' across rows D1=2 through D1=6 and splitting each red header cell between bright and dimmed zones."
+        ],
+        "is_studio_vidu": false,
+        "note": "Clip covers Slide 10 (00:00-00:10), Slide 11 (00:10-00:19), Slide 12 (00:19-00:28), Slide 13 concept_cards (00:28-00:38), and the opening ~2s of Slide 14 (00:38-00:40). Slides 10 and 13 are clean with full uncropped figures, crisp underlines clearing D1/D2 subscripts, zero premature cues, and smooth pre-transition spotlight releases. Failed due to two concrete defects: (1) Slide 11 AV sync drift and misaligned cue switch at 00:10-00:18 (plus similar ~1.8s blank right-panel delay on Slide 14 at 00:38-00:40 and slight ~0.8s late Card 2 highlight on Slide 12 at 00:26-00:27), and (2) Slide 12 left-formula spotlight x2 boundary overflowing into the red D1=2..6 table column at 00:19-00:26.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 2,
+          "text_or_subtitle_occlusion": 1,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 10
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 1,
+    "course_name": "02_prob (02_prob_math)",
+    "course_summary": "Audited 2 clips for course 02_prob (02_prob_math): 1 passed, 1 failed. Clip 1 (02_prob__seg1_opening.mp4, opening + Slides 1-3 with Vidu host) passed cleanly with all 6 scores at 0. Clip 2 (02_prob__seg2_templates.mp4, Slides 10-14) failed due to Slide 11 AV sync drift and premature misaligned switch to Card 2 during 00:10-00:18 (av_sync_drift=2, misaligned_cue=2) and Slide 12 left-formula spotlight boundary cutting vertically through the red D1=2..6 column during 00:19-00:26 (misaligned_cue=2). No premature empty cues, spotlight flicker, backdrop boxes, figure cropping, or underline/subtitle overlaps were found in either clip."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "03_wpi__seg1_opening.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "All 42s inspected (opening intro + Slides 1-3: hero_cover, flow_pipeline, comparison_matrix). Clause-synced reveals, amber/teal active styling, warm yellow multiply highlighters, Apple Pencil curved underlines, and ~30% outer spotlight dimming align cleanly with narration across all three slides, with zero premature cues and zero flicker reversals across all 1,008 frames. Outer spotlight releases smoothly to 100% full bright before each slide transition (00:20.8, 00:30.0, 00:40.0). Vidu S3 digital-human host compositing on Slides 1-2 is seamless with clean edges and floor shadow. Minor acceptable observation (transition_or_flicker_glitch=1): during the ~0.4s full-frame crossfade between Slides 1 and 2 (00:21), the host's arm pose briefly double-exposes across the dissolve and the incoming top-left chapter ribbon momentarily overlaps the outgoing ribbon (00:21, 00:30).",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "03_wpi__seg2_templates.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "All 40s inspected (Slides 4-6: figure_focus Bar Chart, custom_mechanism Pareto Chart, figure_focus Pie Chart). Both figure_focus slides display the complete original lecture slide with zero zoom cropping, no thick yellow corner brackets, and a delicate pink hairline perimeter frame; right-panel cards reveal progressively after narration clauses, highlight strictly after reveal completion, dim inactive cards cleanly, and release smoothly to 100% full bright before transitions (00:09.4, 00:28.0, 00:39.8). Slide 5 Pareto Chart animates descending bars (46, 22, 12, 8, 6, 4, 2 = 100), cumulative percentage curve (46% -> 68% -> 80% -> 94% -> 100%), live status readout, 80% A-C focus callout (cleanly replacing the 75% right-axis tick without collision), and bottom-right Excel steps card in tight sync with narration. Zero flicker reversals across all 960 frames and zero text/subtitle occlusion. Minor acceptable observation (visual_quality_and_cropping=1): on Slide 6 (00:28-00:40), the top-right card body text breaks line between '28.6' and '%', leaving '%' orphaned at the start of line 2.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 4
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 2,
+    "course_name": "03_wpi (03_wpi_editorial)",
+    "course_summary": "Both audited clips (03_wpi__seg1_opening.mp4 and 03_wpi__seg2_templates.mp4) pass strict QA across all 6 dimensions (all scores <= 1, zero defects >= 2, zero temporal flicker reversals across 1,968 frames). Narration, progressive reveals, outer block spotlight dimming and pre-transition full-bright releases, multiply highlighters, curved underlines, zero-cropped figure_focus panels, Vidu S3 host compositing, and the interactive Pareto custom_mechanism animation all execute cleanly. Only two minor acceptable polish observations were noted: brief ~0.4s host-pose and chapter-ribbon crossfade overlap during Slide 1-to-2 transition (seg1 00:21) and an orphaned '%' line wrap after '28.6' on Slide 6's top-right card (seg2 00:28-00:40)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "04_ill__seg1_opening.mp4",
+        "defects": [
+          "00:21 (00:21.1-00:21.5, Slide 1->2 crossfade): Vidu S3 digital-human host shows a clearly visible translucent double-exposure / ghost third arm because Slide 1's outstretched right arm alpha-crossfades directly over Slide 2's lowered-arms pose.",
+          "00:21 (00:21.1-00:21.4, Slide 1->2) & 00:31 (00:31.2-00:31.5, Slide 2->3): Top-left section header pill slides horizontally in during the crossfade and collides over the outgoing purple badge text, producing garbled overlapping pill text (e.g. '递类型系统概' at 00:21.25 and '类型系系统 | 整型二归类树概型念' at 00:31.40)."
+        ],
+        "is_studio_vidu": true,
+        "note": "Opening intro (00:00-00:03) and Slides 1-3 (hero_cover, concept_cards, formula_derivation, plus ~0.7s fade into Slide 4 at 00:41.3-00:42.0). Clause-level AV sync is tight across Slide 1 (00:13/00:15/00:18 pillars+cards), Slide 2 (00:22 Card 1 and 00:27 Card 3, properly leaving unmentioned Card 2 unhighlighted), and Slide 3 (00:32 Stage 1, 00:37 Stage 2; minor early activation of left row '叶构造器' at 00:32.3 before 'Leaf' is spoken at 00:34.8, and minor semantic stretch pairing right Card 2 '编译器确认' with the 'Node' narration at 00:37.8-00:40.2). Underlines have clean multi-pixel descender clearance (verified at 3x zoom), zero subtitle overlap, zero premature cues, and crisp glyph rendering including 'Γ ⊢ e : τ'. Fails due to the ~0.35s Vidu host ghost-arm crossfade artifact at 00:21 and top-left header pill collision glitches at 00:21 and 00:31.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "04_ill__seg2_templates.mp4",
+        "defects": [
+          "00:09-00:12 (Slide 5, figure_focus): Noticeable ~1.7-2.2s AV sync lag on Card 2. Narration begins '左子树再分出叶节点 3 和 6' at 00:09.4 and ends at 00:11.7, but Card 1 ('根节点') stays highlighted until 00:10.9; Card 2 ('叶节点层') only reveals at 00:11.1 and highlights at 00:11.6-00:12.1 right as the clause finishes (~0.5s active window before release/transition at 00:12.4).",
+          "00:28 (Slide 7, concept_cards): TTS narration mispronounces type name 'exp' aloud as 'E-X-C' ('构建抽象语法树 E-X-C') while all on-screen text and subtitles display 'exp'.",
+          "00:32-00:33 (00:32.71-00:32.85 and 00:33.42, Slide 7, concept_cards): Outer spotlight dimming mask draws statically at the card's final bounding rectangle while Card 2 ('运算项') and Card 3 ('控制与函数') slide in from the right, leaving an unmistakable dark grey rectangular block protruding ~35-40px to the left of the sliding card onto the violet gradient backdrop.",
+          "00:37-00:39 (Slide 8, partial clip tail 00:35.8-00:40.0): Severe misaligned cue and AV sync mismatch — narration explicitly enumerates '已知运算符 bin_op (00:35.9-00:37.6)、常量 const (00:37.9-00:39.0) 和表达式 (00:39.1-00:39.8)', yet Row 2 ('type const' <-> '第一层：包装原始整数 6') is completely skipped and stays dimmed while the highlight jumps directly to Row 3 ('type exp') at 00:38.2 during the 'const' clause.",
+          "00:36-00:40 (Slide 8): Purple curved underlines on the right-column titles terminate prematurely short of the full title width even at steady state — covering only '二元运算符标' (omitting '签集', 00:36.5-00:37.8) and '第二层：提升为 exp' (omitting '表达式', 00:38.5-00:40.0).",
+          "00:12 (00:12.4-00:12.7) & 00:35 (00:35.7-00:36.0): Top-left section pill text double-exposes/collides during slide crossfades, and on Slide 5 at 00:11.1-00:11.4 the left figure's yellow hairline frame briefly blinks off and pops back on identically around the full slide for ~0.5s."
+        ],
+        "is_studio_vidu": false,
+        "note": "Covers Slide 5 (figure_focus, 00:00-00:12.5), Slide 6 (formula_derivation, 00:12.5-00:23.0), Slide 7 (concept_cards, 00:23.0-00:35.6), and the first ~4s of Slide 8 (two-column mapping, 00:35.8-00:40.0). Slide 6 is clean throughout (tight sync, zero overflow on the long first_leaf_value formula, crisp math arrows, clean descender clearance). Slide 5 displays the full original figure with zero zoom cropping and no thick yellow brackets, but Card 2 lags ~1.7-2.2s behind speech. Slide 7 exhibits static dark dimming-box protrusion onto the gradient backdrop during Card 2/3 horizontal slide-in (00:32.7-00:32.9, 00:33.4) plus a TTS mispronunciation of 'exp' as 'E-X-C' at 00:28. Slide 8 skips Row 2 ('type const') completely during the spoken '常量 const' clause (00:37.9-00:39.0) and renders truncated curved underlines on both highlighted right-column titles. All underlines across Slides 5-8 clear descenders cleanly with zero subtitle occlusion and zero premature cues on empty space.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 2,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 3,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 5
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "04_ill (04_ill_violet)",
+    "course_summary": "Audited 2 rendered 1080p24 MP4 clips for course 04_ill (04_ill_violet); 0/2 clips passed strict QA. Typography, descender clearance on curved underlines, subtitle safe-zone placement, zero-cropped figure_focus framing, and reveal-before-cue gating are clean across both clips (text_or_subtitle_occlusion=0, empty_or_premature_cue=0 on both; Slide 6 formula_derivation is completely clean). However, both clips have concrete defects requiring fixes: (1) seg1_opening.mp4 has a noticeable Vidu host double-exposure ghost-arm artifact during the Slide 1->2 crossfade (00:21.2-00:21.4) and colliding horizontal top-left pill transitions at 00:21 and 00:31; (2) seg2_templates.mp4 has a severe skipped/misaligned row highlight on Slide 8 ('type const' skipped at 00:37.9-00:39.0 while jumping straight to 'type exp', plus truncated right-column underlines at 00:36-00:40), a ~1.7-2.2s late reveal/highlight for Slide 5 Card 2 (00:09.4-00:11.6), static dark rectangular dimming-mask protrusion onto the violet gradient backdrop during Slide 7 Card 2/3 slide-ins (00:32.7-00:32.9 and 00:33.4), and a TTS mispronunciation of 'exp' as 'E-X-C' at 00:28."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "05_oregon__seg1_opening.mp4",
+        "defects": [
+          "00:15-00:24 (Slide 1, Vidu host): Alpha-matting artifact around the host's lower ankles and feet—soft pale/cyan edge halo from 00:15-00:20, escalating from 00:21-00:24 into cutout erosion where the rear heel of the host's right shoe (viewer's left foot) disappears into the blue background."
+        ],
+        "is_studio_vidu": true,
+        "note": "Opening title (00:00-00:03), Slide 1 hero_cover with 3D curved screen and Vidu S3 host (00:03-00:24), Slide 2 figure_focus (00:24-00:33), and Slide 3 figure_focus (00:33-00:41) have tight clause-level AV sync, post-reveal highlights and curved underlines without text/descender occlusion, uncropped figures, and smooth eased spotlight dimming/releases (~0.45-0.60s before dissolves) with zero flicker. Failed solely on visual_quality_and_cropping (score 2) due to the Vidu host foot/heel alpha-matting cutout erosion at 00:21-00:24 (preceded by ankle halo at 00:15-00:20). Upper body, face, lip movement, and hand gestures on the Vidu host remain smooth and clean.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 2
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "05_oregon__seg2_templates.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean pass across Slide 3 figure_focus (00:00-00:08), Slide 4 concept_cards (00:08-00:19), Slide 5 flow_pipeline (00:19-00:28), Slide 6 two_col comparison (00:28-00:37), and Slide 7 figure_focus opening (00:37-00:40). Progressive reveals, yellow multiply highlights, curved blue underlines, and gold hairline frames strictly follow element reveals and track spoken clauses accurately. Non-active cards/nodes dim smoothly (~26-28%) strictly within their rounded bounds with zero backdrop artifacts, zero flicker across all 960 frames, smooth ~0.5-0.6s spotlight releases before every dissolve, clean typography with no occlusion, and fully uncropped figures.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 3
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 1,
+    "course_name": "05_oregon (05_oregon_cg)",
+    "course_summary": "Audited both 1080p24 clips (42.0s and 40.0s) for 05_oregon (05_oregon_cg) across audio, frame-by-frame motion, and native 1080p details. 1 of 2 clips passed. Clip 2 (05_oregon__seg2_templates.mp4) passed cleanly with 0 across all 6 dimensions. Clip 1 (05_oregon__seg1_opening.mp4) scored 0 on AV sync, cue alignment, text/subtitle occlusion, reveal ordering, and transitions/flicker, but failed visual_quality_and_cropping (score 2) due to a Vidu S3 host alpha-matting artifact on Slide 1 (00:15-00:20 ankle halo, escalating at 00:21-00:24 into right-shoe heel erosion into the blue background)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "06_astro__seg1_opening.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Clean pass across all 42.0s (intro 00:00-00:03, Slide 1 hero_cover with seamless Vidu S3 host 00:03-00:19, Slide 2 custom_mechanism spherical harmonics 00:19-00:41.5, and Slide 3 power-spectrum entry 00:41.5-00:42.0). Clause-synced reveals, spotlight shifts, underlines, double-frame highlights, and all 6 Mollweide mode steps ((2,0)->(2,1)->(2,2)->(4,2)->(8,0)->(8,8)) stay tightly aligned with narration and illuminate the exact matching cells in the 3x3 grid. Spotlight cleanly releases ~0.4-0.5s before transitions (00:18.6-00:18.9 and 00:41.4) with zero flicker, zero dark boxes, zero occlusion, and zero cropping. Minor acceptable notes only: TTS pronounces 'COBE' as 'sou-bi' at 00:08; Slide 2 English subheader prints literal 'Y_lm' underscore; tiny dark-gray labels inside the source black-background 3x3 figure are low-contrast; left textbook grid uses cosine phase while right live render uses sine phase for m>0 modes.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "06_astro__seg2_templates.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean pass across all 40.0s covering Slide 4 Boomerang 2000 (00:00-00:16.0), Slide 5 WMAP 2001-2009 on 3D curved screen with seamless Vidu S3 host (00:16.0-00:32.9), and Slide 6 Planck 2009-2013 Clause 1 up to clip end (00:32.9-00:40.0). Every progressive card reveal completes fully before highlight sweeps, curved golden underlines, and thin hairline map frames activate (verified frame-by-frame at 00:00.7, 00:09.1-00:09.7, 00:16.7, 00:25.8-00:26.6, and 00:33.3-00:33.7). All original figures are 100% uncropped with zero thick corner brackets, zero occlusion, crisp math glyphs (ell, degree), seamless Vidu S3 host matting on Slide 5, and smooth spotlight release to 100% brightness ~0.4s prior to transitions (00:15.7 and 00:32.7). Minor acceptable notes only: on Slide 4 Clause 2 (00:09.5-00:15.4), the figure spotlight illuminates the right Hu/Sugiyama/Silk 1997 flat-geometry diagram cited in Card 2 body while the bottom-left Boomerang first-peak power spectrum sub-plot stays softly dimmed (~30%) despite the Card 2 headline mentioning the first peak; slight extra advance spacing follows the degree glyph in 1°/7°/0.2°.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 4
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 2,
+    "course_name": "06_astro (06_astro_cosmos)",
+    "course_summary": "Both rendered audit clips for 06_astro (06_astro_cosmos) passed QA (2/2 passed) with zero defects scoring >= 2. Audio-visual synchronization, progressive card reveals, post-reveal highlights and curved underlines, outer block spotlight dimming and pre-transition releases, full-figure uncropped figure_focus framing, spherical-harmonics interactive synchronization, and Vidu S3 digital-human host compositing (Slides 1 and 5) all verified clean across full video playback, 24fps flicker scanning, and 1080p frame-level inspection. Only minor acceptable polish observations were noted (Slide 2 ASCII 'Y_lm' / faint source-figure labels and Slide 4 Clause 2 leaving the bottom-left spectrum sub-plot softly dimmed while spotlighting the cited Hu/Sugiyama/Silk geometry panel)."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "07_texas__seg1_opening.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Audited full 42.0s clip (intro 00:00-00:03, Slide 1 hero_cover with Vidu S3 host 00:03-00:21, Slide 2 figure_focus Hercules A 00:21-00:32, Slide 3 figure_focus 3C 273 00:32-00:42). Zero single-frame flickers across 1008 frames; zero spotlight backdrop boxes even under 2.5x brightness inspection; clean spotlight release ~0.4-0.5s before transitions (00:20.8 and 00:31.8). Vidu S3 host has seamless starfield integration with natural hands/gestures and clean lip-sync; all figures (M87, Hercules A, 3C 273) are uncropped with thin hairline frames; all progressive reveals complete before highlights/underlines activate (~0.25-0.4s delay), and no underline or subtitle overlaps text. Minor acceptable note (av_sync_drift=1): on Slide 2, Card 2 reveals at 00:27.9 and highlights at 00:28.3 directly on the spoken phrase for giant radio lobes and scale beyond host galaxy, ~1.9s after the jet clause starts at 00:26.0.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "07_texas__seg2_templates.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Audited full 40.0s clip (Slide 3 3C 273 00:00-00:11.6, Slide 4 TIME cover 00:11.6-00:23.3, Slide 5 Cygnus A 00:23.3-00:34.6, and opening 5.4s of Slide 6 custom accretion-engine comparison 00:34.6-00:40.0). Zero single-frame flickers across 959 frames; smooth spotlight dimming and pre-transition full-bright release at 00:11.2, 00:22.8, and 00:34.1; all highlights/underlines activate strictly after card reveals finish; all original figures (3C 273, TIME March 11 1966 cover, Cygnus A) are completely uncropped with crisp typography and math formulas and zero subtitle or underline occlusion. Minor acceptable notes: (1) av_sync_drift=1 — Slides 3, 5, and 6 align within ~0.1-0.2s of clause boundaries, while on Slide 4 Card 2 reveals cleanly at the 00:19.5 clause pause right before the black-hole-engine origin clause (00:19.8-00:22.8) rather than at the preceding energy-demand setup clause (00:17.0-00:19.3); (2) visual_quality_and_cropping=1 — on Slide 6 (00:35-00:40), the third card shows its pre-animation counter readout 'ε ≈ 0% (10% - 40%)' while waiting for the subsequent narration beat.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 3
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 2,
+    "course_name": "07_texas (07_texas_cosmos)",
+    "course_summary": "Both rendered 1080p24 audit clips for 07_texas (07_texas_cosmos) passed strict visual and audio QA (2/2 clips passed, all dimension scores <= 1). Progressive card reveals consistently finish before amber badge/highlighter/underline cues activate, outer spotlight dimming stays smooth without backdrop artifacts and releases ~0.4-0.5s before transitions, Vidu S3 host compositing on Slide 1 is seamless, all source figures are uncropped without occlusion or missing glyphs, and narration stays aligned with slide beats aside from two minor clause-split timing nuances (Slide 2 at 00:26-00:28 and Slide 4 at 00:17-00:19.5) plus a minor pre-animation 0% readout on Slide 6's third card during 00:35-00:40."
+  },
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "08_bio__seg1_opening_mech.mp4",
+        "defects": [
+          "00:17 (00:17.4-00:17.7) [transition_or_flicker_glitch]: During the Slide 1 to Slide 2 crossfade, incoming Slide 2 pre-rolls in the wrong phase (muted teal 8 km badge, '下层视图 · 0.2 km 细粒度' glowing green while '上层视图 · 8 km 粗粒度' is dimmed, and an active amber border on the empty bottom-right '同一景观的四级空间尺度' card), then abruptly snaps mid-crossfade at 00:17.7 to the 8 km Red-tailed Hawk state. During 00:17.4-00:17.6, the top-left header pill ('尺度感知机理') also slides horizontally over and collides with the outgoing pill text ('环境粒度导学').",
+          "00:17-00:19 (00:17.4-00:18.7) [empty_or_premature_cue]: At 00:17.4-00:17.6 the bottom-right '同一景观的四级空间尺度' card displays an active amber highlight border while completely empty (before any of its four scale boxes appear). During the staggered reveal at 00:17.8-00:18.7, 'Tract' fades in already carrying its active orange highlight border before finishing its reveal, and trailing orange arrows render to the right of 'Tract' (00:18.0), 'Home Range' (00:18.3), and 'Habitat Patches' (00:18.5) pointing into empty white space for ~0.25s before each next box appears."
+        ],
+        "is_studio_vidu": true,
+        "note": "Intro bumper (00:00-00:03) and Slide 1 hero cover with Vidu S3 digital-human host (00:03-00:17) are clean: seamless host compositing without edge seams or ghosting, synced gestures, well-aligned 01/02/03 curved-screen cues (00:08, 00:11, 00:14), and clean highlight release at 00:16.7. Slide 2 (00:18-00:36) shows the full uncropped Hostetler & Holling (2000) figure with smooth half-panel dimming and crisp typography, and switches cleanly from 8 km Hawk to 0.2 km Carolina Wren at 00:28 (minor clause simplification: the 4-level scale bar stays on Home Range during '广域生境斑块' at 00:25-00:27 and advances to Habitat Patches at 00:28). Failed due to the mid-transition wrong-phase snap and premature empty-card/arrow cues at 00:17-00:19.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 2,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "08_bio__seg2_mech_outro.mp4",
+        "defects": [
+          "00:05-00:31 [text_or_subtitle_occlusion]: On Slide 3 ('r-策略与 K-策略生活史机制对比'), the ascending yellow r-selected population trajectory curve cuts directly through the right side of the '环境承载力 K' label pill along the dashed carrying-capacity line, slicing across both its top and bottom rounded borders and grazing the upper-right edge of the italic 'K' for ~27 seconds."
+        ],
+        "is_studio_vidu": false,
+        "note": "Slide 2 tail (00:00-00:02) finishes cleanly on cue. Slide 2 to Slide 3 crossfade (00:02.4-00:02.8) initializes Slide 3 in the correct r-selected state without a state-snap flash (only brief ~0.25s top-left breadcrumb pill overlap during the slide wipe). Slide 3 narration, subtitles, yellow r-selected curve (00:03-00:16), K-selected card reveal and green logistic curve (00:17-00:31), and outro bumper (00:32-00:35) are well synchronized with clean subtitle clearance (note: the inactive r-selected card remains bright off-white rather than dimming during 00:18-00:31, distinguished only by dropping its amber border). Failed because the yellow r-selected curve slices directly through the '环境承载力 K' label pill throughout 00:05-00:31.",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 2,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 2
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "08_bio (08_bio_emerald)",
+    "course_summary": "Audited 2 rendered MP4 clips for 08_bio (08_bio_emerald); 0/2 passed strict QA. Strong elements include clean Vidu S3 digital-human host compositing and gesture alignment on Slide 1, uncropped Hostetler & Holling (2000) figure rendering with smooth gradient dimming on Slide 2, tight narration-to-animation pacing, and clean subtitle clearance throughout. Two blocking defects require fixes: (1) in Clip 1 at 00:17-00:19, Slide 2 enters the crossfade in the wrong phase (wren lower-view highlight + amber border on an empty bottom-right scale panel) before snapping mid-transition at 00:17.7 to the hawk state, followed by premature highlight/arrow rendering on empty space during the 00:17.8-00:18.7 staggered box reveal; (2) in Clip 2 at 00:05-00:31, the ascending yellow r-selected curve on Slide 3 passes directly through the '环境承载力 K' label pill and grazes the letter 'K'."
+  }
+]

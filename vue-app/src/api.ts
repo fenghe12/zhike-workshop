@@ -11,7 +11,7 @@ export async function api<T>(path:string,options:RequestInit={}):Promise<T>{
  let r:Response
  try{r=await fetch(path,{...options,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{ }),...options.headers},signal:options.signal||AbortSignal.timeout(30000)})}catch{throw Error('暂时无法连接生成服务。请稍后重试，已填写内容会保留。')}
  let d:any;try{d=await r.json()}catch{throw Error('生成服务暂未就绪，请稍后重试。')}
- if(!r.ok)throw new ApiError(d.message||d.detail||'操作未完成，请重试。',r.status)
+ if(!r.ok)throw new ApiError(d.message||d.error||d.detail||'操作未完成，请重试。',r.status)
  return d as T
 }
 export const post=<T>(path:string,body:unknown)=>api<T>(path,{method:'POST',body:JSON.stringify(body)})

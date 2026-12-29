@@ -1,0 +1,230 @@
+{
+  "pptx_path": "/Users/Apple/Documents/New project/SmartCourse-RealSlides-20261227/PPTX-8/01-stanax-04-Interactive-Graphics.pptx",
+  "filename": "01-stanax-04-Interactive-Graphics.pptx",
+  "total_orig_slides": 13,
+  "hidden_slides_filtered": [],
+  "visible_slide_count": 13,
+  "recommended_theme": "tech_cyan",
+  "recommended_theme_name": "深海科技青蓝（计算机与工程）",
+  "slides": [
+    {
+      "visible_page": 1,
+      "orig_page": 1,
+      "title": "Interactive Graphics",
+      "texts": [
+        "Jerry Cain",
+        "CS 106AX",
+        "September 30, 2024",
+        "slides leveraged from those written by Eric Roberts"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-01.png"
+    },
+    {
+      "visible_page": 2,
+      "orig_page": 2,
+      "title": "Additional Methods for GLine",
+      "texts": [
+        "LineGeometryExample"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/embedded_images/s02_img1.png",
+          "ext": "png",
+          "norm_box": [
+            0.253,
+            0.6893,
+            0.7469,
+            0.9731
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-02.png"
+    },
+    {
+      "visible_page": 3,
+      "orig_page": 3,
+      "title": "The JavaScript Event Model",
+      "texts": [
+        "Graphical applications usually make it possible for the user to control the action of a program by using an input device such as a mouse. Programs that support this kind of user control are called interactive programs.",
+        "User actions such as mouse clicks and keystrokes are called events.  Programs that respond to events are event-driven.",
+        "In modern interactive programs, user input doesn’t occur at predictable times.  A running program doesn’t tell the user when to click the mouse.  The user decides when to click the mouse, and the program responds.  Because events are not controlled by the program, they are said to be asynchronous.",
+        "In JavaScript program, you write a function that acts as a listener for a particular event type.  When the event occurs, that listener is called."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-03.png"
+    },
+    {
+      "visible_page": 4,
+      "orig_page": 4,
+      "title": "First-Class Functions",
+      "texts": [
+        "Writing listener functions requires you to make use of one of JavaScript’s most important features, which is summed up in the idea that functions in JavaScript are treated as data values just like any others.",
+        "Given a function in JavaScript, you can assign it to a variable, pass it as a parameter, or return it from another function.",
+        "Functions that can be treated like any other data value are called first-class functions.",
+        "The textbook includes examples of how first-class functions can be used to write a program that generates a table of values for a client-supplied function.  The focus here is using first-class functions as listeners."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-04.png"
+    },
+    {
+      "visible_page": 5,
+      "orig_page": 5,
+      "title": "Declaring Functions using Assignment",
+      "texts": [
+        "The syntax for function definitions you have been using all along is really just a convenient shorthand for assigning a function to a variable.  Thus, instead of writing",
+        "JavaScript allows you to write",
+        "Note that this form is a declaration and requires a semicolon."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-05.png"
+    },
+    {
+      "visible_page": 6,
+      "orig_page": 6,
+      "title": "Closures",
+      "texts": [
+        "The assignment syntax has few advantages over the more familiar definition for functions defined at the highest level of a program.",
+        "The real advantage of declaring functions in this way comes when you declare one function as a local variable inside another function.  In that case, the inner function not only includes the code in the function body but also has access to the outer function’s local variables.",
+        "This combination of a function definition and the collection of local variables available in the stack frame in which the new function is defined is called a closure.",
+        "Closures are essential to writing interactive programs in JavaScript, so it is worth going through several examples in detail."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-06.png"
+    },
+    {
+      "visible_page": 7,
+      "orig_page": 7,
+      "title": "A Simple Interactive Example",
+      "texts": [
+        "The first interactive example in the text is DrawDots:",
+        "The key to understanding this program is the clickAction function, which defines what to do when the mouse is clicked.",
+        "It is important to note that clickAction has access to the gw variable in DrawDots because gw is included in the closure."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-07.png"
+    },
+    {
+      "visible_page": 8,
+      "orig_page": 8,
+      "title": "Registering an Event Listener",
+      "texts": [
+        "The last line in the DrawDots function is",
+        "which tells the graphics window (gw) to call clickAction whenever a mouse click occurs in the window."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-08.png"
+    },
+    {
+      "visible_page": 9,
+      "orig_page": 9,
+      "title": "Callback Functions",
+      "texts": [
+        "The clickAction function in the DrawDots.js program is representative of all functions that handle mouse events.  The DrawDots.js program passes the function to the graphics window using the addEventListener method.  When the user clicks the mouse, the graphics window, in essence, calls the client back with the message that a click occurred.  For this reason, such functions are known as callback functions.",
+        "The parameter e supplied to the clickAction function is a data structure called a mouse event, which gives information about the specifics of the event that triggered the action.",
+        "The programs in the text use only two methods that are part of the mouse event object: getX() and getY().  These methods return the x and y coordinates of the mouse click in the coordinate system of the graphics window."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-09.png"
+    },
+    {
+      "visible_page": 10,
+      "orig_page": 10,
+      "title": "Mouse Events",
+      "texts": [
+        "The following table shows the different mouse-event types:",
+        "Certain user actions can generate more than one mouse event.  For example, clicking the mouse generates a \"mousedown\" event, a \"mouseup\" event, and a \"click\" event, in that order.",
+        "Events trigger no action unless a client is listening for that event type.  The DrawDots.js program listens only for the \"click\" event and is therefore never notified about any of the other event types that occur.",
+        "\"click\"",
+        "\"dblclk\"",
+        "\"mousedown\"",
+        "\"mouseup\"",
+        "\"mousemove\"",
+        "\"drag\"",
+        "The user clicks the mouse in the window.",
+        "The user double-clicks the mouse.",
+        "The user presses the mouse button.",
+        "The user releases the mouse button.",
+        "The user moves the mouse with the button up.",
+        "The user drags the mouse with the button down."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-10.png"
+    },
+    {
+      "visible_page": 11,
+      "orig_page": 11,
+      "title": "A Simple Line-Drawing Program",
+      "texts": [
+        "const GWINDOW_WIDTH = 500;",
+        "const GWINDOW_HEIGHT = 300;",
+        "function DrawLines() {",
+        "let gw = GWindow(GWINDOW_WIDTH, GWINDOW_HEIGHT);",
+        "let line = null;",
+        "let mousedownAction = function(e) {",
+        "line = GLine(e.getX(), e.getY(), e.getX(), e.getY());",
+        "gw.add(line);",
+        "};",
+        "let dragAction = function(e) {",
+        "line.setEndPoint(e.getX(), e.getY());",
+        "};",
+        "gw.addEventListener(\"mousedown\", mousedownAction);",
+        "gw.addEventListener(\"drag\", dragAction);",
+        "}"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-11.png"
+    },
+    {
+      "visible_page": 12,
+      "orig_page": 12,
+      "title": "Simulating the DrawLines Program",
+      "texts": [
+        "– The two calls to addEventListener register the listeners.",
+        "– Depressing the mouse button generates a \"mousedown\" event.",
+        "– The mousedownAction call adds a zero-length line to the canvas.",
+        "– Dragging the mouse generates a series of \"drag\" events.",
+        "– Each dragAction call extends the line to the new position.",
+        "– Releasing the mouse stops the dragging operation.",
+        "– Repeating these steps adds new lines to the canvas."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-12.png"
+    },
+    {
+      "visible_page": 13,
+      "orig_page": 13,
+      "title": "The End",
+      "texts": [],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/01_stanax/slide_pngs/page-13.png"
+    }
+  ]
+}

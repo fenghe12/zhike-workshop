@@ -1,0 +1,87 @@
+{
+  "pptx_path": "/Users/Apple/Documents/New project/SmartCourse-RealSlides-20261227/PPTX-8/08-bio-grain-and-rselected.pptx",
+  "filename": "08-bio-grain-and-rselected.pptx",
+  "total_orig_slides": 3,
+  "hidden_slides_filtered": [],
+  "visible_slide_count": 3,
+  "recommended_theme": "botanical_emerald",
+  "recommended_theme_name": "森境生态青绿（生物与生命科学）",
+  "slides": [
+    {
+      "visible_page": 1,
+      "orig_page": 1,
+      "title": "Environmental Grain",
+      "texts": [
+        "(coarse-grained and fine-grained)",
+        "Landscape Ecology"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/slide_pngs/page-1.png"
+    },
+    {
+      "visible_page": 2,
+      "orig_page": 2,
+      "title": "Representation of scale-dependent landscape",
+      "texts": [
+        "structures responded to by a wren and a hawk.",
+        "Carolina",
+        "Wren",
+        "Red-",
+        "tailed",
+        "Hawk",
+        "Hostetler and Holling 2000"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [
+        {
+          "asset_key": "img_1",
+          "path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/embedded_images/s02_img1.jpg",
+          "ext": "jpg",
+          "norm_box": [
+            0.2188,
+            0.0273,
+            0.8063,
+            0.6634
+          ]
+        }
+      ],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/slide_pngs/page-2.png"
+    },
+    {
+      "visible_page": 3,
+      "orig_page": 3,
+      "title": "r vs. k selection life history strategies",
+      "texts": [
+        "r-selected",
+        "Many small offspring",
+        "Rapid development",
+        "Short lived",
+        "Poor competitors",
+        "Fast dispersers",
+        "Little parental care",
+        "Examples??",
+        "Weeds",
+        "ants",
+        "k-selected",
+        "Fewer offspring",
+        "Slow development",
+        "Long lived",
+        "Good competitors",
+        "Slow dispersers",
+        "Much parental care",
+        "Examples??",
+        "Trees",
+        "bears",
+        "r-selected = opportunistic",
+        "k-selected = equilibrium"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/08_bio/slide_pngs/page-3.png"
+    }
+  ]
+}

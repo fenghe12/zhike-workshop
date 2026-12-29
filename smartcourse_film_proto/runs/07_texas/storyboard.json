@@ -1,0 +1,981 @@
+{
+  "course_slug": "07_texas_cosmos",
+  "course_tag": "超大质量黑洞",
+  "course_code": "AST 309 / UT AUSTIN",
+  "theme_id": "cosmos_indigo",
+  "slides": [
+    {
+      "page": 1,
+      "section": "导言：巨型引擎",
+      "template": "hero_cover",
+      "teacher_host": true,
+      "kicker": "UT AUSTIN  ·  JOHN KORMENDY  ·  AST 309",
+      "headline": "活动星系核与\n超大质量黑洞",
+      "subhead": "Active Galactic Nuclei (AGNs) and Supermassive Black Holes",
+      "tagline": "从遥远类星体的狂暴喷流，到近邻星系核心的动力学称重",
+      "figure_asset": "img_1",
+      "chips": [
+        {
+          "title": "类星体与喷流",
+          "desc": "从 3C 273 到 M87 相对论喷流的能量之谜"
+        },
+        {
+          "title": "引力吸积引擎",
+          "desc": "黑洞吸积效率远超核聚变，解释超高光度"
+        },
+        {
+          "title": "星系核动力学",
+          "desc": "凭恒星光谱实测 M31、M32 与 M33 核心质量"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "欢迎来到得克萨斯大学奥斯汀分校天文学导论课程，本讲由约翰·科门迪主讲活动星系核与超大质量黑洞。",
+          "subtitle": "活动星系核（AGNs）与超大质量黑洞：探索星系中心的巨型引擎"
+        },
+        {
+          "narration": "画面中是巨椭圆星系 M 87 中心喷射出的高亮相对论喷流，我们将一步步揭示驱动它的宇宙终极引擎。",
+          "subtitle": "M 87 星系核喷流：引出类星体供能与黑洞动力学实测之旅"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "武仙座 A 喷流",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "武仙座 A：跨越百万光年的双侧射电喷流",
+      "subhead": "HERCULES A · OPTICAL HOST GALAXY + VLA RADIO JETS",
+      "figure_asset": "img_1",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "中心宿主星系",
+          "title": "表面平静的巨型椭圆星系",
+          "desc": "在可见光波段下，中心只呈现一座普通椭圆星系，却隐藏着极其致密的巨型引力核心。",
+          "zoom": 1.15,
+          "focus_xy": [0.51, 0.53],
+          "roi_norm": [0.41, 0.43, 0.61, 0.64]
+        },
+        {
+          "badge": "巨型射电瓣",
+          "title": "喷流延伸远超星系本身",
+          "desc": "叠加射电观测后，两道炽热的等离子体喷流从核区笔直喷涌而出，膨胀为跨越百万光年的巨型射电瓣。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "在武仙座 A 的多波段合成图像中，中央椭圆星系两侧喷出极其壮观的射电喷流与巨型射电瓣，尺度远远超出宿主星系本身。",
+          "subtitle": "武仙座 A（Hercules A）：星系核心驱动跨越百万光年的双侧射电喷流"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "section": "类星体的发现",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "1963 年类星体 3C 273 的震撼发现",
+      "subhead": "MAARTEN SCHMIDT (1963, NATURE 197, 1040) · REDSHIFT z = 0.16",
+      "figure_asset": "img_1",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "高红移突破",
+          "title": "红移高达光速的 16%",
+          "desc": "1963 年 Maarten Schmidt 证认射电源 3C 273 对应恒星状天体，其谱线红移达光速的百分之十六。",
+          "zoom": 1.12,
+          "focus_xy": [0.46, 0.52],
+          "roi_norm": [0.30, 0.34, 0.64, 0.72]
+        },
+        {
+          "badge": "极端光度",
+          "title": "亮度超越任何整座星系",
+          "desc": "依据宇宙膨胀的哈勃定律，3C 273 位居当时已知第二遥远天体，真实辐射光度远超普通星系。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "一九六三年，马尔滕·施密特测出射电源 3C 273 的红移达到光速的百分之十六，按哈勃定律推算它极其遥远，光度竟超越整座星系。",
+          "subtitle": "Maarten Schmidt（1963）：3C 273 红移达 16% 光速，光度超越任何星系"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "section": "黑洞引擎开端",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "类星体能量需求：黑洞引擎假说的起点",
+      "subhead": "TIME MAGAZINE (MARCH 11, 1966) · EXPLORING THE EDGE OF THE UNIVERSE",
+      "figure_asset": "img_3",
+      "figure_bg": "#050a18",
+      "callouts": [
+        {
+          "badge": "时代焦点",
+          "title": "探索宇宙边缘的轰动发现",
+          "desc": "1966 年施密特登上《时代》周刊封面，类星体成为现代天体物理学最具冲击力的前沿谜题。",
+          "zoom": 1.04,
+          "focus_xy": [0.5, 0.5]
+        },
+        {
+          "badge": "能源转折",
+          "title": "首次提出黑洞驱动论断",
+          "desc": "如此惊人的能量输出远远超出常规恒星物理能力，成为推动天文学家提出黑洞引擎的首个有力论据。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "这一震撼发现让施密特在一九六六年登上时代周刊封面，而解释类星体庞大的供能需求，正是黑洞引擎假说诞生的最初动因。",
+          "subtitle": "类星体惊人的供能需求，催生了天体物理史上首个黑洞引擎论证"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "section": "天鹅座 A 射电瓣",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "天鹅座 A：双侧准直喷流注入射电瓣",
+      "subhead": "CYGNUS A · NARROW RELATIVISTIC JETS FEEDING GIANT RADIO LOBES",
+      "figure_asset": "img_1",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "准直通道",
+          "title": "细长喷流贯穿星系际空间",
+          "desc": "众多射电星系与类星体都具有极细的准直喷流，将中心引擎的能量源源不断输送至遥远外围。",
+          "zoom": 1.08,
+          "focus_xy": [0.50, 0.55],
+          "roi_norm": [0.42, 0.48, 0.72, 0.68]
+        },
+        {
+          "badge": "能量储库",
+          "title": "双侧热点储存海量能量",
+          "desc": "喷流末端撞击星系际介质，点亮明亮热点并吹出巨大射电辐射瓣，记录了引擎历史总能耗。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "以著名的天鹅座 A 为例，许多射电星系与类星体都从中心亮点射出极细的准直喷流，向两侧庞大的射电瓣持续输送能量。",
+          "subtitle": "天鹅座 A（Cygnus A）：中心极细喷流持续向双侧射电辐射瓣供能"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "section": "黑洞吸积引擎",
+      "template": "custom_mechanism",
+      "teacher_host": false,
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/bh07_p06_quasar_engine.py",
+      "headline": "类星体能量引擎：引力吸积效率远超核聚变",
+      "subhead": "LYNDEN-BELL (1969) · RELATIVISTIC ACCRETION DISK, JETS & E = εmc²",
+      "beats": [
+        {
+          "narration": "如果尝试用恒星核聚变解释类星体，射电晕储存的十的五十四次方焦耳能量，按质能方程折算重达一千万个太阳。但氢核聚变效率不到百分之一，必然在太阳系大小的空间里堆积十亿倍太阳质量的残余物质。",
+          "subtitle": "核聚变效率仅 ~0.7%–1%，供能 10^{54} J 将在太阳系尺度遗留 ~10^9 M_☉ 质量"
+        },
+        {
+          "narration": "林登贝尔在一九六九年指出，这团质量仅靠引力收缩就能释放十的五十五次方焦耳能量。在黑洞吸积盘中，物质坠落可将百分之十到四十的静止质量转化为辐射，并借磁场沿两极发射相对论喷流。",
+          "subtitle": "Lynden-Bell（1969）：黑洞引力吸积效率达 10%–40%，主导类星体供能与双极喷流"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "section": "喷流方向记忆",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "为何喷流指向黑洞（一）：持久的陀螺仪记忆",
+      "subhead": "M 87 (HST) · LONG-TERM DIRECTION MEMORY OF RELATIVISTIC JETS",
+      "figure_asset": "slide_png",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "排他检验",
+          "title": "排除分散超新星群爆发",
+          "desc": "喷流在极长时间尺度内牢牢记住同一喷射方向，否定了由大量分散恒星或超新星共同供能的设想。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5],
+          "roi_norm": [0.50, 0.22, 0.99, 0.85]
+        },
+        {
+          "badge": "单一陀螺",
+          "title": "旋转黑洞充当宇宙陀螺仪",
+          "desc": "只有单个高速自转的巨型致密天体——旋转黑洞——才能在百万年以上尺度稳定锁定喷流轴向。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "喷流形态也直接指向黑洞。在 M 87 中，喷流在极长时间里始终保持笔直方向，排除了分散超新星爆发模型，说明核心是单个高速自转的黑洞陀螺仪。",
+          "subtitle": "喷流长期记忆固定方向，指向单个高速自转的黑洞陀螺仪"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "section": "喷流物理判据",
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "headline": "为何喷流指向黑洞（二）：近光速运动与致密尺度",
+      "subhead": "RELATIVISTIC JET KNOTS  →  EVENT-HORIZON SCALE ENGINE CONSTRAINTS",
+      "left_header": "喷流核心观测特征",
+      "right_header": "对应的黑洞引擎物理约束",
+      "rows": [
+        {
+          "left_title": "喷流节结以逼近光速的速度运动",
+          "left_desc": "抛射物质速度接近光速 c，意味着发射区具有极深引力势阱",
+          "right_title": "引擎物理尺度与黑洞视界相当",
+          "right_desc": "抛射初速常与逃逸速度相当，要求中心质量极度浓缩至视界量级"
+        },
+        {
+          "left_title": "喷射方向在百万年尺度保持笔直",
+          "left_desc": "喷流轴向极度稳定，未见多源杂乱喷射迹象",
+          "right_title": "单一高速自转的巨型黑洞",
+          "right_desc": "强角动量赋予黑洞陀螺效应，排除了星团或超新星群替代方案"
+        },
+        {
+          "left_title": "短时标剧烈光变限定核心极小",
+          "left_desc": "光变周期限制辐射核心尺度不超过整个太阳系大小",
+          "right_title": "最清晰的相对论引擎观测判据",
+          "right_desc": "高能量、小尺度与近光速喷流三项观测共同锁定超大质量黑洞"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "更关键的是，喷流中的明亮节结以几乎等于光速的速度向外飞驰，这意味着驱动它们的引擎尺度必须像黑洞一样极度致密，这是类星体由黑洞驱动最清晰的观测判据。",
+          "subtitle": "喷流节结逼近光速，要求中心引擎尺度与黑洞视界同样致密"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "section": "M87 视超光速",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "M 87 喷流视超光速运动：实速逾 98% 光速",
+      "subhead": "HST TRACKING 1994–1998 (BIRETTA ET AL. 1999) · SUPERLUMINAL MOTION",
+      "figure_asset": "img_1",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "四年追踪",
+          "title": "视速度高达 6 倍光速",
+          "desc": "哈勃望远镜 1994 至 1998 年连续监测显示，M 87 喷流节结四年内视位移达 24 光年，视速度达 5.5c 至 6.1c。",
+          "zoom": 1.12,
+          "focus_xy": [0.46, 0.65],
+          "roi_norm": [0.14, 0.34, 0.92, 0.95]
+        },
+        {
+          "badge": "相对论效应",
+          "title": "真实速度超过 98% 光速",
+          "desc": "该现象源于喷流斜朝地球高速奔来造成的相对论光行时投影，反推其真实速度已突破 0.98c。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "比雷塔团队利用哈勃望远镜从一九九四年到一九九八年连续追踪 M 87 喷流，发现节结在四年间看似移动了二十四光年，视速度高达六倍光速。",
+          "subtitle": "Biretta 等（1999）：HST 四年监测测得 M 87 喷流视速度达 5.5c – 6.1c"
+        },
+        {
+          "narration": "这源自喷流近乎朝向我们高速喷射造成的光行时投影效应，并未突破光速上限，经相对论换算节结真实速度超过光速的百分之九十八。",
+          "subtitle": "相对论投影修正证实：喷流节结真实运动速度超过 98% 光速"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "section": "类星体引擎图景",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "类星体统一物理图景：超大质量黑洞引擎",
+      "subhead": "SUPERMASSIVE BLACK HOLES AS QUASAR ENGINES · THREE PILLARS",
+      "anchor_badge": "核心模型",
+      "anchor_title": "百万至数十亿倍\n太阳质量黑洞",
+      "anchor_summary": "将超大质量黑洞置于星系核心，即可统一解释类星体的超高光度、太阳系级极小尺度以及准直相对论喷流。",
+      "cards": [
+        {
+          "tag": "质量尺度",
+          "title": "10^6 – 10^9 M_☉ 巨型黑洞",
+          "desc": "以极紧凑的视界尺度容纳海量质量，同时满足类星体的惊人总光度与快速光变尺寸限制。"
+        },
+        {
+          "tag": "炽热吸积盘",
+          "title": "盘旋坠落释放引力势能",
+          "desc": "黑洞周围气体沉降为高温吸积盘，在粘滞摩擦与盘旋落入过程中把引力能高效转化为辐射。"
+        },
+        {
+          "tag": "磁流体喷流",
+          "title": "磁场沿自转轴加速准直喷流",
+          "desc": "强磁场在吸积盘与黑洞自转带动下扭曲，沿黑洞自转轴向两极抛出近光速准直喷流。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "综合来看，只要类星体由百万到数十亿倍太阳质量的黑洞驱动，周围气体形成炽热吸积盘释放引力能，并借磁场沿自转轴射出喷流，所有奇异现象就能得到统一解释。",
+          "subtitle": "黑洞质量、高温吸积盘与磁流体喷流共同构成类星体标准模型"
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "section": "核心科学挑战",
+      "template": "concept_cards",
+      "teacher_host": false,
+      "headline": "科学难题：多年间缺乏直接实测依据",
+      "subhead": "PROBLEM · CONFIRMATION BIAS RISK & HIGH STANDARD OF PROOF",
+      "anchor_badge": "关键警示",
+      "anchor_title": "模型广受认可，直接测定长期空白",
+      "anchor_summary": "尽管天文学界基于黑洞图景开展了海量理论与观测研究，但在很长一段时期内，依然缺少超大质量黑洞真实存在的直接实测记录。",
+      "cards": [
+        {
+          "tag": "前沿焦点",
+          "title": "直接搜寻超大质量黑洞成为热点",
+          "desc": "要让整个活动星系核范式立足于坚实基础，必须直接称量出星系中心不可见致密天体的质量。"
+        },
+        {
+          "tag": "认知风险",
+          "title": "警惕先入为主的确认偏误",
+          "desc": "当学界普遍期待黑洞存在时，研究者极易误以为自己已经证实了预期结果。"
+        },
+        {
+          "tag": "严苛标准",
+          "title": "检验门槛必须设得极高",
+          "desc": "必须依托高空间分辨率动力学数据与严格模型排除替代解释，才算确立黑洞存在。"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "然而这里存在一个大问题：虽然大家广泛接受黑洞图景并开展了大量研究，但多年间始终缺乏直接观测依据。由于人很容易相信自己期待的结果，黑洞搜寻的验证标准必须极其严苛。",
+          "subtitle": "缺乏直接实测依据与确认偏误风险，要求黑洞搜寻坚持极高验证标准"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "section": "类星体时代",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "百亿年前的类星体时代与近邻休眠引擎",
+      "subhead": "SCHMIDT, SCHNEIDER & GUNN (1991) · QUASAR SPACE DENSITY VS COSMIC TIME",
+      "figure_asset": "img_1",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "早期高峰",
+          "title": "宇宙诞生 20–30 亿年达顶峰",
+          "desc": "类星体空间密度曾在百亿年前飙升至每立方吉秒差距逾三百座，绝大多数大星系都曾经历类星体阶段。",
+          "zoom": 1.15,
+          "focus_xy": [0.33, 0.48],
+          "roi_norm": [0.18, 0.08, 0.48, 0.88]
+        },
+        {
+          "badge": "搜寻线索",
+          "title": "熄火引擎潜伏在近邻星系",
+          "desc": "到了今天的宇宙，绝大多数类星体早已熄灭，那些休眠的黑洞引擎理应就隐藏在许多近邻正常星系中心。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "去哪里找它们呢？类星体空间密度曲线显示，百亿年前它们极为繁盛，多数大星系都曾拥有类星体。如今绝大多数已经熄灭，意味着熄火后的黑洞引擎正潜伏在众多近邻星系中心。",
+          "subtitle": "百亿年前类星体盛极一时，如今休眠黑洞应广泛隐藏于近邻大星系核区"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "section": "供料与休眠周期",
+      "template": "comparison_matrix",
+      "teacher_host": false,
+      "headline": "吞噬气体则点亮，断粮后归于沉寂",
+      "subhead": "BLACK HOLE DUTY CYCLE · ACTIVE QUASAR VS QUIESCENT GALAXY NUCLEUS",
+      "columns": [
+        {
+          "title": "活动期：类星体点亮",
+          "metric": "持续供料",
+          "items": [
+            "星系扰动或并合将大量气体与恒星送入核心",
+            "高温吸积盘与双极喷流爆发出极端光度",
+            "集中出现在百亿年前的早期富气宇宙"
+          ]
+        },
+        {
+          "title": "休眠期：近邻正常星系",
+          "metric": "燃料耗尽",
+          "items": [
+            "中心气体供应枯竭，核区剧烈辐射归于熄灭",
+            "黑洞本身不发光，无法靠光学图像直接辨认",
+            "距离极近，可通过核区恒星高速公转精确称重"
+          ]
+        }
+      ],
+      "takeaway": "黑洞唯有被喂入气体与恒星时才化作耀眼类星体；熄灭后则需借助恒星动力学搜寻",
+      "beats": [
+        {
+          "narration": "黑洞只有在持续吞噬周围气体和恒星时，才会点亮成为耀眼的类星体。一旦周边燃料耗尽，它便归于沉寂，藏身在平静的近邻星系中央，等待我们用恒星运动去称量。",
+          "subtitle": "吞噬气体与恒星时点亮为类星体；断粮休眠后需靠核区恒星运动称重"
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "section": "莫纳克亚山台址",
+      "template": "figure_focus",
+      "teacher_host": true,
+      "headline": "奔赴莫纳克亚山：加-法-夏威夷望远镜",
+      "subhead": "MAUNA KEA SUMMIT · CANADA-FRANCE-HAWAII TELESCOPE (CFHT)",
+      "figure_asset": "img_1",
+      "figure_bg": "#050a18",
+      "callouts": [
+        {
+          "badge": "顶级台址",
+          "title": "云海之上的绝佳视宁度",
+          "desc": "夏威夷莫纳克亚山顶海拔超过四千米，大气稀薄稳定，能拍出地面最锐利的星系核心光谱。",
+          "zoom": 1.15,
+          "focus_xy": [0.48, 0.56],
+          "roi_norm": [0.36, 0.44, 0.60, 0.66]
+        },
+        {
+          "badge": "核心利器",
+          "title": "CFHT 3.6 米望远镜",
+          "desc": "画面前景正中圆顶即为加-法-夏威夷望远镜，它成为早期近邻星系核黑洞搜寻的关键主力设备。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "为了分辨近邻星系最核心区域的恒星运动，研究团队登上海拔四千多米的夏威夷莫纳克亚山顶，依托前景这座加-法-夏威夷望远镜展开高分辨率光谱观测。",
+          "subtitle": "莫纳克亚山顶 CFHT 望远镜：依托顶级视宁度探测近邻星系核心光谱"
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "section": "控制室一线纪实",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "CFHT 控制室纪实：精密夜测的严苛考验",
+      "subhead": "CFHT OBSERVATORY CONTROL ROOM · OBSERVER'S MANUAL & CONSOLE",
+      "figure_asset": "img_1",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "实战压力",
+          "title": "高海拔深夜与仪器博弈",
+          "desc": "照片定格了天文学家在 CFHT 控制台前抓狂挠头的真实瞬间：书架塞满观测手册，每一夜机时都极为宝贵。",
+          "zoom": 1.12,
+          "focus_xy": [0.52, 0.45],
+          "roi_norm": [0.20, 0.16, 0.82, 0.82]
+        },
+        {
+          "badge": "精度要求",
+          "title": "不容偏差的亚角秒观测",
+          "desc": "星系核黑洞的引力影响区仅在几角秒以内，任何导星漂移或设备波动都会掩盖珍贵的动力学信号。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "真实的天文观测远没有想象中浪漫。在 CFHT 狭小的控制室里，面对厚重的观测手册和密密麻麻的仪器面板，天文学家常常在深夜为了解决突发故障而抓耳挠腮。",
+          "subtitle": "CFHT 控制室实景：高海拔深夜观测面临设备调试与极高空间精度双重压力"
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "section": "CCD 精准导星",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "锁定星系核心：CCD 中心导星与狭缝对准",
+      "subhead": "CFHT ACQUISITION CONSOLE · CCD CENTER MONITOR & HP 1000",
+      "figure_asset": "img_1",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "精准对准",
+          "title": "紧盯 CCD Center 实时导星",
+          "desc": "观测者全神贯注盯着中央 CCD 导星监视屏，精细微调指向，把极其微小的星系核精确保持在狭缝正中。",
+          "zoom": 1.18,
+          "focus_xy": [0.59, 0.46],
+          "roi_norm": [0.49, 0.31, 0.71, 0.60]
+        },
+        {
+          "badge": "长时曝光",
+          "title": "HP 1000 采集高信噪比光谱",
+          "desc": "借助机架上的 HP 1000 控制系统完成长时间积分，最终换来清晰的星系核吸收线二维光谱。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "一旦系统就绪，观测者便紧盯控制台中央标有 CCD 中心的导星屏幕，配合 HP 1000 计算机反复微调指向，确保星系最明亮的核心精确落在光谱仪狭缝正中。",
+          "subtitle": "CFHT 采集台：依托 CCD Center 实时导星与 HP 1000 锁定星系核心"
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "section": "首选目标 M31",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "搜寻超大质量黑洞的首选靶标：仙女座 M 31",
+      "subhead": "THE SEARCH FOR SMBHs · ANDROMEDA GALAXY (M 31) VS FULL MOON",
+      "figure_asset": "img_1",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "视尺度对比",
+          "title": "夜空视角宽达数个满月",
+          "desc": "将仙女座星系 M 31 与满月按相同角尺度同框比较，它横跨天球的庞大身姿立刻一目了然。",
+          "zoom": 1.10,
+          "focus_xy": [0.46, 0.62],
+          "roi_norm": [0.16, 0.54, 0.45, 0.88]
+        },
+        {
+          "badge": "近邻红利",
+          "title": "极近距离带来最高物理分辨",
+          "desc": "作为距离银河系最近的大型旋涡星系，相同角分辨率下在 M 31 中可窥见最精细的核区物理尺度。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "正式搜寻的首个重点目标就是近邻巨头仙女座星系 M 31。把它和满月按真实视角放在一起，M 31 绵延数个满月宽度，极近的距离使我们最容易看清它的核心运动。",
+          "subtitle": "仙女座星系 M 31 与满月角尺度对比：近邻优势提供最佳核区空间分辨"
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "section": "M31 多普勒测速",
+      "template": "custom_mechanism",
+      "teacher_host": false,
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/bh07_p18_m31_doppler.py",
+      "headline": "M 31 核盘多普勒频移：一亿倍太阳质量黑洞",
+      "subhead": "SPECTROGRAPH SLIT DOPPLER ZIGZAG & KEPLERIAN ROTATION SPIKE (M• ≈ 10⁸ M☉)",
+      "beats": [
+        {
+          "narration": "把光谱仪狭缝纵向切过 M 31 核盘中心，上半侧恒星远离地球产生红移，下半侧恒星朝我们逼近产生蓝移。去除亮度变化后，二维光谱上的暗吸收线在核心处突然剧烈折曲，形成醒目的锯齿状结构。",
+          "subtitle": "狭缝切过 M 31 核盘：远离红移与逼近蓝移在二维光谱中刻出尖锐锯齿"
+        },
+        {
+          "narration": "把每条吸收线的红蓝偏移换算为视线速度，便得到右侧陡峭的旋转速度尖峰：在中心一角秒内速度飙升至正负一百五十五公里每秒，远超无黑洞恒星基线，直接测出约一亿倍太阳质量的中心黑洞。",
+          "subtitle": "核心 1″ 内速度骤冲至 ±155 km/s，按开普勒动力学锁定 M_• ≈ 10^8 M_☉"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "section": "M31 精确称重",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "Kormendy & Bender（1999）：M 31 精密动力学测定",
+      "subhead": "APJ 522, 772 · ROTATION V(r), DISPERSION σ(r) & JEANS MASS ESTIMATE",
+      "figure_asset": "img_1",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "双峰实测",
+          "title": "速度弥散飙升至 250 km/s",
+          "desc": "上图随机速度弥散 σ 在中心冲上约 250 km/s，下图旋转速度 V 在正负 1 角秒内从 -160 猛翻至 +155 km/s。",
+          "zoom": 1.15,
+          "focus_xy": [0.57, 0.45],
+          "roi_norm": [0.48, 0.12, 0.66, 0.80]
+        },
+        {
+          "badge": "精确质量",
+          "title": "M_• = 1.4 × 10^8 M_☉",
+          "desc": "结合旋转速度、随机速度弥散与各向异性项代入金斯方程，最终精确定标 M 31 中心黑洞为 1.4 亿倍太阳质量。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "一九九九年科门迪与本德尔发布的高分辨观测中，M 31 核心随机速度弥散冲上两百五十公里每秒，旋转速度剧烈反转，代入金斯方程精确测定黑洞质量达一点四亿倍太阳质量。",
+          "subtitle": "Kormendy & Bender（1999）：σ 飙升至 250 km/s，精测定标 M_• = 1.4 × 10^8 M_☉"
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "section": "动力学建模演进",
+      "template": "flow_pipeline",
+      "teacher_host": false,
+      "headline": "以 M 32 为镜：恒星动力学建模四代演进",
+      "subhead": "HISTORY OF STELLAR-DYNAMICAL BH MODELING SEEN THROUGH M 32",
+      "steps": [
+        {
+          "node": "解析模型",
+          "sub": "1984–1994",
+          "caption": "解析 V(r) 与 σ(r)，假定速度各向同性"
+        },
+        {
+          "node": "最大熵球模",
+          "sub": "1988–1994",
+          "caption": "球对称最大熵模型\n叠加扁率修正"
+        },
+        {
+          "node": "二积分模型",
+          "sub": "1994–1998",
+          "caption": "建立 f(E, L_z) 轴对称分布函数"
+        },
+        {
+          "node": "三积分史瓦西",
+          "sub": "1998–今",
+          "caption": "融合视线速度分布与二维运动学数据"
+        }
+      ],
+      "takeaway": "从各向同性解析解到三积分数值轨道模型，空间分辨率与光谱分析能力同步跃迁",
+      "beats": [
+        {
+          "narration": "随着研究深入，天文学家以 M 32 为试金石持续升级建模方法：从八十年代各向同性解析模型，历经球对称最大熵和二积分模型，演进到结合二维运动学与视线速度分布的三积分史瓦西模型。",
+          "subtitle": "M 32 动力学建模四代升级：1984 各向同性解析 → 1998+ 三积分史瓦西模型"
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "section": "质量结果稳健性",
+      "template": "figure_focus",
+      "teacher_host": true,
+      "headline": "跨越二十年验证：M 32 黑洞质量结果高度稳定",
+      "subhead": "M 32 DERIVED BH MASSES VS PUBLICATION DATE & SPATIAL RESOLUTION",
+      "figure_asset": "img_1",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "跨代一致",
+          "title": "分辨率跃升十倍，结果稳如磐石",
+          "desc": "从 1984 至 2002 年，空间分辨率从 1″ 提升至 0.05″，测得的 M 32 黑洞质量始终稳定在 3 至 4 × 10^6 M_☉。",
+          "zoom": 1.12,
+          "focus_xy": [0.68, 0.30],
+          "roi_norm": [0.54, 0.14, 0.96, 0.44]
+        },
+        {
+          "badge": "轨道自然性",
+          "title": "星系不会构造怪异轨道伪装黑洞",
+          "desc": "长期检验表明，星系并不会滥用动力学自由度去编造极端轨道结构，动力学测重结果高度可信。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "令人安心的是，尽管二十年间空间分辨率提升超过十倍、建模技术历经四代革新，M 32 的黑洞质量结果依然高度稳定。这说明星系并不会利用自由度去构造怪异轨道来伪造黑洞信号。",
+          "subtitle": "分辨率与模型大幅升级后 M 32 黑洞质量仍稳定在 ~3–4 × 10^6 M_☉"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "section": "Nuker 国际团队",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "哈勃望远镜与 Nuker 星系核研究团队",
+      "subhead": "THE NUKER TEAM · HST HIGH-RESOLUTION SURVEY OF GALAXY NUCLEI",
+      "figure_asset": "slide_png",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "主力学者",
+          "title": "多所名校联合攻关",
+          "desc": "汇聚 Kormendy、Faber、Richstone、Tremaine、Gebhardt、Bender、Lauer、Dressler、Filippenko、Green 及多位合作者。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        },
+        {
+          "badge": "空间利器",
+          "title": "哈勃望远镜开启批量普查",
+          "desc": "摆脱地球大气湍流限制后，Nuker 团队依托哈勃空间望远镜，将近邻星系黑洞普查推进到前所未有的样本规模。",
+          "zoom": 1.16,
+          "focus_xy": [0.85, 0.14],
+          "roi_norm": [0.73, 0.01, 0.99, 0.25]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "推动这场黑洞普查革命的核心力量，是由科门迪、费伯、里奇斯通、特里梅因、格布哈特和本德尔等人组成的 Nuker 团队，他们借助哈勃空间望远镜系统测绘了大批近邻星系核。",
+          "subtitle": "Nuker 国际合作团队依托哈勃空间望远镜，系统普查近邻星系核黑洞"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "section": "史瓦西轨道叠加",
+      "template": "formula_derivation",
+      "teacher_host": false,
+      "headline": "马丁·史瓦西（1979）轨道叠加动力学方法",
+      "subhead": "SCHWARZSCHILD ORBIT SUPERPOSITION · RICHSTONE, GEBHARDT & TREMAINE",
+      "legend_title": "轨道叠加图解与核心量",
+      "figure_asset": "img_5",
+      "symbols": [
+        {
+          "label": "第 i 条轨道权重",
+          "expr": "W_i ≥ 0"
+        },
+        {
+          "label": "轨道时均密度",
+          "expr": "ρ(orbit i)"
+        },
+        {
+          "label": "中心黑洞质量",
+          "expr": "M_•"
+        },
+        {
+          "label": "总引力势场",
+          "expr": "U(r) = U_star + U_•"
+        }
+      ],
+      "formula_steps": [
+        {
+          "badge": "1. 引力势",
+          "title": "由三维光度反演恒星密度，叠加黑洞构造引力势",
+          "formula": "I(r)  →  ν(r)  →  U(r) = U_star + U_•"
+        },
+        {
+          "badge": "2. 轨道库",
+          "title": "在该势场中积分全部代表性轨道及其时间平均密度",
+          "formula": "O_i(r, v)  ⇒  ρ(orbit i)  &  V_i(los)"
+        },
+        {
+          "badge": "3. 权重拟合",
+          "title": "求解非负线性组合权重，同时拟合面亮度与速度场",
+          "formula": "Elliptical  =  Σ W_i · ρ(orbit i)"
+        }
+      ],
+      "takeaway": "Richstone、Gebhardt 与 Tremaine 将史瓦西轨道叠加法发展为黑洞质量测定的黄金工具",
+      "beats": [
+        {
+          "narration": "团队采用的核心算法源自马丁·史瓦西一九七九年的轨道叠加法：先由星系光度构造引力势，再在势场中计算所有代表性恒星轨道，最后用非负权重线性组合，同时拟合实测面亮度与速度分布。",
+          "subtitle": "Schwarzschild（1979）轨道叠加法：引力势 → 计算轨道库 → 线性叠加拟合观测"
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "section": "反例检验 M33",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "关键对照：无核球星系 M 33 不含超大质量黑洞",
+      "subhead": "TRIANGULUM GALAXY (M 33) · BULGELESS DISK GALAXY CONTROL TEST",
+      "figure_asset": "img_1",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "无核球特征",
+          "title": "纯星盘结构，缺乏经典核球",
+          "desc": "近邻旋涡星系三角座 M 33 拥有舒展的蓝色旋臂盘，但中心几乎没有巨大的经典球状核球。",
+          "zoom": 1.10,
+          "focus_xy": [0.50, 0.56],
+          "roi_norm": [0.32, 0.42, 0.66, 0.72]
+        },
+        {
+          "badge": "重要反例",
+          "title": "打破“所有星系都有黑洞”误区",
+          "desc": "M 33 的无黑洞实测结果表明，超大质量黑洞的形成与宿主星系是否存在经典核球紧密挂钩。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "是不是每座星系中心都必然藏着超大质量黑洞？答案是否定的。像三角座星系 M 33 这样没有经典核球的纯盘星系，就成为检验黑洞起源的关键反例。",
+          "subtitle": "无经典核球的纯盘星系 M 33，不含超大质量黑洞"
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "section": "M33 速度上限",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "M 33 核区实测：速度弥散仅 20 km/s",
+      "subhead": "HST M 33 NUCLEUS · σ = 20 ± 1 KM/S  ⇒  M• < 1500 M☉",
+      "figure_asset": "img_1",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "平静核星团",
+          "title": "速度弥散仅为 20 ± 1 km/s",
+          "desc": "哈勃望远镜高分辨图像清晰解析出 M 33 致密核星团，其内部恒星运动极为缓慢，远低于 M 31 核区。",
+          "zoom": 1.18,
+          "focus_xy": [0.50, 0.51],
+          "roi_norm": [0.42, 0.41, 0.58, 0.61]
+        },
+        {
+          "badge": "质量上限",
+          "title": "任何黑洞必小于 1500 倍太阳质量",
+          "desc": "极低的速度弥散给出严格上限 M_• < 1500 M_☉，彻底排除了百万倍太阳质量级黑洞的存在。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "放大观测 M 33 最核心的致密核星团，测得其中典型恒星的速度弥散仅为二十加减一公里每秒，说明中心即便存在黑洞，质量也必然小于一千五百个太阳，远远谈不上超大质量黑洞。",
+          "subtitle": "M 33 核星团实测 σ = 20 ± 1 km/s，确立严格上限 M_• < 1500 M_☉"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "section": "黑洞普查结论",
+      "template": "figure_focus",
+      "teacher_host": true,
+      "headline": "黑洞普查结论：质量正好匹配类星体能量输出",
+      "subhead": "BLACK HOLE CONCLUSIONS · 3C 273 AND ITS JET (PALOMAR, ESO NTT & HST)",
+      "figure_asset": "img_1",
+      "figure_bg": "#000000",
+      "callouts": [
+        {
+          "badge": "能量定量吻合",
+          "title": "休眠质量吻合历史辐射总量",
+          "desc": "在近邻星系中实测得到的黑洞质量分布，其吸积产出的能量正好与早期宇宙类星体累积光输出相匹配。",
+          "zoom": 1.14,
+          "focus_xy": [0.73, 0.25],
+          "roi_norm": [0.52, 0.04, 0.96, 0.50]
+        },
+        {
+          "badge": "首尾呼应",
+          "title": "从 3C 273 喷流到完整实测",
+          "desc": "从帕洛玛巡天、欧南台 NTT 到哈勃望远镜对 3C 273 喷流的接力成像，黑洞引擎假说经受住了定量检验。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "汇总所有近邻星系动力学普查数据，我们迎来了激动人心的结论：实测到的超大质量黑洞质量分布，刚好能够完美解释历史上全部类星体的总能量输出。",
+          "subtitle": "核心结论：近邻星系实测黑洞质量分布，精准匹配类星体历史总能量输出"
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "section": "标度关系图谱",
+      "template": "figure_focus",
+      "teacher_host": false,
+      "headline": "Gültekin 等（2009）：黑洞质量与核球标度关系",
+      "subhead": "GÜLTEKIN & NUKERS (2009) · M• – σ  AND  M• – L SCALING RELATIONS",
+      "figure_asset": "img_2",
+      "figure_bg": "#ffffff",
+      "callouts": [
+        {
+          "badge": "M–σ 标度律",
+          "title": "M_• 与核球速度弥散紧密正相关",
+          "desc": "横跨椭圆星系、透镜星系与旋涡星系，综合恒星、气体与脉泽动力学测重，得到紧凑标度律 M_• ∝ σ^{4.24}。",
+          "zoom": 1.12,
+          "focus_xy": [0.56, 0.45],
+          "roi_norm": [0.16, 0.04, 0.96, 0.84]
+        },
+        {
+          "badge": "M–L_V 标度律",
+          "title": "与核球光度同步增长",
+          "desc": "同步建立的 M_• – L_V 关系（M_• ∝ L_V^{1.11}）表明，黑洞质量紧密追踪宿主星系经典核球，与纯星盘无明显关联。",
+          "zoom": 1.0,
+          "focus_xy": [0.5, 0.5]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "古尔特金与 Nuker 团队在二零零九年汇总了恒星、气体与脉泽三类动力学样本，绘出了极具代表性的黑洞质量与核球速度弥散标度关系，质量随速度弥散的四点二次方紧密攀升。",
+          "subtitle": "Gültekin 等（2009）：跨星系类型确立紧凑的 M_• – σ（∝ σ^{4.24}）标度律"
+        },
+        {
+          "narration": "连同平行的黑洞质量与核球光度关系一起，这组前沿图谱揭示了一个深层规律：黑洞质量与宿主星系核球性质高度协同，而与无核球纯盘星系截然不同。",
+          "subtitle": "M_• – σ 与 M_• – L_V 共同表明：黑洞成长与宿主星系核球紧密耦合"
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "section": "协同演化结论",
+      "template": "dual_mapping",
+      "teacher_host": false,
+      "headline": "核心结论：星系核球形成与黑洞成长同步发生",
+      "subhead": "CONCLUSION · BULGE FORMATION & QUASAR BLACK HOLE GROWTH HAPPENED TOGETHER",
+      "left_header": "宿主星系核球的演化特征",
+      "right_header": "中心黑洞成长的同步印记",
+      "rows": [
+        {
+          "left_title": "拥有经典核球的椭圆与旋涡星系",
+          "left_desc": "例如 M 31、M 32 与 M 87，核心恒星随机速度弥散显著",
+          "right_title": "普遍孕育百万至数十亿倍太阳质量黑洞",
+          "right_desc": "黑洞质量随核球光度 L_V 与速度弥散 σ 呈紧凑正相关"
+        },
+        {
+          "left_title": "缺少经典核球的纯盘星系",
+          "left_desc": "以三角座星系 M 33 为代表，核区运动平静（σ ≈ 20 km/s）",
+          "right_title": "不存在超大质量黑洞",
+          "right_desc": "动力学上限低于 1500 M_☉，表明纯星盘演化难以催生巨型黑洞"
+        },
+        {
+          "left_title": "百亿年前星系剧烈并合与核球成形",
+          "left_desc": "海量冷气体向星系中心坍缩并触发强烈恒星形成",
+          "right_title": "同步点亮为耀眼的类星体时代",
+          "right_desc": "星系核球构筑与黑洞吸积壮大在同一宇宙纪元协同完成"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "由此得出全讲最核心的科学结论：星系核球的形成，以及中心黑洞在类星体时期的吸积壮大，在宇宙历史上是同步发生的。",
+          "subtitle": "核心结论：星系核球形成与类星体时期的黑洞成长同步发生"
+        }
+      ]
+    },
+    {
+      "page": 29,
+      "section": "河外天文学统一",
+      "template": "hero_cover",
+      "teacher_host": true,
+      "kicker": "GRAND SYNTHESIS  ·  HUBBLE DEEP FIELD",
+      "headline": "宏大统一：\n类星体与星系形成",
+      "subhead": "Unifying Two Major Areas of Extragalactic Research",
+      "tagline": "超大质量黑洞与宿主星系核球的协同演化，把类星体研究与星系形成合二为一",
+      "figure_asset": "img_1",
+      "chips": [
+        {
+          "title": "引力吸积引擎",
+          "desc": "黑洞高效吸积与喷流破解类星体能量之谜"
+        },
+        {
+          "title": "动力学实测网",
+          "desc": "M31、M32 与 M33 确立黑洞存在与核球关联"
+        },
+        {
+          "title": "宇宙协同演化",
+          "desc": "哈勃深空见证黑洞成长与星系形成同源共进"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "这一发现将河外天文学原本相对独立的两大研究领域——类星体物理与星系形成演化——彻底统一在同一个物理框架之下。",
+          "subtitle": "宏大统一：将类星体物理与星系形成两大河外研究领域合二为一"
+        },
+        {
+          "narration": "仰望哈勃深空场中跨越百亿光年的万千星系，每一座大星系核球的诞生都与中心黑洞的璀璨成长交织共生。感谢观看本讲课程。",
+          "subtitle": "哈勃深空场（Hubble Deep Field）：星系形成与黑洞成长的共同宇宙史诗"
+        }
+      ]
+    }
+  ]
+}

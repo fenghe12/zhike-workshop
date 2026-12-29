@@ -1,0 +1,17 @@
+{
+  "studio_id": "studio_a_dark_right_male_prof",
+  "stage_bg_path": "assets/studios/studio_a_dark_right/stage_1080p.png",
+  "stage_geometry_path": "assets/studios/studio_a_dark_right/stage_geometry.json",
+  "teacher_image_path": "assets/studios/studio_a_dark_right/teacher_male_prof_768x1344.jpg",
+  "lecturer_gender": "male",
+  "lecturer_side": "viewer_left",
+  "screen_side": "viewer_right",
+  "base_character_prompt": "Full-body photorealistic Chinese male university engineering professor in his mid-30s standing in front of a plain solid light gray studio backdrop. Preserve the reference person's exact face, eyes, thin rimless glasses, short dark hair, dark charcoal blazer, pale sky-blue collared shirt, charcoal trousers, and polished black leather shoes. Keep his head posture natural and eye gaze steady directly toward the camera without darting or wandering eyes. Fixed tripod camera, keep the plain background completely still.",
+  "lecturer_persona_zh": "沉稳、清晰、条理严谨的青年高校男教授",
+  "teacher_prompt_wav": "/lpai/volumes/base-vla-lx-my/mayongjia/base-vla-lx-my/code/MindWolrd/repos/mindworld/fh/smartcourse-digital-human-20261221/assets/m4-avatar/studio_v3/assets/voices/ref_male_cctv_broadcast.wav",
+  "teacher_tts_instruction": "You are a helpful assistant. 请用沉稳、清晰、从容严谨的高校男教授中文授课语气朗读，语速自然适中，避免广告腔和夸张感叹。<|endofprompt|>",
+  "teacher_zero_shot_prompt_text": "",
+  "student_prompt_wav": "/lpai/volumes/base-vla-lx-my/mayongjia/base-vla-lx-my/code/MindWolrd/repos/mindworld/fh/smartcourse-digital-human-20261221/repos/CosyVoice-local/asset/zero_shot_prompt.wav",
+  "student_prompt_text": "希望你以后能够做的比我还好呦。",
+  "student_tts_instruction": "You are a helpful assistant. 请用清晰、自然、年轻女大学生的课堂提问语气朗读。<|endofprompt|>"
+}

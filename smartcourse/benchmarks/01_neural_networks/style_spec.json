@@ -1,0 +1,42 @@
+{
+  "theme_name": "hit_ch4_original",
+  "canvas_size": [
+    1920,
+    1080
+  ],
+  "font_family": "Noto Sans CJK SC",
+  "font_index_sc": 2,
+  "header_rect": [
+    0.0,
+    0.0,
+    1.0,
+    0.075
+  ],
+  "footer_rect": [
+    0.0,
+    0.93,
+    1.0,
+    0.07
+  ],
+  "safe_rect": [
+    0.04,
+    0.1,
+    0.92,
+    0.81
+  ],
+  "sampled_bg_hex": "#D6DFE8",
+  "sampled_header_hex": "#D6DFE8",
+  "sampled_footer_hex": "#D6DFE8",
+  "palette": {
+    "name": "hit_ch4_original",
+    "bg": "#D6DFE8",
+    "header_bg": "#0066B3",
+    "header_fg": "#F5D061",
+    "footer_bg": "#D6DFE8",
+    "footer_fg": "#111827",
+    "title": "#FF6600",
+    "accent": "#0066B3",
+    "text": "#0000CC",
+    "card_bg": "#E8EEF5"
+  }
+}

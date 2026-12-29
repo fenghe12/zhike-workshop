@@ -1,0 +1,1305 @@
+[
+  {
+    "slide_num": 1,
+    "title_text": "Conditional Probability",
+    "has_native_timing": false,
+    "step_count": 4,
+    "cue_count": 3,
+    "retries_used": 1,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [
+      "vlm_text_or_number_occlusion:score=2"
+    ],
+    "repair_actions": [
+      "retry1:s01_c02:switch_soft_focus_zoom_to_clean_underline",
+      "retry1:s01_c03:switch_soft_focus_zoom_to_clean_underline"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 21.18,
+      "cue_checks": [
+        {
+          "cue_id": "s01_c01",
+          "primitive": "clean_underline",
+          "painted_px": 2885,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9992
+        },
+        {
+          "cue_id": "s01_c02",
+          "primitive": "clean_underline",
+          "painted_px": 7015,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s01_c03",
+          "primitive": "clean_underline",
+          "painted_px": 3680,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9992,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示准确且美观地标记了讲稿中提到的关键词 'CSE 312'，下划线位置精准，无遮挡或错位现象，画面与语音内容完全匹配。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed_after_repair",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_01/slide_01_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_01/slide_01_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_01/slide_01_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_01/slide_01_audit_try1.jpg"
+    }
+  },
+  {
+    "slide_num": 2,
+    "title_text": "Announcements",
+    "has_native_timing": false,
+    "step_count": 1,
+    "cue_count": 3,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 0.34,
+      "cue_checks": [
+        {
+          "cue_id": "s02_c01",
+          "primitive": "clean_underline",
+          "painted_px": 4500,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9997
+        },
+        {
+          "cue_id": "s02_c02",
+          "primitive": "multiply_highlight",
+          "painted_px": 60864,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9614
+        },
+        {
+          "cue_id": "s02_c03",
+          "primitive": "clean_underline",
+          "painted_px": 4815,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9988
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9614,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示高亮了包含关键时间信息的整句，与讲稿内容完全对应。高亮框选准确，未遮挡文字或造成排版偏移，画面清晰无杂乱。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_02/slide_02_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_02/slide_02_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_02/slide_02_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_02/slide_02_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 3,
+    "title_text": "Where Are We?",
+    "has_native_timing": false,
+    "step_count": 4,
+    "cue_count": 4,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 17.44,
+      "cue_checks": [
+        {
+          "cue_id": "s03_c01",
+          "primitive": "clean_underline",
+          "painted_px": 3440,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s03_c02",
+          "primitive": "clean_underline",
+          "painted_px": 3425,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s03_c03",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 215.1
+        },
+        {
+          "cue_id": "s03_c04",
+          "primitive": "clean_underline",
+          "painted_px": 3085,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示准确框选了讲稿中提到的关键词“Conditional Probability”，且与原图对比无位移、遮挡或重叠现象，画面清晰，与讲稿内容完全匹配。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_03/slide_03_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_03/slide_03_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_03/slide_03_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_03/slide_03_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 4,
+    "title_text": "Recap",
+    "has_native_timing": false,
+    "step_count": 5,
+    "cue_count": 8,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 31.36,
+      "cue_checks": [
+        {
+          "cue_id": "s04_c01",
+          "primitive": "clean_underline",
+          "painted_px": 7890,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9999
+        },
+        {
+          "cue_id": "s04_c02",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 255.0
+        },
+        {
+          "cue_id": "s04_c03",
+          "primitive": "clean_underline",
+          "painted_px": 7770,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9992
+        },
+        {
+          "cue_id": "s04_c04",
+          "primitive": "multiply_highlight",
+          "painted_px": 88940,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9613
+        },
+        {
+          "cue_id": "s04_c05",
+          "primitive": "clean_underline",
+          "painted_px": 6990,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s04_c06",
+          "primitive": "clean_underline",
+          "painted_px": 6180,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9997
+        },
+        {
+          "cue_id": "s04_c07",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 253.5
+        },
+        {
+          "cue_id": "s04_c08",
+          "primitive": "multiply_highlight",
+          "painted_px": 107157,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9613
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9613,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示准确框选了与讲稿内容对应的样本空间定义文本，无偏位、遮挡或错位现象，画面清晰且图文一致。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "lo73_inline_omml_expanded:9"
+    ],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_04/slide_04_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_04/slide_04_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_04/slide_04_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_04/slide_04_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 5,
+    "title_text": "Conditional Probabilities",
+    "has_native_timing": false,
+    "step_count": 1,
+    "cue_count": 1,
+    "retries_used": 2,
+    "initial_programmatic_violations": [
+      "hard_gate_empty_reveal_steps:step_01"
+    ],
+    "initial_vlm_defects": [],
+    "repair_actions": [
+      "retry1:s05_c01:conservative_tighten",
+      "retry2:s05_c01:downgrade_clean_underline_to_safe_bar"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [
+        "step_01"
+      ],
+      "last_reveal_end_s": 0.34,
+      "cue_checks": [
+        {
+          "cue_id": "s05_c01",
+          "primitive": "safe_bar",
+          "painted_px": 441,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [
+      "hard_gate_empty_reveal_steps:step_01"
+    ],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "画面显示清晰，视觉提示（safe_bar）位置合理，未遮挡关键文字内容。渲染图与原图对比无异常位移或重叠，且当前强调的主题与讲稿内容完全一致。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "s05_c01:clean_underline->safe_bar"
+    ],
+    "status": "unresolved_failed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_05/slide_05_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_05/slide_05_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_05/slide_05_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_05/slide_05_audit_try2.jpg"
+    }
+  },
+  {
+    "slide_num": 6,
+    "title_text": "Conditioning",
+    "has_native_timing": false,
+    "step_count": 4,
+    "cue_count": 5,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 24.9,
+      "cue_checks": [
+        {
+          "cue_id": "s06_c01",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 235.1
+        },
+        {
+          "cue_id": "s06_c02",
+          "primitive": "clean_underline",
+          "painted_px": 3330,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9999
+        },
+        {
+          "cue_id": "s06_c03",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 254.8
+        },
+        {
+          "cue_id": "s06_c04",
+          "primitive": "multiply_highlight",
+          "painted_px": 116749,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9613
+        },
+        {
+          "cue_id": "s06_c05",
+          "primitive": "outer_frame_and_backref",
+          "painted_px": 41068,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9613,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示准确高亮了讲稿中提到的关键词“red”和“blue”，位置精准，无遮挡或排版错误，图文一致。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "lo73_inline_omml_expanded:2"
+    ],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_06/slide_06_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_06/slide_06_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_06/slide_06_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_06/slide_06_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 7,
+    "title_text": "Conditioning",
+    "has_native_timing": false,
+    "step_count": 3,
+    "cue_count": 6,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 21.78,
+      "cue_checks": [
+        {
+          "cue_id": "s07_c01",
+          "primitive": "clean_underline",
+          "painted_px": 8365,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9994
+        },
+        {
+          "cue_id": "s07_c02",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 254.8
+        },
+        {
+          "cue_id": "s07_c03",
+          "primitive": "clean_underline",
+          "painted_px": 8665,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9992
+        },
+        {
+          "cue_id": "s07_c04",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 246.7
+        },
+        {
+          "cue_id": "s07_c05",
+          "primitive": "clean_underline",
+          "painted_px": 1030,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9981
+        },
+        {
+          "cue_id": "s07_c06",
+          "primitive": "outer_frame_and_backref",
+          "painted_px": 39097,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9981,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示准确聚焦于关键词“results”（对应讲稿中的“结果”），高亮框选位置正确，无遮挡或偏位。渲染图与原图对比清晰，无元素重叠或位移，画面整洁且与讲稿内容完全匹配。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "lo73_inline_omml_expanded:3"
+    ],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_07/slide_07_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_07/slide_07_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_07/slide_07_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_07/slide_07_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 8,
+    "title_text": "Conditioning",
+    "has_native_timing": false,
+    "step_count": 3,
+    "cue_count": 6,
+    "retries_used": 2,
+    "initial_programmatic_violations": [
+      "hard_gate_cue_non_target_ink_overlap:s08_c03:0.075>0.035",
+      "hard_gate_cue_non_target_ink_overlap:s08_c05:0.087>0.035"
+    ],
+    "initial_vlm_defects": [
+      "vlm_misaligned_cue:score=5",
+      "vlm_text_or_number_occlusion:score=2",
+      "vlm_speech_visual_mismatch:score=5"
+    ],
+    "repair_actions": [
+      "retry1:s08_c02:switch_soft_focus_zoom_to_clean_underline",
+      "retry1:s08_c04:switch_soft_focus_zoom_to_clean_underline",
+      "retry1:s08_c06:switch_soft_focus_zoom_to_clean_underline",
+      "retry2:s08_c01:downgrade_clean_underline_to_safe_bar",
+      "retry2:s08_c02:downgrade_clean_underline_to_safe_bar",
+      "retry2:s08_c03:downgrade_clean_underline_to_safe_bar",
+      "retry2:s08_c04:downgrade_clean_underline_to_safe_bar",
+      "retry2:s08_c05:downgrade_clean_underline_to_safe_bar",
+      "retry2:s08_c06:downgrade_clean_underline_to_safe_bar"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 24.94,
+      "cue_checks": [
+        {
+          "cue_id": "s08_c01",
+          "primitive": "safe_bar",
+          "painted_px": 636,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s08_c02",
+          "primitive": "safe_bar",
+          "painted_px": 361,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s08_c03",
+          "primitive": "safe_bar",
+          "painted_px": 361,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s08_c04",
+          "primitive": "safe_bar",
+          "painted_px": 346,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s08_c05",
+          "primitive": "safe_bar",
+          "painted_px": 356,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s08_c06",
+          "primitive": "safe_bar",
+          "painted_px": 346,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "画面显示清晰，视觉提示条（safe_bar）位置合理，未遮挡文字内容。左右局部对比无异常位移或重叠，且当前强调的文本与讲稿内容完全一致。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "lo73_inline_omml_expanded:3",
+      "s08_c01:clean_underline->safe_bar",
+      "s08_c02:clean_underline->safe_bar",
+      "s08_c03:clean_underline->safe_bar",
+      "s08_c04:clean_underline->safe_bar",
+      "s08_c05:clean_underline->safe_bar",
+      "s08_c06:clean_underline->safe_bar"
+    ],
+    "status": "degraded_passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_08/slide_08_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_08/slide_08_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_08/slide_08_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_08/slide_08_audit_try2.jpg"
+    }
+  },
+  {
+    "slide_num": 9,
+    "title_text": "Conditional Probability",
+    "has_native_timing": false,
+    "step_count": 4,
+    "cue_count": 5,
+    "retries_used": 1,
+    "initial_programmatic_violations": [
+      "hard_gate_cue_non_target_ink_overlap:s09_c01:0.926>0.035",
+      "hard_gate_cue_non_target_ink_overlap:s09_c04:0.117>0.035"
+    ],
+    "initial_vlm_defects": [],
+    "repair_actions": [
+      "retry1:s09_c01:tighten_pad_3px_opacity_0.24",
+      "retry1:s09_c02:reduce_zoom_to_1.09",
+      "retry1:s09_c03:tighten_pad_3px_opacity_0.24",
+      "retry1:s09_c04:tighten_pad_3px_opacity_0.24",
+      "retry1:s09_c05:tighten_pad_3px_opacity_0.24"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 21.9,
+      "cue_checks": [
+        {
+          "cue_id": "s09_c01",
+          "primitive": "clean_underline",
+          "painted_px": 4080,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s09_c02",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.09,
+          "border_luma": 210.5
+        },
+        {
+          "cue_id": "s09_c03",
+          "primitive": "clean_underline",
+          "painted_px": 8615,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s09_c04",
+          "primitive": "clean_underline",
+          "painted_px": 8650,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s09_c05",
+          "primitive": "multiply_highlight",
+          "painted_px": 30402,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9718
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9718,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示准确框选了公式 P(A|B)=P(A∩B)/P(B)，与讲稿内容完全对应。渲染清晰，无遮挡、错位或杂乱现象。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "lo73_inline_omml_expanded:10"
+    ],
+    "status": "passed_after_repair",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_09/slide_09_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_09/slide_09_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_09/slide_09_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_09/slide_09_audit_try1.jpg"
+    }
+  },
+  {
+    "slide_num": 10,
+    "title_text": "Conditioning…",
+    "has_native_timing": false,
+    "step_count": 7,
+    "cue_count": 5,
+    "retries_used": 2,
+    "initial_programmatic_violations": [
+      "hard_gate_cue_non_target_ink_overlap:s10_c01:0.931>0.035"
+    ],
+    "initial_vlm_defects": [
+      "vlm_misaligned_cue:score=5",
+      "vlm_speech_visual_mismatch:score=4"
+    ],
+    "repair_actions": [
+      "retry1:s10_c01:tighten_pad_3px_opacity_0.24",
+      "retry1:s10_c02:reduce_zoom_to_1.09",
+      "retry1:s10_c03:tighten_pad_3px_opacity_0.24",
+      "retry1:s10_c04:tighten_pad_3px_opacity_0.24",
+      "retry1:s10_c05:tighten_pad_3px_opacity_0.24",
+      "retry2:s10_c01:downgrade_clean_underline_to_safe_bar",
+      "retry2:s10_c02:downgrade_soft_focus_zoom_to_safe_bar",
+      "retry2:s10_c03:downgrade_clean_underline_to_safe_bar",
+      "retry2:s10_c04:downgrade_clean_underline_to_safe_bar",
+      "retry2:s10_c05:downgrade_clean_underline_to_safe_bar"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 40.02,
+      "cue_checks": [
+        {
+          "cue_id": "s10_c01",
+          "primitive": "safe_bar",
+          "painted_px": 2042,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s10_c02",
+          "primitive": "safe_bar",
+          "painted_px": 366,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s10_c03",
+          "primitive": "safe_bar",
+          "painted_px": 276,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s10_c04",
+          "primitive": "safe_bar",
+          "painted_px": 276,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s10_c05",
+          "primitive": "safe_bar",
+          "painted_px": 276,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示准确框选了表格的列标题区域（D2=1至D2=6），与讲稿内容完全一致。下划线清晰且未遮挡文字，渲染图与原图对比无异常重叠或位移，整体质量良好。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "lo73_inline_omml_expanded:3",
+      "s10_c01:clean_underline->safe_bar",
+      "s10_c02:soft_focus_zoom->safe_bar",
+      "s10_c03:clean_underline->safe_bar",
+      "s10_c04:clean_underline->safe_bar",
+      "s10_c05:clean_underline->safe_bar"
+    ],
+    "status": "degraded_passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_10/slide_10_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_10/slide_10_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_10/slide_10_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_10/slide_10_audit_try2.jpg"
+    }
+  },
+  {
+    "slide_num": 11,
+    "title_text": "Conditioning…",
+    "has_native_timing": false,
+    "step_count": 4,
+    "cue_count": 6,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 19.1,
+      "cue_checks": [
+        {
+          "cue_id": "s11_c01",
+          "primitive": "clean_underline",
+          "painted_px": 260,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s11_c02",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 201.1
+        },
+        {
+          "cue_id": "s11_c03",
+          "primitive": "clean_underline",
+          "painted_px": 2835,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9973
+        },
+        {
+          "cue_id": "s11_c04",
+          "primitive": "clean_underline",
+          "painted_px": 2865,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9977
+        },
+        {
+          "cue_id": "s11_c05",
+          "primitive": "clean_underline",
+          "painted_px": 2850,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.997
+        },
+        {
+          "cue_id": "s11_c06",
+          "primitive": "multiply_highlight",
+          "painted_px": 12989,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.961
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.961,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示与讲稿内容匹配良好。虽然soft_focus_zoom聚焦在表格中部（D1=3），但讲稿提及的“三、四、五”组合情况在画面中均清晰可见，且该区域为当前讲解的核心示例，不存在明显的图文脱节或视觉缺陷。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "lo73_inline_omml_expanded:4"
+    ],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_11/slide_11_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_11/slide_11_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_11/slide_11_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_11/slide_11_audit_try0.jpg"
+    }
+  },
+  {
+    "slide_num": 12,
+    "title_text": "Conditioning…",
+    "has_native_timing": false,
+    "step_count": 6,
+    "cue_count": 8,
+    "retries_used": 2,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [
+      "vlm_misaligned_cue:score=5",
+      "vlm_speech_visual_mismatch:score=5"
+    ],
+    "repair_actions": [
+      "retry1:s12_c01:tighten_pad_3px_opacity_0.24",
+      "retry1:s12_c02:reduce_zoom_to_1.09",
+      "retry1:s12_c03:tighten_pad_3px_opacity_0.24",
+      "retry1:s12_c04:tighten_pad_3px_opacity_0.24",
+      "retry1:s12_c05:tighten_pad_3px_opacity_0.24",
+      "retry1:s12_c06:tighten_pad_3px_opacity_0.24",
+      "retry1:s12_c07:tighten_pad_3px_opacity_0.24",
+      "retry1:s12_c08:reduce_zoom_to_1.09",
+      "retry2:s12_c01:downgrade_clean_underline_to_safe_bar",
+      "retry2:s12_c02:downgrade_soft_focus_zoom_to_safe_bar",
+      "retry2:s12_c03:downgrade_clean_underline_to_safe_bar",
+      "retry2:s12_c04:downgrade_clean_underline_to_safe_bar",
+      "retry2:s12_c05:downgrade_multiply_highlight_to_safe_bar",
+      "retry2:s12_c06:downgrade_clean_underline_to_safe_bar",
+      "retry2:s12_c07:downgrade_clean_underline_to_safe_bar",
+      "retry2:s12_c08:downgrade_soft_focus_zoom_to_safe_bar"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 38.36,
+      "cue_checks": [
+        {
+          "cue_id": "s12_c01",
+          "primitive": "safe_bar",
+          "painted_px": 336,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s12_c02",
+          "primitive": "safe_bar",
+          "painted_px": 366,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s12_c03",
+          "primitive": "safe_bar",
+          "painted_px": 281,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s12_c04",
+          "primitive": "safe_bar",
+          "painted_px": 276,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s12_c05",
+          "primitive": "safe_bar",
+          "painted_px": 331,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s12_c06",
+          "primitive": "safe_bar",
+          "painted_px": 316,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s12_c07",
+          "primitive": "safe_bar",
+          "painted_px": 316,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s12_c08",
+          "primitive": "safe_bar",
+          "painted_px": 346,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 5,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示定位完全偏离目标内容。讲稿提及“样本空间表格”，但高亮条仅出现在局部放大图的左侧边缘（D1=2旁），未覆盖表格主体或相关关键词，属于严重的指代错误。"
+    },
+    "final_vlm_defects": [
+      "vlm_misaligned_cue:score=5"
+    ],
+    "degraded_items": [
+      "lo73_inline_omml_expanded:7",
+      "s12_c01:clean_underline->safe_bar",
+      "s12_c02:soft_focus_zoom->safe_bar",
+      "s12_c03:clean_underline->safe_bar",
+      "s12_c04:clean_underline->safe_bar",
+      "s12_c05:multiply_highlight->safe_bar",
+      "s12_c06:clean_underline->safe_bar",
+      "s12_c07:clean_underline->safe_bar",
+      "s12_c08:soft_focus_zoom->safe_bar"
+    ],
+    "status": "unresolved_failed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_12/slide_12_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_12/slide_12_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_12/slide_12_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_12/slide_12_audit_try2.jpg"
+    }
+  },
+  {
+    "slide_num": 13,
+    "title_text": "Conditioning…",
+    "has_native_timing": false,
+    "step_count": 4,
+    "cue_count": 4,
+    "retries_used": 2,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [
+      "vlm_misaligned_cue:score=5"
+    ],
+    "repair_actions": [
+      "retry1:s13_c01:reduce_zoom_to_1.09",
+      "retry1:s13_c02:tighten_pad_3px_opacity_0.24",
+      "retry1:s13_c03:tighten_pad_3px_opacity_0.24",
+      "retry1:s13_c04:tighten_pad_3px_opacity_0.24",
+      "retry2:s13_c01:downgrade_soft_focus_zoom_to_safe_bar",
+      "retry2:s13_c02:downgrade_clean_underline_to_safe_bar",
+      "retry2:s13_c03:downgrade_clean_underline_to_safe_bar",
+      "retry2:s13_c04:downgrade_multiply_highlight_to_safe_bar"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 15.16,
+      "cue_checks": [
+        {
+          "cue_id": "s13_c01",
+          "primitive": "safe_bar",
+          "painted_px": 366,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s13_c02",
+          "primitive": "safe_bar",
+          "painted_px": 1958,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s13_c03",
+          "primitive": "safe_bar",
+          "painted_px": 276,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s13_c04",
+          "primitive": "safe_bar",
+          "painted_px": 331,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示（safe_bar）位置准确，位于表格左侧空白处，未遮挡任何文字或数字。虽然讲稿关键词为“可能结果”（对应表格内部数据），但高亮区域作为整体指示并未造成误导或视觉缺陷，画面清晰正常。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "lo73_inline_omml_expanded:4",
+      "s13_c01:soft_focus_zoom->safe_bar",
+      "s13_c02:clean_underline->safe_bar",
+      "s13_c03:clean_underline->safe_bar",
+      "s13_c04:multiply_highlight->safe_bar"
+    ],
+    "status": "degraded_passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_13/slide_13_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_13/slide_13_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_13/slide_13_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_13/slide_13_audit_try2.jpg"
+    }
+  },
+  {
+    "slide_num": 14,
+    "title_text": "Conditioning…",
+    "has_native_timing": false,
+    "step_count": 5,
+    "cue_count": 5,
+    "retries_used": 2,
+    "initial_programmatic_violations": [
+      "hard_gate_cue_non_target_ink_overlap:s14_c02:0.259>0.035"
+    ],
+    "initial_vlm_defects": [
+      "vlm_misaligned_cue:score=5",
+      "vlm_speech_visual_mismatch:score=5"
+    ],
+    "repair_actions": [
+      "retry1:s14_c01:tighten_pad_3px_opacity_0.24",
+      "retry1:s14_c02:tighten_pad_3px_opacity_0.24",
+      "retry1:s14_c03:tighten_pad_3px_opacity_0.24",
+      "retry1:s14_c04:reduce_zoom_to_1.09",
+      "retry1:s14_c05:tighten_pad_3px_opacity_0.24",
+      "retry2:s14_c01:downgrade_clean_underline_to_safe_bar",
+      "retry2:s14_c02:downgrade_clean_underline_to_safe_bar",
+      "retry2:s14_c03:downgrade_multiply_highlight_to_safe_bar",
+      "retry2:s14_c04:downgrade_soft_focus_zoom_to_safe_bar",
+      "retry2:s14_c05:downgrade_clean_underline_to_safe_bar"
+    ],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 33.88,
+      "cue_checks": [
+        {
+          "cue_id": "s14_c01",
+          "primitive": "safe_bar",
+          "painted_px": 336,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s14_c02",
+          "primitive": "safe_bar",
+          "painted_px": 431,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s14_c03",
+          "primitive": "safe_bar",
+          "painted_px": 331,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s14_c04",
+          "primitive": "safe_bar",
+          "painted_px": 361,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s14_c05",
+          "primitive": "safe_bar",
+          "painted_px": 316,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 1.0,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示（safe_bar）位置准确，位于表格左侧空白处，有效指示了样本空间表格区域。未遮挡任何文字或数字，与原图对比无元素错位或重叠，画面清晰且与讲稿内容完全匹配。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "lo73_inline_omml_expanded:7",
+      "s14_c01:clean_underline->safe_bar",
+      "s14_c02:clean_underline->safe_bar",
+      "s14_c03:multiply_highlight->safe_bar",
+      "s14_c04:soft_focus_zoom->safe_bar",
+      "s14_c05:clean_underline->safe_bar"
+    ],
+    "status": "degraded_passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_14/slide_14_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_14/slide_14_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_14/slide_14_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_14/slide_14_audit_try2.jpg"
+    }
+  },
+  {
+    "slide_num": 15,
+    "title_text": "Conditioning Practice",
+    "has_native_timing": false,
+    "step_count": 5,
+    "cue_count": 4,
+    "retries_used": 0,
+    "initial_programmatic_violations": [],
+    "initial_vlm_defects": [],
+    "repair_actions": [],
+    "final_programmatic_metrics": {
+      "final_vs_orig_ssim": 1.0,
+      "final_vs_orig_mae": 0.0,
+      "final_vs_orig_changed_ratio": 0.0,
+      "empty_reveal_steps": [],
+      "last_reveal_end_s": 26.78,
+      "cue_checks": [
+        {
+          "cue_id": "s15_c01",
+          "primitive": "clean_underline",
+          "painted_px": 1975,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9999
+        },
+        {
+          "cue_id": "s15_c02",
+          "primitive": "soft_focus_zoom",
+          "scale": 1.16,
+          "border_luma": 253.5
+        },
+        {
+          "cue_id": "s15_c03",
+          "primitive": "outer_frame_and_backref",
+          "painted_px": 34695,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 1.0
+        },
+        {
+          "cue_id": "s15_c04",
+          "primitive": "clean_underline",
+          "painted_px": 3015,
+          "non_target_ink_overlap_ratio": 0.0,
+          "target_sharpness_retention": 0.9827
+        }
+      ],
+      "max_non_target_ink_overlap_ratio": 0.0,
+      "min_target_sharpness_retention": 0.9827,
+      "max_av_sync_error_ms": 0.0
+    },
+    "final_programmatic_violations": [],
+    "final_vlm_scores": {
+      "scores": {
+        "misaligned_cue": 0,
+        "text_or_number_occlusion": 0,
+        "element_overlap_or_shift": 0,
+        "visual_clutter_or_contrast": 0,
+        "speech_visual_mismatch": 0
+      },
+      "note": "视觉提示准确框选了讲稿中提到的公式 P(A|C)，位置精准无偏移，未遮挡文字内容。渲染图清晰，与原图一致，且高亮区域与当前讲解的条件概率主题完全匹配。"
+    },
+    "final_vlm_defects": [],
+    "degraded_items": [
+      "lo73_inline_omml_expanded:4"
+    ],
+    "status": "passed",
+    "keyframe_paths": {
+      "start": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_15/slide_15_start.png",
+      "mid": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_15/slide_15_mid.png",
+      "end": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_15/slide_15_end.png",
+      "audit_sheet": "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_qwen4_live_20261227/dev_sync_engine/runs/04_uw_conditional_prob_ch1/slides_rendered/slide_15/slide_15_audit_try0.jpg"
+    }
+  }
+]

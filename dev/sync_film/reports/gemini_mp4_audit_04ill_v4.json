@@ -1,0 +1,50 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "04_ill__seg1_opening.mp4",
+        "defects": [
+          "[00:27] (00:27.01-00:27.22, Slide 2 concept_cards) Outer spotlight and active-card cue layer are out of phase for 6 frames (0.25s) during the Card 1 -> Card 3 handoff: Card 1 (\"自包含\") dims ~30% into muddy grey-tan while still retaining its active orange border, orange badge, yellow highlighter, and purple underline, while newly revealed Card 3 (\"无限族值\") flashes 100% bright white with inactive purple badge before both snap a second time at 00:27.26.",
+          "[00:37] (00:37.28-00:37.41, Slide 3 formula_derivation) Same spotlight-vs-cue phase desync recurs for 4 frames (0.17s) during the Step 1 -> Step 2 handoff: Step 1 (\"类型声明\") dims grey while still showing its orange border, orange badge, yellow highlighter, and purple underline, while Step 2 (\"编译器确认\") turns 100% bright white with inactive purple styling until 00:37.45."
+        ],
+        "is_studio_vidu": true,
+        "note": "Opening intro (00:00-00:02) and Slide 1 hero_cover (00:03-00:21) are clean with tight AV sync across all 3 pillars (00:13, 00:16, 00:18), crisp math glyphs (Γ ⊢ e : τ), smooth spotlight release (00:20.88-00:21.12), and seamless Vidu S3 digital-human host compositing with zero matte seams or ghosting. On Slide 2 (00:21-00:31) and Slide 3 (00:31-00:41), typography, underlines (clear of all descenders), bottom subtitle spacing, progressive reveals, and pre-transition full-bright spotlight releases (00:30.88, 00:40.88) are clean; minor note that on Slide 3 the left-table row \"叶构造器\" activates at 00:32.4 (~2s before \"Leaf\" is spoken at 00:35 during the opening declaration clause). Clip fails strictly due to the outer-spotlight-vs-active-highlight phase desync at 00:27 (0.25s) and 00:37 (0.17s). (Trailing cross-dissolve into Slide 4 at 00:41.4-00:42.0 is the segment cut boundary.)",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "04_ill__seg2_templates.mp4",
+        "defects": [
+          "[00:07] (00:07.18-00:07.39, Slide 5 figure_focus) Outer spotlight and active-card highlight are out of phase for 6 frames (0.25s) at the Card 1 -> Card 2 switch: Card 1 (\"根节点\") dims grey while retaining its orange border, orange badge, yellow highlighter, and purple underline, while Card 2 (\"叶节点层\") sits 100% bright white with inactive purple styling until 00:07.43.",
+          "[00:20] (00:19.97-00:20.18, Slide 6 formula_derivation) Same 6-frame (0.25s) spotlight-vs-cue phase desync at the Step 1 -> Step 2 switch: Step 1 (\"递归定义\") dims grey while keeping its orange border, yellow highlighter, and purple underline, while Step 2 (\"实际调用\") is 100% bright white with inactive styling until 00:20.22.",
+          "[00:31-00:32] (00:31.51-00:31.76 and 00:32.22-00:32.47, Slide 7 concept_cards) Noticeable rapid cue-handoff flicker: Card 2 (\"运算项\") is active for only 0.42s (10 frames, 00:31.80-00:32.18) and is bookended by two 7-frame (0.29s) split-state mismatches (first Card 1 dimmed+highlighted with Card 2 bright+inactive at 00:31.51-00:31.76, then Card 2 dimmed+highlighted with Card 3 bright+inactive at 00:32.22-00:32.47), leaving 0.58s of this 1.00s window in contradictory brightness/highlight states.",
+          "[00:37-00:39] (00:37.63-00:37.88 and 00:38.80-00:39.09, trailing Slide 8 in segment) Same spotlight-vs-cue split-state defect recurs for 7 frames (0.29s) at Row 1 -> Row 2 and 8 frames (0.33s) at Row 2 -> Row 3 across both columns and the glowing orange connector arrows before the 00:40.0 clip boundary."
+        ],
+        "is_studio_vidu": false,
+        "note": "Visual layout, typography, math symbols (→, ⇒), zero-cropped figure_focus panel on Slide 5 (full original slide visible with clean golden hairline perimeter frame and no thick yellow brackets or laser dot), underline clearance below descenders, non-overlapping subtitle bar, strict post-reveal cue onset, and pre-transition full-bright spotlight releases (00:11.88, 00:22.88, 00:34.38) are all clean across Slides 5-7. AV sync closely tracks spoken clauses (with a brief 0.42s dwell on Slide 7 Card 2 matching the rapid spoken item \"运算\"). Clip fails due to the systematic 0.25s-0.33s outer-spotlight-vs-inner-highlight phase desync at every progressive-reveal card switch (6 occurrences across the 40s clip), most visibly stuttering during the 1-second three-card sequence on Slide 7 (00:31-00:32).",
+        "passed": false,
+        "scores": {
+          "av_sync_drift": 1,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 1,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 2,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 5
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 0,
+    "course_name": "04_ill (04_ill_violet)",
+    "course_summary": "Audited both rendered 1080p24 clips (04_ill__seg1_opening.mp4, 42.0s; 04_ill__seg2_templates.mp4, 40.0s) across Slides 1-3 and 5-7 (plus trailing Slide 8 in seg2). Core visual quality is strong: Vidu S3 digital-human host compositing on Slides 1-2 is seamless with zero seams or ghosting, Slide 5 figure_focus displays the full uncropped figure without yellow corner brackets, math/Unicode glyphs (Γ ⊢ e : τ, →, ⇒) render cleanly, curved underlines clear all descenders, bottom subtitles never occlude content, no highlights appear on empty space prior to reveal completion, and spotlight dimming releases cleanly to 100% brightness before slide transitions without backdrop box artifacts. However, BOTH clips fail QA (0/2 passed) due to one systematic renderer phase-desync defect across every progressive-reveal card/step switch (8/8 occurrences: 00:27 and 00:37 in seg1; 00:07, 00:20, 00:31, 00:32, 00:37, and 00:39 in seg2): the outer spotlight mask switches to the newly revealed card 4-8 frames (0.17s-0.33s) before the active highlight styling (orange border/badge, warm yellow highlighter, purple underline, active arrow) transitions off the outgoing card, causing the dimmed outgoing card to turn muddy grey-tan while still highlighted as the incoming card flashes bright white unhighlighted. On Slide 7 (00:31-00:32), two 0.29s split-state mismatches sandwich a 0.42s active cue, creating an unmistakable visual stutter. Synchronizing the outer spotlight switch timestamp with the active-cue handoff timestamp (or releasing the outgoing highlight when the spotlight moves) will resolve the sole blocking defect across both clips."
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "course_slug": "08_bio_emerald",
+  "course_tag": "景观生态",
+  "course_code": "BIO 4 / 4H",
+  "theme_id": "botanical_emerald",
+  "slides": [
+    {
+      "page": 1,
+      "section": "环境粒度导学",
+      "template": "hero_cover",
+      "kicker": "MT. SAN ANTONIO COLLEGE  ·  BIOLOGY 4/4H",
+      "headline": "环境粒度与生活史策略",
+      "subhead": "Environmental Grain (Coarse-grained & Fine-grained) · Landscape Ecology",
+      "tagline": "不同物种按自身尺度感知同一片景观，并演化出各具特色的种群繁殖策略",
+      "chips": [
+        {
+          "title": "环境粒度",
+          "desc": "粗粒度与细粒度决定物种如何划分资源斑块"
+        },
+        {
+          "title": "跨尺度感知",
+          "desc": "红尾鹰 8 千米宏观视野与鹪鹩 0.2 千米微尺度对照"
+        },
+        {
+          "title": "r / K 生活史",
+          "desc": "机会型快速爆发与平衡型稳定竞争的两类演化策略"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "欢迎学习景观生态学专题，本节聚焦环境粒度与物种生活史策略。",
+          "subtitle": "景观生态学专题：环境粒度（粗粒度与细粒度）"
+        },
+        {
+          "narration": "我们将依次拆解不同物种如何按自身空间尺度感知景观斑块，并比较机会型与平衡型两类繁殖策略。",
+          "subtitle": "从空间尺度感知（8 km 与 0.2 km）过渡到 r 策略与 K 策略比较"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "尺度感知机理",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/bio08_p02_grain_scale.py",
+      "headline": "尺度依赖的景观结构感知（红尾鹰 vs 卡罗来纳鹪鹩）",
+      "subhead": "SCALE-DEPENDENT LANDSCAPE STRUCTURE · HOSTETLER & HOLLING (2000)",
+      "beats": [
+        {
+          "narration": "先看上方红尾鹰的宏观尺度：它的活动范围横跨约八千米，以大片区域、家域和广域生境斑块为单位利用环境。",
+          "subtitle": "红尾鹰（Red-tailed Hawk）：8 km 粗粒度景观视野"
+        },
+        {
+          "narration": "把红尾鹰视野里的一小块区域放大四十倍，就是卡罗来纳鹪鹩零点二千米的细粒度世界，单株灌木和庭院都构成独立的觅食与生境斑块。",
+          "subtitle": "卡罗来纳鹪鹩（Carolina Wren）：0.2 km 细粒度微尺度斑块（40 倍缩放）"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "section": "r / K 策略对比",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/animations/bio08_p03_rk_selection.py",
+      "headline": "r-策略与 K-策略生活史机制对比",
+      "subhead": "OPPORTUNISTIC (r-SELECTED) VS EQUILIBRIUM (K-SELECTED) STRATEGIES",
+      "beats": [
+        {
+          "narration": "r 策略属于机会型物种，例如杂草和蚂蚁。它们后代多而小、发育快、寿命短、扩散能力强，但竞争较弱且亲代照料很少，种群在资源充足时迅速爆发。",
+          "subtitle": "r-策略（机会型）：多后代、快发育、短寿命、强扩散（例：杂草、蚂蚁）"
+        },
+        {
+          "narration": "K 策略属于平衡型物种，例如树木和熊。它们后代较少、发育缓慢、寿命长、竞争力强且亲代投入高，种群数量平滑逼近并稳定在环境承载力 K 附近。",
+          "subtitle": "K-策略（平衡型）：少后代、慢发育、长寿命、高亲代投入（例：树木、熊）"
+        }
+      ]
+    }
+  ]
+}

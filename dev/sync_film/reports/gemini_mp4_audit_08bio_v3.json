@@ -1,0 +1,42 @@
+[
+  {
+    "clip_verdicts": [
+      {
+        "clip_file": "08_bio__seg1_opening_mech.mp4",
+        "defects": [],
+        "is_studio_vidu": true,
+        "note": "Clean pass across intro bumper (00:00-00:03), Slide 1 hero_cover with Vidu S3 digital-human host (00:03-00:17), and Slide 2 grain_scale mechanism (00:17-00:36). Vidu host compositing is sharp and seamless against the emerald contour backdrop with no edge halo or seam artifacts. Voice narration, subtitles, 3D screen highlights (02 at 00:09, 03 at 00:14), progressive reveal of the 0.2 km Carolina Wren card (00:27-00:28), Hostetler & Holling (2000) full zero-cropped textbook figure upper/lower spotlighting, and 4-level scale progression (Tract -> Home Range -> Habitat Patches -> Food Patches) stay tightly synchronized with zero text occlusion or premature cues. Minor acceptable observations: (1) on Slide 1 (00:03-00:08), Tab 01 and Card 1 remain neutral during the opening greeting while Tabs 02 and 03 highlight sequentially; (2) on Slide 2 (00:19-00:33), the outer golden active border around Tract/Home Range/Habitat Patches slightly overlaps the short orange inter-box connecting arrows without touching any text.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 0,
+          "visual_quality_and_cropping": 1
+        },
+        "slide_num": 1
+      },
+      {
+        "clip_file": "08_bio__seg2_mech_outro.mp4",
+        "defects": [],
+        "is_studio_vidu": false,
+        "note": "Clean pass across Slide 2 tail (00:00-00:02), Slide 3 r/K life-history mechanism (00:03-00:31), and outro bumper (00:32-00:35). Narration aligns tightly with the yellow r-selected overshoot trajectory and r-selected card (00:03-00:17), the smooth progressive reveal of the K-selected card alongside soft spotlight dimming of the r-selected card (00:17-00:18), and the green logistic K-curve stabilizing on the carrying-capacity K line (00:18-00:31). Both curves clear the carrying-capacity K pill label cleanly with zero text or subtitle occlusion, zero premature cues on empty space, and clean pre-transition spotlight release on Slide 3 (00:31-00:32) into the staggered outro bumper. Minor acceptable observation: at the end of Slide 2 (00:01-00:02) before cross-dissolving to Slide 3, the grain_scale custom mechanism remains in its Phase 2 (0.2 km wren / Food Patches) spotlight state rather than releasing the dimmed upper 8 km panels to 100% bright during the final ~0.6s; the cross-dissolve itself is completely smooth with zero flicker or backdrop artifacts.",
+        "passed": true,
+        "scores": {
+          "av_sync_drift": 0,
+          "empty_or_premature_cue": 0,
+          "misaligned_cue": 0,
+          "text_or_subtitle_occlusion": 0,
+          "transition_or_flicker_glitch": 1,
+          "visual_quality_and_cropping": 0
+        },
+        "slide_num": 2
+      }
+    ],
+    "clips_audited": 2,
+    "clips_passed": 2,
+    "course_name": "08_bio (08_bio_emerald)",
+    "course_summary": "Both rendered 1080p24 clips for 08_bio (08_bio_emerald) passed full audiovisual QA (2/2 clips passed, all 6 rubric dimensions scored 0-1). A/V synchronization, clause-synced progressive reveals, zero-cropped Hostetler & Holling (2000) figure spotlighting, seamless Vidu S3 host compositing, interactive r/K trajectory animation, and typography/subtitle clearance are clean throughout, with only two minor acceptable polish items noted (Slide 2 inter-box active frame slightly touching narrow connector arrows at 00:19-00:33 in seg1, and Slide 2 holding Phase 2 spotlight through its smooth cross-dissolve into Slide 3 at 00:01-00:02 in seg2)."
+  }
+]

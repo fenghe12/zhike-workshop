@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "default_preset": "offline_hd",
+  "theme_mode": "auto_from_pptx",
+  "container_fps": 24,
+  "style_rules": {
+    "locked_to_source_pptx": true,
+    "shared_font_linux": "Noto Sans CJK SC",
+    "shared_font_index_sc": 2,
+    "show_debug_strip": false,
+    "subtitle_mode": "spoken_sentence_only",
+    "transition_studio_to_slide": "dip_to_slide_bg"
+  },
+  "audio_rules": {
+    "tts_engine": "Fun-CosyVoice3-0.5B-2512",
+    "teacher_prompt": "assets/voices/FireRedTTS_prompt_1.wav",
+    "student_prompt": "repos/CosyVoice-local/asset/cross_lingual_prompt.wav",
+    "vad_engine": "silero_vad.onnx",
+    "vad_chunk_ms": 32,
+    "vad_start_chunks": 3,
+    "vad_end_silence_ms": 500,
+    "asr_engine": "sensevoice-small-int8",
+    "asr_lexicon_enabled": true,
+    "tts_normalize_enabled": true
+  },
+  "presets": {
+    "offline_hd": {
+      "description": "离线高清录制：统一 1920x1080 封装，按画面类型分配渲染帧率。",
+      "output_resolution": [1920, 1080],
+      "tv_jpeg_quality": 95,
+      "tv_direct_png_composite": true,
+      "video_codec": "libx264",
+      "video_preset": "medium",
+      "video_crf": 14,
+      "profiles": {
+        "static": {
+          "engine": "reuse_frame",
+          "render_fps": 1
+        },
+        "stepwise": {
+          "engine": "pillow_stepwise",
+          "render_fps": 12,
+          "hold_final_fps": 1
+        },
+        "math_glide": {
+          "engine": "manim",
+          "render_fps": 24
+        },
+        "avatar": {
+          "engine": "vidu",
+          "render_fps": 24
+        }
+      }
+    },
+    "realtime_low_latency": {
+      "description": "课堂实时互动：文字与表格交给浏览器逐行绘制，讲师偶尔露脸并降为 18 帧。",
+      "output_resolution": [1280, 720],
+      "tv_jpeg_quality": 92,
+      "tv_direct_png_composite": true,
+      "video_codec": "libx264",
+      "video_preset": "veryfast",
+      "video_crf": 18,
+      "profiles": {
+        "static": {
+          "engine": "browser_image",
+          "render_fps": 0
+        },
+        "stepwise": {
+          "engine": "browser_html_css",
+          "render_fps": 0
+        },
+        "math_glide": {
+          "engine": "manim",
+          "render_fps": 18
+        },
+        "avatar": {
+          "engine": "vidu",
+          "render_fps": 18,
+          "max_appearance_ratio": 0.35
+        }
+      }
+    }
+  }
+}

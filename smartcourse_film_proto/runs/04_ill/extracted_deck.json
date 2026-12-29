@@ -1,0 +1,1667 @@
+{
+  "pptx_path": "/Users/Apple/Documents/New project/SmartCourse-RealSlides-20261227/PPTX-8/04-ill-11-12-type-systems.pptx",
+  "filename": "04-ill-11-12-type-systems.pptx",
+  "total_orig_slides": 113,
+  "hidden_slides_filtered": [
+    7,
+    14,
+    25,
+    51,
+    63,
+    64,
+    75,
+    80,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    104
+  ],
+  "visible_slide_count": 88,
+  "recommended_theme": "tech_cyan",
+  "recommended_theme_name": "深海科技青蓝（计算机与工程）",
+  "slides": [
+    {
+      "visible_page": 1,
+      "orig_page": 1,
+      "title": "Programming Languages and Compilers (CS 421)",
+      "texts": [
+        "9/29/26",
+        "1",
+        "Elsa L Gunter",
+        "2112 SC, UIUC",
+        "http://courses.engr.illinois.edu/cs421",
+        "Based in part on slides by Mattox Beckman, as updated by Vikram Adve and Gul Agha"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-01.png"
+    },
+    {
+      "visible_page": 2,
+      "orig_page": 2,
+      "title": "Recursive Types",
+      "texts": [
+        "9/29/26",
+        "2",
+        "The type being defined may be a component of itself",
+        "ty",
+        "ty’",
+        "ty"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-02.png"
+    },
+    {
+      "visible_page": 3,
+      "orig_page": 3,
+      "title": "Recursive Data Types",
+      "texts": [
+        "9/29/26",
+        "3",
+        "# type int_Bin_Tree =",
+        "Leaf of int | Node of (int_Bin_Tree * int_Bin_Tree);;",
+        "type int_Bin_Tree = Leaf of int | Node of (int_Bin_Tree * int_Bin_Tree)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-03.png"
+    },
+    {
+      "visible_page": 4,
+      "orig_page": 4,
+      "title": "Recursive Data Type Values",
+      "texts": [
+        "9/29/26",
+        "4",
+        "# let bin_tree =",
+        "Node(Node(Leaf 3, Leaf 6),Leaf (-7));;",
+        "val bin_tree : int_Bin_Tree = Node (Node (Leaf 3, Leaf 6), Leaf (-7))"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-04.png"
+    },
+    {
+      "visible_page": 5,
+      "orig_page": 5,
+      "title": "Recursive Data Type Values",
+      "texts": [
+        "9/29/26",
+        "5",
+        "bin_tree =   Node",
+        "Node               Leaf (-7)",
+        "Leaf 3      Leaf 6"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-05.png"
+    },
+    {
+      "visible_page": 6,
+      "orig_page": 6,
+      "title": "Recursive Functions",
+      "texts": [
+        "9/29/26",
+        "6",
+        "# let rec first_leaf_value tree =",
+        "match tree with (Leaf n) -> n",
+        "| Node (left_tree, right_tree) ->",
+        "first_leaf_value left_tree;;",
+        "val first_leaf_value : int_Bin_Tree -> int = <fun>",
+        "# let left = first_leaf_value bin_tree;;",
+        "val left : int = 3"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-06.png"
+    },
+    {
+      "visible_page": 7,
+      "orig_page": 8,
+      "title": "Recursive Data Types",
+      "texts": [
+        "9/29/26",
+        "8",
+        "# type exp =",
+        "VarExp of string",
+        "| ConstExp of const",
+        "| MonOpAppExp of mon_op * exp",
+        "| BinOpAppExp of bin_op * exp * exp",
+        "| IfExp of exp* exp * exp   | AppExp of exp * exp   | FunExp of string * exp"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-07.png"
+    },
+    {
+      "visible_page": 8,
+      "orig_page": 9,
+      "title": "Recursive Data Types",
+      "texts": [
+        "9/29/26",
+        "9",
+        "# type bin_op = IntPlusOp |  IntMinusOp",
+        "|  EqOp | CommaOp | ConsOp | …",
+        "# type const = BoolConst of bool | IntConst of int | …",
+        "# type exp = VarExp of string | ConstExp of const",
+        "| BinOpAppExp of bin_op * exp * exp  | …",
+        "How to represent 6 as an exp?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-08.png"
+    },
+    {
+      "visible_page": 9,
+      "orig_page": 10,
+      "title": "Recursive Data Types",
+      "texts": [
+        "9/29/26",
+        "10",
+        "# type bin_op = IntPlusOp |  IntMinusOp",
+        "|  EqOp | CommaOp | ConsOp | …",
+        "# type const = BoolConst of bool | IntConst of int | …",
+        "# type exp = VarExp of string | ConstExp of const",
+        "| BinOpAppExp of bin_op * exp * exp  | …",
+        "How to represent 6 as an exp?",
+        "Answer: ConstExp (IntConst 6)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-09.png"
+    },
+    {
+      "visible_page": 10,
+      "orig_page": 11,
+      "title": "Recursive Data Types",
+      "texts": [
+        "9/29/26",
+        "11",
+        "# type bin_op = IntPlusOp |  IntMinusOp",
+        "|  EqOp | CommaOp | ConsOp | …",
+        "# type const = BoolConst of bool | IntConst of int | …",
+        "# type exp = VarExp of string | ConstExp of const",
+        "| BinOpAppExp of bin_op * exp * exp  | …",
+        "How to represent (6, 3) as an exp?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-10.png"
+    },
+    {
+      "visible_page": 11,
+      "orig_page": 12,
+      "title": "Recursive Data Types",
+      "texts": [
+        "9/29/26",
+        "12",
+        "# type bin_op = IntPlusOp |  IntMinusOp",
+        "|  EqOp | CommaOp | ConsOp | …",
+        "# type const = BoolConst of bool | IntConst of int | …",
+        "# type exp = VarExp of string | ConstExp of const",
+        "| BinOpAppExp of bin_op * exp * exp  | …",
+        "How to represent (6, 3) as an exp?",
+        "BinOpAppExp (CommaOp, ConstExp (IntConst 6),",
+        "ConstExp (IntConst 3))"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-11.png"
+    },
+    {
+      "visible_page": 12,
+      "orig_page": 13,
+      "title": "Recursive Data Types",
+      "texts": [
+        "9/29/26",
+        "13",
+        "# type bin_op = IntPlusOp |  IntMinusOp",
+        "|  EqOp | CommaOp | ConsOp | …",
+        "# type const = BoolConst of bool | IntConst of int | …",
+        "# type exp = VarExp of string | ConstExp of const",
+        "| BinOpAppExp of bin_op * exp * exp  | …",
+        "How to represent [(6, 3)] as an exp?",
+        "BinOpAppExp (ConsOp, BinOpAppExp (CommaOp, ConstExp (IntConst 6), ConstExp (IntConst 3)), ConstExp NilConst))));;"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-12.png"
+    },
+    {
+      "visible_page": 13,
+      "orig_page": 15,
+      "title": "Problem",
+      "texts": [
+        "type int_Bin_Tree =Leaf of int",
+        "| Node of (int_Bin_Tree * int_Bin_Tree);;",
+        "Write sum_tree : int_Bin_Tree -> int",
+        "Adds all ints in tree",
+        "let rec sum_tree t =",
+        "9/29/26",
+        "15"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-13.png"
+    },
+    {
+      "visible_page": 14,
+      "orig_page": 16,
+      "title": "Problem",
+      "texts": [
+        "type int_Bin_Tree =Leaf of int",
+        "| Node of (int_Bin_Tree * int_Bin_Tree);;",
+        "Write sum_tree : int_Bin_Tree -> int",
+        "Adds all ints in tree",
+        "let rec sum_tree t =",
+        "match t with Leaf n -> n",
+        "| Node(t1,t2) -> sum_tree t1 + sum_tree t2",
+        "9/29/26",
+        "16"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-14.png"
+    },
+    {
+      "visible_page": 15,
+      "orig_page": 17,
+      "title": "Recursion over Recursive Data Types",
+      "texts": [
+        "9/29/26",
+        "17",
+        "# type exp = VarExp of string | ConstExp of const",
+        "| BinOpAppExp of bin_op * exp * exp",
+        "| FunExp of string * exp | AppExp of exp * exp",
+        "How to count the number of variables in an exp?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-15.png"
+    },
+    {
+      "visible_page": 16,
+      "orig_page": 18,
+      "title": "Recursion over Recursive Data Types",
+      "texts": [
+        "9/29/26",
+        "18",
+        "# type exp = VarExp of string | ConstExp of const",
+        "| BinOpAppExp of bin_op * exp * exp",
+        "| FunExp of string * exp | AppExp of exp * exp",
+        "How to count the number of variables in an exp?",
+        "# let rec varCnt exp =",
+        "match exp with VarExp x ->",
+        "| ConstExp c ->",
+        "| BinOpAppExp (b, e1, e2) ->",
+        "| FunExp (x,e) ->",
+        "| AppExp (e1, e2) ->"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-16.png"
+    },
+    {
+      "visible_page": 17,
+      "orig_page": 19,
+      "title": "Recursion over Recursive Data Types",
+      "texts": [
+        "9/29/26",
+        "19",
+        "# type exp = VarExp of string | ConstExp of const",
+        "| BinOpAppExp of bin_op * exp * exp",
+        "| FunExp of string * exp | AppExp of exp * exp",
+        "How to count the number of variables in an exp?",
+        "# let rec varCnt exp =",
+        "match exp with VarExp x -> 1",
+        "| ConstExp c -> 0",
+        "| BinOpAppExp (b, e1, e2) -> varCnt e1 + varCnt e2",
+        "| FunExp (x,e) -> 1 + varCnt e",
+        "| AppExp (e1, e2) -> varCnt e1 + varCnt e2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-17.png"
+    },
+    {
+      "visible_page": 18,
+      "orig_page": 20,
+      "title": "Your turn now",
+      "texts": [
+        "Try Problem 3 on MP5",
+        "9/29/26",
+        "20"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-18.png"
+    },
+    {
+      "visible_page": 19,
+      "orig_page": 21,
+      "title": "Mapping over Recursive Types",
+      "texts": [
+        "9/29/26",
+        "21",
+        "# let rec ibtreeMap f tree =",
+        "match tree with (Leaf n) -> Leaf (f n)",
+        "| Node (left_tree, right_tree) ->",
+        "Node (ibtreeMap f left_tree,",
+        "ibtreeMap f right_tree);;",
+        "val ibtreeMap : (int -> int) -> int_Bin_Tree -> int_Bin_Tree = <fun>"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-19.png"
+    },
+    {
+      "visible_page": 20,
+      "orig_page": 22,
+      "title": "Mapping over Recursive Types",
+      "texts": [
+        "9/29/26",
+        "22",
+        "# ibtreeMap ((+) 2) bin_tree;;",
+        "- : int_Bin_Tree = Node (Node (Leaf 5, Leaf 8), Leaf (-5))"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-20.png"
+    },
+    {
+      "visible_page": 21,
+      "orig_page": 23,
+      "title": "Folding over Recursive Types",
+      "texts": [
+        "9/29/26",
+        "23",
+        "# let rec ibtreeFoldRight leafFun nodeFun tree =",
+        "match tree with Leaf n -> leafFun n",
+        "| Node (left_tree, right_tree) ->",
+        "nodeFun",
+        "(ibtreeFoldRight leafFun nodeFun left_tree)",
+        "(ibtreeFoldRight leafFun nodeFun right_tree);;",
+        "val ibtreeFoldRight : (int -> 'a) -> ('a -> 'a -> 'a) -> int_Bin_Tree -> 'a = <fun>"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-21.png"
+    },
+    {
+      "visible_page": 22,
+      "orig_page": 24,
+      "title": "Folding over Recursive Types",
+      "texts": [
+        "9/29/26",
+        "24",
+        "# let tree_sum =",
+        "ibtreeFoldRight (fun x -> x) (+);;",
+        "val tree_sum : int_Bin_Tree -> int = <fun>",
+        "# tree_sum bin_tree;;",
+        "- : int = 2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-22.png"
+    },
+    {
+      "visible_page": 23,
+      "orig_page": 26,
+      "title": "Mutually Recursive Types",
+      "texts": [
+        "9/29/26",
+        "26",
+        "# type 'a tree = TreeLeaf of 'a",
+        "| TreeNode of 'a treeList",
+        "and 'a treeList = Last of 'a tree",
+        "| More of ('a tree * 'a treeList);;",
+        "type 'a tree = TreeLeaf of 'a | TreeNode of 'a treeList",
+        "and 'a treeList = Last of 'a tree | More of ('a tree * 'a treeList)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-23.png"
+    },
+    {
+      "visible_page": 24,
+      "orig_page": 27,
+      "title": "Mutually Recursive Types - Values",
+      "texts": [
+        "9/29/26",
+        "27",
+        "# let tree =",
+        "TreeNode",
+        "(More (TreeLeaf 5,",
+        "(More (TreeNode",
+        "(More (TreeLeaf 3,",
+        "Last (TreeLeaf 2))),",
+        "Last (TreeLeaf 7)))));;"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-24.png"
+    },
+    {
+      "visible_page": 25,
+      "orig_page": 28,
+      "title": "Mutually Recursive Types - Values",
+      "texts": [
+        "9/29/26",
+        "28",
+        "val tree : int tree =",
+        "TreeNode",
+        "(More",
+        "(TreeLeaf 5,",
+        "More",
+        "(TreeNode (More (TreeLeaf 3, Last (TreeLeaf 2))), Last (TreeLeaf 7))))"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-25.png"
+    },
+    {
+      "visible_page": 26,
+      "orig_page": 29,
+      "title": "Mutually Recursive Types - Values",
+      "texts": [
+        "9/29/26",
+        "29",
+        "TreeNode",
+        "More              More           Last",
+        "TreeLeaf       TreeNode            TreeLeaf",
+        "5                More           Last       7",
+        "TreeLeaf        TreeLeaf",
+        "3                   2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-26.png"
+    },
+    {
+      "visible_page": 27,
+      "orig_page": 30,
+      "title": "Mutually Recursive Types - Values",
+      "texts": [
+        "9/29/26",
+        "30",
+        "A more conventional picture",
+        "5                                    7",
+        "3               2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-27.png"
+    },
+    {
+      "visible_page": 28,
+      "orig_page": 31,
+      "title": "Mutually Recursive Functions",
+      "texts": [
+        "9/29/26",
+        "31",
+        "# let rec fringe tree =",
+        "match tree with (TreeLeaf x) -> [x]",
+        "| (TreeNode list) -> list_fringe list",
+        "and list_fringe tree_list =",
+        "match tree_list with (Last tree) -> fringe tree",
+        "| (More (tree,list)) ->",
+        "(fringe tree) @ (list_fringe list);;",
+        "val fringe : 'a tree -> 'a list = <fun>",
+        "val list_fringe : 'a treeList -> 'a list = <fun>"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-28.png"
+    },
+    {
+      "visible_page": 29,
+      "orig_page": 32,
+      "title": "Mutually Recursive Functions",
+      "texts": [
+        "9/29/26",
+        "32",
+        "# fringe tree;;",
+        ": int list = [5; 3; 2; 7]"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-29.png"
+    },
+    {
+      "visible_page": 30,
+      "orig_page": 33,
+      "title": "Problem",
+      "texts": [
+        "9/29/26",
+        "33",
+        "# type 'a tree = TreeLeaf of ’a | TreeNode of 'a treeList",
+        "and 'a treeList = Last of 'a tree | More of ('a tree * 'a treeList);;",
+        "Define tree_size"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-30.png"
+    },
+    {
+      "visible_page": 31,
+      "orig_page": 34,
+      "title": "Problem",
+      "texts": [
+        "9/29/26",
+        "34",
+        "# type 'a tree = TreeLeaf of ’a | TreeNode of 'a treeList",
+        "and 'a treeList = Last of 'a tree | More of ('a tree * 'a treeList);;",
+        "Define tree_size",
+        "let rec tree_size t =",
+        "match t with TreeLeaf _ ->",
+        "| TreeNode ts ->"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-31.png"
+    },
+    {
+      "visible_page": 32,
+      "orig_page": 35,
+      "title": "Problem",
+      "texts": [
+        "9/29/26",
+        "35",
+        "# type 'a tree = TreeLeaf of ’a | TreeNode of 'a treeList",
+        "and 'a treeList = Last of 'a tree | More of ('a tree * 'a treeList);;",
+        "Define tree_size",
+        "let rec tree_size t =",
+        "match t with TreeLeaf _ -> 1",
+        "| TreeNode ts -> treeList_size  ts"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-32.png"
+    },
+    {
+      "visible_page": 33,
+      "orig_page": 36,
+      "title": "Problem",
+      "texts": [
+        "9/29/26",
+        "36",
+        "# type 'a tree = TreeLeaf of ’a | TreeNode of 'a treeList",
+        "and 'a treeList = Last of 'a tree | More of ('a tree * 'a treeList);;",
+        "Define tree_size and treeList_size",
+        "let rec tree_size t =",
+        "match t with TreeLeaf _ -> 1",
+        "| TreeNode ts -> treeList_size  ts",
+        "and treeList_size ts ="
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-33.png"
+    },
+    {
+      "visible_page": 34,
+      "orig_page": 37,
+      "title": "Problem",
+      "texts": [
+        "9/29/26",
+        "37",
+        "# type 'a tree = TreeLeaf of ’a | TreeNode of 'a treeList",
+        "and 'a treeList = Last of 'a tree | More of ('a tree * 'a treeList);;",
+        "Define tree_size and treeList_size",
+        "let rec tree_size t =",
+        "match t with TreeLeaf _ -> 1",
+        "| TreeNode ts -> treeList_size  ts",
+        "and treeList_size ts =",
+        "match ts with Last t ->",
+        "| More t ts’ ->"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-34.png"
+    },
+    {
+      "visible_page": 35,
+      "orig_page": 38,
+      "title": "Problem",
+      "texts": [
+        "9/29/26",
+        "38",
+        "# type 'a tree = TreeLeaf of ’a | TreeNode of 'a treeList",
+        "and 'a treeList = Last of 'a tree | More of ('a tree * 'a treeList);;",
+        "Define tree_size and treeList_size",
+        "let rec tree_size t =",
+        "match t with TreeLeaf _ -> 1",
+        "| TreeNode ts -> treeList_size  ts",
+        "and treeList_size ts =",
+        "match ts with Last t -> tree_size t",
+        "| More t ts’ -> tree_size t + treeList_size ts’"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-35.png"
+    },
+    {
+      "visible_page": 36,
+      "orig_page": 39,
+      "title": "Problem",
+      "texts": [
+        "9/29/26",
+        "39",
+        "# type 'a tree = TreeLeaf of ’a | TreeNode of 'a treeList",
+        "and 'a treeList = Last of 'a tree | More of ('a tree * 'a treeList);;",
+        "Define tree_size and treeList_size",
+        "let rec tree_size t =",
+        "match t with TreeLeaf _ -> 1",
+        "| TreeNode ts -> treeList_size  ts",
+        "and treeList_size ts =",
+        "match ts with Last t -> tree_size t",
+        "| More t ts’ -> tree_size t + treeList_size ts’"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-36.png"
+    },
+    {
+      "visible_page": 37,
+      "orig_page": 40,
+      "title": "Nested Recursive Types",
+      "texts": [
+        "9/29/26",
+        "40",
+        "# type 'a labeled_tree =",
+        "TreeNode of ('a * 'a labeled_tree list);;",
+        "type 'a labeled_tree = TreeNode of ('a * 'a labeled_tree list)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-37.png"
+    },
+    {
+      "visible_page": 38,
+      "orig_page": 41,
+      "title": "Nested Recursive Type Values",
+      "texts": [
+        "9/29/26",
+        "41",
+        "# let ltree =",
+        "TreeNode(5,",
+        "[TreeNode (3, []);",
+        "TreeNode (2, [TreeNode (1, []);",
+        "TreeNode (7, [])]);",
+        "TreeNode (5, [])]);;"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-38.png"
+    },
+    {
+      "visible_page": 39,
+      "orig_page": 42,
+      "title": "Nested Recursive Type Values",
+      "texts": [
+        "9/29/26",
+        "42",
+        "val ltree : int labeled_tree =",
+        "TreeNode",
+        "(5,",
+        "[TreeNode (3, []); TreeNode (2, [TreeNode (1, []); TreeNode (7, [])]);",
+        "TreeNode (5, [])])"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-39.png"
+    },
+    {
+      "visible_page": 40,
+      "orig_page": 43,
+      "title": "Nested Recursive Type Values",
+      "texts": [
+        "9/29/26",
+        "43",
+        "Ltree =  TreeNode(5)",
+        "::                ::                 ::           [ ]",
+        "TreeNode(3)   TreeNode(2)   TreeNode(5)",
+        "[ ]             ::             ::    [ ]        [ ]",
+        "TreeNode(1)  TreeNode(7)",
+        "[ ]              [ ]"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-40.png"
+    },
+    {
+      "visible_page": 41,
+      "orig_page": 44,
+      "title": "Nested Recursive Type Values",
+      "texts": [
+        "9/29/26",
+        "44",
+        "5",
+        "3           2           5",
+        "1           7"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-41.png"
+    },
+    {
+      "visible_page": 42,
+      "orig_page": 45,
+      "title": "Add nodes",
+      "texts": [
+        "Let rec add_node int_ltree =",
+        "match int_ltree",
+        "with TreeNode (x, list) ->",
+        "x + add_nodes list",
+        "and add_nodes list =",
+        "match list with [] -> 0",
+        "| (lt :: lts) -> add_node lt + add_nodes lts",
+        "10/1/26",
+        "45"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-42.png"
+    },
+    {
+      "visible_page": 43,
+      "orig_page": 46,
+      "title": "Mutually Recursive Functions",
+      "texts": [
+        "9/29/26",
+        "46",
+        "# let rec flatten_tree labtree =",
+        "match labtree with TreeNode (x,treelist)",
+        "-> x::flatten_tree_list treelist",
+        "and flatten_tree_list treelist =",
+        "match treelist with [] -> []",
+        "| labtree::labtrees",
+        "-> flatten_tree labtree",
+        "@ flatten_tree_list labtrees;;"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-43.png"
+    },
+    {
+      "visible_page": 44,
+      "orig_page": 47,
+      "title": "Mutually Recursive Functions",
+      "texts": [
+        "9/29/26",
+        "47",
+        "val flatten_tree : 'a labeled_tree -> 'a list = <fun>",
+        "val flatten_tree_list : 'a labeled_tree list -> 'a list = <fun>",
+        "# flatten_tree ltree;;",
+        "- : int list = [5; 3; 2; 1; 7; 5]",
+        "Nested recursive types lead to mutually recursive functions"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-44.png"
+    },
+    {
+      "visible_page": 45,
+      "orig_page": 48,
+      "title": "Why Data Types?",
+      "texts": [
+        "9/29/26",
+        "48",
+        "Data types play a key role in:",
+        "Data abstraction in the design of programs",
+        "Type checking in the analysis of programs",
+        "Compile-time code generation in the translation and execution  of programs",
+        "Data layout (how many words; which are data and which are pointers) dictated by type"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-45.png"
+    },
+    {
+      "visible_page": 46,
+      "orig_page": 49,
+      "title": "Terminology",
+      "texts": [
+        "9/29/26",
+        "49",
+        "Type: A type t defines a set of possible data values",
+        "E.g. short  in C is {x| 215 - 1  x  -215}",
+        "A value in this set is said to have type t",
+        "Type system: rules for a language",
+        "saying what types (sets of values) are expressible",
+        "assigning types to expressions."
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-46.png"
+    },
+    {
+      "visible_page": 47,
+      "orig_page": 50,
+      "title": "Types as Specifications",
+      "texts": [
+        "9/29/26",
+        "50",
+        "Types describe properties",
+        "Different type systems describe different properties, eg",
+        "Data is read-write versus read-only",
+        "Operation has authority to access data",
+        "Data came from “right” source",
+        "Operation might or could not raise an exception",
+        "Common type systems focus on types describing same data layout and access methods"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-47.png"
+    },
+    {
+      "visible_page": 48,
+      "orig_page": 52,
+      "title": "Sound Type System",
+      "texts": [
+        "9/29/26",
+        "52",
+        "If an expression is assigned type t, and it evaluates to a value v, then v is in the set of values defined by t",
+        "SML, OCAML, Scheme and Ada have sound type systems",
+        "Most implementations of C and C++ do not"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-48.png"
+    },
+    {
+      "visible_page": 49,
+      "orig_page": 53,
+      "title": "Strongly Typed Language",
+      "texts": [
+        "9/29/26",
+        "53",
+        "When no application of an operator to arguments can lead to a run-time type error, language is strongly typed",
+        "Eg: 1 + 2.3;;",
+        "Depends on definition of “type error”"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-49.png"
+    },
+    {
+      "visible_page": 50,
+      "orig_page": 54,
+      "title": "Strongly Typed Language",
+      "texts": [
+        "9/29/26",
+        "54",
+        "C++ claimed to be “strongly typed”, but",
+        "Union types allow creating a value at one type and using it at another",
+        "Type coercions  may cause unexpected (undesirable) effects",
+        "No array bounds check (in fact, no runtime checks at all)",
+        "SML, OCAML “strongly typed” but still must do dynamic array bounds checks, runtime type case analysis, and other checks"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-50.png"
+    },
+    {
+      "visible_page": 51,
+      "orig_page": 55,
+      "title": "Static vs Dynamic Types",
+      "texts": [
+        "9/29/26",
+        "55",
+        "Static type: type assigned to an expression at compile time",
+        "Dynamic type: type assigned to a storage location at run time",
+        "Statically typed language: static type assigned to every expression at compile time",
+        "Dynamically typed language: type of an expression determined at run time"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-51.png"
+    },
+    {
+      "visible_page": 52,
+      "orig_page": 56,
+      "title": "Type Checking",
+      "texts": [
+        "9/29/26",
+        "56",
+        "When is op(arg1,…,argn) allowed?",
+        "Type checking assures that operations are applied to the right number of arguments of the right types",
+        "Right type may mean same type as was specified, or may mean that there is a predefined implicit coercion that will be applied",
+        "Used to resolve overloaded operations"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-52.png"
+    },
+    {
+      "visible_page": 53,
+      "orig_page": 57,
+      "title": "Type Checking",
+      "texts": [
+        "9/29/26",
+        "57",
+        "Type checking may be done statically at compile time or dynamically at run time",
+        "Dynamically typed (aka untyped) languages (eg LISP, Prolog) do only dynamic type checking",
+        "Statically typed languages can do most type checking statically"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-53.png"
+    },
+    {
+      "visible_page": 54,
+      "orig_page": 58,
+      "title": "Dynamic Type Checking",
+      "texts": [
+        "9/29/26",
+        "58",
+        "Performed at run-time before each operation is applied",
+        "Types of variables and operations left unspecified until run-time",
+        "Same variable may be used at different types"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-54.png"
+    },
+    {
+      "visible_page": 55,
+      "orig_page": 59,
+      "title": "Dynamic Type Checking",
+      "texts": [
+        "9/29/26",
+        "59",
+        "Data object must contain type information",
+        "Errors aren’t detected until violating application is executed (maybe years after the code was written)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-55.png"
+    },
+    {
+      "visible_page": 56,
+      "orig_page": 60,
+      "title": "Static Type Checking",
+      "texts": [
+        "9/29/26",
+        "60",
+        "Performed after parsing, before code generation",
+        "Type of every variable and signature of every operator must be known at compile time"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-56.png"
+    },
+    {
+      "visible_page": 57,
+      "orig_page": 61,
+      "title": "Static Type Checking",
+      "texts": [
+        "9/29/26",
+        "61",
+        "Can eliminate need to store type information in data object if no dynamic type checking is needed",
+        "Catches many programming errors at earliest point",
+        "Can’t check types that depend on dynamically computed values",
+        "Eg: array bounds"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-57.png"
+    },
+    {
+      "visible_page": 58,
+      "orig_page": 62,
+      "title": "Static Type Checking",
+      "texts": [
+        "9/29/26",
+        "62",
+        "Typically places restrictions on languages",
+        "Garbage collection",
+        "References instead of pointers",
+        "All variables initialized when created",
+        "Variable only used at one type",
+        "Union types allow for work-arounds, but effectively introduce dynamic type checks"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-58.png"
+    },
+    {
+      "visible_page": 59,
+      "orig_page": 65,
+      "title": "Type Declarations",
+      "texts": [
+        "9/29/26",
+        "65",
+        "Type declarations: explicit assignment of types to variables (signatures to functions) in the code of a program",
+        "Must be checked in a strongly typed language",
+        "Often not necessary for  strong typing or even static typing (depends on the type system)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-59.png"
+    },
+    {
+      "visible_page": 60,
+      "orig_page": 66,
+      "title": "Type Inference",
+      "texts": [
+        "9/29/26",
+        "66",
+        "Type inference: A program analysis to assign a type to an expression from the program context of the expression",
+        "Fully static type inference first introduced by Robin Milner in ML",
+        "Haskell, OCAML, SML all use type inference",
+        "Records are a problem for type inference"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-60.png"
+    },
+    {
+      "visible_page": 61,
+      "orig_page": 67,
+      "title": "Format of Type Judgments",
+      "texts": [
+        "9/29/26",
+        "67",
+        "A type judgement  has the form",
+        " |- exp : ",
+        " is a typing environment",
+        "Supplies the types of variables (and function names when function names are not variables)",
+        " is a set of the form { x : , . . . }",
+        "For any x at most one  such that (x :   )",
+        "exp  is a program expression",
+        " is a type to be assigned to exp",
+        "|- pronounced “turnstyle”, or “entails” (or “satisfies” or, informally, “shows”)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-61.png"
+    },
+    {
+      "visible_page": 62,
+      "orig_page": 68,
+      "title": "Axioms – Constants  (Monomorphic)",
+      "texts": [
+        "9/29/26",
+        "68",
+        " |- n : int   (assuming n is an integer constant)",
+        " |- true : bool            |- false : bool",
+        "These rules are true with any typing environment",
+        ", n  are meta-variables"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-62.png"
+    },
+    {
+      "visible_page": 63,
+      "orig_page": 69,
+      "title": "Axioms – Variables (Monomorphic Rule)",
+      "texts": [
+        "9/29/26",
+        "69",
+        "Notation: Let (x) =   if x :   ",
+        "Note: if such  exits, its unique",
+        "Variable axiom:",
+        " |- x :      if (x) = "
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-63.png"
+    },
+    {
+      "visible_page": 64,
+      "orig_page": 70,
+      "title": "Simple Rules – Arithmetic  (Mono)",
+      "texts": [
+        "9/29/26",
+        "70",
+        "Primitive Binary operators (  { +, -, *, …}):",
+        " |- e1:1      |- e2:2   ():1  2  3",
+        " |- e1  e2 : 3",
+        "Special case: Relations (˜ { < , > , =, <=, >= }):",
+        " |- e1 :     |- e2 :    (˜):    bool",
+        " |- e1 ˜ e2 :bool",
+        "For the moment, think  is int"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-64.png"
+    },
+    {
+      "visible_page": 65,
+      "orig_page": 71,
+      "title": "Example:  {x:int} |- x + 2 = 3 :bool",
+      "texts": [
+        "{x:int} |- x:int  {x:int} |- 2:int",
+        "{x : int} |- x + 2 : bool            {x:int} |- 3 :int",
+        "{x:int} |- x + 2 = 3 : bool",
+        "9/29/26",
+        "71",
+        "What do we need to show first?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-65.png"
+    },
+    {
+      "visible_page": 66,
+      "orig_page": 72,
+      "title": "Example:  {x:int} |- x + 2 = 3 :bool",
+      "texts": [
+        "{x:int} |- x:int  {x:int} |- 2:int",
+        "{x : int} |- x + 2 : int              {x:int} |- 3 :int",
+        "{x:int} |- x + 2 = 3 : bool",
+        "9/29/26",
+        "72",
+        "Bin",
+        "What do we need for the left side?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-66.png"
+    },
+    {
+      "visible_page": 67,
+      "orig_page": 73,
+      "title": "Example:  {x:int} |- x + 2 = 3 :bool",
+      "texts": [
+        "{x:int} |- x:int  {x:int} |- 2:int",
+        "{x : int} |- x + 2 : int              {x:int} |- 3 :int",
+        "{x:int} |- x + 2 = 3 : bool",
+        "9/29/26",
+        "73",
+        "Bin",
+        "Bin",
+        "How to finish?"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-67.png"
+    },
+    {
+      "visible_page": 68,
+      "orig_page": 74,
+      "title": "Example:  {x:int} |- x + 2 = 3 :bool",
+      "texts": [
+        "{x:int} |- x:int  {x:int} |- 2:int",
+        "{x : int} |- x + 2 : int              {x:int} |- 3 :int",
+        "{x:int} |- x + 2 = 3 : bool",
+        "9/29/26",
+        "74",
+        "Bin",
+        "Bin",
+        "Const",
+        "Const",
+        "Var",
+        "Complete Proof  (type derivation)"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-68.png"
+    },
+    {
+      "visible_page": 69,
+      "orig_page": 76,
+      "title": "Simple Rules - Booleans",
+      "texts": [
+        "9/29/26",
+        "76",
+        "Connectives",
+        " |- e1 : bool      |- e2 : bool",
+        " |- e1 && e2 : bool",
+        " |- e1 : bool      |- e2 : bool",
+        " |- e1 || e2 : bool"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-69.png"
+    },
+    {
+      "visible_page": 70,
+      "orig_page": 77,
+      "title": "Type Variables in Rules",
+      "texts": [
+        "9/29/26",
+        "77",
+        "If_then_else rule:",
+        " |- e1 : bool    |- e2  :     |- e3  : ",
+        " |- (if e1 then e2  else e3) : ",
+        " is a type variable (meta-variable)",
+        "Can take any type at all",
+        "All instances in a rule application must get same type",
+        "Then branch, else branch and if_then_else must all have same type"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-70.png"
+    },
+    {
+      "visible_page": 71,
+      "orig_page": 78,
+      "title": "Example derivation: if-then-else-",
+      "texts": [
+        " = {x:int, int_of_float:float -> int, y:float}",
+        " |- (fun y ->",
+        "y > 3) x      |- x+2    |- int_of_float y",
+        ": bool               : int               : int",
+        " |- if (fun y -> y > 3) x",
+        "then x + 2     .",
+        "else int_of_float y : int",
+        "9/29/26",
+        "78"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-71.png"
+    },
+    {
+      "visible_page": 72,
+      "orig_page": 79,
+      "title": "Function Application",
+      "texts": [
+        "9/29/26",
+        "79",
+        "Application rule:",
+        " |- e1 : 1  2    |- e2  : 1",
+        " |- (e1 e2) : 2",
+        "If you have a function expression e1 of type  1  2 applied to an argument e2 of type 1, the resulting expression e1e2 has type 2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-72.png"
+    },
+    {
+      "visible_page": 73,
+      "orig_page": 81,
+      "title": "Example: Application",
+      "texts": [
+        " = {x:int, int_of_float:float -> int, y:float}",
+        " |- (fun y -> y > 3)",
+        ": int -> bool                  |- x : int",
+        " |- (fun y -> y > 3) x : bool",
+        "9/29/26",
+        "81"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-73.png"
+    },
+    {
+      "visible_page": 74,
+      "orig_page": 82,
+      "title": "Fun Rule",
+      "texts": [
+        "9/29/26",
+        "82",
+        "Rules describe types, but also how the environment  may change",
+        "Can only do what rule allows!",
+        "fun rule:",
+        "{x : 1 } +  |- e  : 2",
+        " |- fun x -> e  : 1  2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-74.png"
+    },
+    {
+      "visible_page": 75,
+      "orig_page": 83,
+      "title": "Fun Examples",
+      "texts": [
+        "9/29/26",
+        "83",
+        "{y : int } +  |- y + 3  : int",
+        " |- fun y -> y + 3  : int  int",
+        "{f : int  bool} +  |- f  2 :: [true]  : bool list",
+        " |- (fun f -> (f  2) :: [true])",
+        ": (int  bool)  bool list"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-75.png"
+    },
+    {
+      "visible_page": 76,
+      "orig_page": 84,
+      "title": "(Monomorphic) Let and Let Rec",
+      "texts": [
+        "9/29/26",
+        "84",
+        "let rule:",
+        " |- e1  : 1       {x : 1} +  |- e2  : 2",
+        " |- (let x = e1 in e2 ) : 2",
+        "let rec rule:",
+        "{x: 1} +  |- e1:1  {x: 1} +  |- e2:2",
+        " |- (let rec x = e1 in e2 ) : 2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-76.png"
+    },
+    {
+      "visible_page": 77,
+      "orig_page": 101,
+      "title": "Review: In Class Activity",
+      "texts": [
+        "ACT 4",
+        "9/29/26",
+        "101"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-77.png"
+    },
+    {
+      "visible_page": 78,
+      "orig_page": 102,
+      "title": "Curry - Howard Isomorphism",
+      "texts": [
+        "9/29/26",
+        "102",
+        "Type Systems are logics; logics are type systems",
+        "Types are propositions; propositions are types",
+        "Terms are proofs; proofs are terms",
+        "Function space arrow corresponds to implication; application corresponds to modus ponens"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-78.png"
+    },
+    {
+      "visible_page": 79,
+      "orig_page": 103,
+      "title": "Curry - Howard Isomorphism",
+      "texts": [
+        "9/29/26",
+        "103",
+        "Modus Ponens",
+        "A  B   A",
+        "B",
+        "Application",
+        " |- e1 :       |- e2  : ",
+        " |- (e1 e2) : "
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-79.png"
+    },
+    {
+      "visible_page": 80,
+      "orig_page": 105,
+      "title": "Mea Culpa",
+      "texts": [
+        "9/29/26",
+        "105",
+        "The above system can’t handle polymorphism as in OCAML",
+        "No type variables in type language (only meta-variable in the logic)",
+        "Would need:",
+        "Object level type variables and some kind of type quantification",
+        "let and let rec rules to introduce polymorphism",
+        "Explicit rule to eliminate (instantiate) polymorphism"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-80.png"
+    },
+    {
+      "visible_page": 81,
+      "orig_page": 106,
+      "title": "Support for Polymorphic Types",
+      "texts": [
+        "Monomorpic Types ():",
+        "Basic Types: int, bool, float, string, unit, …",
+        "Type Variables: , , g, d, e",
+        "Compound Types:   , int * string, bool list, …",
+        "Polymorphic Types:",
+        "Monomorphic types ",
+        "Universally quantified monomorphic types",
+        "1, … , n . ",
+        "Can think of  as same as    . ",
+        "9/29/26",
+        "106",
+        "A",
+        "A"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-81.png"
+    },
+    {
+      "visible_page": 82,
+      "orig_page": 107,
+      "title": "Example FreeVars Calculations",
+      "texts": [
+        "Vars(‘a -> (int -> ‘b) -> ‘a) ={‘a , ‘b}",
+        "FreeVars (All ‘b. ‘a -> (int -> ‘b) -> ‘a) =",
+        "{‘a , ‘b} – {‘b}= {‘a}",
+        "FreeVars {x : All ‘b. ‘a -> (int -> ‘b) -> ‘a,",
+        "id: All ‘c. ‘c -> ‘c,",
+        "y: All ‘c. ‘a -> ‘b -> ‘c} =",
+        "{‘a} U {} U {‘a, ‘b} = {‘a, ‘b}",
+        "9/29/26",
+        "107"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-82.png"
+    },
+    {
+      "visible_page": 83,
+      "orig_page": 108,
+      "title": "Support for Polymorphic Types",
+      "texts": [
+        "Typing Environment  supplies polymorphic types (which will often just be monomorphic) for variables",
+        "Free variables of monomorphic type just type variables that occur in it",
+        "Write FreeVars()",
+        "Free variables of polymorphic type removes variables that are universally quantified",
+        "FreeVars(  1, … , n . ) = FreeVars() – {1, … , n }",
+        "FreeVars() = all FreeVars of types in range of ",
+        "9/29/26",
+        "108",
+        "A"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-83.png"
+    },
+    {
+      "visible_page": 84,
+      "orig_page": 109,
+      "title": "Monomorphic to Polymorphic",
+      "texts": [
+        "Given:",
+        "type environment ",
+        "monomorphic type ",
+        " shares type variables with ",
+        "Want most polymorphic type for  that doesn’t break sharing type variables with ",
+        "Gen(, ) =   1, … , n .  where",
+        "{1, … , n} = freeVars() – freeVars()",
+        "9/29/26",
+        "109",
+        "A"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-84.png"
+    },
+    {
+      "visible_page": 85,
+      "orig_page": 110,
+      "title": "Polymorphic Typing Rules",
+      "texts": [
+        "A type judgement  has the form",
+        " |- exp : ",
+        " uses polymorphic types",
+        " still monomorphic",
+        "Most rules stay same (except use more general typing environments)",
+        "Rules that change:",
+        "Variables",
+        "Let and Let Rec",
+        "Allow polymorphic constants",
+        "Worth noting functions again",
+        "9/29/26",
+        "110"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-85.png"
+    },
+    {
+      "visible_page": 86,
+      "orig_page": 111,
+      "title": "Polymorphic Let and Let Rec",
+      "texts": [
+        "9/29/26",
+        "111",
+        "let rule:",
+        " |- e1  : 1   {x : Gen(1,)} +  |- e2  : 2",
+        " |- (let x = e1 in e2 ) : 2",
+        "let rec rule:",
+        "{x : 1} +  |- e1:1  {x:Gen(1,)} +  |- e2:2",
+        " |- (let rec x = e1 in e2 ) : 2"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-86.png"
+    },
+    {
+      "visible_page": 87,
+      "orig_page": 112,
+      "title": "Polymorphic Variables (Identifiers)",
+      "texts": [
+        "Variable axiom:",
+        " |- x : j()     if (x) =   1, … , n . ",
+        "Where j replaces all occurrences of",
+        "1, … , n   by monotypes 1, … , n",
+        "Note: Monomorphic rule special case:",
+        " |- x :      if (x) = ",
+        "Constants treated same way",
+        "9/29/26",
+        "112",
+        "A"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-87.png"
+    },
+    {
+      "visible_page": 88,
+      "orig_page": 113,
+      "title": "Fun Rule Stays the Same",
+      "texts": [
+        "9/29/26",
+        "113",
+        "fun rule:",
+        "{x : 1} +  |- e  : 2",
+        " |- fun x -> e  : 1  2",
+        "Types 1, 2 monomorphic",
+        "Function argument must always be used at same type in function body"
+      ],
+      "tables": [],
+      "notes": "",
+      "embedded_images": [],
+      "slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse_film_proto/runs/04_ill/slide_pngs/page-88.png"
+    }
+  ]
+}

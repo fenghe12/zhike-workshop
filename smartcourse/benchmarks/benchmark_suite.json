@@ -1,0 +1,57 @@
+{
+  "suite_version": "1.0",
+  "chapter_count": 5,
+  "total_turns": 16,
+  "chapters": [
+    {
+      "chapter_id": "01_neural_networks",
+      "domain": "neural_networks",
+      "title_zh": "神经网络基础：M-P 神经元阈值与权重参数干预实验",
+      "benchmark_json": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/01_neural_networks/benchmark.json",
+      "reference_slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/01_neural_networks/reference_slide.png",
+      "style_spec_json": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/01_neural_networks/style_spec.json",
+      "num_turns": 4,
+      "num_profiles": 3
+    },
+    {
+      "chapter_id": "02_optimization",
+      "domain": "optimization",
+      "title_zh": "最优化方法：梯度下降学习率与震荡发散分析",
+      "benchmark_json": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/02_optimization/benchmark.json",
+      "reference_slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/02_optimization/reference_slide.png",
+      "style_spec_json": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/02_optimization/style_spec.json",
+      "num_turns": 3,
+      "num_profiles": 3
+    },
+    {
+      "chapter_id": "03_linear_algebra",
+      "domain": "linear_algebra",
+      "title_zh": "线性代数：2×2 矩阵乘法与线性变换几何作用",
+      "benchmark_json": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/03_linear_algebra/benchmark.json",
+      "reference_slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/03_linear_algebra/reference_slide.png",
+      "style_spec_json": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/03_linear_algebra/style_spec.json",
+      "num_turns": 3,
+      "num_profiles": 3
+    },
+    {
+      "chapter_id": "04_probability_stats",
+      "domain": "probability_stats",
+      "title_zh": "概率与统计：贝叶斯先验与阳性检测后验更新",
+      "benchmark_json": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/04_probability_stats/benchmark.json",
+      "reference_slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/04_probability_stats/reference_slide.png",
+      "style_spec_json": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/04_probability_stats/style_spec.json",
+      "num_turns": 3,
+      "num_profiles": 3
+    },
+    {
+      "chapter_id": "05_algorithms",
+      "domain": "algorithms",
+      "title_zh": "算法基础：0/1 背包动态规划状态转移表与反例",
+      "benchmark_json": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/05_algorithms/benchmark.json",
+      "reference_slide_png": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/05_algorithms/reference_slide.png",
+      "style_spec_json": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/05_algorithms/style_spec.json",
+      "num_turns": 3,
+      "num_profiles": 3
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "08_bio",
+  "course_slug": "08_bio_emerald",
+  "slides": 3,
+  "sync_items": 3,
+  "vidu_clips_reused": 1,
+  "mp4_path": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/08_bio/08_bio_emerald_synced_vidu_1080p24.mp4",
+  "dur_s": 71.23,
+  "size_mb": 8.38,
+  "elapsed_s": 70.5,
+  "verify_frames": [
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/08_bio/verify_frames/s01_hero_cover_it0.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/08_bio/verify_frames/s01_hero_cover_it2.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/08_bio/verify_frames/s02_custom_mechanism_mid.png",
+    "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/runs/08_bio/verify_frames/s03_custom_mechanism_mid.png"
+  ],
+  "final_mp4": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/dev/sync_film/videos_synced/08_bio_emerald_synced_vidu_1080p24.mp4",
+  "wall_s": 73.3
+}
