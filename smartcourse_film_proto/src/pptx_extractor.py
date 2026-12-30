@@ -63,6 +63,7 @@ def _render_slides_pdf_png(pptx_path: Path, out_dir: Path, tmp_dir: Path) -> lis
     lo_profile = tmp_dir / "lo_profile"
     lo_profile.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
+    env.pop("LD_LIBRARY_PATH", None)
     env["TMPDIR"] = str(tmp_dir)
     env["TEMP"] = str(tmp_dir)
     env["TMP"] = str(tmp_dir)

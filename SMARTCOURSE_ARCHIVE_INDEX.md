@@ -65,23 +65,27 @@
   - 三后端同屏机位对齐冒烟图：[interchangeable_3backends_compositor_check.jpg](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/live_qa_proto/matte_ab_proto_20261230/smoke_3backends/interchangeable_3backends_compositor_check.jpg)
   - 实验汇总记录：[ab_summary.json](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/live_qa_proto/matte_ab_proto_20261230/out/ab_summary.json)
 
-## 哈工大单卡离线部署环境（RTX 4090 48 GB，2026-12-30）
+## 哈工大单卡全功能部署环境（RTX 4090 48 GB，禁止使用 Qwen3.6，2026-12-30）
 
-已在哈工大服务器 `10.70.29.46:30005` 的持久化独立目录 `/root/fh2/smartcourse/film_qa_v2/` 完成 `02_prob` V2 全套离线环境、代码与权重部署，保留原有 Web 服务与并发任务零干扰，无需外网或火山集群即可运行完整流程：
+已在哈工大服务器 `10.70.29.46:30005` 的持久化独立目录 `/root/fh2/smartcourse/film_qa_v2/` 完整复现 `02_prob` V2 全流程与全部功能模块（保留原有 Web 服务零干扰），并从代码层彻底禁用本地弱模型 `Qwen3.6-35B-A3B`：
 
-- **环境与入口**：`source /root/fh2/smartcourse/film_qa_v2/env.sh`（自动加载持久化 Python 扩展层 `py_overlay/`、`libEGL`/`libGL`、无头中文字体与数学字体、`ffmpeg` 7.0.2、`soffice`、`HF_HUB_OFFLINE=1` 与全部缓存/临时目录）。
-- **已验证离线组件与权重**：
-  - 原生 `sm_89` Vidu S3 可执行程序与 40 GB 权重 + `768×1344` 预热缓存（与 [hit_vidu_worker.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/smartcourse_film_proto/src/hit_vidu_worker.py) 对接，支持 `--pause-qwen` 显存安全让出与自动恢复）。
-  - 本地 CosyVoice 3 权重（默认配置沉稳高校教授音色 `serious_female` / `serious_male`，并支持 `--teacher-voice-wav` + `--teacher-voice-text` 零样本克隆真实教师原声）。
-  - 三套本地离线抠像权重：`rvm`（已有）、`BiRefNet-matting`（844 MB）与 `ViTMatte-Small`（99 MB），全部存放在 `/root/fh2/smartcourse/film_qa_v2/models/` 并支持离线切换。
-  - 64 核 CPU Skia 渲染栈（[skia_primitives.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/smartcourse_film_proto/src/skia_primitives.py) 文件级无头字体加载 + [pptx_extractor.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/smartcourse_film_proto/src/pptx_extractor.py) PyMuPDF 转图 + [hit_offline_pipeline.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/live_qa_proto/hit_offline_pipeline.py) 端到端编排）。
-- **离线一键自检与运行命令**：
+- **环境与入口**：`source /root/fh2/smartcourse/film_qa_v2/env.sh`（加载持久化 `py_overlay/`、`libEGL`/`libGL`、完整简体中文无衬线字体 `NotoSansCJKsc-Regular/Bold.otf` + 数学字体 `DejaVuSans.ttf`、`ffmpeg 7.0.2`、`ffprobe`、`soffice` 与全部持久化缓存目录）。
+- **已完整复现的 7 阶段全链路模块**：
+  - **前沿编导、定制机理动画编程与 Gemini 4 Hydrogen 视觉复检（禁止 Qwen3.6）**：[frontier_director.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/smartcourse_film_proto/src/frontier_director.py) 强制拦截 `Qwen3.6-35B-A3B`、`DeepPresenter-9B` 与 `127.0.0.1:17813/17823`，仅允许前沿强模型（`agy` / `gemini` Hydrogen/Helium / `openai_compat` OpenRouter / `agent_handoff` / `prebuilt`）；[mechanism_visual_gate.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/smartcourse_film_proto/src/mechanism_visual_gate.py) 执行严格无降级 22%/55%/85% 抽帧动量检查 + 视觉复检 + 失败自动重写代码循环。
+  - **全部 39 段定制机理动画与双路线渲染引擎**：已完整部署 16 段主课定制机理动画（`smartcourse_film_proto/animations/`）、4 段升级覆写动画（`dev/sync_film/mechanism_overrides/`）、19 段答疑定制机理动画（[custom_qa_animations.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/live_qa_proto/custom_qa_animations.py)）、32 套教师手势库、版本 B 分句声学对齐与 5+1 视觉引导主课引擎（`dev/sync_film/`）、原 PPT 保真 5+1 引擎（`dev/sync_engine/`）及全程数字人实时弹幕答疑无缝拼接引擎（[render_live_qa_all.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/live_qa_proto/render_live_qa_all.py)）。
+  - **原版 `sm_89` Vidu S3 + CosyVoice 3 沉稳/克隆音色 + 三后端离线抠像**：对接服务器原生 `sm_89` Vidu S3（40 GB 权重 + 768×1344 预热缓存）、CosyVoice 3（默认沉稳教授音 `serious_female` / `serious_male`，支持 `--teacher-voice-wav` 零样本克隆真实教师原声）及离线加载验证通过的 `rvm` / `birefnet`（845 MB） / `birefnet_vitmatte`（+99 MB）三套抠像模型。
+- **运行入口**：
   ```bash
+  # 方式 1（推荐）：本机 Antigravity (`agy`) / Gemini Hydrogen 负责编写分镜、定制机理动画代码与视觉复检，哈工大 RTX 4090 + 64 核 CPU 负责全部音视频与数字人生产
+  python3 live_qa_proto/hit_agy_orchestrator.py \
+    --pptx /path/to/course.pptx --slug my_course \
+    --director-backend agy --voice-preset serious_female \
+    --matte-backend birefnet_vitmatte --pause-qwen
+
+  # 方式 2：在哈工大服务器上通过前沿 API（Gemini Hydrogen / OpenRouter）或 prebuilt 运行全 7 阶段
   source /root/fh2/smartcourse/film_qa_v2/env.sh
-  # 1) 纯 CPU 离线自检（不占用 GPU）
-  CUDA_VISIBLE_DEVICES="" "$FILM_V2_PYTHON" "$FILM_V2_ROOT/repo/live_qa_proto/hit_offline_pipeline.py" --self-check
-  # 2) 输入任意 .pptx 生成沉稳音色 + Vidu S3 + 精细抠像 1080p24 交互答疑成片（可加 --teacher-voice-wav 克隆教师原声）
   "$FILM_V2_PYTHON" "$FILM_V2_ROOT/repo/live_qa_proto/hit_offline_pipeline.py" \
     --pptx /path/to/course.pptx --work-dir "$FILM_V2_ROOT/work/my_course" \
+    --director-backend gemini --director-model gemini-hydrogen \
     --voice-preset serious_female --matte-backend birefnet_vitmatte --pause-qwen --keep-raw
   ```

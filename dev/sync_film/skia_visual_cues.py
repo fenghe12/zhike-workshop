@@ -764,7 +764,13 @@ def resolve_figure_focus_modules(
     # Load pre-verified Gemini 4 semantic figure modules when figure_asset == "slide_png"
     sem_mods: list[tuple[float, float, float, float]] = []
     if figure_asset == "slide_png":
-        cache_root = Path("/Users/Apple/.gemini/antigravity/brain/64040cae-cae9-4162-b1d8-f1ee268c5864/scratch/all8_cache")
+        import os as _os
+        env_cache = _os.environ.get("SMARTCOURSE_FIGURE_MODULE_CACHE", "").strip()
+        cache_root = Path(env_cache) if env_cache else Path("/root/fh2/smartcourse/film_qa_v2/figure_modules_cache")
+        if not cache_root.is_dir():
+            mac_fallback = Path("/Users/Apple/.gemini/antigravity/brain/64040cae-cae9-4162-b1d8-f1ee268c5864/scratch/all8_cache")
+            if mac_fallback.is_dir():
+                cache_root = mac_fallback
         short = "_".join(course_slug.split("_")[:2])
         full_slug = _ALL8_CACHE_SLUG_MAP.get(short, "")
         fm_file = cache_root / full_slug / "figure_modules.json"

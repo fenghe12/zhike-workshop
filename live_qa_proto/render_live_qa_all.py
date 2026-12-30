@@ -417,11 +417,19 @@ def _build_clean_context_screen(
     left 3D curved studio screen NEVER contains a duplicate mini-teacher next to the live listening lecturer.
     """
     run_slug = course.get("run_slug")
-    if not run_slug:
-        return raw_ctx_rgba, False
-    run_dir = ROOT / "smartcourse_film_proto" / "runs" / run_slug
-    sb_p = run_dir / "storyboard.json"
-    dk_p = run_dir / "extracted_deck.json"
+    run_dir_override = course.get("run_dir_override")
+    if run_dir_override:
+        run_dir = Path(run_dir_override)
+        sb_p = run_dir / "storyboard.json"
+        dk_p = run_dir / "extracted" / "extracted_deck.json"
+        if not dk_p.is_file():
+            dk_p = run_dir / "extracted_deck.json"
+    else:
+        if not run_slug:
+            return raw_ctx_rgba, False
+        run_dir = ROOT / "smartcourse_film_proto" / "runs" / run_slug
+        sb_p = run_dir / "storyboard.json"
+        dk_p = run_dir / "extracted_deck.json"
     if not (sb_p.is_file() and dk_p.is_file()):
         return raw_ctx_rgba, False
 
