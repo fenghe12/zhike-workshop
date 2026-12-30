@@ -28,7 +28,7 @@ import cv2
 import numpy as np
 import skia as sk
 
-ROOT = Path("/Users/Apple/Documents/New project/zhike-mooc-manim-20261125")
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "smartcourse_film_proto/src"))
 sys.path.insert(0, str(ROOT / "dev/sync_film"))
 sys.path.insert(0, str(ROOT / "live_qa_proto"))
@@ -582,14 +582,27 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
 
     full_audio = np.concatenate([p12_audio, p3_audio, p4_audio])
     total_dur = len(full_audio) / float(SR)
-    ep_wav = TMP_DIR / f"{qid}_full.wav"
+    ep_wav = Path(ep.get("tmp_wav_override") or (TMP_DIR / f"{qid}_full.wav"))
     _write_wav_i16(ep_wav, full_audio, SR)
 
-    base_p = Path(course["base_video"])
-    cut_t = float(ep["insert_time_s"])
-    raw_ctx_rgba = _extract_frame_rgba(base_p, max(0.0, cut_t - 0.55), f"{qid}_pre")
-    ctx_rgba, is_teacher_cut = _build_clean_context_screen(course, ep, theme, raw_ctx_rgba)
-    nxt_rgba = _extract_frame_rgba(base_p, cut_t + 0.15, f"{qid}_post")
+    static_ctx = ep.get("static_ctx_png") or course.get("static_ctx_png")
+    cut_t = float(ep.get("insert_time_s", 0.0))
+    if static_ctx and Path(static_ctx).is_file():
+        bgr = cv2.imread(str(static_ctx), cv2.IMREAD_COLOR)
+        if bgr is None:
+            raw_ctx_rgba = np.zeros((H, W, 4), dtype=np.uint8)
+        else:
+            if bgr.shape[1] != W or bgr.shape[0] != H:
+                bgr = cv2.resize(bgr, (W, H), interpolation=cv2.INTER_AREA)
+            raw_ctx_rgba = np.ascontiguousarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGBA))
+            raw_ctx_rgba[:, :, 3] = 255
+        ctx_rgba, is_teacher_cut = raw_ctx_rgba, False
+        nxt_rgba = raw_ctx_rgba
+    else:
+        base_p = Path(course["base_video"])
+        raw_ctx_rgba = _extract_frame_rgba(base_p, max(0.0, cut_t - 0.55), f"{qid}_pre")
+        ctx_rgba, is_teacher_cut = _build_clean_context_screen(course, ep, theme, raw_ctx_rgba)
+        nxt_rgba = _extract_frame_rgba(base_p, cut_t + 0.15, f"{qid}_post")
     raw_ctx_img = sk.Image.fromarray(raw_ctx_rgba, colorType=sk.ColorType.kRGBA_8888_ColorType, alphaType=sk.AlphaType.kUnpremul_AlphaType)
     nxt_img = sk.Image.fromarray(nxt_rgba, colorType=sk.ColorType.kRGBA_8888_ColorType, alphaType=sk.AlphaType.kUnpremul_AlphaType)
 
@@ -604,7 +617,8 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
     )
     takeaway_rgba = _render_takeaway_offscreen(theme, bg_img, ep)
 
-    ep_mp4 = TMP_DIR / f"{qid}_episode.mp4"
+    ep_mp4 = Path(ep.get("out_mp4_override") or (TMP_DIR / f"{qid}_episode.mp4"))
+    ep_mp4.parent.mkdir(parents=True, exist_ok=True)
     n_frames = int(round(total_dur * FPS))
     proc = subprocess.Popen(
         [

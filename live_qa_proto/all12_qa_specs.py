@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-ROOT = Path("/Users/Apple/Documents/New project/zhike-mooc-manim-20261125")
+ROOT = Path(__file__).resolve().parent.parent
 PROTO_RUNS = ROOT / "smartcourse_film_proto" / "runs"
 VIDU_FINAL = ROOT / "smartcourse_film_proto" / "videos_vidu_final"
 

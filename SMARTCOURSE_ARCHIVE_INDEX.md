@@ -64,3 +64,24 @@
   - 耳部与手部放大逐帧对照图：[ab_zoom_t1_open.jpg](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/live_qa_proto/matte_ab_proto_20261230/out/ab_zoom_t1_open.jpg)、[ab_zoom_t2_wide.jpg](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/live_qa_proto/matte_ab_proto_20261230/out/ab_zoom_t2_wide.jpg)、[ab_zoom_t3_compare.jpg](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/live_qa_proto/matte_ab_proto_20261230/out/ab_zoom_t3_compare.jpg)
   - 三后端同屏机位对齐冒烟图：[interchangeable_3backends_compositor_check.jpg](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/live_qa_proto/matte_ab_proto_20261230/smoke_3backends/interchangeable_3backends_compositor_check.jpg)
   - 实验汇总记录：[ab_summary.json](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/live_qa_proto/matte_ab_proto_20261230/out/ab_summary.json)
+
+## 哈工大单卡离线部署环境（RTX 4090 48 GB，2026-12-30）
+
+已在哈工大服务器 `10.70.29.46:30005` 的持久化独立目录 `/root/fh2/smartcourse/film_qa_v2/` 完成 `02_prob` V2 全套离线环境、代码与权重部署，保留原有 Web 服务与并发任务零干扰，无需外网或火山集群即可运行完整流程：
+
+- **环境与入口**：`source /root/fh2/smartcourse/film_qa_v2/env.sh`（自动加载持久化 Python 扩展层 `py_overlay/`、`libEGL`/`libGL`、无头中文字体与数学字体、`ffmpeg` 7.0.2、`soffice`、`HF_HUB_OFFLINE=1` 与全部缓存/临时目录）。
+- **已验证离线组件与权重**：
+  - 原生 `sm_89` Vidu S3 可执行程序与 40 GB 权重 + `768×1344` 预热缓存（与 [hit_vidu_worker.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/smartcourse_film_proto/src/hit_vidu_worker.py) 对接，支持 `--pause-qwen` 显存安全让出与自动恢复）。
+  - 本地 CosyVoice 3 权重（默认配置沉稳高校教授音色 `serious_female` / `serious_male`，并支持 `--teacher-voice-wav` + `--teacher-voice-text` 零样本克隆真实教师原声）。
+  - 三套本地离线抠像权重：`rvm`（已有）、`BiRefNet-matting`（844 MB）与 `ViTMatte-Small`（99 MB），全部存放在 `/root/fh2/smartcourse/film_qa_v2/models/` 并支持离线切换。
+  - 64 核 CPU Skia 渲染栈（[skia_primitives.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/smartcourse_film_proto/src/skia_primitives.py) 文件级无头字体加载 + [pptx_extractor.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/smartcourse_film_proto/src/pptx_extractor.py) PyMuPDF 转图 + [hit_offline_pipeline.py](file:///Users/Apple/Documents/New%20project/zhike-mooc-manim-20261125/live_qa_proto/hit_offline_pipeline.py) 端到端编排）。
+- **离线一键自检与运行命令**：
+  ```bash
+  source /root/fh2/smartcourse/film_qa_v2/env.sh
+  # 1) 纯 CPU 离线自检（不占用 GPU）
+  CUDA_VISIBLE_DEVICES="" "$FILM_V2_PYTHON" "$FILM_V2_ROOT/repo/live_qa_proto/hit_offline_pipeline.py" --self-check
+  # 2) 输入任意 .pptx 生成沉稳音色 + Vidu S3 + 精细抠像 1080p24 交互答疑成片（可加 --teacher-voice-wav 克隆教师原声）
+  "$FILM_V2_PYTHON" "$FILM_V2_ROOT/repo/live_qa_proto/hit_offline_pipeline.py" \
+    --pptx /path/to/course.pptx --work-dir "$FILM_V2_ROOT/work/my_course" \
+    --voice-preset serious_female --matte-backend birefnet_vitmatte --pause-qwen --keep-raw
+  ```

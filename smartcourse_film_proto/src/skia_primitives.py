@@ -72,6 +72,9 @@ def grad_paint(
     return p
 
 
+import os
+from pathlib import Path
+
 # ---------------------------------------------------------------------------
 # Typography, Per-Char Fallback & Baseline Math Sub/Superscript Renderer
 # ---------------------------------------------------------------------------
@@ -79,12 +82,69 @@ FM = sk.FontMgr.RefDefault()
 _FALLBACK_FAMILIES = [
     "PingFang SC",
     "Hiragino Sans GB",
+    "Noto Sans CJK SC",
+    "WenQuanYi Micro Hei",
     "STIXGeneral",
+    "DejaVu Sans",
     "Times New Roman",
     "Arial Unicode MS",
     "Apple Symbols",
 ]
 _NO_LINE_START = set("，。、；：！？）》】”’,.!?;:)]}")
+
+# Direct font-file fallbacks for headless Linux servers (e.g. HIT Ubuntu 22.04 without fontconfig)
+_LINUX_FONT_CANDIDATES: dict[str, list[str]] = {
+    "cjk_regular": [
+        os.environ.get("SMARTCOURSE_FONT_CJK", ""),
+        "/root/fh2/smartcourse/film_qa_v2/fonts/NotoSansCJKsc-Regular.otf",
+        "/root/fh2/smartcourse/film_qa_v2/fonts/cjk_regular.otf",
+        "/root/fh2/smartcourse/v2-runtime/m4-avatar/fonts/cjk.otf",
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    ],
+    "cjk_bold": [
+        os.environ.get("SMARTCOURSE_FONT_CJK_BOLD", ""),
+        "/root/fh2/smartcourse/film_qa_v2/fonts/NotoSansCJKsc-Bold.otf",
+        "/root/fh2/smartcourse/film_qa_v2/fonts/cjk_bold.otf",
+        "/root/fh2/smartcourse/film_qa_v2/fonts/NotoSansCJKsc-Regular.otf",
+        "/root/fh2/smartcourse/v2-runtime/m4-avatar/fonts/cjk.otf",
+    ],
+    "math": [
+        os.environ.get("SMARTCOURSE_FONT_MATH", ""),
+        "/root/fh2/smartcourse/film_qa_v2/fonts/math_sans.ttf",
+        "/root/fh2/smartcourse/film_qa_v2/fonts/DejaVuSans.ttf",
+        "/root/fh2/smartcourse/envs/manim/fonts/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ],
+    "mono_regular": [
+        "/root/fh2/smartcourse/envs/manim/fonts/SourceCodePro-Regular.ttf",
+        "/root/fh2/smartcourse/envs/manim/fonts/DejaVuSans.ttf",
+    ],
+    "mono_bold": [
+        "/root/fh2/smartcourse/envs/manim/fonts/SourceCodePro-Bold.ttf",
+        "/root/fh2/smartcourse/envs/manim/fonts/SourceCodePro-Semibold.ttf",
+    ],
+}
+
+
+@functools.lru_cache(None)
+def _load_file_tf(role: str) -> sk.Typeface | None:
+    for p in _LINUX_FONT_CANDIDATES.get(role, []):
+        if p and Path(p).is_file():
+            tf = sk.Typeface.MakeFromFile(p)
+            if tf is not None:
+                return tf
+    return None
+
+
+@functools.lru_cache(None)
+def _linux_fallback_tfs(bold: bool = False) -> tuple[sk.Typeface, ...]:
+    roles = ["cjk_bold", "cjk_regular", "math", "mono_bold"] if bold else ["cjk_regular", "cjk_bold", "math", "mono_regular"]
+    seen: list[sk.Typeface] = []
+    for r in roles:
+        tf = _load_file_tf(r)
+        if tf is not None:
+            seen.append(tf)
+    return tuple(seen)
 
 
 @functools.lru_cache(None)
@@ -92,35 +152,63 @@ def get_tf(family: str, bold: bool = False, italic: bool = False) -> sk.Typeface
     slant = sk.FontStyle.kItalic_Slant if italic else sk.FontStyle.kUpright_Slant
     weight = sk.FontStyle.kBold_Weight if bold else sk.FontStyle.kNormal_Weight
     style = sk.FontStyle(weight, sk.FontStyle.kNormal_Width, slant)
+    # Handle explicit file-role keys used by Linux per-char fallback
+    if family.startswith("__file__:"):
+        tf_f = _load_file_tf(family.split(":", 1)[1])
+        if tf_f is not None:
+            return tf_f
     tf = FM.matchFamilyStyle(family, style)
+    if tf is not None:
+        return tf
+    # Cross-platform fallback when system fontconfig has no matching family (e.g. headless Linux)
+    fam_l = family.lower()
+    if any(k in fam_l for k in ("mono", "menlo", "courier", "code", "consolas")):
+        tf = _load_file_tf("mono_bold" if bold else "mono_regular")
+    elif any(k in fam_l for k in ("stix", "times", "symbol", "dejavu", "math")):
+        tf = _load_file_tf("math")
     if tf is None:
-        tf = FM.matchFamilyStyle("PingFang SC", sk.FontStyle.Normal())
+        tf = _load_file_tf("cjk_bold" if bold else "cjk_regular") or _load_file_tf("cjk_regular") or _load_file_tf("math")
+    if tf is None:
+        tf = FM.matchFamilyStyle("PingFang SC", sk.FontStyle.Normal()) or sk.Typeface.MakeDefault()
     return tf
 
 
 @functools.lru_cache(None)
 def get_font(family: str, size: float, bold: bool = False, italic: bool = False) -> sk.Font:
-    f = sk.Font(get_tf(family, bold, italic), float(size))
+    tf = get_tf(family, bold, italic)
+    f = sk.Font(tf, float(size))
     f.setSubpixel(True)
     f.setEdging(sk.Font.Edging.kAntiAlias)
     f.setHinting(sk.FontHinting.kNone)
+    # Synthesize faux bold when Linux fallback typeface has only a single regular weight
+    if bold and tf is not None and tf.fontStyle().weight() < sk.FontStyle.kSemiBold_Weight:
+        f.setEmbolden(True)
     return f
 
 
 @functools.lru_cache(8192)
 def layout_runs(s: str, sz: float, bold: bool, family: str, italic: bool = False):
     out: list[list[Any]] = []
+    file_roles = ["__file__:cjk_bold", "__file__:cjk_regular", "__file__:math", "__file__:mono_bold"] if bold else ["__file__:cjk_regular", "__file__:math", "__file__:mono_regular"]
     for ch in s:
         tf0 = get_tf(family, bold, italic)
         if tf0 and tf0.unicharToGlyph(ord(ch)):
             fn = family
         else:
             fn = family
+            matched = False
             for cand in _FALLBACK_FAMILIES:
-                tfc = get_tf(cand, bold, italic)
+                tfc = FM.matchFamilyStyle(cand, sk.FontStyle.Normal())
                 if tfc and tfc.unicharToGlyph(ord(ch)):
                     fn = cand
+                    matched = True
                     break
+            if not matched:
+                for fr in file_roles:
+                    tfc = get_tf(fr, bold, italic)
+                    if tfc and tfc.unicharToGlyph(ord(ch)):
+                        fn = fr
+                        break
         if not out or out[-1][0] != fn:
             out.append([fn, ch])
         else:

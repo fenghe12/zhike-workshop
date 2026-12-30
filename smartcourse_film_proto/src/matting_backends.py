@@ -22,8 +22,24 @@ import torch
 from PIL import Image
 
 FH_ROOT = Path("/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh")
-DEFAULT_RVM_MODEL = FH_ROOT / "smartcourse_qwen4_live_20261227/assets_bundle/assets/m4-avatar/models/matting/rvm_resnet50_fp32.torchscript"
-DEFAULT_HF_CACHE = FH_ROOT / "smartcourse_film_proto_20261228/matte_ab_proto_20261230/hf_cache"
+HIT_ROOT = Path("/root/fh2/smartcourse")
+
+_RVM_CANDIDATES = [
+    HIT_ROOT / "v2-runtime/m4-avatar/models/matting/rvm_resnet50_fp32.torchscript",
+    FH_ROOT / "smartcourse_qwen4_live_20261227/assets_bundle/assets/m4-avatar/models/matting/rvm_resnet50_fp32.torchscript",
+]
+_HF_CACHE_CANDIDATES = [
+    HIT_ROOT / "film_qa_v2/hf_cache",
+    FH_ROOT / "smartcourse_film_proto_20261228/matte_ab_proto_20261230/hf_cache",
+]
+
+DEFAULT_RVM_MODEL = next((p for p in _RVM_CANDIDATES if p.is_file()), _RVM_CANDIDATES[0])
+DEFAULT_HF_CACHE = next((p for p in _HF_CACHE_CANDIDATES if p.is_dir()), _HF_CACHE_CANDIDATES[0])
+
+_LOCAL_BIREFNET_DIR = HIT_ROOT / "film_qa_v2/models/BiRefNet-matting"
+_LOCAL_VITMATTE_DIR = HIT_ROOT / "film_qa_v2/models/vitmatte-small-composition-1k"
+DEFAULT_BIREFNET_REPO = str(_LOCAL_BIREFNET_DIR) if (_LOCAL_BIREFNET_DIR / "model.safetensors").is_file() else "ZhengPeng7/BiRefNet-matting"
+DEFAULT_VITMATTE_REPO = str(_LOCAL_VITMATTE_DIR) if (_LOCAL_VITMATTE_DIR / "model.safetensors").is_file() else "hustvl/vitmatte-small-composition-1k"
 
 VALID_BACKENDS = ("rvm", "birefnet", "birefnet_vitmatte")
 
@@ -141,7 +157,7 @@ class BiRefNetMattingBackend(BaseVideoMattingBackend):
     def __init__(
         self,
         device: torch.device,
-        repo_id: str = "ZhengPeng7/BiRefNet-matting",
+        repo_id: str = DEFAULT_BIREFNET_REPO,
         cache_dir: Path | None = None,
         batch_size: int = 8,
         output_size: tuple[int, int] | None = None,
@@ -216,8 +232,8 @@ class BiRefNetViTMatteBackend(BaseVideoMattingBackend):
     def __init__(
         self,
         device: torch.device,
-        biref_repo_id: str = "ZhengPeng7/BiRefNet-matting",
-        vitmatte_repo_id: str = "hustvl/vitmatte-small-composition-1k",
+        biref_repo_id: str = DEFAULT_BIREFNET_REPO,
+        vitmatte_repo_id: str = DEFAULT_VITMATTE_REPO,
         cache_dir: Path | None = None,
         batch_size: int = 8,
         fg_erode: int = 11,

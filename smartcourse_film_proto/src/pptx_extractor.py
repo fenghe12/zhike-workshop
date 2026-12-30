@@ -85,11 +85,25 @@ def _render_slides_pdf_png(pptx_path: Path, out_dir: Path, tmp_dir: Path) -> lis
         stderr=subprocess.PIPE,
     )
     pdf_path = ref_dir / f"{pptx_path.stem}.pdf"
-    subprocess.run(
-        ["pdftoppm", "-png", "-r", "180", str(pdf_path), str(ref_dir / "page")],
-        check=True,
-        env=env,
-    )
+    import shutil
+    if shutil.which("pdftoppm"):
+        subprocess.run(
+            ["pdftoppm", "-png", "-r", "180", str(pdf_path), str(ref_dir / "page")],
+            check=True,
+            env=env,
+        )
+    else:
+        try:
+            import pymupdf as fitz
+        except ImportError:
+            import fitz  # type: ignore[no-redef]
+        doc = fitz.open(str(pdf_path))
+        zoom = 180.0 / 72.0
+        mat = fitz.Matrix(zoom, zoom)
+        for pi, page in enumerate(doc, 1):
+            pix = page.get_pixmap(matrix=mat, alpha=False)
+            pix.save(str(ref_dir / f"page-{pi}.png"))
+        doc.close()
     return sorted(ref_dir.glob("page-*.png"), key=_page_sort_key)
 
 

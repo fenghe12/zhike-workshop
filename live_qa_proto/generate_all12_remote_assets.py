@@ -17,7 +17,7 @@ from typing import Any
 
 import numpy as np
 
-ROOT = Path("/Users/Apple/Documents/New project/zhike-mooc-manim-20261125")
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "live_qa_proto"))
 
 from all12_qa_specs import COURSES, get_resolved_courses
