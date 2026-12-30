@@ -317,7 +317,14 @@ def compute_char_timings(text: str, wav_path: Path, lead_offset_s: float = 0.45)
     }
 
 
-def generate_all_vidu(courses: list[dict[str, Any]], tts_map: dict[str, dict[str, Any]], gpu_ids: list[str]) -> dict[str, dict[str, Any]]:
+def generate_all_vidu(
+    courses: list[dict[str, Any]],
+    tts_map: dict[str, dict[str, Any]],
+    gpu_ids: list[str],
+    matte_backend: str = "birefnet_vitmatte",
+    keep_raw: bool = False,
+    force_matte: bool = False,
+) -> dict[str, dict[str, Any]]:
     VIDU_DIR.mkdir(parents=True, exist_ok=True)
     TMP_DIR.mkdir(parents=True, exist_ok=True)
     gestures = {g["code"]: g for g in json.loads(GESTURES_FILE.read_text(encoding="utf-8"))}
@@ -398,14 +405,34 @@ def generate_all_vidu(courses: list[dict[str, Any]], tts_map: dict[str, dict[str
                 ],
             })
 
-    pending = [cs for cs in clip_specs if not ((VIDU_DIR / f"{cs['clip_id']}_fgr.mp4").is_file() and (VIDU_DIR / f"{cs['clip_id']}_pha.mp4").is_file())]
-    print(f"Vidu S3 clips: total={len(clip_specs)}, cached={len(clip_specs)-len(pending)}, pending={len(pending)}", flush=True)
+    def _is_clip_cached(cid: str) -> bool:
+        fgr = VIDU_DIR / f"{cid}_fgr.mp4"
+        pha = VIDU_DIR / f"{cid}_pha.mp4"
+        if not (fgr.is_file() and pha.is_file()):
+            return False
+        if not force_matte:
+            return True
+        meta_p = VIDU_DIR / f"{cid}_meta.json"
+        if meta_p.is_file():
+            try:
+                old_b = json.loads(meta_p.read_text(encoding="utf-8")).get("matte_backend", "rvm")
+                return old_b == matte_backend
+            except Exception:
+                return False
+        return matte_backend == "rvm"
+
+    pending = [cs for cs in clip_specs if not _is_clip_cached(cs["clip_id"])]
+    print(f"Vidu S3 clips ({matte_backend}): total={len(clip_specs)}, cached={len(clip_specs)-len(pending)}, pending={len(pending)}", flush=True)
 
     if pending:
         r_vidu_in = f"{REMOTE_BASE}/vidu_in"
         r_vidu_out = f"{REMOTE_BASE}/vidu_out"
-        r_worker = "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_film_proto_20261228/vidu_worker/remote_vidu_worker.py"
-        subprocess.run(_ssh_cmd() + [f"mkdir -p '{r_vidu_in}' '{r_vidu_out}' '{REMOTE_BASE}/tmp' '{REMOTE_BASE}/cache'"], check=True)
+        r_worker_dir = "/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh/smartcourse_film_proto_20261228/vidu_worker"
+        r_worker = f"{r_worker_dir}/remote_vidu_worker.py"
+        subprocess.run(_ssh_cmd() + [f"mkdir -p '{r_vidu_in}' '{r_vidu_out}' '{r_worker_dir}' '{REMOTE_BASE}/tmp' '{REMOTE_BASE}/cache'"], check=True)
+        # Keep remote worker & interchangeable matting backends synced with local repo
+        _scp_to(ROOT / "smartcourse_film_proto/src/matting_backends.py", f"{r_worker_dir}/matting_backends.py")
+        _scp_to(ROOT / "smartcourse_film_proto/src/remote_vidu_worker.py", r_worker)
 
         # Pull any clips already persisted on the remote shared volume before sharding GPUs!
         subprocess.run(
@@ -416,7 +443,7 @@ def generate_all_vidu(courses: list[dict[str, Any]], tts_map: dict[str, dict[str
             ],
             check=True,
         )
-        pending = [cs for cs in clip_specs if not ((VIDU_DIR / f"{cs['clip_id']}_fgr.mp4").is_file() and (VIDU_DIR / f"{cs['clip_id']}_pha.mp4").is_file())]
+        pending = [cs for cs in clip_specs if not _is_clip_cached(cs["clip_id"])]
         print(f"Vidu S3 clips after remote-volume sync: total={len(clip_specs)}, cached={len(clip_specs)-len(pending)}, pending={len(pending)}", flush=True)
 
     if pending:
@@ -445,12 +472,15 @@ def generate_all_vidu(courses: list[dict[str, Any]], tts_map: dict[str, dict[str
             buckets[best_g].append({
                 "clip_id": cs["clip_id"],
                 "page": idx + 1,
-                "sig": f"all12_v1_{cs['clip_id']}_{cs['dur_s']}",
+                "sig": f"all12_v1_{cs['clip_id']}_{cs['dur_s']}_{matte_backend}",
+                "matte_backend": matte_backend,
                 "wav_path": f"{r_vidu_in}/{cs['clip_id']}.wav",
                 "dur_s": cs["dur_s"],
                 "prompt_timeline": cs["prompt_timeline"],
             })
             loads[best_g] += float(cs["dur_s"]) + 40.0
+
+        keep_raw_flag = "--keep-raw" if keep_raw else ""
 
         def _run_gpu(gid: str, g_jobs: list[dict[str, Any]]) -> None:
             if not g_jobs:
@@ -464,12 +494,16 @@ set -eo pipefail
 F=/mnt/volumes/ad-base-vla-vol-ga/mayongjia/ad-base-vla-vol-ga/group/fh
 L=$F/smartcourse_qwen4_live_20261227
 D=$L/assets_bundle
+AB=$F/smartcourse_film_proto_20261228/matte_ab_proto_20261230
 export PATH="$D/build/build-sm90-u22/bin:$PATH"
 export CUDA_VISIBLE_DEVICES='{gid}'
+export HF_HUB_DISABLE_XET=1
+export HF_HOME="$AB/hf_cache"
+export HUGGINGFACE_HUB_CACHE="$AB/hf_cache/hub"
 export TMPDIR='{REMOTE_BASE}/tmp/vidu_g{gid}' TEMP='{REMOTE_BASE}/tmp/vidu_g{gid}' TMP='{REMOTE_BASE}/tmp/vidu_g{gid}'
 export XDG_CACHE_HOME='{REMOTE_BASE}/cache/xdg' TORCH_HOME='{REMOTE_BASE}/cache/torch'
 mkdir -p "$TMPDIR" "$XDG_CACHE_HOME" "$TORCH_HOME"
-export PYTHONPATH="$D/envs/cosyvoice3/lib/python3.12/site-packages:$D/envs/smartcourse-u22-overlay"
+export PYTHONPATH="$AB/py_overlay:$D/envs/cosyvoice3/lib/python3.12/site-packages:$D/envs/smartcourse-u22-overlay:$F/v4_structured_hoi_20261207/runtime/v4_site:$F/smartcourse_teach_20261227/deps"
 export LD_LIBRARY_PATH="$D/envs/cuda-compat-12-9/usr/local/cuda-12.9/compat"
 for lib in "$D"/envs/cosyvoice3/lib/python3.12/site-packages/nvidia/*/lib; do
   export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$lib"
@@ -479,9 +513,10 @@ done
   --gpu '{gid}' \\
   --out-dir '{r_vidu_out}' \\
   --tmp-dir "$TMPDIR" \\
-  --cache-dir '{REMOTE_BASE}/cache'
+  --cache-dir '{REMOTE_BASE}/cache' \\
+  --matte-backend '{matte_backend}' {keep_raw_flag}
 """
-            print(f"[VIDU GPU {gid}] Launching {len(g_jobs)} clips (est load={loads[gid]:.0f}): {[x['clip_id'] for x in g_jobs]}", flush=True)
+            print(f"[VIDU GPU {gid}] Launching {len(g_jobs)} clips ({matte_backend}, est load={loads[gid]:.0f}): {[x['clip_id'] for x in g_jobs]}", flush=True)
             subprocess.run(_ssh_cmd() + [cmd], check=True)
             print(f"[VIDU GPU {gid}] ALL {len(g_jobs)} clips DONE!", flush=True)
 
@@ -505,7 +540,15 @@ done
         fgr = VIDU_DIR / f"{cid}_fgr.mp4"
         pha = VIDU_DIR / f"{cid}_pha.mp4"
         assert fgr.is_file() and pha.is_file(), f"Missing Vidu clip outputs for {cid}"
-        out_manifest[cid] = {**cs, "fgr_path": str(fgr), "pha_path": str(pha)}
+        meta_p = VIDU_DIR / f"{cid}_meta.json"
+        meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.is_file() else {}
+        out_manifest[cid] = {
+            **cs,
+            "fgr_path": str(fgr),
+            "pha_path": str(pha),
+            "matte_backend": meta.get("matte_backend", "rvm"),
+            "bbox": meta.get("bbox"),
+        }
     return out_manifest
 
 
@@ -514,6 +557,9 @@ def main() -> None:
     ap.add_argument("--courses", default="", help="Comma-separated course slugs (empty = all 12)")
     ap.add_argument("--tts-gpus", default="6,7")
     ap.add_argument("--vidu-gpus", default="1,2,3,4,5,6,7")
+    ap.add_argument("--matte-backend", choices=["rvm", "birefnet", "birefnet_vitmatte"], default="birefnet_vitmatte")
+    ap.add_argument("--keep-raw", action="store_true", help="Keep raw 768x1344 Vidu MP4s on remote volume for re-matting")
+    ap.add_argument("--force-matte", action="store_true", help="Re-generate clips whose cached matte_backend differs")
     ap.add_argument("--tts-only", action="store_true")
     args = ap.parse_args()
 
@@ -539,7 +585,14 @@ def main() -> None:
         print(f"TTS-ONLY COMPLETE for {len(selected)} courses ({len(tts_map)} WAVs) in {time.time()-t0:.1f}s!", flush=True)
         return
 
-    vidu_map = generate_all_vidu(selected, tts_map, [g.strip() for g in args.vidu_gpus.split(",") if g.strip()])
+    vidu_map = generate_all_vidu(
+        selected,
+        tts_map,
+        [g.strip() for g in args.vidu_gpus.split(",") if g.strip()],
+        matte_backend=args.matte_backend,
+        keep_raw=args.keep_raw,
+        force_matte=args.force_matte,
+    )
     prev["vidu"].update(vidu_map)
     manifest_p.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"ALL REMOTE ASSETS READY for {len(selected)} courses ({len(tts_map)} WAVs + {len(vidu_map)} Vidu clips) in {time.time()-t0:.1f}s!", flush=True)

@@ -2,6 +2,7 @@
 """Matted realistic Vidu S3 digital-human studio teacher compositor (audio-synced & gesture-synced)."""
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 from typing import Any
@@ -208,11 +209,44 @@ def _clean_studio_matte_premul(rgb: np.ndarray, alpha_u8: np.ndarray, bbox: dict
     return np.ascontiguousarray(premul)
 
 
+def _direct_hq_matte_premul(rgb: np.ndarray, alpha_u8: np.ndarray) -> np.ndarray:
+    """Fast direct premultiplied RGBA conversion for pre-decontaminated BiRefNet / ViTMatte clips."""
+    h, w = alpha_u8.shape
+    a01 = alpha_u8.astype(np.float32) / 255.0
+    premul = np.empty((h, w, 4), dtype=np.uint8)
+    premul[:, :, :3] = np.clip(rgb.astype(np.float32) * a01[:, :, None] + 0.5, 0, 255).astype(np.uint8)
+    premul[:, :, 3] = alpha_u8
+    return np.ascontiguousarray(premul)
+
+
+def _infer_clip_meta(fgr_path: Path) -> dict[str, Any]:
+    """Read sibling `<clip_id>_meta.json` if present (provides matte_backend and bbox automatically)."""
+    stem = fgr_path.stem
+    base = stem[:-4] if stem.endswith("_fgr") else stem
+    meta_p = fgr_path.with_name(f"{base}_meta.json")
+    if meta_p.is_file():
+        try:
+            return json.loads(meta_p.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+
 class _LoadedClip:
-    def __init__(self, fgr_path: Path, pha_path: Path, bbox: dict[str, Any] | None = None):
+    def __init__(
+        self,
+        fgr_path: Path,
+        pha_path: Path,
+        bbox: dict[str, Any] | None = None,
+        matte_backend: str | None = None,
+    ):
         self.sk_images: list[sk.Image] = []
         self.frame_size: tuple[int, int] = (576, 1008)
-        self.bbox = bbox
+        meta = _infer_clip_meta(fgr_path)
+        self.bbox = bbox if bbox is not None else meta.get("bbox")
+        self.matte_backend = (matte_backend or meta.get("matte_backend") or "rvm").strip().lower()
+        use_direct_hq = self.matte_backend in ("birefnet", "birefnet_vitmatte")
+
         cap_f = cv2.VideoCapture(str(fgr_path))
         cap_p = cv2.VideoCapture(str(pha_path))
         while True:
@@ -230,8 +264,11 @@ class _LoadedClip:
                     ph = max(1, y_bot - y_top)
                     head_cx = float(np.median(xs[ys <= y_top + int(0.18 * ph)]))
                     self.bbox = {"w": rgb.shape[1], "h": rgb.shape[0], "y_top": y_top, "y_bot": y_bot, "head_cx": head_cx}
-            eff_bbox = self.bbox or {"w": rgb.shape[1], "h": rgb.shape[0], "y_top": 117, "y_bot": 962, "head_cx": 366.0}
-            premul = _clean_studio_matte_premul(rgb, alpha, eff_bbox)
+            if use_direct_hq:
+                premul = _direct_hq_matte_premul(rgb, alpha)
+            else:
+                eff_bbox = self.bbox or {"w": rgb.shape[1], "h": rgb.shape[0], "y_top": 117, "y_bot": 962, "head_cx": 366.0}
+                premul = _clean_studio_matte_premul(rgb, alpha, eff_bbox)
             self.sk_images.append(
                 sk.Image.fromarray(
                     premul,
@@ -275,7 +312,12 @@ class TeacherStudioPlayer:
                     oldest_key = next(iter(self._slide_cache))
                     del self._slide_cache[oldest_key]
                 info = self.vidu_clip_map[page]
-                self._slide_cache[page] = _LoadedClip(Path(info["fgr_path"]), Path(info["pha_path"]), bbox=info.get("bbox"))
+                self._slide_cache[page] = _LoadedClip(
+                    Path(info["fgr_path"]),
+                    Path(info["pha_path"]),
+                    bbox=info.get("bbox"),
+                    matte_backend=info.get("matte_backend"),
+                )
             return self._slide_cache[page], True
         return self._fallback_clip, False
 
