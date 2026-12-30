@@ -107,6 +107,7 @@ class RvmMattingBackend(BaseVideoMattingBackend):
         model_path: Path | str = DEFAULT_RVM_MODEL,
         downsample_ratio: float = 0.4,
         output_size: tuple[int, int] | None = (576, 1008),
+        **_ignored: Any,
     ):
         super().__init__(device)
         self.model_path = Path(model_path)
