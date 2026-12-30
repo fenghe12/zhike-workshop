@@ -600,6 +600,7 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
             3: {"fgr_path": vidu_explain["fgr_path"], "pha_path": vidu_explain["pha_path"]},
         },
         fps=float(FPS),
+        max_cache=1,
     )
     takeaway_rgba = _render_takeaway_offscreen(theme, bg_img, ep)
 

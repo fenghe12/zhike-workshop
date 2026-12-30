@@ -127,8 +127,10 @@ class TeacherStudioPlayer:
         teacher_dir: Path | None = None,
         vidu_clip_map: dict[int, dict[str, Any]] | None = None,
         fps: float = 24.0,
+        max_cache: int = 2,
     ):
         self.fps = fps
+        self.max_cache = max(1, int(max_cache))
         self.vidu_clip_map: dict[int, dict[str, Any]] = vidu_clip_map or {}
         self._slide_cache: dict[int, _LoadedClip] = {}
         self._fallback_clip: _LoadedClip | None = None
@@ -144,8 +146,8 @@ class TeacherStudioPlayer:
     def _get_clip(self, page: int | None) -> tuple[_LoadedClip | None, bool]:
         if page is not None and page in self.vidu_clip_map:
             if page not in self._slide_cache:
-                # Keep at most 2 slide clips in memory at once for bounded RAM on 141-slide decks
-                if len(self._slide_cache) >= 2:
+                # Keep bounded clips in memory for RAM efficiency
+                if len(self._slide_cache) >= self.max_cache:
                     oldest_key = next(iter(self._slide_cache))
                     del self._slide_cache[oldest_key]
                 info = self.vidu_clip_map[page]
