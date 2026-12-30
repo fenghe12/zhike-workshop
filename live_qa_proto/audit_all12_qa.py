@@ -76,36 +76,44 @@ def audit_course(slug: str) -> dict[str, Any]:
         b_e = ep["teacher_close_s"] - ep["abs_start_s"]
         tot = ep["abs_end_s"] - ep["abs_start_s"]
 
-        # Face close-up strip (Listening vs Speaking vs Closing)
-        f_tiles = []
-        for lbl, dt in [
-            (f"{qid} L@1.6s", 1.6), (f"{qid} L@-0.3s", max(0.6, l_dur - 0.3)),
-            (f"{qid} S@+0.8s", l_dur + 0.8), (f"{qid} Close@2s", b_e + 2.0),
-        ]:
-            crop = _grab(src, off + dt)[110:450, 1460:1800]
-            crop = cv2.resize(crop, (220, 220), interpolation=cv2.INTER_AREA)
-            cv2.rectangle(crop, (0, 0), (160, 22), (10, 20, 40), -1)
-            cv2.putText(crop, lbl, (5, 16), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 255, 255), 1, cv2.LINE_AA)
-            f_tiles.append(crop)
-        face_rows.append(np.hstack(f_tiles))
-
-        # Quantitative mouth motion (listen vs speak) & board vitality (Beat 0 & Beat 1)
-        l_fs = [_grab(src, off + 0.9 + k * 0.4)[240:330, 1560:1680].astype(np.float32) for k in range(min(8, int((l_dur - 1.3) / 0.4)))]
-        s_fs = [_grab(src, off + l_dur + 0.5 + k * 0.4)[240:330, 1560:1680].astype(np.float32) for k in range(7)]
-        l_mad = float(np.mean([np.mean(np.abs(l_fs[k + 1] - l_fs[k])) for k in range(len(l_fs) - 1)])) if len(l_fs) > 1 else 0.0
-        s_mad = float(np.mean([np.mean(np.abs(s_fs[k + 1] - s_fs[k])) for k in range(len(s_fs) - 1)])) if len(s_fs) > 1 else 0.0
-
+        # Face close-up strip (Listening vs Open Speaking vs Middle Dynamic Board Beat0/Beat1 vs Closing)
         b_dur = max(2.0, b_e - b_s)
         ans0_d = _wav_dur(TTS_DIR / f"{qid}_ans0.wav")
         b0_dur = min(b_dur * 0.78, max(2.0, (ans0_d + 0.25))) if ans0_d else (0.50 * b_dur)
         b1_dur = max(2.0, b_dur - b0_dur)
+
+        f_tiles = []
+        for lbl, dt, x_shift in [
+            (f"{qid} L@1.6s", 1.6, 0), (f"{qid} L@-0.3s", max(0.6, l_dur - 0.3), 0),
+            (f"{qid} Open", l_dur + 0.8, 0),
+            (f"{qid} BoardB0", b_s + 0.45 * b0_dur, 54),
+            (f"{qid} BoardB1", b_s + b0_dur + 0.45 * b1_dur, 54),
+            (f"{qid} Close", b_e + 2.0, 0),
+        ]:
+            x0 = 1460 + x_shift
+            crop = _grab(src, off + dt)[110:450, x0 : min(1920, x0 + 340)]
+            crop = cv2.resize(crop, (200, 200), interpolation=cv2.INTER_AREA)
+            cv2.rectangle(crop, (0, 0), (155, 22), (10, 20, 40), -1)
+            cv2.putText(crop, lbl, (5, 16), cv2.FONT_HERSHEY_SIMPLEX, 0.46, (255, 255, 255), 1, cv2.LINE_AA)
+            f_tiles.append(crop)
+        face_rows.append(np.hstack(f_tiles))
+
+        # Quantitative mouth motion (listen vs open speak vs middle-board explain) & board vitality (Beat 0 & Beat 1)
+        l_fs = [_grab(src, off + 0.9 + k * 0.4)[240:330, 1560:1680].astype(np.float32) for k in range(min(8, int((l_dur - 1.3) / 0.4)))]
+        s_fs = [_grab(src, off + l_dur + 0.5 + k * 0.4)[240:330, 1560:1680].astype(np.float32) for k in range(7)]
+        e_fs = [_grab(src, off + b_s + 1.0 + k * 0.4)[240:330, 1614:1734].astype(np.float32) for k in range(8)]
+        l_mad = float(np.mean([np.mean(np.abs(l_fs[k + 1] - l_fs[k])) for k in range(len(l_fs) - 1)])) if len(l_fs) > 1 else 0.0
+        s_mad = float(np.mean([np.mean(np.abs(s_fs[k + 1] - s_fs[k])) for k in range(len(s_fs) - 1)])) if len(s_fs) > 1 else 0.0
+        e_mad = float(np.mean([np.mean(np.abs(e_fs[k + 1] - e_fs[k])) for k in range(len(e_fs) - 1)])) if len(e_fs) > 1 else 0.0
+
         b0_a = _grab(src, off + b_s + 0.20 * b0_dur).astype(np.float32)
         b0_b = _grab(src, off + b_s + 0.76 * b0_dur).astype(np.float32)
         b1_a = _grab(src, off + b_s + b0_dur + 0.22 * b1_dur).astype(np.float32)
         b1_b = _grab(src, off + b_s + b0_dur + 0.82 * b1_dur).astype(np.float32)
-        mad_b0 = float(np.mean(np.abs(b0_b - b0_a)))
-        mad_b1 = float(np.mean(np.abs(b1_b - b1_a)))
-        mad_sw = float(np.mean(np.abs(b1_a - b0_b)))
+        # Measure board vitality strictly on the left 1340px dynamic stage (x=56..1396, y=222..898) so teacher motion doesn't inflate board score!
+        mad_b0 = float(np.mean(np.abs(b0_b[222:898, 44:1312] - b0_a[222:898, 44:1312])))
+        mad_b1 = float(np.mean(np.abs(b1_b[222:898, 44:1312] - b1_a[222:898, 44:1312])))
+        mad_sw = float(np.mean(np.abs(b1_a[222:898, 44:1312] - b0_b[222:898, 44:1312])))
 
         # Visual row: Karaoke Danmaku | Board Beat 0 | Board Beat 1 | Close Takeaway
         k_fr = _grab(src, off + min(3.0, l_dur * 0.45))
@@ -130,7 +138,8 @@ def audit_course(slug: str) -> dict[str, Any]:
         ep_metrics.append({
             "id": qid, "template": ep["template"],
             "mouth_mad_listen": round(l_mad, 2), "mouth_mad_speak": round(s_mad, 2),
-            "listen_quieter_than_speak": s_mad > l_mad,
+            "mouth_mad_explain": round(e_mad, 2),
+            "listen_quieter_than_speak": (s_mad > l_mad and e_mad > l_mad),
             "board_mad_b0": round(mad_b0, 2), "board_mad_switch": round(mad_sw, 2), "board_mad_b1": round(mad_b1, 2),
             "board_animated": (mad_b0 >= 0.12 and mad_b1 >= 0.12 and mad_sw >= 4.0),
         })

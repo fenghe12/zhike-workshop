@@ -64,16 +64,21 @@ def _tone_colors(tone: str | None, theme: Theme) -> tuple[str, str, str]:
 
 
 def draw_qa_board_header(canvas: sk.Canvas, theme: Theme, ep: dict[str, Any], t: float) -> None:
-    """Crisp pinned student question context bar + answer headline on dynamic PPT board."""
+    """Crisp pinned student question context bar + answer headline strictly inside left 1268px dual-column stage."""
     a = intro(t, 0.0, 0.32)
     student = ep["student"]
     acc = student["accent"]
-    box(canvas, 96, 136, 1728, 56, 14, "#07152B", 0.90 * a)
-    box(canvas, 96, 136, 1728, 56, 14, acc, 0.58 * a, 1.6)
-    box(canvas, 110, 148, 152, 32, 16, acc, 0.22 * a)
-    draw_text(canvas, f"{student['name']} · 提问", 186, 170, 17.5, acc, True, align=0.5, a=a)
-    draw_text(canvas, ep["question_text"], 280, 171, 21.5, theme.ice, False, align=0.0, a=0.96 * a, maxw=1516)
-    draw_math(canvas, ep["topic_title"], 96, 244, sz=39.0, c=theme.white, bold=True, align=0.0, a=a, maxw=1728)
+    box(canvas, 44, 108, 1268, 48, 14, "#07152B", 0.92 * a)
+    box(canvas, 44, 108, 1268, 48, 14, acc, 0.60 * a, 1.6)
+    box(canvas, 56, 117, 134, 30, 15, acc, 0.22 * a)
+    draw_text(canvas, f"{student['name']} · 提问", 123, 138, 16.0, acc, True, align=0.5, a=a)
+    draw_text(canvas, ep["question_text"], 204, 139, 19.0, theme.ice, False, align=0.0, a=0.96 * a, maxw=934)
+    # Live studio teaching indicator pinned cleanly inside top-right corner of question bar (never near teacher!)
+    box(canvas, 1146, 117, 156, 30, 15, "#10B981", 0.22 * a)
+    box(canvas, 1146, 117, 156, 30, 15, "#34D399", 0.72 * a, 1.2)
+    dot(canvas, 1164, 132, 4.8, "#34D399", (0.55 + 0.45 * math.sin(t * 6.0)) * a)
+    draw_text(canvas, "实时动态讲解", 1232, 138, 15.5, "#A7F3D0", True, align=0.5, a=a)
+    draw_math(canvas, ep["topic_title"], 44, 202, sz=32.0, c=theme.white, bold=True, align=0.0, a=a, maxw=1268)
 
 
 def compute_5plus1_weights(
@@ -221,10 +226,10 @@ def _render_compare_live_sim(
     a_l = intro(t, max(0.0, b0_s - 0.05), 0.35)
     a_r = intro(t, max(0.0, b1_s - 0.08), 0.35)
 
-    L_RECT = (96.0, 272.0, 834.0, 626.0)
-    R_RECT = (990.0, 272.0, 834.0, 626.0)
-    l_cue = (L_RECT[0] + 32, L_RECT[1] + L_RECT[3] - 74, L_RECT[2] - 64, 48)
-    r_cue = (R_RECT[0] + 32, R_RECT[1] + R_RECT[3] - 74, R_RECT[2] - 64, 48)
+    L_RECT = (44.0, 222.0, 622.0, 676.0)
+    R_RECT = (690.0, 222.0, 622.0, 676.0)
+    l_cue = (L_RECT[0] + 24, L_RECT[1] + L_RECT[3] - 68, L_RECT[2] - 48, 46)
+    r_cue = (R_RECT[0] + 24, R_RECT[1] + R_RECT[3] - 68, R_RECT[2] - 48, 46)
     weights, outer_a, act_i, cue_p = compute_5plus1_weights(t, beat_times, dur)
 
     l_spec = spec.get("left", {})
@@ -259,41 +264,41 @@ def _render_compare_live_sim(
             n_cnt = min(3, len(nodes))
             cycle_u = ((t - bs) * 0.95) % float(n_cnt)
             act_n = int(cycle_u) % n_cnt
-            nw = 210.0
-            gap = (w - 64 - n_cnt * nw) / max(1, n_cnt - 1) if n_cnt > 1 else 0.0
-            ny = cur_y + 58.0
+            nw = 176.0
+            gap = (w - 56 - n_cnt * nw) / max(1, n_cnt - 1) if n_cnt > 1 else 0.0
+            ny = cur_y + 56.0
             for ni, nd in enumerate(nodes[:3]):
-                nx = x + 32 + ni * (nw + gap) + nw * 0.5
+                nx = x + 28 + ni * (nw + gap) + nw * 0.5
                 is_c = (ni == act_n)
-                box(canvas, nx - nw * 0.5, ny - 50, nw, 100, 16, "#061A2C", 0.95 * aa)
-                box(canvas, nx - nw * 0.5, ny - 50, nw, 100, 16, bc if is_c else theme.ice, (0.95 if is_c else 0.28) * aa, 2.6 if is_c else 1.4)
+                box(canvas, nx - nw * 0.5, ny - 48, nw, 96, 15, "#061A2C", 0.95 * aa)
+                box(canvas, nx - nw * 0.5, ny - 48, nw, 96, 15, bc if is_c else theme.ice, (0.95 if is_c else 0.28) * aa, 2.4 if is_c else 1.4)
                 if is_c:
-                    glow(canvas, nx, ny, 72, bc, 0.22 * aa)
-                draw_math(canvas, nd.get("title", ""), nx, ny - 6, sz=21.5, c="#FFFFFF", bold=True, align=0.5, a=aa, maxw=nw - 18)
-                draw_math(canvas, nd.get("sub", ""), nx, ny + 28, sz=17.0, c=tc if is_c else theme.ice, align=0.5, a=aa, maxw=nw - 18)
+                    glow(canvas, nx, ny, 64, bc, 0.22 * aa)
+                draw_math(canvas, nd.get("title", ""), nx, ny - 6, sz=19.5, c="#FFFFFF", bold=True, align=0.5, a=aa, maxw=nw - 16)
+                draw_math(canvas, nd.get("sub", ""), nx, ny + 26, sz=15.5, c=tc if is_c else theme.ice, align=0.5, a=aa, maxw=nw - 16)
                 if ni < n_cnt - 1:
-                    ax1 = nx + nw * 0.5 + 4
-                    ax2 = nx + nw * 0.5 + gap - 4
-                    arrow(canvas, ax1, ny, ax2, ny, 1.0, bc, w=2.8, head=12.0, a=aa)
+                    ax1 = nx + nw * 0.5 + 3
+                    ax2 = nx + nw * 0.5 + gap - 3
+                    arrow(canvas, ax1, ny, ax2, ny, 1.0, bc, w=2.5, head=10.0, a=aa)
                     if act_n == ni or act_n == ni + 1:
                         traveling_pulse(canvas, ax1, ny, ax2, ny, t, bc, speed=1.1, phase=ni * 0.3, a=aa)
-            cur_y += 132.0
+            cur_y += 128.0
 
         # Optional animated spinning dial + live metric meter
         meter = c_spec.get("meter")
         if meter:
             has_dial = bool(meter.get("dial_label"))
-            mx = x + (310.0 if has_dial else 42.0)
-            mw = w - (352.0 if has_dial else 84.0)
+            mx = x + (216.0 if has_dial else 32.0)
+            mw = w - (248.0 if has_dial else 64.0)
             if has_dial:
-                cx_w, cy_w = x + 166.0, cur_y + 72.0
-                dot(canvas, cx_w, cy_w, 64, bgc, 0.15 * aa)
-                dot(canvas, cx_w, cy_w, 64, bc, 0.72 * aa, stroke=2.8)
+                cx_w, cy_w = x + 118.0, cur_y + 72.0
+                dot(canvas, cx_w, cy_w, 54, bgc, 0.15 * aa)
+                dot(canvas, cx_w, cy_w, 54, bc, 0.72 * aa, stroke=2.6)
                 ang = t * (6.2 if meter.get("jitter") else 2.2)
                 for k in range(3):
                     aa_k = ang + k * (2.0 * math.pi / 3.0)
-                    dot(canvas, cx_w + 50 * math.cos(aa_k), cy_w + 50 * math.sin(aa_k), 7.5, bc, aa)
-                draw_text(canvas, meter["dial_label"], cx_w, cy_w + 7, 20.0, tc, True, align=0.5, a=aa, maxw=114)
+                    dot(canvas, cx_w + 42 * math.cos(aa_k), cy_w + 42 * math.sin(aa_k), 6.5, bc, aa)
+                draw_text(canvas, meter["dial_label"], cx_w, cy_w + 6, 17.5, tc, True, align=0.5, a=aa, maxw=96)
             draw_text(canvas, meter.get("label", ""), mx, cur_y + 34, 21.0, theme.ice, True, align=0.0, a=aa)
             box(canvas, mx, cur_y + 52, mw, 44, 12, "#0B1930", aa)
             base_frac = clamp(float(meter.get("value_pct", 50.0)) / 100.0, 0.04, 1.0)
@@ -346,10 +351,10 @@ def _render_formula_step_derivation(
     a_l = intro(t, max(0.0, b0_s - 0.05), 0.35)
     a_r = intro(t, max(0.0, b1_s - 0.08), 0.35)
 
-    L_RECT = (96.0, 272.0, 834.0, 626.0)
-    R_RECT = (990.0, 272.0, 834.0, 626.0)
-    l_cue = (L_RECT[0] + 32, L_RECT[1] + L_RECT[3] - 74, L_RECT[2] - 64, 48)
-    r_cue = (R_RECT[0] + 32, R_RECT[1] + R_RECT[3] - 74, R_RECT[2] - 64, 48)
+    L_RECT = (44.0, 222.0, 622.0, 676.0)
+    R_RECT = (690.0, 222.0, 622.0, 676.0)
+    l_cue = (L_RECT[0] + 24, L_RECT[1] + L_RECT[3] - 68, L_RECT[2] - 48, 46)
+    r_cue = (R_RECT[0] + 24, R_RECT[1] + R_RECT[3] - 68, R_RECT[2] - 48, 46)
     weights, outer_a, act_i, cue_p = compute_5plus1_weights(t, beat_times, dur)
 
     lc_b, lc_bg, lc_t = _tone_colors(spec.get("left_tone", "accent"), theme)
@@ -402,19 +407,19 @@ def _render_formula_step_derivation(
                 continue
             r_y = start_ry + ri * (row_h + 14.0)
             rc_row = row.get("color", rc_b)
-            # Left input box -> animated arrow -> right result box
-            box(canvas, rx + 34, r_y, 300, row_h, 12, "#07172C", 0.94 * ra)
-            box(canvas, rx + 34, r_y, 300, row_h, 12, theme.ice, 0.25 * ra, 1.2)
-            draw_math(canvas, row.get("lhs", ""), rx + 184, r_y + row_h * 0.5 + 8, sz=21.5, c="#F8FAFC", bold=True, align=0.5, a=ra, maxw=274)
+            # Left input box -> animated arrow -> right result box (native 656px dual-column width)
+            box(canvas, rx + 22, r_y, 218, row_h, 12, "#07172C", 0.94 * ra)
+            box(canvas, rx + 22, r_y, 218, row_h, 12, theme.ice, 0.25 * ra, 1.2)
+            draw_math(canvas, row.get("lhs", ""), rx + 131, r_y + row_h * 0.5 + 7, sz=18.5, c="#F8FAFC", bold=True, align=0.5, a=ra, maxw=202)
 
-            arrow(canvas, rx + 342, r_y + row_h * 0.5, rx + 448, r_y + row_h * 0.5, 1.0, rc_row, w=2.8, head=11.0, a=ra)
-            traveling_pulse(canvas, rx + 342, r_y + row_h * 0.5, rx + 448, r_y + row_h * 0.5, t, rc_row, speed=0.85, phase=ri * 0.25, a=ra)
+            arrow(canvas, rx + 248, r_y + row_h * 0.5, rx + 336, r_y + row_h * 0.5, 1.0, rc_row, w=2.5, head=10.0, a=ra)
+            traveling_pulse(canvas, rx + 248, r_y + row_h * 0.5, rx + 336, r_y + row_h * 0.5, t, rc_row, speed=0.85, phase=ri * 0.25, a=ra)
             if row.get("arrow_txt"):
-                draw_text(canvas, row["arrow_txt"], rx + 395, r_y + row_h * 0.5 - 12, 14.5, rc_t, True, align=0.5, a=ra, maxw=104)
+                draw_text(canvas, row["arrow_txt"], rx + 292, r_y + row_h * 0.5 - 12, 13.0, rc_t, True, align=0.5, a=ra, maxw=88)
 
-            box(canvas, rx + 456, r_y, 344, row_h, 12, "#0A2434", 0.94 * ra)
-            box(canvas, rx + 456, r_y, 344, row_h, 12, rc_row, 0.78 * ra, 1.8)
-            draw_math(canvas, row.get("rhs", ""), rx + 628, r_y + row_h * 0.5 + 8, sz=22.0, c="#FFFFFF", bold=True, align=0.5, a=ra, maxw=318)
+            box(canvas, rx + 344, r_y, 256, row_h, 12, "#0A2434", 0.94 * ra)
+            box(canvas, rx + 344, r_y, 256, row_h, 12, rc_row, 0.78 * ra, 1.8)
+            draw_math(canvas, row.get("rhs", ""), rx + 472, r_y + row_h * 0.5 + 7, sz=19.0, c="#FFFFFF", bold=True, align=0.5, a=ra, maxw=236)
 
         if spec.get("result_badge"):
             res_a = a_r * intro(t, b1_s + b1_dur * 0.65, 0.35)
@@ -447,41 +452,41 @@ def _render_mechanism_flow_pipeline(
     a_l = intro(t, max(0.0, b0_s - 0.04), 0.35)
     a_r = intro(t, max(0.0, b1_s - 0.08), 0.35)
 
-    # Top full-width live pipeline rail
+    # Top full-width live pipeline rail (native 1340px dual-column width)
     stages = spec.get("stages", [])[:4]
     n_st = max(1, len(stages))
-    stage_box = (96.0, 270.0, 1728.0, 214.0)
+    stage_box = (44.0, 222.0, 1268.0, 206.0)
     if a_top > 0.01:
         panel(canvas, *stage_box, theme, r=20.0, light=False, active=True, a=a_top)
         box(canvas, *stage_box, 20.0, theme.accent, 0.55 * a_top, 1.8)
-        nw = min(345.0, (1640.0 - (n_st - 1) * 76.0) / n_st)
-        gap = (1640.0 - n_st * nw) / max(1, n_st - 1) if n_st > 1 else 0.0
+        nw = min(264.0, (1208.0 - (n_st - 1) * 52.0) / n_st)
+        gap = (1208.0 - n_st * nw) / max(1, n_st - 1) if n_st > 1 else 0.0
         cyc = (t * 0.85) % float(n_st)
         act_st = int(cyc) % n_st
-        ny = 378.0
+        ny = 325.0
         for i, st in enumerate(stages):
-            nx = 140.0 + i * (nw + gap) + nw * 0.5
+            nx = 74.0 + i * (nw + gap) + nw * 0.5
             is_c = (i == act_st)
             sc_b, sc_bg, sc_t = _tone_colors(st.get("tone"), theme)
-            box(canvas, nx - nw * 0.5, ny - 70, nw, 140, 16, "#061529", 0.95 * a_top)
-            box(canvas, nx - nw * 0.5, ny - 70, nw, 140, 16, sc_b if is_c else theme.ice, (0.95 if is_c else 0.28) * a_top, 2.8 if is_c else 1.4)
+            box(canvas, nx - nw * 0.5, ny - 66, nw, 132, 16, "#061529", 0.95 * a_top)
+            box(canvas, nx - nw * 0.5, ny - 66, nw, 132, 16, sc_b if is_c else theme.ice, (0.95 if is_c else 0.28) * a_top, 2.6 if is_c else 1.4)
             if is_c:
-                glow(canvas, nx, ny, 96, sc_b, 0.22 * a_top)
-            box(canvas, nx - nw * 0.5 + 14, ny - 56, 48, 26, 13, sc_bg, 0.30 * a_top)
-            draw_en(canvas, f"0{i+1}", nx - nw * 0.5 + 38, ny - 37, 15.0, sc_t, a_top, align=0.5)
-            draw_math(canvas, st.get("title", ""), nx, ny - 8, sz=22.5, c="#FFFFFF", bold=True, align=0.5, a=a_top, maxw=nw - 28)
-            draw_math(canvas, st.get("sub", ""), nx, ny + 32, sz=18.0, c=sc_t if is_c else theme.ice, align=0.5, a=a_top, maxw=nw - 28)
+                glow(canvas, nx, ny, 84, sc_b, 0.22 * a_top)
+            box(canvas, nx - nw * 0.5 + 12, ny - 54, 44, 24, 12, sc_bg, 0.30 * a_top)
+            draw_en(canvas, f"0{i+1}", nx - nw * 0.5 + 34, ny - 36, 14.0, sc_t, a_top, align=0.5)
+            draw_math(canvas, st.get("title", ""), nx, ny - 6, sz=20.5, c="#FFFFFF", bold=True, align=0.5, a=a_top, maxw=nw - 22)
+            draw_math(canvas, st.get("sub", ""), nx, ny + 30, sz=16.5, c=sc_t if is_c else theme.ice, align=0.5, a=a_top, maxw=nw - 22)
             if i < n_st - 1:
-                ax1 = nx + nw * 0.5 + 6
-                ax2 = nx + nw * 0.5 + gap - 6
-                arrow(canvas, ax1, ny, ax2, ny, 1.0, theme.accent, w=3.2, head=13.0, a=a_top)
+                ax1 = nx + nw * 0.5 + 5
+                ax2 = nx + nw * 0.5 + gap - 5
+                arrow(canvas, ax1, ny, ax2, ny, 1.0, theme.accent, w=2.8, head=11.0, a=a_top)
                 traveling_pulse(canvas, ax1, ny, ax2, ny, t, theme.highlight, speed=0.95, phase=i * 0.28, a=a_top)
 
     # Bottom dual cards with 5+1 spotlight
-    L_RECT = (96.0, 512.0, 834.0, 386.0)
-    R_RECT = (990.0, 512.0, 834.0, 386.0)
-    l_cue = (L_RECT[0] + 32, L_RECT[1] + L_RECT[3] - 70, L_RECT[2] - 64, 46)
-    r_cue = (R_RECT[0] + 32, R_RECT[1] + R_RECT[3] - 70, R_RECT[2] - 64, 46)
+    L_RECT = (44.0, 448.0, 622.0, 450.0)
+    R_RECT = (690.0, 448.0, 622.0, 450.0)
+    l_cue = (L_RECT[0] + 24, L_RECT[1] + L_RECT[3] - 66, L_RECT[2] - 48, 44)
+    r_cue = (R_RECT[0] + 24, R_RECT[1] + R_RECT[3] - 66, R_RECT[2] - 48, 44)
     weights, outer_a, act_i, cue_p = compute_5plus1_weights(t, beat_times, dur)
 
     l_spec = spec.get("left", {})
@@ -582,10 +587,10 @@ def _render_plot_and_curve_live(
     a_l = intro(t, max(0.0, b0_s - 0.05), 0.35)
     a_r = intro(t, max(0.0, b1_s - 0.08), 0.35)
 
-    L_RECT = (96.0, 272.0, 960.0, 626.0)
-    R_RECT = (1088.0, 272.0, 736.0, 626.0)
-    l_cue = (L_RECT[0] + 32, L_RECT[1] + L_RECT[3] - 74, L_RECT[2] - 64, 48)
-    r_cue = (R_RECT[0] + 32, R_RECT[1] + R_RECT[3] - 74, R_RECT[2] - 64, 48)
+    L_RECT = (44.0, 222.0, 712.0, 676.0)
+    R_RECT = (780.0, 222.0, 532.0, 676.0)
+    l_cue = (L_RECT[0] + 24, L_RECT[1] + L_RECT[3] - 68, L_RECT[2] - 48, 46)
+    r_cue = (R_RECT[0] + 24, R_RECT[1] + R_RECT[3] - 68, R_RECT[2] - 48, 46)
     weights, outer_a, act_i, cue_p = compute_5plus1_weights(t, beat_times, dur)
 
     lc_b, lc_bg, lc_t = _tone_colors(spec.get("left_tone", "accent"), theme)
@@ -597,7 +602,7 @@ def _render_plot_and_curve_live(
         _draw_card_base(canvas, L_RECT, theme, lc_b, active=(act_i == 0), a=a_l)
         _draw_card_badge(canvas, lx + 28, ly + 22, spec.get("plot_badge", "动态原理曲线"), lc_b, lc_bg, lc_t, a_l)
 
-        px0, py0, pw, ph = lx + 92.0, ly + 86.0, lw - 140.0, 412.0
+        px0, py0, pw, ph = lx + 82.0, ly + 84.0, lw - 116.0, 456.0
         box(canvas, px0, py0, pw, ph, 14, "#051020", 0.94 * a_l)
         # Subtle grid lines
         for gi in range(1, 5):
@@ -729,10 +734,10 @@ def _render_memory_or_hierarchy(
     a_l = intro(t, max(0.0, b0_s - 0.05), 0.35)
     a_r = intro(t, max(0.0, b1_s - 0.08), 0.35)
 
-    L_RECT = (96.0, 272.0, 834.0, 626.0)
-    R_RECT = (990.0, 272.0, 834.0, 626.0)
-    l_cue = (L_RECT[0] + 32, L_RECT[1] + L_RECT[3] - 74, L_RECT[2] - 64, 48)
-    r_cue = (R_RECT[0] + 32, R_RECT[1] + R_RECT[3] - 74, R_RECT[2] - 64, 48)
+    L_RECT = (44.0, 222.0, 622.0, 676.0)
+    R_RECT = (690.0, 222.0, 622.0, 676.0)
+    l_cue = (L_RECT[0] + 24, L_RECT[1] + L_RECT[3] - 68, L_RECT[2] - 48, 46)
+    r_cue = (R_RECT[0] + 24, R_RECT[1] + R_RECT[3] - 68, R_RECT[2] - 48, 46)
     weights, outer_a, act_i, cue_p = compute_5plus1_weights(t, beat_times, dur)
 
     l_spec = spec.get("left", {})
@@ -839,9 +844,9 @@ def _render_memory_or_hierarchy(
                 box(canvas, rx + 32, ry + 78, rw - 64, 104, 14, "#051020", 0.92 * a_r)
                 for ci, cl in enumerate(code_ls[:2]):
                     draw_math(canvas, cl, rx + 52, ry + 116 + ci * 40, sz=20.0, c="#E2E8F0" if ci == 0 else rc_t, a=a_r, maxw=rw - 104)
-            box(canvas, rx + 42, ry + 204, 490, 280, 14, "#F8FAFC", a_r)
-            box(canvas, rx + 42, ry + 204, 490, 34, 10, "#CBD5E1", a_r)
-            draw_en(canvas, r_spec.get("win_title", "Live Canvas"), rx + 64, ry + 228, 16, "#0F172A", a_r)
+            box(canvas, rx + 22, ry + 204, 348, 290, 14, "#F8FAFC", a_r)
+            box(canvas, rx + 22, ry + 204, 348, 34, 10, "#CBD5E1", a_r)
+            draw_en(canvas, r_spec.get("win_title", "Live Canvas"), rx + 40, ry + 228, 15.0, "#0F172A", a_r)
             evs = r_spec.get("events", [
                 {"xf": 0.25, "yf": 0.45, "label": "dot#1"},
                 {"xf": 0.54, "yf": 0.72, "label": "dot#2"},
@@ -852,19 +857,19 @@ def _render_memory_or_hierarchy(
                 ct = b1_s + b1_dur * (0.12 + 0.30 * ei)
                 if t >= ct:
                     shown_n += 1
-                    px_c = rx + 42 + float(ev["xf"]) * 490
-                    py_c = ry + 238 + float(ev["yf"]) * 246
+                    px_c = rx + 22 + float(ev["xf"]) * 348
+                    py_c = ry + 238 + float(ev["yf"]) * 256
                     u_c = ease_out_cubic(clamp((t - ct) / 0.35))
                     # Continuous gentle radar ring on most recently placed dot!
                     rip = ((t - ct) % 1.4) / 1.4
-                    dot(canvas, px_c, py_c, 18 + 26 * rip, "#0284C7", 0.48 * (1.0 - rip) * a_r, stroke=2.2)
-                    dot(canvas, px_c, py_c, 19 * u_c, "#0EA5E9", a_r)
-                    draw_en(canvas, ev["label"], px_c, py_c + 38, 16, "#0369A1", a_r, align=0.5)
-            box(canvas, rx + 556, ry + 204, 240, 280, 14, "#0A2438", a_r)
-            draw_text(canvas, r_spec.get("list_title", "显示列表"), rx + 676, ry + 240, 18, rc_t, True, align=0.5, a=a_r)
+                    dot(canvas, px_c, py_c, 16 + 24 * rip, "#0284C7", 0.48 * (1.0 - rip) * a_r, stroke=2.2)
+                    dot(canvas, px_c, py_c, 17 * u_c, "#0EA5E9", a_r)
+                    draw_en(canvas, ev["label"], px_c, py_c + 34, 15, "#0369A1", a_r, align=0.5)
+            box(canvas, rx + 386, ry + 204, 214, 290, 14, "#0A2438", a_r)
+            draw_text(canvas, r_spec.get("list_title", "显示列表"), rx + 493, ry + 240, 17.0, rc_t, True, align=0.5, a=a_r)
             for di in range(shown_n):
-                box(canvas, rx + 576, ry + 264 + di * 64, 200, 48, 10, rc_bg, 0.26 * a_r)
-                draw_en(canvas, f"[{di}] {evs[di]['label']}", rx + 676, ry + 295 + di * 64, 19, "#FFFFFF", a_r, align=0.5)
+                box(canvas, rx + 402, ry + 264 + di * 64, 182, 48, 10, rc_bg, 0.26 * a_r)
+                draw_en(canvas, f"[{di}] {evs[di]['label']}", rx + 493, ry + 295 + di * 64, 17.5, "#FFFFFF", a_r, align=0.5)
         else:
             blocks = r_spec.get("blocks") or []
             for bi, blk in enumerate(blocks[:3]):
@@ -902,11 +907,11 @@ def _render_figure_zoom_callout(
     a_c0 = intro(t, max(0.0, b0_s - 0.04), 0.35)
     a_c1 = intro(t, max(0.0, b1_s - 0.08), 0.35)
 
-    FIG_STAGE = (96.0, 272.0, 960.0, 626.0)
-    C0_RECT = (1088.0, 272.0, 736.0, 298.0)
-    C1_RECT = (1088.0, 600.0, 736.0, 298.0)
-    c0_cue = (C0_RECT[0] + 28, C0_RECT[1] + C0_RECT[3] - 64, C0_RECT[2] - 56, 44)
-    c1_cue = (C1_RECT[0] + 28, C1_RECT[1] + C1_RECT[3] - 64, C1_RECT[2] - 56, 44)
+    FIG_STAGE = (44.0, 222.0, 712.0, 676.0)
+    C0_RECT = (780.0, 222.0, 532.0, 326.0)
+    C1_RECT = (780.0, 572.0, 532.0, 326.0)
+    c0_cue = (C0_RECT[0] + 22, C0_RECT[1] + C0_RECT[3] - 60, C0_RECT[2] - 44, 42)
+    c1_cue = (C1_RECT[0] + 22, C1_RECT[1] + C1_RECT[3] - 60, C1_RECT[2] - 44, 42)
     weights, outer_a, act_i, cue_p = compute_5plus1_weights(t, beat_times, dur)
 
     c0_b, c0_bg, c0_t = _tone_colors(spec.get("card0", {}).get("tone", "accent"), theme)
@@ -983,9 +988,18 @@ def render_dynamic_ppt_board(
     dur: float,
     beat_times: list[tuple[float, float]],
 ) -> None:
-    """Render any Q&A episode's dynamic PPT board purely from its declarative `board_spec` JSON."""
+    """Render any Q&A episode's dynamic PPT board inside left 1340px Studio Dual-Column stage.
+
+    Tier-2 bespoke physics/geometry/math/CS/astro mechanism simulations take priority whenever
+    `mechanism_id` is configured; Tier-1 universal 6-template engine handles all conceptual boards.
+    """
     draw_qa_board_header(canvas, theme, ep, t)
     spec = ep.get("board_spec") or {}
+    mech_id = ep.get("mechanism_id") or spec.get("mechanism_id")
+    if mech_id:
+        from custom_qa_animations import render_custom_mechanism
+        if render_custom_mechanism(canvas, theme, ep, mech_id, t, dur, beat_times):
+            return
     tpl = spec.get("template", "compare_live_sim")
     if tpl == "formula_step_derivation":
         _render_formula_step_derivation(canvas, theme, ep, spec, t, dur, beat_times)

@@ -369,6 +369,35 @@ def generate_all_vidu(courses: list[dict[str, Any]], tts_map: dict[str, dict[str
                 ],
             })
 
+            # Clip 3: Middle Dynamic PPT / Custom Mechanism live lip-synced & board-gesturing explanation (Beat 0 + Beat 1)!
+            ans0_arr, _ = _read_wav_i16(Path(tts_map[f"{qid}_ans0"]["wav_path"]))
+            ans1_arr, _ = _read_wav_i16(Path(tts_map[f"{qid}_ans1"]["wav_path"]))
+            ans_lead_n = int(round(0.35 * SR))
+            ans_gap_n = int(round(0.32 * SR))
+            ans_tail_n = int(round(0.72 * SR))
+            body_e = np.concatenate([
+                np.zeros(ans_lead_n, dtype=np.int16), ans0_arr,
+                np.zeros(ans_gap_n, dtype=np.int16), ans1_arr,
+            ])
+            b1_split_s = round((ans_lead_n + len(ans0_arr) + ans_gap_n) / float(SR), 2)
+            raw_e = (len(body_e) + ans_tail_n) / float(SR)
+            total_e = round(math.ceil(raw_e * 2.0) / 2.0, 1)
+            pad_e = max(ans_tail_n, int(round((total_e + 0.30) * SR)) - len(body_e))
+            vidu_e_wav = TMP_DIR / f"{qid}_explain_vidu.wav"
+            _write_wav_i16(vidu_e_wav, np.concatenate([body_e, np.zeros(pad_e, dtype=np.int16)]), SR)
+            g_b0 = gestures["S10"]["prompt"]
+            g_b1 = gestures["S12"]["prompt"] if (len(clip_specs) % 2 == 0) else gestures["S18"]["prompt"]
+            clip_specs.append({
+                "clip_id": f"{qid}_explain",
+                "local_wav": str(vidu_e_wav),
+                "dur_s": total_e,
+                "b1_split_s": b1_split_s,
+                "prompt_timeline": [
+                    {"start": 0.0, "end": min(round(total_e - 1.0, 2), b1_split_s), "prompt": f"{BASE_CHARACTER_PROMPT} {g_b0}"},
+                    {"start": min(round(total_e - 1.0, 2), b1_split_s), "end": round(total_e, 2), "prompt": f"{BASE_CHARACTER_PROMPT} {g_b1}"},
+                ],
+            })
+
     pending = [cs for cs in clip_specs if not ((VIDU_DIR / f"{cs['clip_id']}_fgr.mp4").is_file() and (VIDU_DIR / f"{cs['clip_id']}_pha.mp4").is_file())]
     print(f"Vidu S3 clips: total={len(clip_specs)}, cached={len(clip_specs)-len(pending)}, pending={len(pending)}", flush=True)
 

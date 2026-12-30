@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT / "live_qa_proto"))
 from all12_qa_specs import get_resolved_courses
 from dynamic_ppt_engine import render_dynamic_ppt_board
 from skia_primitives import (
+    TEMPLATE_DISPATCH,
     box,
     clamp,
     dot,
@@ -403,11 +404,85 @@ def draw_live_danmaku_bubble(
     canvas.restore()
 
 
-def _draw_morph_in_screen(canvas: sk.Canvas, ctx_rgba: np.ndarray, ctx_img: sk.Image, theme: Any, morph_u: float, target_a: float) -> None:
-    """Smooth 0.42s morph from full-screen main lecture (morph_u=0) into 3D tilted curved studio screen (morph_u=1)."""
+def _build_clean_context_screen(
+    course: dict[str, Any],
+    ep: dict[str, Any],
+    theme: Any,
+    raw_ctx_rgba: np.ndarray,
+) -> tuple[np.ndarray, bool]:
+    """Eliminate double-teacher Danmaku frames whenever a Q&A inserts after a teacher-present main slide.
+
+    If `insert_after_page` in the course's storyboard has `teacher_host=True` (or `hero_cover`), renders
+    a clean teacher-free Skia slide frame directly from `storyboard.json` + `extracted_deck.json` so the
+    left 3D curved studio screen NEVER contains a duplicate mini-teacher next to the live listening lecturer.
+    """
+    run_slug = course.get("run_slug")
+    if not run_slug:
+        return raw_ctx_rgba, False
+    run_dir = ROOT / "smartcourse_film_proto" / "runs" / run_slug
+    sb_p = run_dir / "storyboard.json"
+    dk_p = run_dir / "extracted_deck.json"
+    if not (sb_p.is_file() and dk_p.is_file()):
+        return raw_ctx_rgba, False
+
+    sb = json.loads(sb_p.read_text(encoding="utf-8"))
+    page_num = int(ep["insert_after_page"])
+    sl = next((s for s in sb.get("slides", []) if int(s["page"]) == page_num), None)
+    if sl is None:
+        return raw_ctx_rgba, False
+
+    is_teacher_slide = bool(sl["teacher_host"]) if "teacher_host" in sl else (sl.get("template") == "hero_cover")
+    if not is_teacher_slide:
+        return raw_ctx_rgba, False
+
+    dk = json.loads(dk_p.read_text(encoding="utf-8"))
+    d_sl = next((s for s in dk.get("slides", []) if int(s["visible_page"]) == page_num), {})
+    assets: dict[str, str] = {}
+    if d_sl.get("slide_png"):
+        assets["slide_png"] = d_sl["slide_png"]
+    for im in d_sl.get("embedded_images", []):
+        assets[im["asset_key"]] = im["path"]
+
+    tpl = sl.get("template", "concept_cards")
+    rfn = TEMPLATE_DISPATCH.get(tpl)
+    if rfn is None:
+        return raw_ctx_rgba, False
+
+    sl_clean = {**sl, "teacher_host": False}
+    n_beats = max(1, len(sl.get("beats") or []))
+    dur = max(6.0, n_beats * 3.0)
+    bt = [(i * (dur / n_beats), (i + 1) * (dur / n_beats)) for i in range(n_beats)]
+
+    csurf = sk.Surface(W, H)
+    cc = csurf.getCanvas()
+    cc.clear(sk.Color(0, 0, 0, 0))
+    box(cc, 48, 134, W - 96, 804, 0, grad_paint(48, 134, W * 0.5, 938, [theme.dark_card, theme.dark_glass], 0.96))
+    rfn(cc, theme, sl_clean, dur * 0.88, dur, bt, assets)
+    full_rgba = csurf.makeImageSnapshot().toarray(colorType=sk.ColorType.kRGBA_8888_ColorType)
+    crop_rgba = np.ascontiguousarray(full_rgba[134:938, 48 : W - 48, :])
+    return crop_rgba, True
+
+
+def _draw_morph_in_screen(
+    canvas: sk.Canvas,
+    ctx_rgba: np.ndarray,
+    raw_ctx_img: sk.Image,
+    theme: Any,
+    morph_u: float,
+    target_a: float,
+    is_teacher_cut: bool = False,
+) -> None:
+    """Smooth 0.42s morph from full-screen main lecture (morph_u=0) into 3D tilted curved studio screen (morph_u=1).
+
+    When the paused main-course slide already had a teacher (`is_teacher_cut=True`), smoothly crossfades into
+    the clean teacher-free 3D screen instead of shrinking the old teacher onto the left side.
+    """
     u = smooth(clamp(morph_u))
     if u >= 0.995:
         draw_curved_3d_screen(canvas, ctx_rgba, theme, a=target_a)
+        return
+    if is_teacher_cut:
+        draw_curved_3d_screen(canvas, ctx_rgba, theme, a=target_a * u)
         return
     # Draw shrinking flat main slide fading out while curved 3D screen smoothly scales & fades in!
     flat_a = 1.0 - u
@@ -418,7 +493,7 @@ def _draw_morph_in_screen(canvas: sk.Canvas, ctx_rgba: np.ndarray, ctx_img: sk.I
         fh = mix(float(H), 754.0, u)
         pt = sk.Paint(AntiAlias=True)
         pt.setAlphaf(flat_a)
-        canvas.drawImageRect(ctx_img, sk.Rect.MakeXYWH(0, 0, W, H), sk.Rect.MakeXYWH(fx, fy, fw, fh), sk.SamplingOptions(sk.FilterMode.kLinear), pt)
+        canvas.drawImageRect(raw_ctx_img, sk.Rect.MakeXYWH(0, 0, W, H), sk.Rect.MakeXYWH(fx, fy, fw, fh), sk.SamplingOptions(sk.FilterMode.kLinear), pt)
     if u > 0.05:
         draw_curved_3d_screen(canvas, ctx_rgba, theme, a=target_a * u)
 
@@ -454,6 +529,7 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
     tts = manifest["tts"]
     char_info = manifest["char_timings"][qid]
     vidu_open = manifest["vidu"][f"{qid}_listen_open"]
+    vidu_explain = manifest["vidu"][f"{qid}_explain"]
     vidu_close = manifest["vidu"][f"{qid}_close"]
 
     stu_wav = _read_wav_i16(Path(tts[f"{qid}_student"]["wav_path"]))
@@ -511,15 +587,17 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
 
     base_p = Path(course["base_video"])
     cut_t = float(ep["insert_time_s"])
-    ctx_rgba = _extract_frame_rgba(base_p, max(0.0, cut_t - 0.55), f"{qid}_pre")
+    raw_ctx_rgba = _extract_frame_rgba(base_p, max(0.0, cut_t - 0.55), f"{qid}_pre")
+    ctx_rgba, is_teacher_cut = _build_clean_context_screen(course, ep, theme, raw_ctx_rgba)
     nxt_rgba = _extract_frame_rgba(base_p, cut_t + 0.15, f"{qid}_post")
-    ctx_img = sk.Image.fromarray(ctx_rgba, colorType=sk.ColorType.kRGBA_8888_ColorType, alphaType=sk.AlphaType.kUnpremul_AlphaType)
+    raw_ctx_img = sk.Image.fromarray(raw_ctx_rgba, colorType=sk.ColorType.kRGBA_8888_ColorType, alphaType=sk.AlphaType.kUnpremul_AlphaType)
     nxt_img = sk.Image.fromarray(nxt_rgba, colorType=sk.ColorType.kRGBA_8888_ColorType, alphaType=sk.AlphaType.kUnpremul_AlphaType)
 
     teacher_player = TeacherStudioPlayer(
         vidu_clip_map={
             1: {"fgr_path": vidu_open["fgr_path"], "pha_path": vidu_open["pha_path"]},
             2: {"fgr_path": vidu_close["fgr_path"], "pha_path": vidu_close["pha_path"]},
+            3: {"fgr_path": vidu_explain["fgr_path"], "pha_path": vidu_explain["pha_path"]},
         },
         fps=float(FPS),
     )
@@ -550,9 +628,9 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
 
         if gt < t_p3:
             t_loc = gt
-            # 0.42s smooth cinematic morph-in from full-screen main slide -> 3D tilted curved studio screen!
+            # 0.42s smooth cinematic morph-in (or zero-double-teacher crossfade on teacher-present main slides!)
             morph_u = clamp(t_loc / 0.42)
-            _draw_morph_in_screen(canvas, ctx_rgba, ctx_img, theme, morph_u, target_a=0.88 if t_loc < listen_dur else 0.94)
+            _draw_morph_in_screen(canvas, ctx_rgba, raw_ctx_img, theme, morph_u, target_a=0.88 if t_loc < listen_dur else 0.94, is_teacher_cut=is_teacher_cut)
 
             if t_loc < listen_dur - 0.10 and morph_u > 0.35:
                 pa = clamp((morph_u - 0.35) / 0.65)
@@ -561,7 +639,12 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
                 draw_text(canvas, "⏸ 主课暂停 · 课堂实时答疑", 240, 207, 17.5, theme.ice, True, align=0.5, a=pa)
 
             t_glide = ease_out_cubic(clamp(t_loc / 0.42))
-            teacher_player.draw(canvas, theme, gt, presence=t_glide, slide_dx=240.0 * (1.0 - t_glide), page=1, t_loc=t_loc)
+            t_dx = 0.0 if is_teacher_cut else (240.0 * (1.0 - t_glide))
+            teacher_player.draw(canvas, theme, gt, presence=t_glide, slide_dx=t_dx, page=1, t_loc=t_loc)
+            if is_teacher_cut and morph_u < 0.99:
+                pt_old = sk.Paint(AntiAlias=True)
+                pt_old.setAlphaf(1.0 - smooth(morph_u))
+                canvas.drawImage(raw_ctx_img, 0, 0, sk.SamplingOptions(sk.FilterMode.kLinear), pt_old)
 
             if morph_u > 0.40:
                 ba = clamp((morph_u - 0.40) / 0.60)
@@ -581,12 +664,17 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
 
         elif gt < t_p4:
             t_loc = gt - t_p3
+            # Studio Dual-Column Stage: Left 1340px Dynamic PPT / Custom Mechanism + Right Live Lip-Synced Teacher!
             render_dynamic_ppt_board(canvas, theme, ep, t_loc, p3_dur, ans_beat_times)
-            draw_chrome(canvas, theme, "动态答疑", ep["badge"], course["course_code"], ep["insert_after_page"], tot_slides, t_loc, p3_dur, teacher_on_screen=False)
+            slide_in = smooth(clamp(t_loc / 0.32))
+            slide_out = smooth(clamp((t_loc - (p3_dur - 0.32)) / 0.32))
+            t_shift = 54.0 * slide_in * (1.0 - slide_out)
+            teacher_player.draw(canvas, theme, gt, presence=1.0, slide_dx=t_shift, page=3, t_loc=t_loc)
+            draw_chrome(canvas, theme, "动态答疑", ep["badge"], course["course_code"], ep["insert_after_page"], tot_slides, t_loc, p3_dur, teacher_on_screen=True)
             if b0_s <= t_loc <= b0_e + 0.18:
-                draw_subtitle_pill(canvas, theme, ep["answer_beats"][0]["subtitle"], a=1.0, teacher_on_screen=False, beat_prog=clamp((t_loc - b0_s) / max(0.2, b0_e - b0_s)))
+                draw_subtitle_pill(canvas, theme, ep["answer_beats"][0]["subtitle"], a=1.0, teacher_on_screen=True, beat_prog=clamp((t_loc - b0_s) / max(0.2, b0_e - b0_s)))
             elif b1_s <= t_loc <= b1_e + 0.25:
-                draw_subtitle_pill(canvas, theme, ep["answer_beats"][1]["subtitle"], a=1.0, teacher_on_screen=False, beat_prog=clamp((t_loc - b1_s) / max(0.2, b1_e - b1_s)))
+                draw_subtitle_pill(canvas, theme, ep["answer_beats"][1]["subtitle"], a=1.0, teacher_on_screen=True, beat_prog=clamp((t_loc - b1_s) / max(0.2, b1_e - b1_s)))
 
         else:
             t_loc = gt - t_p4
@@ -613,7 +701,8 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
     assert proc.wait() == 0, f"ffmpeg failed for {qid}"
     print(f"  [EP OK] {qid} ({ep['badge']}, {ep['board_spec']['template']}): {total_dur:.1f}s", flush=True)
     return {
-        "id": qid, "badge": ep["badge"], "template": ep["board_spec"]["template"],
+        "id": qid, "badge": ep["badge"], "template": ep.get("mechanism_id") or ep["board_spec"]["template"],
+        "is_custom_mechanism": bool(ep.get("mechanism_id")),
         "insert_after_page": ep["insert_after_page"], "insert_time_s": cut_t,
         "student_name": ep["student"]["name"], "question_text": ep["question_text"],
         "episode_mp4": str(ep_mp4), "dur_s": round(total_dur, 3),

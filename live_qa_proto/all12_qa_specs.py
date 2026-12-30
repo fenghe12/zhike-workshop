@@ -1529,6 +1529,34 @@ COURSES: list[dict[str, Any]] = [
 ]
 
 
+# Tier-2 Bespoke Scientific, Physics, Geometry, Astro, AI & CS Mechanism Animations (19 episodes across all 12 courses)
+EPISODE_MECHANISM_MAP: dict[str, str] = {
+    "c01_q1": "stanax_event_loop_sim",
+    "c01_q4": "stanax_rubberband_canvas",
+    "c02_q1": "prob_sample_space_crop",
+    "c03_q2": "wpi_bar_vs_hist_morph",
+    "c04_q1": "ill_recursive_tree_growth",
+    "c05_q1": "oregon_3d_basis_span",
+    "c05_q2": "oregon_4x4_homogeneous_shear",
+    "c05_q4": "oregon_matrix_order_3d",
+    "c06_q1": "astro_cmb_standard_ruler",
+    "c06_q3": "astro_baryon_spring_osc",
+    "c07_q1": "texas_quasar_light_cone",
+    "c07_q2": "texas_accretion_disk_sim",
+    "c08_q1": "bio_habitat_grain_sim",
+    "c09_q1": "bbn_deuterium_reaction_sim",
+    "c10_q1": "ai_xor_space_warp_sim",
+    "c10_q3": "ai_backprop_network_sim",
+    "c11_q1": "physics_displacement_vs_path",
+    "c12_q1": "gd_parabola_regimes_sim",
+    "c12_q2": "gd_zigzag_osc_sim",
+}
+for _c in COURSES:
+    for _ep in _c["episodes"]:
+        if _ep["id"] in EPISODE_MECHANISM_MAP:
+            _ep["mechanism_id"] = EPISODE_MECHANISM_MAP[_ep["id"]]
+
+
 def get_resolved_courses(selected_slugs: set[str] | None = None) -> list[dict[str, Any]]:
     """Return courses with exact slide-boundary `insert_time_s` resolved from each course's render_timeline.json."""
     out: list[dict[str, Any]] = []
@@ -1547,7 +1575,8 @@ def get_resolved_courses(selected_slugs: set[str] | None = None) -> list[dict[st
 
 if __name__ == "__main__":
     tot_eps = sum(len(c["episodes"]) for c in COURSES)
-    print(f"Configured {len(COURSES)} courses, {tot_eps} total live-danmaku Q&A episodes!")
+    tot_mech = sum(1 for c in COURSES for e in c["episodes"] if e.get("mechanism_id"))
+    print(f"Configured {len(COURSES)} courses, {tot_eps} total live-danmaku Q&A episodes ({tot_mech} Tier-2 custom mechanisms)!")
     for c in COURSES:
-        tpls = [e["board_spec"]["template"] for e in c["episodes"]]
+        tpls = [e.get("mechanism_id") or e["board_spec"]["template"] for e in c["episodes"]]
         print(f"  {c['slug']:18s} ({c['group']:14s}) theme={c['theme_id']:17s} eps={len(c['episodes'])} tpls={tpls}")
