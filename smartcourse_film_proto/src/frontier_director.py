@@ -174,13 +174,24 @@ def call_frontier_llm(
                 f"- {p.resolve()}" for p in imgs
             )
         full_prompt = f"{system_prompt}\n\n{user_prompt}{img_note}"
-        cmd = [agy_bin, "-p", "--output-format", "text"]
+        cmd = [agy_bin, "--output-format", "text", "--mode", "auto", "--effort", "medium", "--print-timeout", f"{int(timeout_s)}s"]
         if agent:
             cmd.extend(["--agent", agent])
         if mdl:
             cmd.extend(["--model", mdl])
-        cmd.append(full_prompt)
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=int(timeout_s), check=True)
+        added_dirs: set[str] = set()
+        for ip in imgs:
+            d_str = str(ip.resolve().parent)
+            if d_str not in added_dirs:
+                cmd.extend(["--add-dir", d_str])
+                added_dirs.add(d_str)
+        cmd.extend(["-p", full_prompt])
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=int(timeout_s) + 45)
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"agy exited with code {proc.returncode} (agent={agent or 'default'}). "
+                f"stderr={proc.stderr.strip()[:500]!r} stdout_tail={proc.stdout.strip()[-300:]!r}"
+            )
         return proc.stdout.strip()
 
     raise ValueError(f"Unsupported interactive LLM backend {backend!r}; expected one of {VALID_DIRECTOR_BACKENDS}")
@@ -220,17 +231,25 @@ def author_full_storyboard(
     )
     usr_p = (
         f"Course metadata: slug={course_slug}, tag={course_tag}, code={course_code}, "
-        f"recommended_theme={extracted_deck.get('recommended_theme', 'math_obsidian')}.\n"
-        "Available 7 general templates: 'hero_cover', 'concept_cards', 'comparison_matrix', "
-        "'process_flow', 'formula_derivation', 'figure_focus', 'summary_grid'.\n"
-        "PLUS 'custom_mechanism' for 1-3 slides that genuinely require bespoke animated scientific/math/algorithmic "
-        "visual simulation (set `mechanism_id` e.g. 'mech_p06_conditioning' and `mechanism_brief` explaining the exact animation).\n"
-        "Set `teacher_host: true` ONLY on cover (page 1), key chapter anchor transitions, and final summary (~15-25% of slides).\n"
-        "Each slide MUST have `page`, `section`, `template`, `headline`, `subhead`, `teacher_host` (bool), "
-        "template payload fields (`cards` / `columns` / `steps` / `equations` / `callouts` / `chips` / `figure_asset`), "
-        "and `beats` (1-3 items, each with `narration` in calm Chinese academic tone and concise `subtitle` <= 38 chars).\n\n"
+        f"recommended_theme={extracted_deck.get('recommended_theme', 'tech_cyan')}.\n"
+        "EXACT 7 GENERAL TEMPLATES & REQUIRED SUB-KEYS (must match strictly, NEVER invent alternate key names):\n"
+        "1) 'hero_cover': kicker, headline, subhead, tagline, chips: [{title, desc}] (2-3 items)\n"
+        "2) 'concept_cards': anchor_badge, anchor_title, anchor_summary, cards: [{tag, title, desc}] (3-4 items)\n"
+        "3) 'dual_mapping': left_header, right_header, rows: [{left_title, left_desc, right_title, right_desc}] (3-4 items)\n"
+        "4) 'flow_pipeline': steps: [{node, sub, caption}] (3-5 items), takeaway\n"
+        "5) 'formula_derivation': legend_title, symbols: [{label, expr}] (3-5 items), formula_steps: [{badge, title, formula, note}] (2-3 items), takeaway\n"
+        "6) 'comparison_matrix': columns: [{title, metric, items: [str, ...]}] (2-3 items), takeaway\n"
+        "7) 'figure_focus': figure_asset ('slide_png'), callouts: [{badge, title, desc}] (2-3 items)\n"
+        "PLUS:\n"
+        "8) 'custom_mechanism': pick EXACTLY 2 slides that genuinely benefit most from bespoke live animated "
+        "scientific/math/algorithmic visualization (e.g., XOR nonlinear boundary / 2D sliding convolution kernel / pooling), "
+        "and set `mechanism_id` (snake_case ASCII e.g. 'mech_p15_conv_kernel') and `mechanism_brief` detailing the animation.\n"
+        "Set `teacher_host: true` ONLY on page 1, 1-2 chapter transitions, and the final summary slide.\n"
+        "Each slide MUST have `page` (int matching visible_page), `section` (<=10 chars), `template`, `headline`, `subhead`, "
+        "`teacher_host` (bool), template payload fields above, and `beats` (EXACTLY 2 items per slide for tight brisk pacing; "
+        "each beat has `narration` 28-55 Chinese chars in calm professor tone and `subtitle` <=36 chars).\n\n"
         "Extracted slides:\n" + "\n".join(compact) + "\n\n"
-        "Output JSON schema:\n"
+        "Output ONLY valid JSON inside ```json ... ``` matching:\n"
         '{"course_slug": ..., "course_tag": ..., "course_code": ..., "theme_id": ..., "slides": [...]}\n'
     )
     raw = call_frontier_llm(
@@ -264,14 +283,33 @@ def author_mechanism_code(
     """Author or rewrite a standalone 1080p Skia custom mechanism Python module (ZERO fallback)."""
     sys_p = (
         "You are an expert Python Skia scientific visualization engineer. "
-        "Write a clean, self-contained Python module defining:\n"
+        "Do NOT call shell commands or browse unrelated repo files; immediately output ONLY one ```python ... ``` block "
+        "defining a complete, self-contained Python module with:\n"
         "  `def render_mechanism(canvas: sk.Canvas, theme: Theme, spec: dict[str, Any], "
         "t: float, dur: float, beat_times: list[tuple[float, float]], assets: dict[str, str]) -> None:`\n"
+        "EXACT AVAILABLE SIGNATURES from `skia_primitives` (import directly, use positional args or EXACT keyword names below):\n"
+        "- `draw_slide_heading(canvas, theme, headline, subhead, t)`\n"
+        "- `panel(canvas, x, y, w, h, theme, r=22.0, light=False, active=False, a=1.0)`\n"
+        "- `box(canvas, x, y, w, h, r=0.0, c='#ffffff', a=1.0, stroke=0.0)`\n"
+        "- `draw_text(canvas, s, x, y, sz=36, c='#ffffff', bold=False, align=0.0, a=1.0, maxw=0.0)`  (align: 0=left, 0.5=center, 1.0=right)\n"
+        "- `draw_math(canvas, expr, x, y, sz=34, c='#ffffff', bold=False, align=0.0, a=1.0, maxw=0.0)`\n"
+        "- `draw_en(canvas, s, x, y, sz=22, c='#c9e9ff', a=1.0, align=0.0, maxw=0.0)`\n"
+        "- `line(canvas, x1, y1, x2, y2, c, a=1.0, w=2.0)`\n"
+        "- `arrow(canvas, x1, y1, x2, y2, prog, c, w=2.5, head=11.0, a=1.0)`\n"
+        "- `dot(canvas, x, y, r, c, a=1.0, stroke=0.0)`\n"
+        "- `glow(canvas, x, y, r, c, a=0.25)`\n"
+        "- `polygon(canvas, pts, c, a=1.0)`  (NO stroke arg; pass 4 args max)\n"
+        "- `paint(c, a=1.0, stroke=0.0)` -> `sk.Paint`\n"
+        "- `intro(t, start, dur=0.5)`, `clamp(v, lo=0.0, hi=1.0)`, `mix(a, b, u)`, `smooth(x)`, `active_beat_index(beat_times, t)`\n"
+        "- `traveling_pulse(canvas, x1, y1, x2, y2, t, c, speed=1.0, phase=0.0, a=1.0)`\n"
+        "- `theme` fields: `theme.accent`, `theme.secondary`, `theme.primary`, `theme.highlight`, `theme.white`, `theme.ice`, `theme.ink`, `theme.dark_card`\n"
         "STRICT VISUAL STANDARDS:\n"
-        "- Canvas is 1920x1080. Top chrome occupies y < 90, bottom subtitle pill occupies y > 930. Keep all artwork strictly inside x in [64, 1856], y in [100, 916].\n"
-        "- Import drawing helpers from `skia_primitives` (`draw_slide_heading`, `panel`, `box`, `draw_text`, `draw_math`, `draw_en`, `line`, `arrow`, `dot`, `glow`, `polygon`, `intro`, `clamp`, `mix`, `smooth`, `active_beat_index`, `traveling_pulse`) and `Theme` from `themes`.\n"
-        "- Must exhibit crisp, pedagogically meaningful continuous animation across 22%, 55%, and 85% of `dur` synchronized to `beat_times`.\n"
-        "- ZERO overlapping labels, ZERO clipped text, ZERO external network/font assumptions.\n"
+        "- Canvas is 1920x1080. Top chrome occupies y < 90, heading occupies y in [100, 225], bottom subtitle occupies y > 930. "
+        "Keep all panels/artwork strictly inside x in [64, 1856], y in [238, 912].\n"
+        "- Exhibit clear, rich, pedagogically meaningful continuous animation across 22%, 55%, and 85% of `dur` driven by `beat_times`.\n"
+        "- Keep the module concise, clean, and well-structured (~180-260 lines max; avoid redundant boilerplate).\n"
+        "- Use dark cards (`light=False` in `panel(...)`) with crisp high-contrast white/cyan/gold labels, and clean sequential fade-out/fade-in transitions (never overlap two phase texts simultaneously).\n"
+        "- ZERO overlapping labels, ZERO clipped text, ZERO external image dependencies.\n"
         "Output ONLY valid Python code inside a ```python ... ``` fence."
     )
     usr_p = (
@@ -284,8 +322,6 @@ def author_mechanism_code(
             f"{feedback_errors}\n"
         )
     imgs: list[Path] = []
-    if slide_meta.get("slide_png") and Path(slide_meta["slide_png"]).is_file():
-        imgs.append(Path(slide_meta["slide_png"]))
     if keyframe_pngs:
         imgs.extend(keyframe_pngs)
 
@@ -297,6 +333,7 @@ def author_mechanism_code(
         model=model,
         base_url=base_url,
         max_tokens=8192,
+        timeout_s=600.0,
     )
     code = _extract_python_block(raw)
     out_py.parent.mkdir(parents=True, exist_ok=True)
@@ -316,22 +353,19 @@ def inspect_mechanism_keyframes_vision(
     """Audit rendered 22% / 55% / 85% mechanism keyframes with Gemini 4 Hydrogen / Frontier VLM."""
     sys_p = (
         "You are a strict Code-Video visual quality inspector (Gemini 4 Hydrogen standard). "
-        "Inspect the 3 rendered 1080p animation keyframes (at 22%, 55%, 85% duration) alongside the original PPT slide. "
+        "Inspect the 3 rendered 1080p animation keyframes (at 22%, 55%, 85% duration) using read_file directly. "
         "Check 6 dimensions: (1) zero text/label overlap or collisions, (2) zero out-of-bounds or subtitle-zone (y>930) clipping, "
         "(3) math/formula/number accuracy matching the original PPT, (4) clean Chinese + symbol rendering with zero tofu boxes, "
         "(5) clear visual progression and meaningful motion from 22% -> 55% -> 85%, (6) readable academic aesthetics. "
-        "Return STRICT JSON: {\"passed\": true/false, \"defects\": [...], \"fix_instructions\": \"...\"}."
+        "Return STRICT JSON ONLY: {\"passed\": true/false, \"defects\": [...], \"fix_instructions\": \"...\"}."
     )
     usr_p = (
         f"Slide headline: {slide_spec.get('headline', '')}\n"
         f"Mechanism brief: {slide_spec.get('mechanism_brief', '')}\n"
         f"Original PPT texts: {slide_meta.get('texts', [])[:8]}\n"
-        "Attached images: original PPT reference (if present) followed by 22%, 55%, 85% rendered keyframes."
+        "Attached images: 22%, 55%, and 85% rendered 1080p keyframes."
     )
-    imgs: list[Path] = []
-    if slide_meta.get("slide_png") and Path(slide_meta["slide_png"]).is_file():
-        imgs.append(Path(slide_meta["slide_png"]))
-    imgs.extend(keyframe_pngs)
+    imgs: list[Path] = list(keyframe_pngs)
     raw = call_frontier_llm(
         backend=backend,
         system_prompt=sys_p,
@@ -342,6 +376,7 @@ def inspect_mechanism_keyframes_vision(
         agent="codevideo_hydrogen_inspector" if backend == "agy" else None,
         temperature=0.1,
         max_tokens=2048,
+        timeout_s=300.0,
     )
     res = _extract_json_block(raw)
     return {

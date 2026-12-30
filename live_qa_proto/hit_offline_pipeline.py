@@ -457,7 +457,9 @@ def stage5_render_synced_base_lecture(
     deck_by_page = {int(s["visible_page"]): s for s in deck["slides"]}
     theme = THEMES.get(storyboard["theme_id"], THEMES["math_obsidian"])
     bg_img = build_theme_backdrop(theme)
-    slides = storyboard["slides"]
+    raw_slides = storyboard["slides"]
+    # When Vidu digital human clips are skipped (--skip-vidu), render clean full-width studio slides without empty right gap
+    slides = [({**sl, "teacher_host": False} if not vidu_clip_map else sl) for sl in raw_slides]
     slide_timings = tl["slides"]
     total_slides = len(slides)
     intro_dur = float(tl["intro_dur_s"])
@@ -483,7 +485,12 @@ def stage5_render_synced_base_lecture(
     surf = sk.Surface(W, H)
     surf_prev = sk.Surface(W, H)
     off_content_surf = sk.Surface(W, H)
-    teacher_player = TeacherStudioPlayer(vidu_clip_map=vidu_clip_map, fps=float(FPS), max_cache=2)
+    teacher_player = TeacherStudioPlayer(
+        teacher_dir=Path("/nonexistent_skip_fallback"),
+        vidu_clip_map=vidu_clip_map,
+        fps=float(FPS),
+        max_cache=2,
+    )
     mech_cache: dict[str, Any] = {}
 
     slides_total_dur = float(slide_timings[-1]["end_s"]) if slide_timings else 0.0
@@ -883,6 +890,7 @@ def main() -> None:
     ap.add_argument("--teacher-image", type=Path, default=TEACHER_IMG_DEFAULT)
     ap.add_argument("--matte-backend", choices=["rvm", "birefnet", "birefnet_vitmatte"], default="birefnet_vitmatte")
     ap.add_argument("--keep-raw", action="store_true")
+    ap.add_argument("--skip-vidu", action="store_true", help="Skip Stage 4 Vidu S3 digital human GPU generation (run full Stages 1,2,3,5,6,7 end-to-end)")
     ap.add_argument("--pause-qwen", action="store_true", help="ONLY frees RTX 4090 VRAM held by existing campus server during Vidu S3; Qwen is NEVER called")
     ap.add_argument("--n-qa", type=int, default=3)
     ap.add_argument("--self-check", action="store_true")
@@ -1027,24 +1035,28 @@ def main() -> None:
             "prompt_timeline": [{"start": 0.0, "end": dc, "prompt": f"{CALM_TEACHER_BASE_PROMPT} {CONTROLLED_OPEN_GESTURE}"}],
         })
 
-    vidu_manifest = args.work_dir / "hit_vidu_jobs.json"
-    vidu_manifest.write_text(json.dumps(vidu_jobs, ensure_ascii=False, indent=2), encoding="utf-8")
     vidu_out_dir = args.work_dir / "vidu_clips"
-    worker_cmd = [
-        sys.executable, "-u", str(_SRC_DIR / "hit_vidu_worker.py"),
-        "--manifest", str(vidu_manifest),
-        "--out-dir", str(vidu_out_dir),
-        "--tmp-dir", str(tmp_dir),
-        "--cache-dir", str(FILM_V2_ROOT / "hf_cache"),
-        "--matte-backend", args.matte_backend,
-        "--teacher-image", str(args.teacher_image),
-    ]
-    if args.keep_raw:
-        worker_cmd.append("--keep-raw")
-    if args.pause_qwen:
-        worker_cmd.append("--pause-qwen")
-    print(f"[STAGE 4] Running HIT sm_89 Vidu S3 + {args.matte_backend} for {len(vidu_jobs)} clips (base + Q&A)...", flush=True)
-    subprocess.run(worker_cmd, check=True)
+    vidu_out_dir.mkdir(parents=True, exist_ok=True)
+    if args.skip_vidu:
+        print("[STAGE 4 SKIPPED] --skip-vidu active: skipping Vidu S3 digital human GPU generation; running full CosyVoice 3 + Sync 5+1 + Live Q&A pipeline!", flush=True)
+    else:
+        vidu_manifest = args.work_dir / "hit_vidu_jobs.json"
+        vidu_manifest.write_text(json.dumps(vidu_jobs, ensure_ascii=False, indent=2), encoding="utf-8")
+        worker_cmd = [
+            sys.executable, "-u", str(_SRC_DIR / "hit_vidu_worker.py"),
+            "--manifest", str(vidu_manifest),
+            "--out-dir", str(vidu_out_dir),
+            "--tmp-dir", str(tmp_dir),
+            "--cache-dir", str(FILM_V2_ROOT / "hf_cache"),
+            "--matte-backend", args.matte_backend,
+            "--teacher-image", str(args.teacher_image),
+        ]
+        if args.keep_raw:
+            worker_cmd.append("--keep-raw")
+        if args.pause_qwen:
+            worker_cmd.append("--pause-qwen")
+        print(f"[STAGE 4] Running HIT sm_89 Vidu S3 + {args.matte_backend} for {len(vidu_jobs)} clips (base + Q&A)...", flush=True)
+        subprocess.run(worker_cmd, check=True)
 
     # Stage 5: Full Synced Base Lecture (Sub-Beat Alignment + Zero-Crop 5+1 Visual Cues + Verified Mechanisms)
     base_mp4 = stage5_render_synced_base_lecture(

@@ -74,9 +74,9 @@ def verify_mechanism_module(
             theme,
             course_tag="机理复核",
             section_label=str(slide_spec.get("section", "机理动画"))[:14],
-            course_code=str(slide_spec.get("course_code", "SMARTCOURSE"))[:18],
+            course_code=str(slide_spec.get("course_code", "AI-101 / HIT"))[:18],
             slide_idx=int(slide_spec.get("page", 1)),
-            total_slides=10,
+            total_slides=max(int(slide_spec.get("total_slides", 24)), int(slide_spec.get("page", 1))),
             t=t,
             seg_dur=dur,
             teacher_on_screen=False,
@@ -137,6 +137,15 @@ def ensure_verified_mechanism(
 ) -> dict[str, Any]:
     """Enforce strict NO-FALLBACK mechanism authoring + 3-frame motion + Frontier/Hydrogen visual audit."""
     interactive_vision = backend in ("gemini", "agy", "openai_compat")
+    pass_stamp = verify_dir / f"{module_path.stem}_verified.json"
+    if module_path.is_file() and pass_stamp.is_file():
+        try:
+            old = json.loads(pass_stamp.read_text(encoding="utf-8"))
+            if old.get("passed_quant") and (not interactive_vision or old.get("vision_audit", {}).get("passed")):
+                print(f"  [MECH CACHED PASS] {module_path.name} (verified by Hydrogen/gate)", flush=True)
+                return old
+        except Exception:
+            pass
     feedback = ""
     last_pngs: list[Path] = []
 
@@ -196,6 +205,7 @@ def ensure_verified_mechanism(
                 print(f"  [HYDROGEN/VLM REJECT attempt {attempt}] {feedback}", flush=True)
                 continue
 
+        pass_stamp.write_text(json.dumps(qres, ensure_ascii=False, indent=2), encoding="utf-8")
         print(
             f"  [MECH PASS] {module_path.name} | deltas={qres['motion_deltas']} | sheet={qres['sheet_jpg']}",
             flush=True,

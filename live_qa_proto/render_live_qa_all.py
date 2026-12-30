@@ -536,9 +536,9 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
     bg_img = build_theme_backdrop(theme)
     tts = manifest["tts"]
     char_info = manifest["char_timings"][qid]
-    vidu_open = manifest["vidu"][f"{qid}_listen_open"]
-    vidu_explain = manifest["vidu"][f"{qid}_explain"]
-    vidu_close = manifest["vidu"][f"{qid}_close"]
+    vidu_open = manifest["vidu"].get(f"{qid}_listen_open") or {}
+    vidu_explain = manifest["vidu"].get(f"{qid}_explain") or {}
+    vidu_close = manifest["vidu"].get(f"{qid}_close") or {}
 
     stu_wav = _read_wav_i16(Path(tts[f"{qid}_student"]["wav_path"]))
     open_wav = _read_wav_i16(Path(tts[f"{qid}_open"]["wav_path"]))
@@ -614,15 +614,61 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
     raw_ctx_img = sk.Image.fromarray(raw_ctx_rgba, colorType=sk.ColorType.kRGBA_8888_ColorType, alphaType=sk.AlphaType.kUnpremul_AlphaType)
     nxt_img = sk.Image.fromarray(nxt_rgba, colorType=sk.ColorType.kRGBA_8888_ColorType, alphaType=sk.AlphaType.kUnpremul_AlphaType)
 
+    vclip_map: dict[int, dict[str, Any]] = {}
+    for k_idx, vc in ((1, vidu_open), (2, vidu_close), (3, vidu_explain)):
+        fp = str(vc.get("fgr_path") or "")
+        pp = str(vc.get("pha_path") or "")
+        if fp and pp and Path(fp).is_file() and Path(pp).is_file():
+            vclip_map[k_idx] = {"fgr_path": fp, "pha_path": pp}
     teacher_player = TeacherStudioPlayer(
-        vidu_clip_map={
-            1: {"fgr_path": vidu_open["fgr_path"], "pha_path": vidu_open["pha_path"]},
-            2: {"fgr_path": vidu_close["fgr_path"], "pha_path": vidu_close["pha_path"]},
-            3: {"fgr_path": vidu_explain["fgr_path"], "pha_path": vidu_explain["pha_path"]},
-        },
+        teacher_dir=Path("/nonexistent_skip_fallback"),
+        vidu_clip_map=vclip_map,
         fps=float(FPS),
         max_cache=1,
     )
+    has_teacher = bool(teacher_player.available)
+    # Precompute 24fps RMS voice energy envelope for clean studio audio panel when Vidu clips are skipped
+    hop_n = max(1, int(round(SR / float(FPS))))
+    full_rms: list[float] = []
+    for k0 in range(0, len(full_audio), hop_n):
+        seg = full_audio[k0 : k0 + hop_n].astype(np.float32) / 32768.0
+        full_rms.append(min(1.0, float(np.sqrt(np.mean(seg * seg) + 1e-12)) * 5.2))
+
+    def _draw_audio_lecturer_panel(c_in: sk.Canvas, gt_now: float, f_idx: int, mode_label: str, accent_col: str, alpha_v: float = 1.0) -> None:
+        if alpha_v <= 0.02:
+            return
+        px, py, pw, ph = 1358.0, 222.0, 518.0, 676.0
+        box(c_in, px, py, pw, ph, 24, "#07152B", 0.90 * alpha_v)
+        box(c_in, px, py, pw, ph, 24, accent_col, 0.58 * alpha_v, 2.0)
+        cx_p = px + pw * 0.5
+        box(c_in, px + 36, py + 28, pw - 72, 40, 20, accent_col, 0.18 * alpha_v)
+        draw_text(c_in, mode_label, cx_p, py + 55, 19.0, "#F8FAFC", True, align=0.5, a=alpha_v)
+        lvl = full_rms[f_idx] if 0 <= f_idx < len(full_rms) else 0.0
+        # Glowing acoustic lecturer emblem
+        cy_orb = py + 248.0
+        glow(c_in, cx_p, cy_orb, 118.0 + lvl * 28.0, accent_col, (0.20 + 0.18 * lvl) * alpha_v)
+        dot(c_in, cx_p, cy_orb, 86.0, "#0B1E3B", 0.95 * alpha_v)
+        dot(c_in, cx_p, cy_orb, 86.0, accent_col, (0.72 + 0.25 * lvl) * alpha_v, stroke=3.0)
+        dot(c_in, cx_p, cy_orb, 66.0 + lvl * 8.0, accent_col, 0.14 * alpha_v)
+        draw_text(c_in, "主讲教授", cx_p, cy_orb - 6, 30.0, "#FFFFFF", True, align=0.5, a=alpha_v)
+        draw_text(c_in, "沉稳学术授课声学通道", cx_p, cy_orb + 30, 17.5, theme.ice, False, align=0.5, a=0.92 * alpha_v)
+        # Live 21-bar audio spectrum driven by actual CosyVoice 3 PCM RMS
+        n_bars = 21
+        bw_bar, bgap = 12.0, 7.0
+        tot_bw = n_bars * bw_bar + (n_bars - 1) * bgap
+        bx0 = cx_p - tot_bw * 0.5
+        by_mid = py + 454.0
+        for bi in range(n_bars):
+            dist = abs(bi - (n_bars - 1) * 0.5) / ((n_bars - 1) * 0.5)
+            shape = math.cos(dist * math.pi * 0.48) ** 1.4
+            wave_k = 0.55 + 0.45 * abs(math.sin(gt_now * 7.5 + bi * 0.62))
+            bh = max(10.0, (12.0 + 116.0 * lvl * shape * wave_k))
+            bx_i = bx0 + bi * (bw_bar + bgap)
+            box(c_in, bx_i, by_mid - bh * 0.5, bw_bar, bh, 6, accent_col, (0.45 + 0.50 * lvl) * alpha_v)
+        box(c_in, px + 36, py + ph - 122, pw - 72, 86, 16, "#0A1C36", 0.90 * alpha_v)
+        box(c_in, px + 36, py + ph - 122, pw - 72, 86, 16, theme.accent, 0.35 * alpha_v, 1.2)
+        draw_text(c_in, "数字人演播室槽位已就绪", cx_p, py + ph - 82, 19.0, theme.ice, True, align=0.5, a=alpha_v)
+        draw_text(c_in, "CosyVoice 3 + Skia 5+1 视觉引导同步运行", cx_p, py + ph - 52, 16.0, "#94A3B8", False, align=0.5, a=alpha_v)
     takeaway_rgba = _render_takeaway_offscreen(theme, bg_img, ep)
 
     ep_mp4 = Path(ep.get("out_mp4_override") or (TMP_DIR / f"{qid}_episode.mp4"))
@@ -663,13 +709,21 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
 
             t_glide = ease_out_cubic(clamp(t_loc / 0.42))
             t_dx = 0.0 if is_teacher_cut else (240.0 * (1.0 - t_glide))
-            teacher_player.draw(canvas, theme, gt, presence=t_glide, slide_dx=t_dx, page=1, t_loc=t_loc)
+            if has_teacher:
+                teacher_player.draw(canvas, theme, gt, presence=t_glide, slide_dx=t_dx, page=1, t_loc=t_loc)
+            else:
+                _draw_audio_lecturer_panel(
+                    canvas, gt, fi,
+                    "讲师倾听提问中..." if (t_loc < listen_dur) else "讲师实时回应中",
+                    "#38BDF8" if (t_loc < listen_dur) else "#34D399",
+                    t_glide,
+                )
             if is_teacher_cut and morph_u < 0.99:
                 pt_old = sk.Paint(AntiAlias=True)
                 pt_old.setAlphaf(1.0 - smooth(morph_u))
                 canvas.drawImage(raw_ctx_img, 0, 0, sk.SamplingOptions(sk.FilterMode.kLinear), pt_old)
 
-            if morph_u > 0.40:
+            if has_teacher and morph_u > 0.40:
                 ba = clamp((morph_u - 0.40) / 0.60)
                 is_listening = t_loc < listen_dur
                 st_x, st_y, st_w, st_h = 1244.0, 152.0, 224.0, 38.0
@@ -687,12 +741,15 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
 
         elif gt < t_p4:
             t_loc = gt - t_p3
-            # Studio Dual-Column Stage: Left 1340px Dynamic PPT / Custom Mechanism + Right Live Lip-Synced Teacher!
+            # Studio Dual-Column Stage: Left 1340px Dynamic PPT / Custom Mechanism + Right Live Teacher (or Audio Studio Card)!
             render_dynamic_ppt_board(canvas, theme, ep, t_loc, p3_dur, ans_beat_times)
             slide_in = smooth(clamp(t_loc / 0.32))
             slide_out = smooth(clamp((t_loc - (p3_dur - 0.32)) / 0.32))
             t_shift = 74.0 * slide_in * (1.0 - slide_out)
-            teacher_player.draw(canvas, theme, gt, presence=1.0, slide_dx=t_shift, page=3, t_loc=t_loc)
+            if has_teacher:
+                teacher_player.draw(canvas, theme, gt, presence=1.0, slide_dx=t_shift, page=3, t_loc=t_loc)
+            else:
+                _draw_audio_lecturer_panel(canvas, gt, fi, "主讲教授 · 实时板书答疑", theme.accent, 1.0)
             draw_chrome(canvas, theme, "动态答疑", ep["badge"], course["course_code"], ep["insert_after_page"], tot_slides, t_loc, p3_dur, teacher_on_screen=True)
             if b0_s <= t_loc <= b0_e + 0.18:
                 draw_subtitle_pill(canvas, theme, ep["answer_beats"][0]["subtitle"], a=1.0, teacher_on_screen=True, beat_prog=clamp((t_loc - b0_s) / max(0.2, b0_e - b0_s)))
@@ -703,10 +760,13 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
             t_loc = gt - t_p4
             out_u = smooth(clamp((t_loc - (p4_dur - 0.34)) / 0.34))
             draw_curved_3d_screen(canvas, takeaway_rgba, theme, a=1.0 - out_u * 0.85)
-            teacher_player.draw(canvas, theme, gt, presence=1.0 - out_u, slide_dx=180.0 * out_u, page=2, t_loc=t_loc)
-            box(canvas, 1244.0, 152.0, 224.0, 38.0, 19, "#051126", 0.88 * (1.0 - out_u))
-            box(canvas, 1244.0, 152.0, 224.0, 38.0, 19, "#34D399", 0.82 * (1.0 - out_u), 1.6)
-            draw_text(canvas, "↩ 返回主线课程", 1356.0, 177.0, 17.5, "#A7F3D0", True, align=0.5, a=1.0 - out_u)
+            if has_teacher:
+                teacher_player.draw(canvas, theme, gt, presence=1.0 - out_u, slide_dx=180.0 * out_u, page=2, t_loc=t_loc)
+                box(canvas, 1244.0, 152.0, 224.0, 38.0, 19, "#051126", 0.88 * (1.0 - out_u))
+                box(canvas, 1244.0, 152.0, 224.0, 38.0, 19, "#34D399", 0.82 * (1.0 - out_u), 1.6)
+                draw_text(canvas, "↩ 返回主线课程", 1356.0, 177.0, 17.5, "#A7F3D0", True, align=0.5, a=1.0 - out_u)
+            else:
+                _draw_audio_lecturer_panel(canvas, gt, fi, "↩ 即将返回主线课程", "#34D399", 1.0 - out_u)
             draw_chrome(canvas, theme, "答疑小结", ep["badge"], course["course_code"], ep["insert_after_page"], tot_slides, t_loc, p4_dur, teacher_on_screen=True)
             cl_prog = clamp((t_loc - 0.25) / max(0.3, p4_dur - 0.55))
             draw_subtitle_pill(canvas, theme, ep["closing_text"], a=1.0 - out_u, teacher_on_screen=True, beat_prog=cl_prog)

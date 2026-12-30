@@ -51,6 +51,7 @@ def main() -> None:
     ap.add_argument("--teacher-voice-text", default="")
     ap.add_argument("--matte-backend", choices=["rvm", "birefnet", "birefnet_vitmatte"], default="birefnet_vitmatte")
     ap.add_argument("--n-qa", type=int, default=3)
+    ap.add_argument("--skip-vidu", action="store_true", help="Skip Vidu S3 digital human generation while running all other stages end-to-end")
     ap.add_argument("--pause-qwen", action="store_true")
     ap.add_argument("--ssh-sock", default="/Users/Apple/.ssh/zhike-mooc-full-20261128.sock")
     ap.add_argument("--ssh-host", default="root@10.70.29.46")
@@ -116,8 +117,9 @@ def main() -> None:
         mid = str(sl.get("mechanism_id") or f"{args.slug}_p{pn:02d}_mech")
         mpath = anim_dir / f"{mid}.py"
         d_sl = deck_by_page.get(pn, {"visible_page": pn, "title": sl.get("headline", ""), "texts": []})
+        sl_verify = {**sl, "total_slides": len(sb.get("slides", [])), "course_code": args.course_code}
         ensure_verified_mechanism(
-            sl, d_sl, mpath, theme_id=sb.get("theme_id", "math_obsidian"),
+            sl_verify, d_sl, mpath, theme_id=sb.get("theme_id", "math_obsidian"),
             verify_dir=local_work / "mech_verify", backend=args.director_backend, model=args.director_model,
         )
         # Store remote path for HIT execution
@@ -145,17 +147,30 @@ def main() -> None:
         voice_flags += f" --teacher-voice-wav '{r_wav}' --teacher-voice-text {json.dumps(args.teacher_voice_text, ensure_ascii=False)}"
 
     # 4. Run Stages 3-6 on HIT RTX 4090 + 64-core CPU
-    print(f"[ORCH 4/4] Running HIT CosyVoice 3 + sm_89 Vidu S3 + {args.matte_backend} + Full Synced Film & Live Q&A Splice...", flush=True)
+    print(f"[ORCH 4/4] Running HIT CosyVoice 3 + {'[SKIP VIDU]' if args.skip_vidu else f'sm_89 Vidu S3 + {args.matte_backend}'} + Full Synced Film & Live Q&A Splice...", flush=True)
     pq = "--pause-qwen" if args.pause_qwen else ""
+    sv = "--skip-vidu" if args.skip_vidu else ""
     _run_ssh(
         args.ssh_sock, args.ssh_host, args.ssh_port,
         f"source /root/fh2/smartcourse/film_qa_v2/env.sh && "
         f"\"$FILM_V2_PYTHON\" -u \"$FILM_V2_ROOT/repo/live_qa_proto/hit_offline_pipeline.py\" "
         f"--pptx '{remote_work}/input/{args.pptx.name}' --work-dir '{remote_work}' "
         f"--course-slug '{args.slug}' --course-tag '{args.course_tag}' --course-code '{args.course_code}' "
-        f"--director-backend prebuilt --matte-backend '{args.matte_backend}' {voice_flags} {pq} --keep-raw",
+        f"--director-backend prebuilt --matte-backend '{args.matte_backend}' {voice_flags} {pq} {sv} --keep-raw",
     )
-    print(f"[ORCH COMPLETE] Final videos ready on HIT at {remote_work}/{args.slug}_live_danmaku_qa_1080p24.mp4", flush=True)
+    out_local = local_work / "delivered"
+    out_local.mkdir(parents=True, exist_ok=True)
+    for r_file in (
+        f"{remote_work}/{args.slug}_live_danmaku_qa_1080p24.mp4",
+        f"{remote_work}/{args.slug}_qa_highlights_1080p24.mp4",
+        f"{remote_work}/base_film/{args.slug}_base_synced_vidu_1080p24.mp4",
+        f"{remote_work}/pipeline_summary.json",
+    ):
+        subprocess.run(
+            ["scp", "-o", f"ControlPath={args.ssh_sock}", "-o", "BatchMode=yes", "-P", args.ssh_port, f"{args.ssh_host}:{r_file}", f"{out_local}/"],
+            check=False,
+        )
+    print(f"[ORCH COMPLETE] Delivered final 1080p24 videos locally to: {out_local}", flush=True)
 
 
 if __name__ == "__main__":
