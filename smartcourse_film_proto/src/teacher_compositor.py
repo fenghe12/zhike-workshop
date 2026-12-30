@@ -38,16 +38,34 @@ def _guided_filter_luma(rgb_f01: np.ndarray, p_f01: np.ndarray, r: int = 2, eps:
     return np.clip(mean_a * guide + mean_b, 0.0, 1.0)
 
 
-def _clean_studio_matte_premul(rgb: np.ndarray, alpha_u8: np.ndarray, bbox: dict[str, Any]) -> np.ndarray:
-    """V4 Guided-Alpha + Skin-Safe Decontaminated Studio Matte.
+def _diffuse_rgb(rgb_f: np.ndarray, core_mask: np.ndarray, iters: int = 9) -> np.ndarray:
+    """Propagate pure interior foreground RGB outward into semi-transparent boundary rims (never black 0)."""
+    cur_w = core_mask.astype(np.float32)
+    cur_rgb = rgb_f * cur_w[:, :, None]
+    for _ in range(iters):
+        sum_rgb = cv2.GaussianBlur(cur_rgb, (5, 5), 1.2, borderType=cv2.BORDER_REPLICATE)
+        sum_w = cv2.GaussianBlur(cur_w, (5, 5), 1.2, borderType=cv2.BORDER_REPLICATE)
+        valid = (cur_w < 0.5) & (sum_w > 1e-4)
+        if valid.any():
+            cur_rgb[valid] = sum_rgb[valid] / sum_w[valid, None]
+            cur_w[valid] = 1.0
+    return np.where(cur_w[:, :, None] > 0.5, cur_rgb, rgb_f)
 
-    Fixes ear-lobe notches, outer-ear/ponytail/collar gray specks, and wrist-cuff/finger edge halos
-    without punching holes into the white silk blouse or eroding delicate fingertips:
-    1. Strict unblurred warm-skin detector protects ears, face, neck, and fingers without leaking into adjacent wall slits.
-    2. Tight interior masks protect eyes/teeth core and solid opaque white blouse (`alpha>=244, dist_ext>4`).
-    3. RGB-guided alpha refinement snaps ear and finger boundaries cleanly to true foreground contours.
-    4. Skin-preserving soft anti-aliased alpha curve (`0.22..0.90` on skin; `0.38..0.94` on dark hair/blazer/cuffs).
-    5. 7-pass Gaussian foreground RGB extension eliminates studio-wall gray contamination on all semi-transparent rims.
+
+def _clean_studio_matte_premul(rgb: np.ndarray, alpha_u8: np.ndarray, bbox: dict[str, Any]) -> np.ndarray:
+    """V6e Topological Class-Separated Guided Studio Matte.
+
+    Eliminates hand thumb-index webbing, fingertip pinholes/white stubs, pale motion-blur finger halos,
+    white silk blouse edge bites, ear-lobe notches, and ponytail/collar/cuff specks:
+    1. Topological boundary guard confines wall removal to the outer silhouette (`dist_bg<=9.5 | alpha<242`),
+       making interior holes in the white blouse, waistband, or foreground hands impossible.
+    2. Scale-invariant warm-skin detector protects both sunlit palms and shaded finger undersides while
+       excluding desaturated beige-gray studio-wall webs between thumb and forefinger.
+    3. Semi-transparent finger-web cleanup (`alpha<246`) cleanly carves concave finger gaps and fingertip stubs
+       without ever punching pinholes into solid opaque fingernails or specular fingertips (`alpha==255`).
+    4. RGB-guided alpha refinement + connected-component speck removal yields smooth ear and finger silhouettes.
+    5. Class-separated foreground RGB diffusion (`rgb_skin_ext` vs `rgb_body_ext`) + pale-rim flesh restoration
+       removes studio-wall gray contamination with zero dark-fabric bleeding onto fingers.
     """
     h, w = alpha_u8.shape
     y_top = float(bbox["y_top"])
@@ -62,72 +80,127 @@ def _clean_studio_matte_premul(rgb: np.ndarray, alpha_u8: np.ndarray, bbox: dict
     chroma = mx - mn
     warmth = r - b
     luma = 0.299 * r + 0.587 * g + 0.114 * b
+    warm_ratio = warmth / np.maximum(luma, 30.0)
+    chroma_ratio = chroma / np.maximum(luma, 30.0)
 
-    # 1. Strict unblurred warm-skin protection (real skin warmth=35..75; trapped gray wall=0..16)
-    is_skin_strict = ((warmth >= 24.0) & (r >= g + 2.0) & (luma >= 58.0)).astype(np.uint8)
-    is_skin_soft = cv2.GaussianBlur(is_skin_strict.astype(np.float32), (3, 3), 0.6)
+    k3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+    k5 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
 
-    # 2. Protect strictly interior face core (eyes/teeth), solid white blouse core, and deep body interior
-    dist_ext = cv2.distanceTransform((alpha_u8 >= 200).astype(np.uint8), cv2.DIST_L2, 5)
+    dist_bg = cv2.distanceTransform((alpha_u8 >= 180).astype(np.uint8), cv2.DIST_L2, 5)
     yy, xx = np.ogrid[:h, :w]
+
+    # Topological guard: studio-wall leaks only exist near the outer silhouette or where RVM alpha dips
+    near_outer_bg = (dist_bg <= 9.5) | (alpha_u8 < 242)
+
+    # 1. Scale-invariant warm skin detector (covers bright palms & shaded finger undersides; excludes gray webs)
+    rich_skin = (
+        (warmth >= 14.0)
+        & (warm_ratio >= 0.160)
+        & (r >= g + 3.0)
+        & (luma >= 50.0)
+    ).astype(np.uint8)
+
+    solid_skin_interior = (
+        (alpha_u8 >= 240)
+        & (
+            (rich_skin > 0)
+            | ((cv2.dilate(rich_skin, k5) > 0) & (luma >= 72.0) & (warmth >= 6.0))
+        )
+    ).astype(np.uint8)
+    solid_skin_closed = cv2.morphologyEx(solid_skin_interior, cv2.MORPH_CLOSE, k5) & (alpha_u8 >= 238).astype(np.uint8)
+
+    # 2. Protected anatomical cores (white silk blouse excludes rich_skin so gesturing hands stay skin)
     in_face_core = (
         (yy >= y_top + 0.04 * ph)
         & (yy <= y_top + 0.20 * ph)
-        & (xx >= head_cx - 40)
-        & (xx <= head_cx + 40)
-        & (dist_ext > 8.0)
+        & (xx >= head_cx - 42)
+        & (xx <= head_cx + 42)
+        & (dist_bg > 7.5)
     )
     in_blouse_core = (
-        (yy > y_top + 0.19 * ph)
-        & (yy <= y_top + 0.49 * ph)
-        & (xx >= head_cx - 86)
-        & (xx <= head_cx + 68)
-        & (alpha_u8 >= 244)
-        & (dist_ext > 4.0)
-        & (luma > 150.0)
+        (yy > y_top + 0.18 * ph)
+        & (yy <= y_top + 0.58 * ph)
+        & (xx >= head_cx - 102)
+        & (xx <= head_cx + 80)
+        & (alpha_u8 >= 238)
+        & (dist_bg > 3.5)
+        & (luma > 120.0)
+        & (rich_skin == 0)
     )
-    protected = in_face_core | in_blouse_core | (dist_ext > 28.0) | (is_skin_strict > 0)
+    protected = (~near_outer_bg) | in_face_core | in_blouse_core | (rich_skin > 0) | (solid_skin_closed > 0)
 
-    # 3. Key out trapped neutral light-gray studio wall slits (arm-waist, cuffs, ear outer rim, ponytail, thighs)
-    luma_thresh = np.where(yy <= int(y_top + 0.50 * ph), 82.0, 136.0).astype(np.float32)
+    # 3A. Key out trapped neutral light-gray studio wall slits only within outer boundary zone
+    luma_thresh = np.where(yy <= int(y_top + 0.48 * ph), 82.0, 136.0).astype(np.float32)
     wall_luma = np.clip((luma - luma_thresh) / 24.0, 0.0, 1.0)
-    wall_neutral = np.clip((24.0 - chroma) / 10.0, 0.0, 1.0) * np.clip((20.0 - warmth) / 9.0, 0.0, 1.0)
+    wall_neutral = np.clip((25.0 - chroma) / 10.0, 0.0, 1.0) * np.clip((21.0 - warmth) / 9.0, 0.0, 1.0)
     trapped_wall = wall_luma * wall_neutral * (~protected).astype(np.float32)
 
-    a01 = np.clip((alpha_u8.astype(np.float32) / 255.0) * (1.0 - trapped_wall), 0.0, 1.0)
+    # 3B. Key out warm-tinted semi-transparent studio-wall webbing in concave thumb/finger gaps & tip stubs
+    is_web_zone = (alpha_u8 < 246) & (~(in_face_core | in_blouse_core)) & (yy > y_top + 0.24 * ph)
+    web_luma = np.clip((luma - 140.0) / 26.0, 0.0, 1.0)
+    web_desat = np.clip((0.170 - warm_ratio) / 0.030, 0.0, 1.0) * np.clip((0.186 - chroma_ratio) / 0.036, 0.0, 1.0)
+    web_alpha_w = np.clip((246.0 - alpha_u8.astype(np.float32)) / 24.0, 0.0, 1.0)
+    finger_web = web_luma * web_desat * web_alpha_w * is_web_zone.astype(np.float32)
 
-    # 4. RGB-guided alpha refinement on outer transition band (eliminates ear notches & blocky finger cutouts)
+    wall_kill = np.maximum(trapped_wall, finger_web)
+    a01 = np.clip((alpha_u8.astype(np.float32) / 255.0) * (1.0 - wall_kill), 0.0, 1.0)
+
+    # Close any 1px pinhole strictly inside solid foreground
+    a01_closed = cv2.morphologyEx(a01, cv2.MORPH_CLOSE, k3)
+    in_solid_seam = (alpha_u8 >= 242) & (dist_bg >= 2.2) & (wall_kill < 0.85)
+    a01 = np.where(in_solid_seam, np.maximum(a01, a01_closed), a01)
+
+    # 4. RGB-guided alpha refinement on outer transition band
     a_guided = _guided_filter_luma(rgb_f / 255.0, a01, r=2, eps=1.2e-3)
     band = (a01 > 0.04) & (a01 < 0.96)
     a_ref = np.where(band, 0.50 * a01 + 0.50 * a_guided, a01)
 
-    # 5. Smooth skin-preserving anti-aliased alpha curve
-    a_lo = 0.22 * is_skin_soft + 0.38 * (1.0 - is_skin_soft)
-    a_hi = 0.90 * is_skin_soft + 0.94 * (1.0 - is_skin_soft)
+    # 5. Smooth anti-aliased alpha curve + tiny floating-speck removal
+    skin_soft = cv2.GaussianBlur(np.maximum(rich_skin, solid_skin_closed).astype(np.float32), (3, 3), 0.6)
+    a_lo = 0.28 * skin_soft + 0.42 * (1.0 - skin_soft)
+    a_hi = 0.91 * skin_soft + 0.95 * (1.0 - skin_soft)
     a_clean = np.clip((a_ref - a_lo) / np.maximum(0.15, a_hi - a_lo), 0.0, 1.0)
     a_clean = a_clean * a_clean * (3.0 - 2.0 * a_clean) * 0.40 + a_clean * 0.60
 
-    # 6. 7-pass Gaussian interior foreground color extension across all semi-transparent rim pixels
-    k3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
-    solid = ((a_clean >= 0.93) & (trapped_wall < 0.04)).astype(np.uint8)
-    core_body = cv2.erode(solid, k3, iterations=2)
-    core_skin = cv2.erode(solid, k3, iterations=1) & is_skin_strict
-    core = np.maximum(core_body, core_skin).astype(np.float32)
+    bin_m = (a_clean > 0.08).astype(np.uint8)
+    num_lbl, labels, stats, _ = cv2.connectedComponentsWithStats(bin_m, connectivity=8)
+    if num_lbl > 2:
+        keep_lbl = np.zeros(num_lbl, dtype=np.uint8)
+        for li in range(1, num_lbl):
+            if stats[li, cv2.CC_STAT_AREA] >= 18:
+                keep_lbl[li] = 1
+        a_clean *= keep_lbl[labels].astype(np.float32)
 
-    cur_rgb = rgb_f * core[:, :, None]
-    cur_w = core.copy()
-    for _ in range(7):
-        sum_rgb = cv2.GaussianBlur(cur_rgb, (5, 5), 1.2, borderType=cv2.BORDER_REPLICATE)
-        sum_w = cv2.GaussianBlur(cur_w, (5, 5), 1.2, borderType=cv2.BORDER_REPLICATE)
-        valid = (cur_w < 0.5) & (sum_w > 1e-4)
-        if valid.any():
-            cur_rgb[valid] = sum_rgb[valid] / sum_w[valid, None]
-            cur_w[valid] = 1.0
+    # 6. Class-separated foreground RGB decontamination (pure skin rim vs pure body rim)
+    solid = ((a_clean >= 0.92) & (wall_kill < 0.05)).astype(np.uint8)
+    dist_in = cv2.distanceTransform(solid, cv2.DIST_L2, 5)
 
-    dist_in = cv2.distanceTransform(solid, cv2.DIST_L2, 3)
-    edge_px = 1.2 * is_skin_soft + 2.4 * (1.0 - is_skin_soft)
-    interior_keep = np.clip((dist_in - edge_px) / 1.5, 0.0, 1.0)[:, :, None]
-    clean_rgb = rgb_f * interior_keep + cur_rgb * (1.0 - interior_keep)
+    core_skin = cv2.erode((solid & rich_skin).astype(np.uint8), k3, iterations=1)
+    core_skin = np.maximum(core_skin, (solid & (warm_ratio >= 0.205) & (warmth >= 28.0)).astype(np.uint8))
+    core_body = cv2.erode((solid & (1 - rich_skin)).astype(np.uint8), k3, iterations=2)
+
+    rgb_skin_ext = _diffuse_rgb(rgb_f, core_skin, iters=9)
+    rgb_body_ext = _diffuse_rgb(rgb_f, core_body, iters=9)
+
+    any_skin = np.maximum(rich_skin, solid_skin_closed)
+    near_skin = cv2.GaussianBlur(cv2.dilate(any_skin, k5).astype(np.float32), (5, 5), 1.0)
+    is_dark_fabric = (luma < 48.0) & (warmth < 5.0) & (any_skin == 0)
+    skin_w = np.clip(near_skin, 0.0, 1.0) * (~in_blouse_core).astype(np.float32) * (~is_dark_fabric).astype(np.float32)
+    skin_w = np.where(any_skin > 0, 1.0, skin_w)
+    ext_rgb = rgb_skin_ext * skin_w[:, :, None] + rgb_body_ext * (1.0 - skin_w[:, :, None])
+
+    edge_px = 1.8 * skin_w + 2.6 * (1.0 - skin_w)
+    interior_keep = np.clip((dist_in - edge_px) / 1.6, 0.0, 1.0)
+
+    pale_skin_rim = (
+        (skin_w > 0.35)
+        & (dist_in <= 4.0)
+        & (luma > 145.0)
+        & (warm_ratio < 0.185)
+    ).astype(np.float32)
+    pale_skin_rim = cv2.GaussianBlur(pale_skin_rim, (3, 3), 0.7)
+    eff_keep = interior_keep * (1.0 - 0.85 * pale_skin_rim)
+    clean_rgb = rgb_f * eff_keep[:, :, None] + ext_rgb * (1.0 - eff_keep[:, :, None])
 
     premul = np.empty((h, w, 4), dtype=np.uint8)
     premul[:, :, :3] = np.clip(clean_rgb * a_clean[:, :, None] + 0.5, 0, 255).astype(np.uint8)

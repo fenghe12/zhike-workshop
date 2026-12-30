@@ -669,7 +669,7 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
             render_dynamic_ppt_board(canvas, theme, ep, t_loc, p3_dur, ans_beat_times)
             slide_in = smooth(clamp(t_loc / 0.32))
             slide_out = smooth(clamp((t_loc - (p3_dur - 0.32)) / 0.32))
-            t_shift = 54.0 * slide_in * (1.0 - slide_out)
+            t_shift = 74.0 * slide_in * (1.0 - slide_out)
             teacher_player.draw(canvas, theme, gt, presence=1.0, slide_dx=t_shift, page=3, t_loc=t_loc)
             draw_chrome(canvas, theme, "动态答疑", ep["badge"], course["course_code"], ep["insert_after_page"], tot_slides, t_loc, p3_dur, teacher_on_screen=True)
             if b0_s <= t_loc <= b0_e + 0.18:
