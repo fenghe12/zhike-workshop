@@ -6,6 +6,14 @@ A course generation and multilingual avatar video system, with a Vue workbench, 
 
 The main pipeline turns slides and lecture notes into translated content, speech, timed subtitles, avatars, and course videos. The source also includes course material management, task tracking, result downloads, and knowledge base features.
 
+## 2026-12-30 Archive Index & Interchangeable Avatar Matting Backends
+
+- Full multi-route deliverables (8-university 395-slide synced & cinematic editions, 12-course live danmaku Q&A videos, and the unified portal) are indexed in [SMARTCOURSE_ARCHIVE_INDEX.md](SMARTCOURSE_ARCHIVE_INDEX.md).
+- Digital-human video matting is now unified behind `BaseVideoMattingBackend` (`smartcourse_film_proto/src/matting_backends.py`) with three interchangeable backends wired through `remote_vidu_worker.py`, `generate_all12_remote_assets.py`, and `teacher_compositor.py`:
+  - `rvm`: `RVM ResNet50` (`576×1008`, ~15s / 12s clip; fastest legacy-compatible baseline)
+  - `birefnet`: `BiRefNet-matting` (native `768×1344`, ~81s / 12s clip; +32% sharpness)
+  - `birefnet_vitmatte`: `BiRefNet-matting` auto-trimap + `ViTMatte-Small` (native `768×1344`, ~156s / 12s clip; +34% sharpness, cleanest hair/ear/finger transitions; recommended default)
+
 ## Current two-lecture work, December 4, 2026
 
 The current delivery scope is L01 and L02 of the introductory AI course, with ten slides per lecture and full videos of approximately 14:53 and 15:32. Both baseline videos passed the recorded technical checks with the user's explicit lip-synchronization limitation. Teacher acceptance remains pending. The formal script-edit test passed; parameter recovery, layout and definition tests, and the final combined package remain in progress. See the [current handoff](docs/MOOC_HANDOFF_CURRENT_20261128.md).

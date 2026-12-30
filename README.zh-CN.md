@@ -6,6 +6,14 @@
 
 主要流程：课件与讲稿 → 翻译 → 语音 → 带时间信息的字幕 → 数字人 → 课程视频。课程资料、任务状态、结果下载和知识库功能也在源码中。
 
+## 2026-12-30 全路线归档与数字人可互换抠像更新
+
+- 截至 2026-12-30 的八校 395 页双路线成片、12 门课实时弹幕答疑成片与总览网页入口统一收录在 [SMARTCOURSE_ARCHIVE_INDEX.md](SMARTCOURSE_ARCHIVE_INDEX.md)。
+- 数字人视频抠像已抽象为统一接口（`smartcourse_film_proto/src/matting_backends.py`），内置三种可互换实现并在 `remote_vidu_worker.py`、`generate_all12_remote_assets.py`、`teacher_compositor.py` 中全链路打通：
+  - `rvm`：`RVM ResNet50`（`576×1008`，约 15 秒 / 12 秒片，极速兼容既有素材）
+  - `birefnet`：`BiRefNet-matting`（原生 `768×1344`，约 81 秒 / 12 秒片，清晰度提升 32%）
+  - `birefnet_vitmatte`：`BiRefNet-matting` 自动三分图 + `ViTMatte-Small`（原生 `768×1344`，约 156 秒 / 12 秒片，清晰度提升 34%，发丝与指缝边缘过渡最自然，推荐默认）
+
 ## 2026-12-04 两讲交付进度
 
 当前范围仅《人工智能入门》L01、L02，各10页，成片约14分53秒和15分32秒。两讲已完成实际成片技术检查，口形按用户允许的已知限制标注，人工Q21未执行。正式讲稿修改已完成；参数修改已完成新P5声音、人物和CPU转换，整讲生成、布局、定义修改及最终总包继续处理。完整当前记录见[交接文档](docs/MOOC_HANDOFF_CURRENT_20261128.md)。
