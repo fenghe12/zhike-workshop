@@ -711,7 +711,15 @@ def stage6_render_and_splice_live_qa(
                 "matte_backend": mdata.get("matte_backend", matte_backend),
                 "bbox": mdata.get("bbox"),
             }
-        ep_res = _render_episode_worker((course_obj, ep_spec, {"tts": tts_map, "char_timings": {qid: char_info}, "vidu": vidu_map}))
+        if out_ep.is_file() and out_ep.stat().st_size > 500_000:
+            try:
+                subprocess.run([ff, "-v", "error", "-xerror", "-i", str(out_ep), "-f", "null", "-"], check=True)
+                print(f"  [EP CACHED] {qid}: {out_ep} ({out_ep.stat().st_size/1e6:.2f} MB)", flush=True)
+                ep_res = {"id": qid, "insert_time_s": cut_s, "episode_mp4": str(out_ep)}
+            except Exception:
+                ep_res = _render_episode_worker((course_obj, ep_spec, {"tts": tts_map, "char_timings": {qid: char_info}, "vidu": vidu_map}))
+        else:
+            ep_res = _render_episode_worker((course_obj, ep_spec, {"tts": tts_map, "char_timings": {qid: char_info}, "vidu": vidu_map}))
         rendered_meta.append(ep_res)
 
     # Sort episodes by base lecture timestamp and splice seamlessly into base_mp4!
