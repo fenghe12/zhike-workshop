@@ -1122,6 +1122,78 @@ def draw_curved_3d_screen(
     canvas.drawPath(bot_p, paint(theme.accent, 0.65 * a, 2.0))
 
 
+def draw_curved_3d_screen_morph(
+    canvas: sk.Canvas,
+    offscreen_rgba: np.ndarray,
+    theme: Theme,
+    morph_u: float,
+    dst_x_end: float = 76.0,
+    dst_y_end: float = 158.0,
+    out_w_end: int = 1152,
+    out_h_end: int = 754,
+    a: float = 1.0,
+) -> None:
+    """Single-pass continuous perspective warp from flat full-screen (u=0) to tilted 3D curved screen (u=1).
+
+    Eliminates double-exposure text ghosting caused by overlapping a shrinking flat frame with a curved screen.
+    """
+    u = clamp(morph_u)
+    if u >= 0.995:
+        draw_curved_3d_screen(canvas, offscreen_rgba, theme, dst_x=dst_x_end, dst_y=dst_y_end, out_w=out_w_end, out_h=out_h_end, a=a)
+        return
+    if u <= 0.005:
+        img = sk.Image.fromarray(np.ascontiguousarray(offscreen_rgba), colorType=sk.ColorType.kRGBA_8888_ColorType, alphaType=sk.AlphaType.kUnpremul_AlphaType)
+        pt = sk.Paint(AntiAlias=True)
+        pt.setAlphaf(clamp(a))
+        canvas.drawImage(img, 0, 0, sk.SamplingOptions(sk.FilterMode.kLinear), pt)
+        return
+
+    sh, sw = offscreen_rgba.shape[:2]
+    dst_x = mix(0.0, dst_x_end, u)
+    dst_y = mix(0.0, dst_y_end, u)
+    out_w = max(64, int(round(mix(float(W), float(out_w_end), u))))
+    out_h = max(64, int(round(mix(float(H), float(out_h_end), u))))
+
+    map_x, map_y, mask_a, y_top, y_bot = _curved_screen_maps(
+        sw, sh, out_w, out_h,
+        top_l=24.0 * u,
+        top_r=74.0 * u,
+        bot_l=14.0 * u,
+        bot_r=68.0 * u,
+        curve_top=24.0 * u,
+        curve_bot=10.0 * u,
+        persp_k=0.16 * u,
+        corner_r=22.0 * u,
+    )
+    warped = cv2.remap(
+        offscreen_rgba, map_x, map_y,
+        interpolation=cv2.INTER_LINEAR,
+        borderMode=cv2.BORDER_CONSTANT,
+        borderValue=(0, 0, 0, 0),
+    )
+    w_a = (warped[:, :, 3].astype(np.float32) / 255.0) * mask_a * clamp(a)
+    warped[:, :, 3] = np.clip(w_a * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    w_img = sk.Image.fromarray(np.ascontiguousarray(warped), colorType=sk.ColorType.kRGBA_8888_ColorType, alphaType=sk.AlphaType.kUnpremul_AlphaType)
+    canvas.drawImage(w_img, dst_x, dst_y)
+
+    rail_a = clamp((u - 0.35) / 0.65) * a
+    if rail_a > 0.02:
+        top_p = sk.Path()
+        bot_p = sk.Path()
+        for i in range(0, out_w, 16):
+            tx = dst_x + i
+            if i == 0:
+                top_p.moveTo(tx - 6, dst_y + float(y_top[0]) - 2)
+                bot_p.moveTo(tx - 6, dst_y + float(y_bot[0]) + 3)
+            else:
+                top_p.lineTo(tx, dst_y + float(y_top[i]) - 2)
+                bot_p.lineTo(tx, dst_y + float(y_bot[i]) + 3)
+        top_p.lineTo(dst_x + out_w + 4, dst_y + float(y_top[-1]) - 2)
+        bot_p.lineTo(dst_x + out_w + 4, dst_y + float(y_bot[-1]) + 3)
+        canvas.drawPath(top_p, paint(theme.accent, 0.85 * rail_a, 2.4))
+        canvas.drawPath(bot_p, paint(theme.accent, 0.65 * rail_a, 2.0))
+
+
 def draw_slide_heading(canvas: sk.Canvas, theme: Theme, headline: str, subhead: str, t: float) -> None:
     a = intro(t, 0.05, 0.45)
     if a <= 0.01:

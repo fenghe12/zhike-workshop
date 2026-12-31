@@ -657,6 +657,7 @@ def stage6_render_and_splice_live_qa(
         "run_dir_override": str(work_dir),
     }
 
+    pending_tasks: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
     rendered_meta: list[dict[str, Any]] = []
     for idx, raw_ep in enumerate(qa_plan["episodes"], 1):
         qid = raw_ep["id"]
@@ -715,12 +716,17 @@ def stage6_render_and_splice_live_qa(
             try:
                 subprocess.run([ff, "-v", "error", "-xerror", "-i", str(out_ep), "-f", "null", "-"], check=True)
                 print(f"  [EP CACHED] {qid}: {out_ep} ({out_ep.stat().st_size/1e6:.2f} MB)", flush=True)
-                ep_res = {"id": qid, "insert_time_s": cut_s, "episode_mp4": str(out_ep)}
+                rendered_meta.append({"id": qid, "insert_time_s": cut_s, "episode_mp4": str(out_ep)})
+                continue
             except Exception:
-                ep_res = _render_episode_worker((course_obj, ep_spec, {"tts": tts_map, "char_timings": {qid: char_info}, "vidu": vidu_map}))
-        else:
-            ep_res = _render_episode_worker((course_obj, ep_spec, {"tts": tts_map, "char_timings": {qid: char_info}, "vidu": vidu_map}))
-        rendered_meta.append(ep_res)
+                pass
+        pending_tasks.append((course_obj, ep_spec, {"tts": tts_map, "char_timings": {qid: char_info}, "vidu": vidu_map}))
+
+    if pending_tasks:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=min(3, len(pending_tasks))) as pool:
+            for ep_res in pool.map(_render_episode_worker, pending_tasks):
+                rendered_meta.append(ep_res)
 
     # Sort episodes by base lecture timestamp and splice seamlessly into base_mp4!
     rendered_meta.sort(key=lambda r: float(r["insert_time_s"]))
@@ -736,19 +742,52 @@ def stage6_render_and_splice_live_qa(
     full_parts: list[Path] = []
     hi_parts: list[Path] = []
     prev_t = 0.0
+    CLEAN_POST_SKIP = 0.42  # Matches render_live_qa_all.py nxt_rgba (cut_t + 0.42s, strictly past 0.35s crossfade!)
+
+    def _cut_base_segment(t0_s: float, t1_s: float | None, dst_seg: Path, is_after_qa: bool) -> None:
+        dur_s = (t1_s - t0_s) if t1_s is not None else max(0.5, base_dur - t0_s)
+        # Quantize segment duration to exact 24fps frame boundary
+        dur_q = round(dur_s * FPS) / float(FPS)
+        if is_after_qa and dur_q > CLEAN_POST_SKIP + 0.2:
+            # Video starts at t0_s + 0.42s (pure clean NEXT slide, zero ghost crossfade replay!) and holds that exact
+            # clean frame for 0.42s via tpad=start_mode=clone, paired with 100% original audio from t0_s (zero audio cut!).
+            v_start = t0_s + CLEAN_POST_SKIP
+            v_dur = max(0.08, dur_q - CLEAN_POST_SKIP)
+            cmd = [
+                ff, "-y", "-v", "error",
+                "-i", str(base_mp4),
+                "-filter_complex",
+                (
+                    f"[0:v]trim=start={v_start:.6f}:duration={v_dur:.6f},setpts=PTS-STARTPTS,"
+                    f"tpad=start_duration={CLEAN_POST_SKIP:.6f}:start_mode=clone,fps={FPS}[v];"
+                    f"[0:a]atrim=start={t0_s:.6f}:duration={dur_q:.6f},asetpts=PTS-STARTPTS,aresample={SR}[a]"
+                ),
+                "-map", "[v]", "-map", "[a]",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "1",
+                "-shortest", str(dst_seg),
+            ]
+        else:
+            cmd = [
+                ff, "-y", "-v", "error",
+                "-i", str(base_mp4),
+                "-filter_complex",
+                (
+                    f"[0:v]trim=start={t0_s:.6f}:duration={dur_q:.6f},setpts=PTS-STARTPTS,fps={FPS}[v];"
+                    f"[0:a]atrim=start={t0_s:.6f}:duration={dur_q:.6f},asetpts=PTS-STARTPTS,aresample={SR}[a]"
+                ),
+                "-map", "[v]", "-map", "[a]",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "1",
+                "-shortest", str(dst_seg),
+            ]
+        subprocess.run(cmd, check=True)
+
     for si, rm in enumerate(rendered_meta):
         ct = float(rm["insert_time_s"])
         if ct > prev_t + 0.08:
             seg = splice_dir / f"base_seg_{si:02d}.mp4"
-            subprocess.run(
-                [
-                    ff, "-y", "-v", "error",
-                    "-ss", f"{prev_t:.3f}", "-to", f"{ct:.3f}", "-i", str(base_mp4),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS),
-                    "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "1", str(seg),
-                ],
-                check=True,
-            )
+            _cut_base_segment(prev_t, ct, seg, is_after_qa=(si > 0))
             full_parts.append(seg)
         ep_p = Path(rm["episode_mp4"])
         full_parts.append(ep_p)
@@ -757,24 +796,31 @@ def stage6_render_and_splice_live_qa(
 
     if base_dur > prev_t + 0.08:
         seg_end = splice_dir / "base_seg_tail.mp4"
-        subprocess.run(
-            [
-                ff, "-y", "-v", "error",
-                "-ss", f"{prev_t:.3f}", "-i", str(base_mp4),
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS),
-                "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "1", str(seg_end),
-            ],
-            check=True,
-        )
+        _cut_base_segment(prev_t, None, seg_end, is_after_qa=(len(rendered_meta) > 0))
         full_parts.append(seg_end)
 
     out_full = work_dir / f"{slug}_live_danmaku_qa_1080p24.mp4"
     out_hi = work_dir / f"{slug}_qa_highlights_1080p24.mp4"
-    for lst_name, parts, dst in [("concat_full.txt", full_parts, out_full), ("concat_hi.txt", hi_parts, out_hi)]:
-        lf = splice_dir / lst_name
-        lf.write_text("\n".join(f"file '{p}'" for p in parts) + "\n", encoding="utf-8")
+
+    # Use FFmpeg unified concat filter (continuous H.264 + continuous AAC with zero -c copy timestamp drift or audio clicks!)
+    for parts, dst in [(full_parts, out_full), (hi_parts, out_hi)]:
+        inp_args: list[str] = []
+        f_streams: list[str] = []
+        for idx_p, p_seg in enumerate(parts):
+            inp_args.extend(["-i", str(p_seg)])
+            f_streams.append(f"[{idx_p}:v][{idx_p}:a]")
+        n_p = len(parts)
+        fc = "".join(f_streams) + f"concat=n={n_p}:v=1:a=1[vout][aout]"
         subprocess.run(
-            [ff, "-nostdin", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lf), "-c", "copy", "-movflags", "+faststart", str(dst)],
+            [
+                ff, "-nostdin", "-y", "-v", "error",
+                *inp_args,
+                "-filter_complex", fc,
+                "-map", "[vout]", "-map", "[aout]",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "1",
+                "-movflags", "+faststart", str(dst),
+            ],
             check=True,
         )
         subprocess.run([ff, "-v", "error", "-xerror", "-i", str(dst), "-f", "null", "-"], check=True)

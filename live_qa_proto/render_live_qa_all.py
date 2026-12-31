@@ -43,6 +43,7 @@ from skia_primitives import (
     draw_bg_animated,
     draw_chrome,
     draw_curved_3d_screen,
+    draw_curved_3d_screen_morph,
     draw_math,
     draw_subtitle_pill,
     draw_text,
@@ -480,10 +481,10 @@ def _draw_morph_in_screen(
     target_a: float,
     is_teacher_cut: bool = False,
 ) -> None:
-    """Smooth 0.42s morph from full-screen main lecture (morph_u=0) into 3D tilted curved studio screen (morph_u=1).
+    """Single-pass continuous 0.42s perspective warp from full-screen main lecture (u=0) into 3D tilted curved screen (u=1).
 
-    When the paused main-course slide already had a teacher (`is_teacher_cut=True`), smoothly crossfades into
-    the clean teacher-free 3D screen instead of shrinking the old teacher onto the left side.
+    ZERO double-text ghosting! When the paused main-course slide already had a teacher (`is_teacher_cut=True`),
+    smoothly crossfades into the clean teacher-free 3D screen instead of shrinking the old teacher onto the left side.
     """
     u = smooth(clamp(morph_u))
     if u >= 0.995:
@@ -492,18 +493,7 @@ def _draw_morph_in_screen(
     if is_teacher_cut:
         draw_curved_3d_screen(canvas, ctx_rgba, theme, a=target_a * u)
         return
-    # Draw shrinking flat main slide fading out while curved 3D screen smoothly scales & fades in!
-    flat_a = 1.0 - u
-    if flat_a > 0.02:
-        fx = mix(0.0, 76.0, u)
-        fy = mix(0.0, 158.0, u)
-        fw = mix(float(W), 1152.0, u)
-        fh = mix(float(H), 754.0, u)
-        pt = sk.Paint(AntiAlias=True)
-        pt.setAlphaf(flat_a)
-        canvas.drawImageRect(raw_ctx_img, sk.Rect.MakeXYWH(0, 0, W, H), sk.Rect.MakeXYWH(fx, fy, fw, fh), sk.SamplingOptions(sk.FilterMode.kLinear), pt)
-    if u > 0.05:
-        draw_curved_3d_screen(canvas, ctx_rgba, theme, a=target_a * u)
+    draw_curved_3d_screen_morph(canvas, ctx_rgba, theme, u, a=mix(1.0, target_a, u))
 
 
 def _render_takeaway_offscreen(theme: Any, bg_img: sk.Image, ep: dict[str, Any]) -> np.ndarray:
@@ -589,7 +579,14 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
     p4_dur = len(p4_audio) / float(SR)
 
     full_audio = np.concatenate([p12_audio, p3_audio, p4_audio])
-    total_dur = len(full_audio) / float(SR)
+    # Quantize audio sample count to exact integer 24fps video frames (0.000s A/V drift during concat!)
+    n_frames = int(math.ceil((len(full_audio) / float(SR)) * FPS))
+    exact_samples = int(round(n_frames * SR / float(FPS)))
+    if len(full_audio) < exact_samples:
+        full_audio = np.concatenate([full_audio, np.zeros(exact_samples - len(full_audio), dtype=np.int16)])
+    else:
+        full_audio = full_audio[:exact_samples]
+    total_dur = n_frames / float(FPS)
     ep_wav = Path(ep.get("tmp_wav_override") or (TMP_DIR / f"{qid}_full.wav"))
     _write_wav_i16(ep_wav, full_audio, SR)
 
@@ -608,9 +605,11 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
         nxt_rgba = raw_ctx_rgba
     else:
         base_p = Path(course["base_video"])
-        raw_ctx_rgba = _extract_frame_rgba(base_p, max(0.0, cut_t - 0.55), f"{qid}_pre")
+        # Exact last frame BEFORE cut (cut_t - 0.042s -> zero flash-back of old subtitle/highlighter!)
+        raw_ctx_rgba = _extract_frame_rgba(base_p, max(0.0, cut_t - 0.042), f"{qid}_pre")
         ctx_rgba, is_teacher_cut = _build_clean_context_screen(course, ep, theme, raw_ctx_rgba)
-        nxt_rgba = _extract_frame_rgba(base_p, cut_t + 0.15, f"{qid}_post")
+        # Pure clean NEXT slide frame strictly AFTER 0.35s base crossfade (cut_t + 0.42s -> zero ghost double-exposure!)
+        nxt_rgba = _extract_frame_rgba(base_p, cut_t + 0.42, f"{qid}_post")
     raw_ctx_img = sk.Image.fromarray(raw_ctx_rgba, colorType=sk.ColorType.kRGBA_8888_ColorType, alphaType=sk.AlphaType.kUnpremul_AlphaType)
     nxt_img = sk.Image.fromarray(nxt_rgba, colorType=sk.ColorType.kRGBA_8888_ColorType, alphaType=sk.AlphaType.kUnpremul_AlphaType)
 
@@ -673,7 +672,6 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
 
     ep_mp4 = Path(ep.get("out_mp4_override") or (TMP_DIR / f"{qid}_episode.mp4"))
     ep_mp4.parent.mkdir(parents=True, exist_ok=True)
-    n_frames = int(round(total_dur * FPS))
     proc = subprocess.Popen(
         [
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
@@ -734,7 +732,8 @@ def _render_episode_worker(task: tuple[dict[str, Any], dict[str, Any], dict[str,
                 draw_text(canvas, "讲师倾听提问中..." if is_listening else "讲师实时回应中", st_x + 124, st_y + 25, 17.5, "#F8FAFC", True, align=0.5, a=ba)
 
             draw_live_danmaku_bubble(canvas, theme, ep, char_info, t_loc, listen_dur, gt)
-            draw_chrome(canvas, theme, "实时答疑", ep["badge"], course["course_code"], ep["insert_after_page"], tot_slides, t_loc, p12_dur, teacher_on_screen=True)
+            if morph_u > 0.35:
+                draw_chrome(canvas, theme, "实时答疑", ep["badge"], course["course_code"], ep["insert_after_page"], tot_slides, t_loc, p12_dur, teacher_on_screen=True)
             if t_loc >= listen_dur - 0.04:
                 op_prog = clamp((t_loc - listen_dur) / max(0.3, p12_dur - listen_dur - 0.25))
                 draw_subtitle_pill(canvas, theme, ep["opening_text"], a=intro(t_loc, listen_dur - 0.04, 0.22), teacher_on_screen=True, beat_prog=op_prog)
