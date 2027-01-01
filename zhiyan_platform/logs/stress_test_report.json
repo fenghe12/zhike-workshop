@@ -1,0 +1,200 @@
+{
+  "base_url": "http://127.0.0.1:8890",
+  "started_at": "2026-12-29 22:53:09",
+  "phase_0_rbac_check": {
+    "anonymous_status": 401,
+    "student_status": 403,
+    "teacher_status": 200
+  },
+  "phase_a_slider_burst": {
+    "total_requests": 120,
+    "success": 120,
+    "errors": 0,
+    "wall_s": 0.554,
+    "qps": 216.6,
+    "p50_ms": 380.32,
+    "p95_ms": 460.56,
+    "p99_ms": 499.95
+  },
+  "phase_b_concurrent_qa": {
+    "total_requests": 100,
+    "success": 100,
+    "errors": 0,
+    "degraded_lightweight_count": 91,
+    "responses_with_audio": 100,
+    "responses_with_quiz": 100,
+    "wall_s": 1.397,
+    "qps": 71.6,
+    "p50_ms": 654.26,
+    "p95_ms": 1256.21,
+    "p99_ms": 1315.04,
+    "max_ms": 1350.31
+  },
+  "phase_c_explicit_degradation": {
+    "status": 200,
+    "latency_ms": 10.94,
+    "degraded_lightweight": true,
+    "has_sandbox_snapshot": true,
+    "has_audio_fallback": true
+  },
+  "phase_c2_priority_preemption": {
+    "asr_status": 200,
+    "asr_wall_ms": 3786.83,
+    "asr_text": "老师把阈值从1.0降到0.4，样本B的输出会变吗？"
+  },
+  "phase_c3_concurrent_voice_asr": {
+    "total_requests": 6,
+    "success": 6,
+    "wall_ms": 6144.7,
+    "items": [
+      {
+        "file": "student_q_threshold_zh.wav",
+        "status": 200,
+        "ms": 1162.3,
+        "text": "老师把阈值从1.0降到0.4，样本B的输出会变吗？"
+      },
+      {
+        "file": "student_q_weight_zh.wav",
+        "status": 200,
+        "ms": 2357.1,
+        "text": "老师如果把第二个权重改成-0.6样本B还能激活吗？"
+      },
+      {
+        "file": "student_q_en.wav",
+        "status": 200,
+        "ms": 5337.9,
+        "text": "What happens if I lower threshold theta to 0.4 and set w2 to -0.6?"
+      },
+      {
+        "file": "student_q_threshold_zh.wav",
+        "status": 200,
+        "ms": 3167.8,
+        "text": "老师把阈值从1.0降到0.4，样本B的输出会变吗？"
+      },
+      {
+        "file": "student_q_weight_zh.wav",
+        "status": 200,
+        "ms": 6136.9,
+        "text": "老师如果把第二个权重改成-0.6样本B还能激活吗？"
+      },
+      {
+        "file": "student_q_en.wav",
+        "status": 200,
+        "ms": 4129.1,
+        "text": "What happens if I lower threshold theta to 0.4 and set w2 to -0.6?"
+      }
+    ]
+  },
+  "phase_c4_sustained_soak": {
+    "duration_s": 15.09,
+    "rounds": 37,
+    "total_requests": 481,
+    "success": 481,
+    "errors": 0,
+    "p50_ms": 86.75,
+    "p95_ms": 228.89,
+    "p99_ms": 329.95
+  },
+  "phase_d_post_check": {
+    "scheduler": {
+      "max_gpu_slots": 1,
+      "high_load_threshold": 3,
+      "force_high_load": false,
+      "active_high": 0,
+      "active_low": 1,
+      "queued_high": 0,
+      "queued_low": 5,
+      "total_preemptions": 7,
+      "total_degradations": 238,
+      "cache": {
+        "hits": {
+          "l1_theme": 0,
+          "l2_kernel": 663,
+          "l3_script": 0,
+          "l4_audio": 302,
+          "l5_video": 0
+        },
+        "misses": {
+          "l1_theme": 0,
+          "l2_kernel": 2,
+          "l3_script": 0,
+          "l4_audio": 204,
+          "l5_video": 0
+        },
+        "cached_theme_files": 1,
+        "cached_kernel_entries": 89,
+        "cached_script_files": 14,
+        "cached_audio_files": 115,
+        "cached_video_files": 3
+      }
+    },
+    "remote_reachable": true,
+    "forgetting_scheduler": {
+      "running": true,
+      "interval_s": 60,
+      "runs_count": 1,
+      "last_run_at": "2026-12-30T04:52:48.479+00:00",
+      "checked_rows": 11,
+      "due_total": 8,
+      "due_preview": [
+        {
+          "student_id": "20240101",
+          "course_id": "ai_ch04_mp_neuron",
+          "concept_id": "weighted_sum",
+          "retention_score": 0.5324,
+          "days_elapsed": 0.05
+        },
+        {
+          "student_id": "20240101",
+          "course_id": "ai_ch04_mp_neuron",
+          "concept_id": "threshold_step",
+          "retention_score": 0.4537,
+          "days_elapsed": 0.04
+        },
+        {
+          "student_id": "20240101",
+          "course_id": "ai_ch04_mp_neuron",
+          "concept_id": "mp_and_gate",
+          "retention_score": 0.3629,
+          "days_elapsed": 0.58
+        },
+        {
+          "student_id": "20240101",
+          "course_id": "upload_71a1448a",
+          "concept_id": "upload_71a1448a_c01",
+          "retention_score": 0.58,
+          "days_elapsed": 0.0
+        },
+        {
+          "student_id": "20240101",
+          "course_id": "upload_71a1448a",
+          "concept_id": "upload_71a1448a_c02",
+          "retention_score": 0.54,
+          "days_elapsed": 0.0
+        },
+        {
+          "student_id": "20240101",
+          "course_id": "topic_0dd781c9",
+          "concept_id": "topic_0dd781c9_c1",
+          "retention_score": 0.58,
+          "days_elapsed": 0.0
+        },
+        {
+          "student_id": "20240101",
+          "course_id": "topic_0dd781c9",
+          "concept_id": "topic_0dd781c9_c2",
+          "retention_score": 0.54,
+          "days_elapsed": 0.0
+        },
+        {
+          "student_id": "20240101",
+          "course_id": "topic_0dd781c9",
+          "concept_id": "topic_0dd781c9_c3",
+          "retention_score": 0.5,
+          "days_elapsed": 0.0
+        }
+      ]
+    },
+    "interaction_log_count": 2196
+  }
+}

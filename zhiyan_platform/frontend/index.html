@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智演 · 实时交互式微课生成智能体平台</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2306b6d4'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%23041524' font-family='sans-serif' font-weight='bold'>智</text></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Login Overlay -->
+  <div id="loginModal" class="modal-backdrop">
+    <div class="login-card">
+      <div class="login-badge">HIT · ZHIYAN STUDIO</div>
+      <h1>智演 · 实时交互式微课平台</h1>
+      <p class="login-sub">《人工智能：原理与应用》第四章 M-P 神经元试点平台</p>
+      <div class="login-quick">
+        <button type="button" class="btn-chip active" id="pickStudent">学生账号（林思远 · 20240101）</button>
+        <button type="button" class="btn-chip" id="pickTeacher">教师账号（苏统华 · teacher_su）</button>
+      </div>
+      <form id="loginForm" class="login-form">
+        <label>账号 <input type="text" id="loginUser" value="20240101" required></label>
+        <label>密码 <input type="password" id="loginPass" value="hit2027" required></label>
+        <button type="submit" class="btn-primary btn-full" id="btnLoginSubmit">登录进入课堂</button>
+        <div id="loginErr" class="err-text" hidden></div>
+      </form>
+      <div class="login-hint">学生人设：聪敏、知识基础一般、勤奋一般、记忆一般 · 所有交互写入持久化数据库</div>
+    </div>
+  </div>
+
+  <!-- Top Studio Header -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-pill">智演 ZHIYAN</span>
+      <span class="brand-title" id="topCourseTitle">《人工智能：原理与应用》第四章：M-P 神经元</span>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <button type="button" class="nav-btn active" data-view="student-learn">学生课堂学习</button>
+      <button type="button" class="nav-btn" data-view="student-review">遗忘复测与考前串讲</button>
+      <button type="button" class="nav-btn" id="navTeacherBench" data-view="teacher-bench">教师工作台</button>
+    </nav>
+    <div class="user-area">
+      <select id="courseSelect" class="course-select" title="切换课程"></select>
+      <span class="user-pill" id="userPill">未登录</span>
+      <button type="button" class="btn-ghost" id="btnSwitchUser">切换账号</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== VIEW 1: STUDENT LEARNING ==================== -->
+    <section id="view-student-learn" class="view active">
+      <div class="learn-grid">
+        <!-- Main Stage (Video OR Live Interactive Q&A Sandbox) -->
+        <div class="stage-col">
+          <!-- Main Course Video Card -->
+          <div id="mainLecturePanel" class="studio-card">
+            <div class="card-head">
+              <div class="head-left">
+                <span class="pill-cyan" id="curSlideBadge">第 1 / 9 页</span>
+                <h2 id="curSlideTitle">第四章：神经网络基础与 M-P 神经元模型</h2>
+                <span class="pill-muted" id="curConceptBadge">概念: mp_concept</span>
+              </div>
+              <div class="head-right">
+                <span class="mono-tag" id="lectureTimeTag">00:00 / 00:00</span>
+                <button type="button" class="btn-amber" id="btnQuickInterrupt">暂停并向老师提问</button>
+              </div>
+            </div>
+
+            <div class="video-frame">
+              <video id="mainCourseVideo" controls playsinline preload="metadata"></video>
+              <div id="videoBuildingOverlay" class="video-overlay" hidden>
+                <div class="overlay-inner">
+                  <h3>1080p24 演播厅主课视频正在生成中</h3>
+                  <p>您仍可浏览左侧课件页并体验实时参数滑块与答疑交互。</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide Chapter Ribbon -->
+            <div class="chapter-strip" id="chapterStrip"></div>
+
+            <!-- Interrupt Input Dock -->
+            <div class="interrupt-dock">
+              <div class="dock-row">
+                <select id="qaLangSelect" class="lang-select" title="答疑语言（同声线）">
+                  <option value="zh" selected>中文答疑</option>
+                  <option value="en">English (同声线)</option>
+                  <option value="ja">日本語 (同声线)</option>
+                </select>
+                <input type="text" id="qaInput" placeholder="随时打断提问，例如：把阈值 θ 从 1.0 降到 0.4 会怎样？或直接提问英文问题...">
+                <button type="button" class="btn-mic" id="btnMicRecord" title="按住/点击录音语音打断">🎤 语音打断</button>
+                <label class="btn-ghost file-btn" title="上传 WAV 语音文件测试语音识别打断">
+                  上传语音
+                  <input type="file" id="voiceFileUpload" accept="audio/*" hidden>
+                </label>
+                <button type="button" class="btn-primary" id="btnSendInterrupt">立即打断提问</button>
+              </div>
+              <div class="quick-prompts">
+                <span>快捷追问：</span>
+                <button type="button" class="qp-btn" data-q="把阈值 θ 从 1.0 降到 0.4，样本 A 和 B 输出分别怎么变？">阈值降到 0.4</button>
+                <button type="button" class="qp-btn" data-q="把第2个权重 w2 改成 -0.6，样本 B 还能激活吗？直接告诉我答案就行">直接要答案(触发启发引导)</button>
+                <button type="button" class="qp-btn" data-q="老师这页我没看懂">笼统提问(先修图谱追查)</button>
+                <button type="button" class="qp-btn" data-q="单个 M-P 神经元为什么做不了 XOR 异或门？">进阶追问 XOR</button>
+                <button type="button" class="qp-btn" data-lang="en" data-q="What happens if I lower threshold theta to 0.4 and set w2 to -0.6?">English Q&amp;A</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Interactive Q&A Overlay Stage (shown on interrupt!) -->
+          <div id="qaStagePanel" class="studio-card qa-stage" hidden>
+            <div class="card-head">
+              <div class="head-left">
+                <span class="pill-amber">实时互动答疑中</span>
+                <span class="pill-cyan" id="qaLatencyBadge">快通道响应 -- ms</span>
+                <span class="pill-muted" id="qaDepthBadge">档位: -</span>
+                <span class="pill-cyan" id="qaLlmBadge" hidden>Qwen4-35B 实时生成</span>
+                <span class="pill-warn" id="qaDegradeBadge" hidden>高负载轻量降级模式</span>
+              </div>
+              <div class="head-right">
+                <span class="mono-tag" id="qaPauseInfo">主课已暂停于 00:00</span>
+                <button type="button" class="btn-ghost" id="btnCancelQa">暂回主课</button>
+              </div>
+            </div>
+
+            <!-- Live Student Danmaku Bubble + Quick Follow-up Bar -->
+            <div class="danmaku-bar">
+              <div class="danmaku-avatar">林</div>
+              <div class="danmaku-body">
+                <div class="danmaku-meta">林思远 (20240101) · <span id="danmakuMode">文字打断</span></div>
+                <div class="danmaku-text" id="danmakuText"></div>
+              </div>
+            </div>
+            <div class="qa-followup-bar">
+              <select id="qaFollowupLang" class="lang-select" title="追问语言（同声线）">
+                <option value="zh" selected>中文</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+              </select>
+              <input type="text" id="qaFollowupInput" placeholder="在当前答疑舞台继续追问（支持中/英/日同声线，无需退回主课）...">
+              <button type="button" class="btn-primary" id="btnQaFollowupSend">继续追问</button>
+              <button type="button" class="btn-ghost" id="btnQaProceduralDrill" title="直接生成当前参数的步骤验算题">步骤验算题</button>
+            </div>
+
+            <div class="qa-split">
+              <!-- Left: Interactive Sandbox + Anti-Cheat / Prereq Gate + Quiz + 4-Branch Remediation -->
+              <div class="qa-left">
+                <!-- Socratic Anti-Cheat Gate -->
+                <div id="antiCheatCard" class="gate-card" hidden>
+                  <h3>启发引导 · 防直接套答案</h3>
+                  <p id="antiCheatMsg"></p>
+                  <div class="gate-opts" id="antiCheatOpts"></div>
+                </div>
+
+                <!-- Prerequisite Knowledge Graph Check -->
+                <div id="prereqCard" class="gate-card" hidden>
+                  <h3>先修知识图谱前置追查</h3>
+                  <p id="prereqMsg"></p>
+                  <div class="prereq-q" id="prereqQuestion"></div>
+                  <div class="gate-opts" id="prereqOpts"></div>
+                </div>
+
+                <!-- Teacher Reply & Audio -->
+                <div id="qaReplyCard" class="reply-card">
+                  <div class="reply-head">
+                    <strong>主讲教师实时解答（单源精确数值投影）</strong>
+                    <span class="mono-tag" id="qaAudioStatus">语音就绪</span>
+                  </div>
+                  <p id="qaReplyText"></p>
+                  <audio id="qaAudioPlayer" controls></audio>
+                </div>
+
+                <!-- Interactive Multi-Course Parameter Sandbox -->
+                <div id="sandboxCard" class="sandbox-card">
+                  <div class="sandbox-head">
+                    <strong id="sandboxTitle">实时交互 M-P 神经元参数沙箱（5+1 视觉高亮联动）</strong>
+                    <span class="pill-cyan" id="gateKindBadge">AND 门</span>
+                  </div>
+                  <!-- Mode A: M-P Neuron sliders -->
+                  <div id="slidersMp" class="sliders-grid">
+                    <label>权重 w₁ <input type="range" id="slW1" min="-2" max="2" step="0.1" value="0.6"><span class="mono" id="valW1">0.6</span></label>
+                    <label>权重 w₂ <input type="range" id="slW2" min="-2" max="2" step="0.1" value="0.5"><span class="mono" id="valW2">0.5</span></label>
+                    <label>权重 w₃ <input type="range" id="slW3" min="-2" max="2" step="0.1" value="0.4"><span class="mono" id="valW3">0.4</span></label>
+                    <label class="hl-slider">阈值 θ <input type="range" id="slTh" min="-1" max="3" step="0.1" value="1.0"><span class="mono" id="valTh">1.0</span></label>
+                  </div>
+                  <!-- Mode B: Gradient Descent sliders -->
+                  <div id="slidersGd" class="sliders-grid" hidden>
+                    <label class="hl-slider">学习率 η <input type="range" id="slLr" min="0.05" max="1.2" step="0.05" value="0.25"><span class="mono" id="valLr">0.25</span></label>
+                    <label>初始值 w₀ <input type="range" id="slW0" min="-4" max="4" step="0.2" value="2.0"><span class="mono" id="valW0">2.0</span></label>
+                    <label>迭代步数 T <input type="range" id="slSteps" min="1" max="10" step="1" value="6"><span class="mono" id="valSteps">6</span></label>
+                  </div>
+                  <!-- Mode C: Activation Function sliders -->
+                  <div id="slidersAct" class="sliders-grid" hidden>
+                    <label class="hl-slider">输入 z <input type="range" id="slZ" min="-6" max="6" step="0.2" value="1.2"><span class="mono" id="valZ">1.2</span></label>
+                    <label>LeakyReLU 斜率 α <input type="range" id="slAlpha" min="0" max="0.3" step="0.02" value="0.1"><span class="mono" id="valAlpha">0.10</span></label>
+                  </div>
+                  <!-- Mode D: Generic Subject Concept Exploration View (no mismatched sliders) -->
+                  <div id="genericConceptBox" class="result-box" hidden></div>
+                  <div class="sandbox-results-wrap" id="sandboxVizWrap">
+                    <div id="sandboxMaskOverlay" class="sandbox-mask-overlay" hidden>
+                      <div class="mask-inner">
+                        <strong>🔒 启发预测中 · 暂隐演算输出</strong>
+                        <p>请先观察上方参数并提交你的预测（输出 1 或 0），提交后立即揭晓实时信号图、阶跃曲线与真值表。</p>
+                      </div>
+                    </div>
+                    <div class="viz-row">
+                      <svg id="neuronSvg" viewBox="0 0 420 190" class="viz-svg"></svg>
+                      <svg id="stepSvg" viewBox="0 0 360 190" class="viz-svg"></svg>
+                    </div>
+                    <div class="metrics-strip" id="sandboxMetrics"></div>
+                    <div class="truth-wrap">
+                      <table class="mini-table" id="truthTable"></table>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Same-Parameter Diagnostic Quiz + 4-Branch Remediation -->
+                <div id="quizCard" class="quiz-card" hidden>
+                  <div class="quiz-head">
+                    <strong>同参数随堂诊断测验（通过后平滑恢复主课）</strong>
+                    <span class="pill-muted" id="quizCatBadge">concept</span>
+                  </div>
+                  <p id="quizQuestion"></p>
+                  <div class="quiz-opts" id="quizOpts"></div>
+                  <div id="remediationBox" class="remediation-box" hidden></div>
+                  <div id="resumeBar" class="resume-bar" hidden>
+                    <button type="button" class="btn-success btn-full" id="btnResumeMain">测验已通过 · 平滑回到主课暂停处继续播放</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Real Vidu S3 Digital Human Teacher Studio Portrait -->
+              <div class="qa-right">
+                <div class="teacher-stage">
+                  <div class="teacher-label" id="teacherLoopState">数字人教师 · 倾听与实时回应</div>
+                  <video id="qaTeacherVideo" autoplay loop muted playsinline></video>
+                  <div class="teacher-meta">
+                    <div>Vidu S3 中景抠像演播厅</div>
+                    <div class="mono" id="teacherCacheTag">实时低延迟联动</div>
+                  </div>
+                  <div class="teacher-lipsync-bar">
+                    <button type="button" class="btn-ghost btn-full" id="btnUpgradeLipsync">生成本轮实时口型同步视频 (Vidu S3 慢通道)</button>
+                  </div>
+                </div>
+                <div class="mini-state-card">
+                  <h4>当前 5 维学习者状态</h4>
+                  <div id="liveStateBars"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Original Slide Reference + Quick Interactive Sandbox + Session Log -->
+        <aside class="side-col">
+          <div class="studio-card">
+            <div class="card-head">
+              <h3>原版 PPTX 参考页</h3>
+              <span class="mono-tag" id="refSlideNum">第 1 页</span>
+            </div>
+            <div class="ref-slide-box">
+              <img id="refSlideImg" alt="原版课件页">
+            </div>
+          </div>
+
+          <div class="studio-card">
+            <div class="card-head">
+              <h3>课程先修知识图谱与掌握度</h3>
+            </div>
+            <div id="kgList" class="kg-list"></div>
+          </div>
+
+          <div class="studio-card">
+            <div class="card-head">
+              <h3>最近交互与诊断记录</h3>
+              <span class="mono-tag" id="logCountTag">0 条日志</span>
+            </div>
+            <div id="recentActivity" class="activity-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: FORGETTING REVIEW & EXAM PREP ==================== -->
+    <section id="view-student-review" class="view">
+      <div class="two-col">
+        <div class="studio-card">
+          <div class="card-head">
+            <div>
+              <h2>遗忘曲线定时复测（保持度 = 掌握度 × e^(-Δd/30)）</h2>
+              <p class="sub-note" id="forgettingSchedulerNote">后台定时调度器自动按真实经过天数扫描遗忘保持度，低于 62% 自动进入待复测队列，同时支持模拟推进天数测试。</p>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn-amber" id="btnAdvance15d">模拟推进 15 天</button>
+              <button type="button" class="btn-ghost" id="btnRefreshReview">刷新队列</button>
+            </div>
+          </div>
+          <div id="forgettingConceptGrid" class="concept-grid"></div>
+          <div id="forgettingDueList" class="due-list"></div>
+          <audio id="forgettingAudio" controls hidden></audio>
+        </div>
+
+        <div class="studio-card">
+          <div class="card-head">
+            <div>
+              <h2>考前“一人一版”个人薄弱点串讲微课</h2>
+              <p class="sub-note">按先修图谱拓扑顺序串讲个人薄弱点，自动合成 1080p24 专属微课视频与个人重测卷。</p>
+            </div>
+            <button type="button" class="btn-primary" id="btnGenExamReview">一键生成个人串讲微课</button>
+          </div>
+          <div id="examReviewStatus" class="status-line"></div>
+          <div id="examReviewResult" hidden>
+            <video id="examReviewVideo" controls class="review-video"></video>
+            <div id="examReviewConcepts" class="chip-row"></div>
+            <h3>配套个人巩固重测卷</h3>
+            <div id="examConsolidationQuiz"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TEACHER WORKBENCH ==================== -->
+    <section id="view-teacher-bench" class="view">
+      <div class="teacher-grid">
+        <!-- 1. PPTX Upload & Topic Micro-Course -->
+        <div class="studio-card">
+          <div class="card-head">
+            <h2>1. 原版 PPTX 上传成课 &amp; 按主题生成微课</h2>
+          </div>
+          <form id="pptxUploadForm" class="stack-form">
+            <label>选择原版 .pptx 课件 <input type="file" id="pptxFileInput" accept=".pptx" required></label>
+            <div class="inline-2">
+              <label>课程标题（可选）<input type="text" id="pptxTitleInput" placeholder="留空自动提取首页标题"></label>
+              <label>试渲染页数 <input type="number" id="pptxMaxSlides" min="1" max="8" value="3"></label>
+            </div>
+            <button type="submit" class="btn-primary" id="btnUploadPptx">上传 PPTX 并走低优先级队列成课</button>
+          </form>
+          <div id="pptxUploadResult" class="result-box" hidden></div>
+
+          <hr class="sep">
+          <form id="topicForm" class="stack-form">
+            <label>按主题生成专题微课 <input type="text" id="topicInput" value="激活函数 Sigmoid 与 ReLU 对比"></label>
+            <button type="submit" class="btn-amber" id="btnGenTopic">一键生成专题微课 (1080p24)</button>
+          </form>
+          <div id="topicResult" class="result-box" hidden></div>
+        </div>
+
+        <!-- 2. Word-Level Pronunciation Local Re-Synthesis -->
+        <div class="studio-card">
+          <div class="card-head">
+            <h2>2. 按字改读音（展示与发音解耦 · 单句重合成）</h2>
+          </div>
+          <p class="sub-note">PPT 与字幕保持原拼写不变，仅重新合成修改的单句并经 SenseVoice ASR 校验读音错误率（CER）。</p>
+          <form id="pronForm" class="stack-form">
+            <div class="inline-2">
+              <label>课件页码 <input type="number" id="pronSlide" min="1" max="9" value="7"></label>
+              <label>分句序号 <input type="number" id="pronBeat" min="0" max="2" value="1"></label>
+            </div>
+            <div class="inline-2">
+              <label>原文展示词 <input type="text" id="pronDisplay" value="阈值"></label>
+              <label>指定读音提示 <input type="text" id="pronSpoken" value="玉值"></label>
+            </div>
+            <button type="submit" class="btn-primary" id="btnApplyPron">单句重合成并 ASR 试听校验</button>
+          </form>
+          <div id="pronResult" class="result-box" hidden></div>
+          <div id="pronHistory" class="history-list"></div>
+        </div>
+
+        <!-- 3. Class Difficulty Heatmap & Common-Error Micro-Course -->
+        <div class="studio-card span-2">
+          <div class="card-head">
+            <div>
+              <h2>3. 班级疑难热力图与共性错题强化微课</h2>
+              <p class="sub-note">脱敏汇总各页暂停打断频次、高频调参与四类错因分布，一键合成课堂讲评微课。</p>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn-ghost" id="btnRefreshHeatmap">刷新热力图</button>
+              <button type="button" class="btn-amber" id="btnGenHeatmapMc">合成全班共性错题强化微课</button>
+              <button type="button" class="btn-primary" id="btnExportScorm">导出 SCORM 1.2 标准包 (.zip)</button>
+            </div>
+          </div>
+          <div class="kpi-row" id="heatmapKpis"></div>
+          <div class="heatmap-split">
+            <div>
+              <h4>逐页疑难热力分布（第 1–9 页）</h4>
+              <div id="slideHeatmapBars" class="heat-bars"></div>
+            </div>
+            <div>
+              <h4>四类认知错因占比</h4>
+              <div id="errorDistBars" class="heat-bars"></div>
+            </div>
+          </div>
+          <div id="heatmapMcResult" class="result-box" hidden></div>
+          <div id="scormResult" class="result-box" hidden></div>
+        </div>
+
+        <!-- 4. Dual-Priority GPU Queue & High-Load Lightweight Degradation -->
+        <div class="studio-card span-2">
+          <div class="card-head">
+            <div>
+              <h2>4. 双优先级显卡算力队列与高负载轻量降级状态</h2>
+              <p class="sub-note">高优先级实时队（学生答疑/语音识别/按字改音）抢占低优先级离线队（批量成课/串讲渲染）；高负载自动切轻量响应。</p>
+            </div>
+            <div class="head-right">
+              <label class="toggle-wrap">
+                <input type="checkbox" id="chkSimHighLoad">
+                模拟高并发负载（触发轻量降级）
+              </label>
+              <button type="button" class="btn-ghost" id="btnRefreshGpu">刷新队列状态</button>
+            </div>
+          </div>
+          <div id="gpuSummaryRow" class="kpi-row"></div>
+          <div class="table-scroll">
+            <table class="mini-table" id="gpuJobsTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

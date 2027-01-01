@@ -1,0 +1,1 @@
+"""ZhiYan Platform backend package."""

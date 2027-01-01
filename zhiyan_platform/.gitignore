@@ -1,0 +1,18 @@
+# ZhiYan Platform runtime artifacts, media, caches, databases, and virtual environment
+.venv/
+__pycache__/
+*.pyc
+data/
+tmp/
+cache/
+logs/*.log
+*.mp4
+*.wav
+*.flac
+*.zip
+*.pptx
+*.pdf
+*.db
+*.db-shm
+*.db-wal
+.DS_Store

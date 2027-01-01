@@ -1,0 +1,217 @@
+{
+  "teacher_login": {
+    "user_id": "T001",
+    "username": "teacher_su",
+    "display_name": "苏统华 教授",
+    "role": "teacher",
+    "persona": {
+      "title": "计算学部教授"
+    }
+  },
+  "pronunciation_override": {
+    "rule_id": "pron_9d2bae1b27",
+    "course_id": "ai_ch04_mp_neuron",
+    "slide_page": 7,
+    "beat_index": 1,
+    "display_word": "阈值",
+    "spoken_override": "玉值",
+    "display_text_unchanged": "最容易记反的是阈值 θ：它对应动作电位的触发门槛。门槛越低，信号越容易跨过去激活；门槛越高，越难输出 1。",
+    "spoken_sentence": "最容易记反的是玉值 θ：它对应动作电位的触发门槛。门槛越低，信号越容易跨过去激活；门槛越高，越难输出 1。",
+    "audio_url": "/media/pronunciation/pron_9d2bae1b27.wav",
+    "duration_s": 9.48,
+    "asr_verified_text": "最容易击反的是一只它它对应动作定位的触发门槛，门槛越低，信号越容易跨过去激活，门槛越高，越难输出。",
+    "cer": 0.1333,
+    "tts_exec_ms": 10240.31,
+    "asr_exec_ms": 2541.33
+  },
+  "heatmap_summary": {
+    "student_coverage_rate": 1.0,
+    "active_students": 1,
+    "total_qa_turns": 11,
+    "total_slider_adjusts": 4,
+    "first_try_pass_rate": 0.308,
+    "cumulative_resolution_rate": 0.615,
+    "avg_fast_latency_ms": 2975.7
+  },
+  "heatmap_error_dist": [
+    {
+      "error_type": "recall_failure",
+      "name_zh": "知识点遗忘",
+      "count": 3
+    },
+    {
+      "error_type": "conceptual_gap",
+      "name_zh": "概念混淆",
+      "count": 2
+    },
+    {
+      "error_type": "procedural_error",
+      "name_zh": "推导步骤错误",
+      "count": 3
+    },
+    {
+      "error_type": "transfer_deficit",
+      "name_zh": "知识迁移不足",
+      "count": 2
+    }
+  ],
+  "heatmap_microcourse": {
+    "mc_id": "hm_mc_5fd3aef0",
+    "course_id": "ai_ch04_mp_neuron",
+    "top_concepts": [
+      {
+        "concept_id": "threshold_step",
+        "name": "阈值与阶跃激活函数",
+        "interrupts": 9,
+        "errors": 9,
+        "error_types": {
+          "recall_failure": 2,
+          "conceptual_gap": 2,
+          "procedural_error": 3,
+          "transfer_deficit": 2
+        }
+      },
+      {
+        "concept_id": "mp_concept",
+        "name": "M-P 神经元二元抽象",
+        "interrupts": 2,
+        "errors": 0,
+        "error_types": {}
+      }
+    ],
+    "video_url": "/media/heatmap_videos/hm_mc_5fd3aef0/hm_mc_5fd3aef0_1080p24.mp4",
+    "duration_s": 26.583,
+    "summary_text": "聚焦全班高频难点【阈值与阶跃激活函数】与【M-P 神经元二元抽象】（高频错因：知识点遗忘）",
+    "job_id": "gpu_43ab5c5561db",
+    "elapsed_s": 34.38,
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "26.583333",
+        "size": "3458836"
+      }
+    }
+  },
+  "topic_microcourse": {
+    "course_id": "topic_30c9e983",
+    "title": "专题微课：激活函数 Sigmoid 与 ReLU 对比",
+    "video_url": "/media/courses/topic_30c9e983/video/topic_30c9e983_topic_1080p24.mp4",
+    "duration_s": 21.667,
+    "job_id": "gpu_04a0e82843c8",
+    "elapsed_s": 38.02,
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "21.666667",
+        "size": "2037195"
+      }
+    }
+  },
+  "pptx_upload_course": {
+    "course_id": "upload_d8b043ae",
+    "title": "上传试课：优化与梯度下降导论",
+    "slides_count": 2,
+    "knowledge_graph": {
+      "nodes": [
+        {
+          "id": "upload_d8b043ae_c01",
+          "name": "第 2 章  最优化方法：梯度下降法",
+          "slide_pages": [
+            1
+          ],
+          "summary": "第 2 章  最优化方法：梯度下降法；主讲课程：数值优化与机器学习基础；核心主题：损失函数、步长学习率与迭代稳定性分析；最优化方法课程组 · 梯度下降法    第 1 页"
+        },
+        {
+          "id": "upload_d8b043ae_c02",
+          "name": "梯度下降更新公式与收缩因子",
+          "slide_pages": [
+            2
+          ],
+          "summary": "梯度下降更新公式与收缩因子；•  二次目标函数 L(w) = w^2，梯度 g(w) = 2w；•  迭代更新公式：w_(t+1) = w_t - η · 2w_t = (1 - "
+        }
+      ],
+      "edges": [
+        {
+          "from": "upload_d8b043ae_c01",
+          "to": "upload_d8b043ae_c02"
+        }
+      ]
+    },
+    "video_url": "/media/courses/upload_d8b043ae/video/upload_d8b043ae_master_1080p24.mp4",
+    "duration_s": 25.75,
+    "job_id": "gpu_5dbfaf3fcbbf",
+    "elapsed_s": 69.91,
+    "source_pptx": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/02_optimization/source_deck.pptx",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "25.750000",
+        "size": "1808441"
+      }
+    }
+  },
+  "scorm_export": {
+    "course_id": "ai_ch04_mp_neuron",
+    "filename": "SCORM12_ai_ch04_mp_neuron.zip",
+    "download_url": "/media/scorm/SCORM12_ai_ch04_mp_neuron.zip",
+    "size_bytes": 21198045,
+    "entries": [
+      "imsmanifest.xml",
+      "scorm_api.js",
+      "index.html",
+      "course_master.mp4",
+      "render_timeline.json"
+    ],
+    "scorm_version": "1.2",
+    "has_video": true,
+    "zip_integrity_ok": true
+  }
+}

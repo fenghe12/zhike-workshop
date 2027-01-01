@@ -1,0 +1,362 @@
+{
+  "course_slug": "ai_ch04_mp_neuron",
+  "course_id": "ai_ch04_mp_neuron",
+  "course_tag": "神经网络基础",
+  "course_code": "HIT · AI-101",
+  "theme_id": "tech_cyan",
+  "title": "《人工智能：原理与应用》第四章：神经网络基础（M-P 神经元）",
+  "instructor": "苏统华",
+  "school": "哈尔滨工业大学 · 计算学部",
+  "source_pptx": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/smartcourse/benchmarks/01_neural_networks/source_deck.pptx",
+  "knowledge_graph": {
+    "nodes": [
+      {"id": "bio_neuron", "name": "生物神经元结构", "slide_pages": [4], "summary": "树突接收信号、细胞体整合电位、轴突传导脉冲"},
+      {"id": "mp_concept", "name": "M-P 神经元二元抽象", "slide_pages": [5, 6], "summary": "将神经元简化为输入、权重、加权和与二元阶跃输出"},
+      {"id": "weighted_sum", "name": "加权和与突触权重", "slide_pages": [6, 7, 8], "summary": "z = w1*x1 + w2*x2 + w3*x3，正权重为兴奋性，负权重为抑制性"},
+      {"id": "threshold_step", "name": "阈值与阶跃激活函数", "slide_pages": [5, 7, 8], "summary": "当 z >= θ 时输出 y = 1，否则输出 y = 0；阈值越低越容易激活"},
+      {"id": "bio_mapping", "name": "生物与数学模型映射", "slide_pages": [7], "summary": "树突-输入、突触强度-权重、电位整合-加权和、动作电位-阈值触发"},
+      {"id": "mp_and_gate", "name": "M-P 实现逻辑门与工作流程", "slide_pages": [8, 9], "summary": "通过设置权重与阈值实现 AND/OR 门，并理解单层线性可分边界"}
+    ],
+    "edges": [
+      {"from": "bio_neuron", "to": "mp_concept"},
+      {"from": "mp_concept", "to": "weighted_sum"},
+      {"from": "weighted_sum", "to": "threshold_step"},
+      {"from": "bio_neuron", "to": "bio_mapping"},
+      {"from": "threshold_step", "to": "bio_mapping"},
+      {"from": "threshold_step", "to": "mp_and_gate"}
+    ]
+  },
+  "slides": [
+    {
+      "page": 1,
+      "concept_id": "mp_concept",
+      "section": "神经网络导学",
+      "template": "hero_cover",
+      "teacher_host": true,
+      "kicker": "HARBIN INSTITUTE OF TECHNOLOGY  ·  人工智能：原理与应用",
+      "headline": "第四章：神经网络基础与 M-P 神经元模型",
+      "subhead": "从生物神经元电信号传递到 McCulloch-Pitts 数学抽象与逻辑门推导",
+      "tagline": "掌握权重、加权和与阈值阶跃机制，奠定现代深度学习的核心直觉",
+      "chips": [
+        {"title": "生物启发机理", "desc": "树突接收、细胞体整合与轴突全或无脉冲"},
+        {"title": "M-P 数学模型", "desc": "线性加权求和 z 与二元阈值阶跃激活 y"},
+        {"title": "逻辑门算例推演", "desc": "用权重与阈值构造 AND 门并支持动态调参"}
+      ],
+      "beats": [
+        {
+          "narration": "同学们好，欢迎来到哈尔滨工业大学《人工智能：原理与应用》第四章，今天我们一起学习神经网络基础与经典的 M-P 神经元模型。",
+          "subtitle": "第四章：神经网络基础 —— 从生物神经元到 M-P 数学模型"
+        },
+        {
+          "narration": "听课过程中，大家随时可以暂停并用语音或文字向我打断提问，我们支持现场改参数演算并实时联动图表展示。",
+          "subtitle": "本课支持随时语音或文字打断追问、参数滑块联动与随堂错因诊断"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "concept_id": "mp_concept",
+      "section": "本章知识路线",
+      "template": "flow_pipeline",
+      "headline": "第四章知识地图：从单个神经元到深度网络训练",
+      "subhead": "CHAPTER 4 ROADMAP · NEURON → PERCEPTRON → ACTIVATION → OPTIMIZATION",
+      "steps": [
+        {"node": "神经元模型", "sub": "4.1 M-P Model", "caption": "建立加权求和与阈值阶跃的数学抽象"},
+        {"node": "感知机与多层", "sub": "MLP Architecture", "caption": "单层线性划分扩展至多层非线性表达"},
+        {"node": "激活与损失", "sub": "Activation & Loss", "caption": "引入可微函数并定量衡量预测误差"},
+        {"node": "优化与评估", "sub": "Gradient & Eval", "caption": "反向传播更新权重并检验泛化能力"}
+      ],
+      "takeaway": "今天聚焦 4.1 节 M-P 神经元模型，它是理解后续感知机、反向传播与深度网络的根基",
+      "beats": [
+        {
+          "narration": "整章内容沿着四个递进阶段展开：先建立单个神经元的数学模型，再组装成感知机与多层网络。",
+          "subtitle": "本章主线：神经元数学模型 → 感知机与多层感知机 → 激活与损失函数 → 优化评估"
+        },
+        {
+          "narration": "随后引入连续激活函数、损失函数以及参数优化与评估方法。本节我们先彻底吃透最核心的 4.1 节 M-P 神经元。",
+          "subtitle": "本节重点：吃透 4.1 节 M-P 神经元的输入、权重、加权和与阈值阶跃"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "concept_id": "bio_neuron",
+      "section": "4.1 数学模型",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "4.1 神经元的数学模型：如何抽象大脑计算单元",
+      "subhead": "MATHEMATICAL ABSTRACTION OF BIOLOGICAL NEURONS",
+      "anchor_badge": "核心思想",
+      "anchor_title": "从生物机理到可计算模型",
+      "anchor_summary": "1943 年 McCulloch 与 Pitts 首次抓住了生物神经元的两个本质特征：多路信号加权汇聚，以及超过阈值后的全或无脉冲发放。",
+      "cards": [
+        {"tag": "抽象 01", "title": "多路输入与连接强度", "desc": "把成千上万条树突输入抽象为数值向量 x，用权重 w 表示每条突触的影响大小。"},
+        {"tag": "抽象 02", "title": "细胞体电位线性整合", "desc": "将所有输入乘以各自权重后相加，得到决定是否兴奋的净输入加权和 z。"},
+        {"tag": "抽象 03", "title": "全或无阈值开关", "desc": "净输入达到或超过阈值 θ 时输出 1（激活），低于阈值则保持静息输出 0。"}
+      ],
+      "beats": [
+        {
+          "narration": "正式进入四点一节神经元的数学模型。人工神经网络并不是照搬生物细胞的全部细节，它提炼出了最关键的计算法则。",
+          "subtitle": "4.1 神经元的数学模型：提炼生物神经元最核心的计算法则"
+        },
+        {
+          "narration": "也就是多路加权输入、细胞体求和整合，以及超过阈值就发放脉冲的全或无开关特性。",
+          "subtitle": "三大核心抽象：加权输入 → 电位线性整合 → 全或无阈值开关"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "concept_id": "bio_neuron",
+      "section": "生物神经元",
+      "template": "custom_mechanism",
+      "mechanism_module": "/Users/Apple/Documents/New project/zhike-mooc-manim-20261125/zhiyan_platform/media_pipeline/mp_p04_bio_neuron.py",
+      "headline": "生物神经元的结构与电信号传递机理",
+      "subhead": "DENDRITES → SOMA INTEGRATION → ACTION POTENTIAL → AXON",
+      "beats": [
+        {
+          "narration": "我们先看生物神经元的三个主要部分。左侧分叉的树突像天线一样，负责接收来自上游神经元的电化学信号。",
+          "subtitle": "树突（Dendrites）：接收上游神经元传入的多路信号"
+        },
+        {
+          "narration": "信号汇总到中央的细胞体，细胞体会对所有传入电位进行累加整合；只有当累积电位突破门槛，才会触发动作电位。",
+          "subtitle": "细胞体（Soma）：整合树突信号，电位突破阈值后触发动作电位"
+        },
+        {
+          "narration": "一旦触发，电脉冲就沿着包裹髓鞘的轴突高速传向轴突末梢，把激活结果传递给下一个神经元。",
+          "subtitle": "轴突（Axon）：沿髓鞘传递全或无脉冲信号至下一级神经元"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "concept_id": "mp_concept",
+      "section": "M-P 模型概念",
+      "template": "figure_focus",
+      "headline": "M-P 模型概念：二元输入与阶跃激活结构",
+      "subhead": "MCCULLOCH-PITTS BINARY ACTIVATION DIAGRAM · SLIDE 5",
+      "figure_asset": "slide_png",
+      "figure_bg": "#dce3ec",
+      "callouts": [
+        {
+          "badge": "加权汇聚",
+          "title": "输入层 x₁, x₂, x₃ 与求和节点 Σ",
+          "desc": "多路二元输入信号乘以对应权重后汇入求和单元 Σ，产出净输入加权和 z。",
+          "zoom": 1.0,
+          "focus_xy": [0.35, 0.72]
+        },
+        {
+          "badge": "阶跃输出",
+          "title": "激活函数与 0/1 二元输出",
+          "desc": "激活函数把连续值 z 与阈值 θ 比较：达到阈值输出 1（激活），否则输出 0（抑制）。",
+          "zoom": 1.0,
+          "focus_xy": [0.72, 0.72]
+        }
+      ],
+      "beats": [
+        {
+          "narration": "把刚才的生物结构画成工程框图，就是第五页的 M-P 模型。输入信号 x1、x2、x3 进入求和圆圈，算出加权和 z。",
+          "subtitle": "M-P 模型框图：输入 x₁, x₂, x₃ 经求和节点 Σ 计算加权和 z"
+        },
+        {
+          "narration": "接着 z 进入激活函数方块，整个神经元行为被简化成一个清晰的二元过程：要么激活输出 1，要么不激活输出 0。",
+          "subtitle": "二元激活：z ≥ θ 时激活输出 1，z < θ 时静息输出 0"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "concept_id": "weighted_sum",
+      "section": "四大核心要素",
+      "template": "concept_cards",
+      "teacher_host": true,
+      "headline": "M-P 模型四大核心要素拆解",
+      "subhead": "NEURON · WEIGHT · WEIGHTED SUM · STEP ACTIVATION",
+      "anchor_badge": "重点概念",
+      "anchor_title": "四个必须记牢的符号与含义",
+      "anchor_summary": "后续所有参数调优和算例推导都围绕 x_i、w_i、z 和 θ 这四个量展开，请特别区分正权重（兴奋）与负权重（抑制）。",
+      "cards": [
+        {"tag": "要素 01", "title": "权重 Weight (wᵢ)", "desc": "每个输入 xᵢ 对应一个权重 wᵢ，正值增强激活倾向，负值表示抑制性突触会拉低总和。"},
+        {"tag": "要素 02", "title": "加权和 Weighted Sum (z)", "desc": "把每一路输入与各自权重相乘再累加：z = Σ wᵢ · xᵢ，汇总当前全部刺激强度。"},
+        {"tag": "要素 03", "title": "阶跃函数 Activation", "desc": "阶跃函数把加权和 z 与阈值 θ 对比，瞬间映射为离散的 0 或 1，注意等号归入输出 1。"}
+      ],
+      "beats": [
+        {
+          "narration": "第六页把 M-P 模型拆成四个标准构件：每个神经元接收多路二元输入，每一路输入都配有一个代表重要程度的权重 w_i。",
+          "subtitle": "权重 wᵢ 表示输入信号重要程度，正权重促进激活，负权重起抑制作用"
+        },
+        {
+          "narration": "随后用所有乘积之和算出加权和 z，最后经过阶跃激活函数转换为 0 或 1。特别提醒，当 z 刚好等于阈值 θ 时，输出同样为 1。",
+          "subtitle": "阶跃判定规则：z ≥ θ 输出 1，z < θ 输出 0（临界点 z = θ 归入激活）"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "concept_id": "bio_mapping",
+      "section": "生物与数学映射",
+      "template": "dual_mapping",
+      "headline": "生物神经元与 M-P 数学模型的四维精准映射",
+      "subhead": "BIOLOGICAL NEURON ↔ M-P MATHEMATICAL MODEL MAPPING",
+      "left_header": "生物神经元结构与现象",
+      "right_header": "M-P 模型数学对应量",
+      "rows": [
+        {
+          "left_title": "树突接收外部刺激",
+          "left_desc": "通过分支树突同时接收上游多个神经元的传入信号",
+          "right_title": "输入向量 x₁, x₂, ..., x_n",
+          "right_desc": "二元特征输入，取值 1 表示有刺激，0 表示无刺激"
+        },
+        {
+          "left_title": "突触连接强弱（兴奋/抑制）",
+          "left_desc": "不同突触对后级神经元的影响幅度与极性不同",
+          "right_title": "权重参数 w₁, w₂, ..., w_n",
+          "right_desc": "实数权重系数，正数代表兴奋性突触，负数代表抑制性突触"
+        },
+        {
+          "left_title": "细胞体膜电位叠加与动作电位门槛",
+          "left_desc": "所有突触电位在细胞体累加，越过临界电位即爆发脉冲",
+          "right_title": "加权和 z 与阈值门槛 θ",
+          "right_desc": "z = Σ wᵢxᵢ；阈值 θ 越低，门槛越容易跨过，越容易输出 1"
+        }
+      ],
+      "beats": [
+        {
+          "narration": "第七页对照一下生物与数学的四层对应关系：树突接收信号对应输入 x，突触强弱对应权重 w。",
+          "subtitle": "映射关系：树突 ↔ 输入 x，突触强度 ↔ 权重 w"
+        },
+        {
+          "narration": "最容易记反的是阈值 θ：它对应动作电位的触发门槛。门槛越低，信号越容易跨过去激活；门槛越高，越难输出 1。",
+          "subtitle": "易错提醒：阈值 θ 是激活门槛，降低 θ 会让神经元更容易输出 1"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "concept_id": "threshold_step",
+      "section": "工作流程与公式",
+      "template": "formula_derivation",
+      "headline": "M-P 模型工作流程与核心公式推导",
+      "subhead": "M-P MODEL WORKFLOW · WEIGHTED SUM & STEP ACTIVATION",
+      "legend_title": "核心参数与基准算例（三输入 M-P）",
+      "symbols": [
+        {"label": "权重向量", "expr": "w = [0.6, 0.5, 0.4]"},
+        {"label": "默认阈值", "expr": "θ = 1.0"},
+        {"label": "样本 A", "expr": "x_A = [1, 1, 0] → z_A = 1.1"},
+        {"label": "样本 B", "expr": "x_B = [0, 1, 0] → z_B = 0.5"}
+      ],
+      "formula_steps": [
+        {
+          "badge": "加权求和",
+          "title": "逐分量相乘再求和，计算神经元净输入 z",
+          "formula": "z  =  w₁·x₁  +  w₂·x₂  +  w₃·x₃"
+        },
+        {
+          "badge": "阶跃判定",
+          "title": "将加权和 z 与阈值 θ 比较，输出二元状态 y",
+          "formula": "y  =  1  (if z ≥ θ)   |   0  (if z < θ)"
+        }
+      ],
+      "takeaway": "基准算例中 θ=1.0 时样本 A 输出 1、样本 B 输出 0；若将阈值 θ 降到 0.4，样本 B 会立刻翻转为激活",
+      "beats": [
+        {
+          "narration": "第八页给出完整计算公式。第一步逐项相乘求加权和 z 等于 w1 x1 加 w2 x2 加 w3 x3。",
+          "subtitle": "第一步计算加权和：z = w₁x₁ + w₂x₂ + w₃x₃"
+        },
+        {
+          "narration": "第二步与阈值 θ 比较。以权重 0.6、0.5、0.4 和阈值 1.0 为例，样本 A 加权和 1.1 激活输出 1，样本 B 只有 0.5 所以输出 0。",
+          "subtitle": "示例：w=[0.6,0.5,0.4], θ=1.0 → z_A=1.1(y=1), z_B=0.5(y=0)"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "concept_id": "mp_and_gate",
+      "section": "AND 逻辑门实例",
+      "template": "comparison_matrix",
+      "teacher_host": true,
+      "headline": "M-P 工作流程实战：AND 门、OR 门与 XOR 边界对照",
+      "subhead": "WORKFLOW EXAMPLE · TWO-INPUT LOGIC GATES (w₁=0.6, w₂=0.6)",
+      "columns": [
+        {
+          "badge": "θ = 1.0",
+          "title": "AND 与门（全 1 才激活）",
+          "metric": "仅 (1,1) 输出 1",
+          "items": [
+            "Case 1: (0,0) → z=0.0 < 1.0 → y=0",
+            "Case 2: (1,0) → z=0.6 < 1.0 → y=0",
+            "Case 3: (0,1) → z=0.6 < 1.0 → y=0",
+            "Case 4: (1,1) → z=1.2 ≥ 1.0 → y=1"
+          ]
+        },
+        {
+          "badge": "θ = 0.5",
+          "title": "OR 或门（降阈值秒切换）",
+          "metric": "有 1 即输出 1",
+          "items": [
+            "(0,0) → z=0.0 < 0.5 → y=0",
+            "(1,0) → z=0.6 ≥ 0.5 → y=1",
+            "(0,1) → z=0.6 ≥ 0.5 → y=1",
+            "(1,1) → z=1.2 ≥ 0.5 → y=1"
+          ]
+        },
+        {
+          "badge": "线性边界",
+          "title": "XOR 异或门（单层极限）",
+          "metric": "需多层感知机",
+          "items": [
+            "(0,0),(1,1) 需输出 0",
+            "(1,0),(0,1) 需输出 1",
+            "正负样本呈对角分布",
+            "单条直线无法线性切分"
+          ]
+        }
+      ],
+      "takeaway": "只需把阈值从 1.0 降到 0.5，同一个神经元就能从 AND 门秒变 OR 门；但单层 M-P 无法线性切分 XOR 异或门",
+      "beats": [
+        {
+          "narration": "最后看第九页的 AND 逻辑门真值表。设 w1 和 w2 都等于 0.6、阈值等于 1.0，只有当 x1 和 x2 同为 1 时，加权和 1.2 才越过阈值输出 1。",
+          "subtitle": "AND 逻辑门：仅 (1, 1) 加权和 1.2 ≥ 1.0 输出 1，其余三种组合均输出 0"
+        },
+        {
+          "narration": "思考一下，如果把阈值降到 0.5 会变成什么门？又为什么单个 M-P 神经元永远做不出异或门？欢迎随时向我提问并亲手拖滑块验证！",
+          "subtitle": "课后思考：调低阈值可得 OR 门；单层 M-P 线性可分边界无法实现 XOR 异或门"
+        }
+      ]
+    }
+  ],
+  "qa_vidu_loops": [
+    {
+      "clip_id": "qa_listen_loop",
+      "kind": "listen",
+      "dur_s": 8.0,
+      "gesture": "S1",
+      "lang": "zh",
+      "text": ""
+    },
+    {
+      "clip_id": "qa_open_warm_zh",
+      "kind": "open",
+      "dur_s": 5.5,
+      "gesture": "S5",
+      "lang": "zh",
+      "text": "这个问题问得很精准，我们马上用精确参数演算，并联动图表给你展示。"
+    },
+    {
+      "clip_id": "qa_close_return_zh",
+      "kind": "close",
+      "dur_s": 5.5,
+      "gesture": "S10",
+      "lang": "zh",
+      "text": "这个知识点已经掌握得很扎实了，现在让我们平滑回到刚才暂停的课程继续学习。"
+    },
+    {
+      "clip_id": "qa_open_warm_en",
+      "kind": "open",
+      "dur_s": 6.0,
+      "gesture": "S5",
+      "lang": "en",
+      "text": "Great question! Let us compute the exact M-P neuron outputs and inspect the step curve together."
+    }
+  ]
+}
